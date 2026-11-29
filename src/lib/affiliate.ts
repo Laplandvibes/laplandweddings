@@ -3,7 +3,8 @@
  *
  * Active partners (only these — anything else is a leak):
  *   • lodging via CJ — routed through `go.laplandvibes.com/go/hotels`
- *   • EconomyBookings via CJ — routed through `go.laplandvibes.com/go/cars`
+ *   • DiscoverCars via Travelpayouts — routed through `go.laplandvibes.com/go/discovercars`
+ *     (carsLink; Vesa 29.11.2026, EconomyBookings /go/cars only on social posts)
  *   • Trip.com (direct) — Allianceid 8175308, SID 309472136
  *   • laplandcarrental.com — internal LV site, not external affiliate
  *
@@ -13,6 +14,8 @@
  * Every affiliate <a> needs: target="_blank" rel="sponsored nofollow noopener"
  * (NEVER add noreferrer — it kills CJ attribution).
  */
+
+import { discoverCarsUrl } from './discoverCars';
 
 const TRIP_SID = '309472136';
 const SITE_TAG = 'laplandweddings.fi';
@@ -24,11 +27,6 @@ const HOTELS_LOCALE: Record<Lang, string> = {
   en: 'en_US', fi: 'fi_FI', de: 'de_DE', ja: 'ja_JP',
   es: 'es_ES', 'pt-BR': 'pt_BR', 'zh-CN': 'zh_CN',
   ko: 'ko_KR', fr: 'fr_FR', it: 'it_IT', nl: 'nl_NL', sv: 'sv_SE',
-};
-const CARS_LANG: Record<Lang, string> = {
-  en: 'en', fi: 'fi', de: 'de', ja: 'ja',
-  es: 'es', 'pt-BR': 'pt', 'zh-CN': 'zh',
-  ko: 'ko', fr: 'fr', it: 'it', nl: 'nl', sv: 'sv',
 };
 const TRIP_LOCALE: Record<Lang, string> = {
   en: 'en-XX', fi: 'fi-FI', de: 'de-DE', ja: 'ja-JP',
@@ -108,13 +106,13 @@ export function hotelsSeasonalLink(query: string, sid = 'seasonal', lang: Lang =
   return u.toString();
 }
 
-/** EconomyBookings via Worker — wedding-guest car rentals from airports. */
+/**
+ * DiscoverCars via Worker — wedding-guest car rentals from airports: the
+ * airport's DiscoverCars page in the reader's language, no dates (the reader
+ * picks them there). Not rendered anywhere yet (29.11.2026).
+ */
 export function carsLink(pickup: 'RVN' | 'KTT' | 'IVL' = 'RVN', sid = 'cars', lang: Lang = 'en'): string {
-  const u = new URL('https://go.laplandvibes.com/go/cars');
-  u.searchParams.set('sid', sid);
-  u.searchParams.set('pickup_location', pickup);
-  u.searchParams.set('lang', CARS_LANG[lang]);
-  return u.toString();
+  return discoverCarsUrl(pickup, lang, sid);
 }
 
 /**
