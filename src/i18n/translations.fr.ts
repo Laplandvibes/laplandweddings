@@ -135,7 +135,7 @@ const t_fr = {
     budget4: '€30 000 – €60 000',
     budget5: 'Plus de 60 000 €',
     message: 'Parlez-nous de votre rêve',
-    messagePlaceholder: 'Ex. cérémonie sous les aurores boréales, invités venant du Royaume-Uni, safari husky inclus...',
+    messagePlaceholder: 'Ex. cérémonie sous les aurores boréales, invités venant du Royaume-Uni, safari en traîneau de huskies inclus...',
     consent: 'J’accepte que LaplandVibes traite mes données pour répondre à ma demande. Je peux retirer mon consentement à tout moment.',
     attachments: 'Photos et vidéos d’inspiration (facultatif)',
     attachmentsHelp: 'Glissez les fichiers ici ou cliquez pour parcourir. Épingles Pinterest, planches d’ambiance, vidéos courtes. Max 5 fichiers, images ≤ 5 Mo, vidéos ≤ 25 Mo.',

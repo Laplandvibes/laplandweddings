@@ -136,7 +136,7 @@ const t_ptBR = {
     budget5: 'Mais de 60.000 €',
     message: 'Conte mais sobre o sonho de vocês',
     messagePlaceholder: 'P. ex. cerimônia sob a aurora boreal, convidados vindos do Brasil, queremos incluir um safári de huskies...',
-    consent: 'Concordo que a LaplandVibes trate meus dados para responder à minha solicitação. Posso retirar meu consentimento a qualquer momento.',
+    consent: 'Concordo que o LaplandVibes trate meus dados para responder à minha solicitação. Posso retirar meu consentimento a qualquer momento.',
     attachments: 'Fotos e vídeos de inspiração (opcional)',
     attachmentsHelp: 'Arraste arquivos aqui ou clique para procurar. Pins do Pinterest, mood boards, vídeos curtos. Máx. 5 arquivos, imagens ≤ 5 MB, vídeos ≤ 25 MB.',
     attachmentsDrop: 'Solte os arquivos aqui',
