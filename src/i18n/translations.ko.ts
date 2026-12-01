@@ -174,7 +174,7 @@ const t_ko = {
       newsletterBefore: '뉴스레터를 구독하시면 이메일 주소는 Resend와 Supabase를 통해 안전하게 보관됩니다. 당사 뉴스레터의 링크는 어떤 링크가 클릭되는지 확인할 수 있도록 Resend의 서버를 거치며, 각 클릭은 귀하의 이메일 주소와 연결되어 기록됩니다. 이 정보는 뉴스레터 개선에만 사용하며, 이메일 열람 여부는 추적하지 않습니다. 각 이메일의 링크 또는 당사의 ',
       unsubLabel: '구독 해지 페이지',
       newsletterAfter: '을 통해 언제든지 구독을 해지하실 수 있습니다.',
-      turnstileBefore: '당사 사이트의 문의 양식으로 메시지를 보내시면 귀하의 이름, 이메일 주소, 메시지가 이메일로 당사에 전달됩니다. 자동화된 스팸을 막기 위해 양식에는 Cloudflare Turnstile이 사용됩니다. Turnstile은 양식 작성을 시작하실 때에만 로드되며, 메시지를 보내는 분이 사람인지 백그라운드에서 확인합니다. 이 확인을 위해 Cloudflare는 귀하의 IP 주소, 사이트 주소, 브라우저 및 기기에 관한 기술 정보를 처리합니다. Cloudflare는 이 정보를 봇 탐지 개선에도 사용하며, 자세한 내용은 Cloudflare의 ',
+      turnstileBefore: '당사 사이트의 문의 양식으로 메시지를 보내시면 귀하의 이름, 이메일 주소, 메시지가 이메일로 당사에 전달됩니다. 자동화된 스팸을 막기 위해 양식에는 Cloudflare Turnstile이 사용됩니다. Turnstile은 양식 작성을 시작하실 때에만 로드되며, 메시지를 사람이 보내는지 백그라운드에서 확인합니다. 이 확인을 위해 Cloudflare는 귀하의 IP 주소, 사이트 주소, 브라우저 및 기기에 관한 기술 정보를 처리합니다. Cloudflare는 이 정보를 봇 탐지 개선에도 사용하며, 자세한 내용은 Cloudflare의 ',
       turnstileLabel: 'Turnstile Privacy Addendum',
       turnstileAfter: '에 나와 있습니다.',
       controllerLabel: '관리자',

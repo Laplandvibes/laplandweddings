@@ -174,9 +174,9 @@ const t_ptBR = {
       newsletterBefore: 'Ao se inscrever no nosso boletim, seu endereço de e-mail é armazenado com segurança pela Resend e Supabase. Os links dos nossos boletins passam pelos servidores da Resend para que possamos saber quais links são clicados, e cada clique fica associado ao seu endereço de e-mail. Usamos essa informação apenas para melhorar o boletim e não monitoramos se os nossos e-mails são abertos. Você pode cancelar a qualquer momento pelo link em cada e-mail ou pela nossa ',
       unsubLabel: 'página de cancelamento',
       newsletterAfter: '.',
-      turnstileBefore: 'Quando você nos envia uma mensagem por um formulário de contato dos nossos sites, recebemos por e-mail seu nome, seu endereço de e-mail e sua mensagem. Para barrar spam automatizado, os formulários usam o Cloudflare Turnstile. Ele só é carregado quando você começa a preencher um formulário e verifica em segundo plano se a mensagem é enviada por uma pessoa. Para essa verificação, a Cloudflare trata seu endereço IP, o endereço do site e informações técnicas sobre seu navegador e seu dispositivo. A Cloudflare também usa essas informações para aprimorar a detecção de bots, conforme descrito no seu ',
+      turnstileBefore: 'Quando você nos envia uma mensagem por um formulário de contato dos nossos sites, recebemos por e-mail seu nome, seu endereço de e-mail e sua mensagem. Para barrar spam automatizado, os formulários usam o Cloudflare Turnstile. Ele só é carregado quando você começa a preencher um formulário e verifica em segundo plano se a mensagem é enviada por uma pessoa. Para essa verificação, a Cloudflare trata seu endereço IP, o endereço do site e informações técnicas sobre seu navegador e seu dispositivo. A Cloudflare também usa essas informações para aprimorar a detecção de bots, conforme descrito no ',
       turnstileLabel: 'Turnstile Privacy Addendum',
-      turnstileAfter: '.',
+      turnstileAfter: ' da Cloudflare.',
       controllerLabel: 'Controlador',
       paragraphs: [
         'Utilizamos os dados do formulário de contato apenas para processar sua solicitação e respondê-la. Não compartilhamos seus dados com mais ninguém sem o seu consentimento.',

@@ -174,9 +174,9 @@ const t_fi = {
       newsletterBefore: 'Kun tilaat uutiskirjeemme, sähköpostiosoitteesi tallennetaan turvallisesti Resendin ja Supabasen kautta. Jotta näemme, mitä uutiskirjeidemme linkkejä klikataan, linkit kulkevat Resendin palvelimen kautta ja jokainen klikkaus yhdistetään sähköpostiosoitteeseesi. Käytämme tietoa vain uutiskirjeen kehittämiseen emmekä seuraa, avataanko viestejämme. Voit perua tilauksesi milloin tahansa jokaisesta viestistä löytyvällä linkillä tai ',
       unsubLabel: 'peruutussivulta',
       newsletterAfter: '.',
-      turnstileBefore: 'Kun lähetät viestin sivustojemme yhteydenottolomakkeella, saamme nimesi, sähköpostiosoitteesi ja viestisi sähköpostiimme. Automaattisen roskapostin torjumiseksi lomakkeissa on käytössä Cloudflare Turnstile. Se latautuu vasta, kun alat täyttää lomaketta, ja tarkistaa taustalla, että viestin lähettää ihminen. Tarkistusta varten Cloudflare käsittelee IP-osoitettasi ja sivuston osoitetta sekä selaintasi ja laitettasi koskevia teknisiä tietoja. Cloudflare käyttää tietoja myös automaattisten ohjelmien tunnistuksen kehittämiseen, ja siitä kerrotaan sen ',
+      turnstileBefore: 'Kun lähetät viestin sivustojemme yhteydenottolomakkeella, saamme nimesi, sähköpostiosoitteesi ja viestisi sähköpostiimme. Automaattisen roskapostin torjumiseksi lomakkeissa on käytössä Cloudflare Turnstile. Se latautuu vasta, kun alat täyttää lomaketta, ja tarkistaa taustalla, että viestin lähettää ihminen. Tarkistusta varten Cloudflare käsittelee IP-osoitettasi ja sivuston osoitetta sekä selaintasi ja laitettasi koskevia teknisiä tietoja. Cloudflare käyttää tietoja myös automaattisten ohjelmien tunnistuksen kehittämiseen, kuten Cloudflaren ',
       turnstileLabel: 'Turnstile Privacy Addendum',
-      turnstileAfter: ' -asiakirjassa.',
+      turnstileAfter: ' -asiakirjassa kerrotaan.',
       controllerLabel: 'Rekisterinpitäjä',
       paragraphs: [
         'Käytämme yhteydenottolomakkeen tietoja vain tiedustelusi käsittelyyn ja siihen vastaamiseen. Emme luovuta tietojasi muille ilman lupaasi.',

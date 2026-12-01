@@ -174,9 +174,9 @@ const t_es = {
       newsletterBefore: 'Si se suscribe a nuestro boletín, su dirección de correo electrónico se almacena de forma segura a través de Resend y Supabase. Los enlaces de nuestros boletines pasan por los servidores de Resend para que podamos saber en qué enlaces se hace clic, y cada clic queda asociado a su dirección de correo electrónico. Usamos esta información únicamente para mejorar el boletín y no registramos si se abren nuestros correos. Puede darse de baja en cualquier momento mediante el enlace de cada correo o a través de nuestra ',
       unsubLabel: 'página para darse de baja',
       newsletterAfter: '.',
-      turnstileBefore: 'Cuando nos envía un mensaje a través de un formulario de contacto de nuestros sitios, recibimos por correo electrónico su nombre, su dirección de correo electrónico y su mensaje. Para evitar el spam automatizado, los formularios utilizan Cloudflare Turnstile. Solo se carga cuando usted empieza a rellenar un formulario y comprueba en segundo plano que el mensaje lo envía una persona. Para esta comprobación, Cloudflare trata su dirección IP, la dirección del sitio e información técnica sobre su navegador y su dispositivo. Cloudflare también utiliza esta información para mejorar su detección de bots, tal como se describe en su ',
+      turnstileBefore: 'Cuando nos envía un mensaje a través de un formulario de contacto de nuestros sitios, recibimos por correo electrónico su nombre, su dirección de correo electrónico y su mensaje. Para evitar el spam automatizado, los formularios utilizan Cloudflare Turnstile. Solo se carga cuando usted empieza a rellenar un formulario y comprueba en segundo plano que el mensaje lo envía una persona. Para esta comprobación, Cloudflare trata su dirección IP, la dirección del sitio e información técnica sobre su navegador y su dispositivo. Cloudflare también utiliza esta información para mejorar la detección de bots, tal como se describe en el ',
       turnstileLabel: 'Turnstile Privacy Addendum',
-      turnstileAfter: '.',
+      turnstileAfter: ' de Cloudflare.',
       controllerLabel: 'Responsable del tratamiento',
       paragraphs: [
         'Utilizamos los datos del formulario de contacto únicamente para tramitar su consulta y responderla. No compartimos sus datos con nadie más sin su consentimiento.',
