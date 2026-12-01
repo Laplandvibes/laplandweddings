@@ -164,7 +164,7 @@ const t_en = {
     },
     privacy: {
       title: 'Privacy Policy',
-      updated: 'Last updated: October 2026',
+      updated: 'Last updated: December 2026',
       // 🔴 Uutiskirjekappale: sivustolla on NewsletterPopup, joka kerää
       // osoitteita verkoston yhteiselle listalle, mutta tämä seloste kuvasi
       // 22.8.2026 asti VAIN yhteydenottolomakkeen. GDPR 13 art. vaatii
@@ -174,6 +174,9 @@ const t_en = {
       newsletterBefore: 'If you subscribe to our newsletter, your email address is stored securely via Resend and Supabase. Links in our newsletters are routed through Resend\'s servers so that we can see which ones are clicked, and each click is associated with your email address. We use this information only to improve the newsletter, and we do not track whether our emails are opened. You can unsubscribe at any time using the link in every email or via our ',
       unsubLabel: 'unsubscribe page',
       newsletterAfter: '.',
+      turnstileBefore: 'When you send a message through a contact form on our sites, we receive your name, email address and message by email. To keep automated spam out, the forms use Cloudflare Turnstile. It loads only when you start filling in a form and checks in the background that the message is sent by a person. For this check, Cloudflare processes your IP address, the address of the site and technical information about your browser and device. Cloudflare also uses this information to improve its bot detection, as described in its ',
+      turnstileLabel: 'Turnstile Privacy Addendum',
+      turnstileAfter: '.',
       controllerLabel: 'Controller',
       paragraphs: [
         'We use the contact form data only to handle and reply to your enquiry. We do not pass your details on to anyone else without your permission.',
@@ -188,6 +191,8 @@ const t_en = {
         'GetYourGuide cookies: placed by GetYourGuide’s partner script, which loads only after you accept cookies. They count activity widget views and clicks and attribute bookings to the site.',
         'We also use Umami Cloud to count page views, clicks on some of our links and buttons (for example to our sister sites or our app) and the steps of our forms and tools, for example when a newsletter form is shown, started or submitted. Umami uses no cookies and stores nothing on your device, so it runs whether or not you accept cookies. It records the page address and title, the site you came from, your browser, operating system, device type, screen size, language and approximate location (country, region and city). Your IP address is used only to work out that location and a pseudonymous visit identifier, and it is never stored. The identifier is a hash that changes at the start of every month. These events record only what was clicked or chosen and which step it was (for example the sister site you opened) and, if a form stops you, the name of the field (for example "email"), never what you typed. We also count, without cookies, how often the partner advertisements and the booking and partner links on our pages are shown (at least half of the link on screen for at least one second) and clicked, how long they stayed on screen and how many seconds passed between their appearance and the click. We report these totals to our partners. Each event records only the partner, the placement, the page and site, these timings, your browser, the device type and your approximate country and network operator. Your IP address is not stored and nothing is stored on your device, so the count runs whether or not you accept cookies. The legal basis is our legitimate interest (Art. 6(1)(f)) in showing our partners what their placements achieved.',
         'The legal basis for cookieless visitor statistics with Umami is legitimate interest (Art. 6(1)(f)). Our interest is knowing which pages and forms work; Umami stores nothing on your device and does not keep your IP address. Analytics data is retained for up to 2 years in Umami. Transfers to Umami (Umami Software, Inc., USA; servers in the US and the EU) are covered by Standard Contractual Clauses.',
+        'Legitimate interest (Art. 6(1)(f)): for checking with Cloudflare Turnstile that messages sent through our contact forms come from a person. Our interest is keeping automated spam out so that real messages reach us; the check runs only when you use a form.',
+        'Cloudflare Turnstile: spam protection for our contact forms, only when you start filling in a form.',
       ],
     },
     cookies: {

@@ -164,7 +164,7 @@ const t_sv = {
     },
     privacy: {
       title: 'Integritetspolicy',
-      updated: 'Senast uppdaterad: oktober 2026',
+      updated: 'Senast uppdaterad: december 2026',
       // 🔴 Uutiskirjekappale: sivustolla on NewsletterPopup, joka kerää
       // osoitteita verkoston yhteiselle listalle, mutta tämä seloste kuvasi
       // 22.8.2026 asti VAIN yhteydenottolomakkeen. GDPR 13 art. vaatii
@@ -174,6 +174,9 @@ const t_sv = {
       newsletterBefore: 'Om du prenumererar på vårt nyhetsbrev lagras din e-postadress säkert via Resend och Supabase. Länkarna i våra nyhetsbrev går via Resends servrar så att vi kan se vilka länkar som klickas på, och varje klick kopplas till din e-postadress. Vi använder informationen endast för att förbättra nyhetsbrevet och spårar inte om våra e-postmeddelanden öppnas. Du kan avregistrera dig när som helst med länken i varje e-postmeddelande eller via vår ',
       unsubLabel: 'avregistreringssida',
       newsletterAfter: '.',
+      turnstileBefore: 'När du skickar ett meddelande via ett kontaktformulär på våra webbplatser får vi ditt namn, din e-postadress och ditt meddelande via e-post. För att stoppa automatiserad skräppost använder formulären Cloudflare Turnstile. Det laddas först när du börjar fylla i ett formulär och kontrollerar i bakgrunden att meddelandet skickas av en människa. För kontrollen behandlar Cloudflare din IP-adress, webbplatsens adress och teknisk information om din webbläsare och enhet. Cloudflare använder också informationen för att förbättra sin identifiering av botar, enligt Cloudflares ',
+      turnstileLabel: 'Turnstile Privacy Addendum',
+      turnstileAfter: '.',
       controllerLabel: 'Personuppgiftsansvarig',
       paragraphs: [
         'Vi använder uppgifterna från kontaktformuläret enbart för att behandla och besvara din förfrågan. Vi lämnar inte ut dina uppgifter till någon annan utan ditt samtycke.',
@@ -188,6 +191,8 @@ const t_sv = {
         'GetYourGuide-cookies: placeras av GetYourGuides partnerskript, som laddas först när du accepterar cookies. De räknar visningar av och klick på aktivitetswidgetarna och kopplar bokningar till webbplatsen.',
         'Vi använder också Umami Cloud för att räkna sidvisningar, klick på vissa av våra länkar och knappar (till exempel till våra systersajter eller vår app) och stegen i våra formulär och verktyg, till exempel när ett nyhetsbrevsformulär visas, påbörjas eller skickas. Umami använder inga cookies och sparar ingenting på din enhet, så det fungerar oavsett om du godkänner cookies eller inte. Det registrerar sidans adress och titel, webbplatsen du kom från, din webbläsare, ditt operativsystem, enhetstyp, skärmstorlek, språk och ungefärlig plats (land, region och stad). Din IP-adress används bara för att räkna fram platsen och en pseudonym besöksidentifierare och sparas aldrig. Identifieraren är en hash som byts i början av varje månad. Dessa händelser registrerar bara vad som klickades på eller valdes och vilket steg det gäller (till exempel systersajten du öppnade) och, om ett formulär stoppar dig, fältets namn (till exempel "email"), aldrig det du har skrivit. Vi räknar också, utan cookies, hur ofta partnerannonserna och boknings- och partnerlänkarna på våra sidor visas (minst halva länken på skärmen i minst en sekund) och klickas, hur länge de syntes och hur många sekunder som gick från att de dök upp till klicket. Vi rapporterar summorna till våra partner. Varje händelse registrerar bara partnern, placeringen, sidan och webbplatsen, dessa tider, din webbläsare, enhetstyp samt ditt ungefärliga land och din nätoperatör. Din IP-adress sparas inte och ingenting sparas på din enhet, så räkningen fungerar oavsett om du godkänner cookies eller inte. Den rättsliga grunden är vårt berättigade intresse (art. 6.1 f) av att visa våra partner vad deras placeringar har gett.',
         'Den rättsliga grunden för besöksstatistik utan cookies med Umami är berättigat intresse (artikel 6.1 f). Vårt intresse är att veta vilka sidor och formulär som fungerar; Umami sparar ingenting på din enhet och behåller inte din IP-adress. Analysdata sparas i högst 2 år i Umami. Överföringar till Umami (Umami Software, Inc., USA; servrar i USA och EU) omfattas av standardavtalsklausuler.',
+        'Berättigat intresse (artikel 6.1 f): för att med Cloudflare Turnstile kontrollera att meddelanden via våra kontaktformulär kommer från en människa. Vårt intresse är att hålla automatiserad skräppost borta så att riktiga meddelanden når oss; kontrollen görs bara när du använder ett formulär.',
+        'Cloudflare Turnstile: skydd mot skräppost i våra kontaktformulär, först när du börjar fylla i ett formulär.',
       ],
     },
     cookies: {

@@ -164,7 +164,7 @@ const t_de = {
     },
     privacy: {
       title: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: Oktober 2026',
+      updated: 'Zuletzt aktualisiert: Dezember 2026',
       // 🔴 Uutiskirjekappale: sivustolla on NewsletterPopup, joka kerää
       // osoitteita verkoston yhteiselle listalle, mutta tämä seloste kuvasi
       // 22.8.2026 asti VAIN yhteydenottolomakkeen. GDPR 13 art. vaatii
@@ -174,6 +174,9 @@ const t_de = {
       newsletterBefore: 'Wenn Sie unseren Newsletter abonnieren, wird Ihre E-Mail-Adresse über Resend und Supabase sicher gespeichert. Die Links in unseren Newslettern werden über die Server von Resend geleitet, damit wir sehen können, welche Links angeklickt werden; jeder Klick wird dabei Ihrer E-Mail-Adresse zugeordnet. Wir verwenden diese Daten ausschließlich, um den Newsletter zu verbessern, und erfassen nicht, ob unsere E-Mails geöffnet werden. Sie können sich jederzeit über den Link in jeder E-Mail abmelden oder über ',
       unsubLabel: 'unsere Abmeldeseite',
       newsletterAfter: '.',
+      turnstileBefore: 'Wenn Sie uns über ein Kontaktformular auf unseren Websites schreiben, erhalten wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht per E-Mail. Zum Schutz vor automatisiertem Spam verwenden die Formulare Cloudflare Turnstile. Es wird erst geladen, wenn Sie beginnen, ein Formular auszufüllen, und prüft im Hintergrund, ob die Nachricht von einem Menschen stammt. Für diese Prüfung verarbeitet Cloudflare Ihre IP-Adresse, die Adresse der Website sowie technische Angaben zu Ihrem Browser und Gerät. Cloudflare nutzt diese Angaben auch, um seine Bot-Erkennung zu verbessern; Näheres steht im ',
+      turnstileLabel: 'Turnstile Privacy Addendum',
+      turnstileAfter: ' von Cloudflare.',
       controllerLabel: 'Verantwortlicher',
       paragraphs: [
         'Wir verwenden die Daten aus dem Kontaktformular ausschließlich, um Ihre Anfrage zu bearbeiten und zu beantworten. Ohne Ihre Einwilligung geben wir Ihre Daten nicht an Dritte weiter.',
@@ -188,6 +191,8 @@ const t_de = {
         'GetYourGuide-Cookies: werden vom Partnerskript von GetYourGuide gesetzt, das erst geladen wird, wenn Sie Cookies akzeptieren. Mit ihnen werden Aufrufe und Klicks der Aktivitäten-Widgets gezählt und Buchungen der Website zugeordnet.',
         'Zusätzlich nutzen wir Umami Cloud, um Seitenaufrufe, Klicks auf einige unserer Links und Schaltflächen (zum Beispiel zu unseren Schwesterseiten oder unserer App) und die Schritte unserer Formulare und Tools zu zählen, etwa wenn ein Newsletter-Formular angezeigt, begonnen oder abgeschickt wird. Umami verwendet keine Cookies und speichert nichts auf Ihrem Gerät; es läuft daher unabhängig davon, ob Sie Cookies akzeptieren. Erfasst werden Adresse und Titel der Seite, die Website, von der Sie kommen, Ihr Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Sprache und ungefährer Standort (Land, Region und Stadt). Ihre IP-Adresse wird nur verwendet, um diesen Standort und eine pseudonyme Besuchskennung zu berechnen, und nie gespeichert. Die Kennung ist ein Hashwert, der sich zu Beginn jedes Monats ändert. Diese Ereignisse erfassen nur, was angeklickt oder ausgewählt wurde und um welchen Schritt es sich handelt (zum Beispiel die Schwesterseite, die Sie geöffnet haben), und, falls ein Formular Sie aufhält, den Namen des Feldes (zum Beispiel „email“), nie Ihre Eingaben. Außerdem zählen wir ohne Cookies, wie oft die Partneranzeigen sowie die Buchungs- und Partnerlinks auf unseren Seiten angezeigt (mindestens die Hälfte des Links mindestens eine Sekunde lang sichtbar) und angeklickt werden, wie lange sie sichtbar waren und wie viele Sekunden zwischen ihrem Erscheinen und dem Klick vergingen. Diese Summen teilen wir unseren Partnern mit. Jedes Ereignis erfasst nur den Partner, die Platzierung, Seite und Website, diese Zeiten, Ihren Browser, den Gerätetyp sowie Ihr ungefähres Land und Ihren Netzbetreiber. Ihre IP-Adresse wird nicht gespeichert, und auf Ihrem Gerät wird nichts gespeichert; die Zählung läuft daher unabhängig davon, ob Sie Cookies akzeptieren. Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO), unseren Partnern zu zeigen, was ihre Platzierungen erreicht haben.',
         'Rechtsgrundlage für cookielose Besucherstatistiken mit Umami ist das berechtigte Interesse (Art. 6 Abs. 1 lit. f). Unser Interesse ist zu wissen, welche Seiten und Formulare funktionieren; Umami speichert nichts auf Ihrem Gerät und bewahrt Ihre IP-Adresse nicht auf. Analysedaten werden in Umami höchstens 2 Jahre gespeichert. Übermittlungen an Umami (Umami Software, Inc., USA; Server in den USA und in der EU) sind durch Standardvertragsklauseln abgedeckt.',
+        'Berechtigtes Interesse (Art. 6 Abs. 1 lit. f): für die Prüfung mit Cloudflare Turnstile, ob Nachrichten über unsere Kontaktformulare von einem Menschen stammen. Unser Interesse ist, automatisierten Spam fernzuhalten, damit echte Nachrichten uns erreichen; die Prüfung läuft nur, wenn Sie ein Formular nutzen.',
+        'Cloudflare Turnstile: Spamschutz für unsere Kontaktformulare, erst wenn Sie beginnen, ein Formular auszufüllen.',
       ],
     },
     cookies: {

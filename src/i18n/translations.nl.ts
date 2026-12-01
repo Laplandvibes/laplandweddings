@@ -164,7 +164,7 @@ const t_nl = {
     },
     privacy: {
       title: 'Privacybeleid',
-      updated: 'Laatst bijgewerkt: oktober 2026',
+      updated: 'Laatst bijgewerkt: december 2026',
       // 🔴 Uutiskirjekappale: sivustolla on NewsletterPopup, joka kerää
       // osoitteita verkoston yhteiselle listalle, mutta tämä seloste kuvasi
       // 22.8.2026 asti VAIN yhteydenottolomakkeen. GDPR 13 art. vaatii
@@ -174,6 +174,9 @@ const t_nl = {
       newsletterBefore: 'Als u zich abonneert op onze nieuwsbrief, wordt uw e-mailadres veilig opgeslagen via Resend en Supabase. De links in onze nieuwsbrieven lopen via de servers van Resend, zodat wij kunnen zien op welke links wordt geklikt, en elke klik wordt aan uw e-mailadres gekoppeld. Wij gebruiken deze gegevens alleen om de nieuwsbrief te verbeteren en houden niet bij of onze e-mails worden geopend. U kunt zich op elk moment afmelden via de link in elke e-mail of via onze ',
       unsubLabel: 'afmeldpagina',
       newsletterAfter: '.',
+      turnstileBefore: 'Als u ons via een contactformulier op onze sites een bericht stuurt, ontvangen wij uw naam, uw e-mailadres en uw bericht per e-mail. Om geautomatiseerde spam te weren, gebruiken de formulieren Cloudflare Turnstile. Dit wordt pas geladen wanneer u begint met het invullen van een formulier en controleert op de achtergrond of het bericht door een persoon wordt verstuurd. Voor deze controle verwerkt Cloudflare uw IP-adres, het adres van de site en technische gegevens over uw browser en apparaat. Cloudflare gebruikt deze gegevens ook om de eigen botdetectie te verbeteren, zoals beschreven in het ',
+      turnstileLabel: 'Turnstile Privacy Addendum',
+      turnstileAfter: ' van Cloudflare.',
       controllerLabel: 'Verwerkingsverantwoordelijke',
       paragraphs: [
         'Wij gebruiken de gegevens uit het contactformulier uitsluitend om uw aanvraag te verwerken en te beantwoorden. Wij geven uw gegevens zonder uw toestemming niet aan anderen door.',
@@ -188,6 +191,8 @@ const t_nl = {
         'GetYourGuide-cookies: geplaatst door het partnerscript van GetYourGuide, dat pas wordt geladen nadat u cookies heeft geaccepteerd. Ze tellen weergaven van en klikken op de activiteitenwidgets en wijzen boekingen toe aan de site.',
         'Daarnaast gebruiken wij Umami Cloud om paginaweergaven, klikken op sommige van onze links en knoppen (bijvoorbeeld naar onze zustersites of onze app) en de stappen van onze formulieren en hulpmiddelen te tellen, bijvoorbeeld wanneer een nieuwsbriefformulier wordt getoond, ingevuld of verzonden. Umami gebruikt geen cookies en slaat niets op uw apparaat op, dus het werkt ongeacht of u cookies accepteert. Het registreert het adres en de titel van de pagina, de site waar u vandaan komt, uw browser, besturingssysteem, apparaattype, schermformaat, taal en globale locatie (land, regio en stad). Uw IP-adres wordt alleen gebruikt om die locatie en een gepseudonimiseerde bezoek-ID te berekenen en wordt nooit opgeslagen. De ID is een hash die aan het begin van elke maand verandert. Deze gebeurtenissen registreren alleen waarop is geklikt of wat is gekozen en om welke stap het gaat (bijvoorbeeld de zustersite die u hebt geopend) en, als een formulier u tegenhoudt, de naam van het veld (bijvoorbeeld "email"), nooit wat u hebt ingevuld. Daarnaast tellen wij zonder cookies hoe vaak de advertenties van onze partners en de boekings- en partnerlinks op onze pagina\'s worden getoond (minstens de helft van de link minstens één seconde in beeld) en aangeklikt, hoe lang ze in beeld waren en hoeveel seconden er verstreken tussen hun verschijnen en de klik. Deze totalen rapporteren wij aan onze partners. Elke gebeurtenis legt alleen de partner, de plaatsing, de pagina en site, deze tijden, uw browser, het apparaattype en uw globale land en netwerkprovider vast. Uw IP-adres wordt niet opgeslagen en er wordt niets op uw apparaat opgeslagen, dus de telling werkt ongeacht of u cookies accepteert. De rechtsgrond is ons gerechtvaardigd belang (art. 6, lid 1, onder f AVG) om onze partners te laten zien wat hun plaatsingen hebben opgeleverd.',
         'De rechtsgrond voor bezoekersstatistieken zonder cookies met Umami is gerechtvaardigd belang (Art. 6(1)(f)). Ons belang is weten welke pagina\'s en formulieren werken; Umami slaat niets op uw apparaat op en bewaart uw IP-adres niet. Analysegegevens worden maximaal 2 jaar bewaard in Umami. Doorgiften aan Umami (Umami Software, Inc., VS; servers in de VS en de EU) worden gedekt door de standaardcontractbepalingen.',
+        'Gerechtvaardigd belang (Art. 6(1)(f)): om met Cloudflare Turnstile te controleren of berichten via onze contactformulieren van een persoon afkomstig zijn. Ons belang is geautomatiseerde spam te weren, zodat echte berichten ons bereiken; de controle vindt alleen plaats wanneer u een formulier gebruikt.',
+        'Cloudflare Turnstile: spambescherming van onze contactformulieren, pas wanneer u begint met het invullen van een formulier.',
       ],
     },
     cookies: {

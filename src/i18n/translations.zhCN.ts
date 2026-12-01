@@ -164,7 +164,7 @@ const t_zhCN = {
     },
     privacy: {
       title: '隐私政策',
-      updated: '最后更新：2026年10月',
+      updated: '最后更新：2026年12月',
       // 🔴 Uutiskirjekappale: sivustolla on NewsletterPopup, joka kerää
       // osoitteita verkoston yhteiselle listalle, mutta tämä seloste kuvasi
       // 22.8.2026 asti VAIN yhteydenottolomakkeen. GDPR 13 art. vaatii
@@ -174,6 +174,9 @@ const t_zhCN = {
       newsletterBefore: '如果您订阅了我们的电子简报，您的电子邮件地址将通过 Resend 和 Supabase 安全存储。我们电子简报中的链接会经过 Resend 的服务器，以便我们了解哪些链接被点击，每次点击都会关联到您的电子邮件地址。我们仅将这些信息用于改进电子简报，也不会追踪邮件是否被打开。您可以随时通过每封邮件中的链接或通过我们的',
       unsubLabel: '取消订阅页面',
       newsletterAfter: '取消订阅。',
+      turnstileBefore: '当您通过我们网站上的联系表单发送留言时，我们会通过电子邮件收到您的姓名、电子邮件地址和留言内容。为防止自动发送的垃圾信息，表单使用了 Cloudflare Turnstile。它仅在您开始填写表单时加载，并在后台确认留言由真人发送。为进行这项确认，Cloudflare 会处理您的 IP 地址、网站地址，以及有关您的浏览器和设备的技术信息。Cloudflare 还会将这些信息用于改进其机器人检测，详见 Cloudflare 的 ',
+      turnstileLabel: 'Turnstile Privacy Addendum',
+      turnstileAfter: '。',
       controllerLabel: '数据控制者',
       paragraphs: [
         '我们仅将联系表单中的数据用于处理和回复您的咨询。未经您的同意，我们不会向第三方提供您的资料。',
@@ -188,6 +191,8 @@ const t_zhCN = {
         'GetYourGuide cookie：由 GetYourGuide 合作伙伴脚本设置，该脚本只有在您接受 cookie 后才会加载。用于统计活动小组件的展示和点击次数，并将预订归因于本网站。',
         '我们还使用 Umami Cloud 统计页面浏览量、部分链接和按钮的点击（例如前往我们的姊妹网站或应用的链接）以及表单和工具的各个步骤，例如电子简报表单何时显示、何时开始填写、何时提交。Umami 不使用 cookie，也不会在您的设备上存储任何内容，因此无论您是否接受 cookie，它都会运行。它记录页面地址和标题、您来自的网站、浏览器、操作系统、设备类型、屏幕尺寸、语言以及大致位置（国家、地区和城市）。您的 IP 地址仅用于计算该位置和一个假名化的访问标识符，绝不会被存储。该标识符是一个哈希值，每月初更换。这些事件只记录点击或选择了什么、是哪个步骤（例如您打开的姊妹网站），以及在表单让您无法继续时对应的字段名称（例如“email”），绝不记录您输入的内容。此外，我们在不使用 cookie 的情况下，统计我们页面上的合作伙伴广告以及预订和合作伙伴链接被展示的次数（链接至少一半在屏幕上显示至少一秒）和被点击的次数、它们在屏幕上显示的时长，以及从出现到被点击经过了多少秒。我们会将这些总数报告给合作伙伴。每条记录只包含合作伙伴、展示位置、页面和网站、上述时间、您的浏览器、设备类型以及您的大致国家和网络运营商。我们不会存储您的 IP 地址，也不会在您的设备上存储任何内容，因此无论您是否接受 cookie，统计都会进行。法律依据是我们向合作伙伴展示其广告位效果的正当利益（第 6 条第 1 款 (f) 项）。',
         '通过 Umami 进行不使用 cookie 的访客统计，其法律依据是合法利益（第6(1)(f)条）。我们的利益在于了解哪些页面和表单有效；Umami 不会在您的设备上存储任何内容，也不会保留您的 IP 地址。分析数据在 Umami 中最多保留2年。向 Umami（Umami Software, Inc.，美国；服务器位于美国和欧盟）的数据传输受标准合同条款（SCC）保护。',
+        '合法利益（第6(1)(f)条）：用于通过 Cloudflare Turnstile 确认经由我们联系表单发送的留言来自真人。我们的利益在于阻挡自动发送的垃圾信息，确保真实留言能够送达；仅在您使用表单时才会进行确认。',
+        'Cloudflare Turnstile：联系表单的垃圾信息防护（仅在您开始填写表单时）。',
       ],
     },
     cookies: {

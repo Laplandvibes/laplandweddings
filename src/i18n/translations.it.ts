@@ -164,7 +164,7 @@ const t_it = {
     },
     privacy: {
       title: 'Informativa sulla privacy',
-      updated: 'Ultimo aggiornamento: ottobre 2026',
+      updated: 'Ultimo aggiornamento: dicembre 2026',
       // 🔴 Uutiskirjekappale: sivustolla on NewsletterPopup, joka kerää
       // osoitteita verkoston yhteiselle listalle, mutta tämä seloste kuvasi
       // 22.8.2026 asti VAIN yhteydenottolomakkeen. GDPR 13 art. vaatii
@@ -174,6 +174,9 @@ const t_it = {
       newsletterBefore: 'Se Lei si iscrive alla nostra newsletter, il Suo indirizzo email viene conservato in modo sicuro tramite Resend e Supabase. I link delle nostre newsletter passano attraverso i server di Resend affinché possiamo sapere quali link vengono cliccati, e ogni clic viene associato al Suo indirizzo email. Utilizziamo queste informazioni esclusivamente per migliorare la newsletter e non monitoriamo l\'apertura delle email. Può disiscriversi in qualsiasi momento tramite il link presente in ogni email o tramite la nostra ',
       unsubLabel: 'pagina di disiscrizione',
       newsletterAfter: '.',
+      turnstileBefore: 'Quando Lei ci scrive tramite un modulo di contatto dei nostri siti, riceviamo via email il Suo nome, il Suo indirizzo email e il Suo messaggio. Per tenere lontano lo spam automatico, i moduli usano Cloudflare Turnstile. Si carica solo quando Lei inizia a compilare un modulo e verifica in background che il messaggio sia inviato da una persona. Per questa verifica Cloudflare tratta il Suo indirizzo IP, l\'indirizzo del sito e informazioni tecniche sul Suo browser e sul Suo dispositivo. Cloudflare usa queste informazioni anche per migliorare il proprio rilevamento dei bot, come descritto nel suo ',
+      turnstileLabel: 'Turnstile Privacy Addendum',
+      turnstileAfter: '.',
       controllerLabel: 'Titolare del trattamento',
       paragraphs: [
         'Utilizziamo i dati del modulo di contatto esclusivamente per gestire la Sua richiesta e per risponderLe. Non comunichiamo i Suoi dati a terzi senza il Suo consenso.',
@@ -188,6 +191,8 @@ const t_it = {
         'Cookie di GetYourGuide: impostati dallo script partner di GetYourGuide, che si carica solo dopo che Lei ha accettato i cookie. Contano le visualizzazioni e i clic dei widget delle attività e attribuiscono le prenotazioni al sito.',
         'Utilizziamo inoltre Umami Cloud per contare le visualizzazioni di pagina, i clic su alcuni dei nostri link e pulsanti (ad esempio verso i nostri siti gemelli o la nostra app) e i passaggi dei nostri moduli e strumenti, ad esempio quando un modulo della newsletter viene mostrato, iniziato o inviato. Umami non usa cookie e non salva nulla sul Suo dispositivo, quindi funziona sia che Lei accetti i cookie sia che non li accetti. Registra indirizzo e titolo della pagina, il sito da cui proviene, il browser, il sistema operativo, il tipo di dispositivo, le dimensioni dello schermo, la lingua e la posizione approssimativa (paese, regione e città). Il Suo indirizzo IP viene usato solo per ricavare tale posizione e un identificativo pseudonimo della visita, e non viene mai memorizzato. L\'identificativo è un hash che cambia all\'inizio di ogni mese. Questi eventi registrano solo che cosa è stato cliccato o scelto e di quale passaggio si tratta (ad esempio il sito gemello che ha aperto) e, se un modulo La blocca, il nome del campo (ad esempio «email»), mai ciò che ha scritto. Contiamo inoltre, senza cookie, quante volte le pubblicità dei partner e i link di prenotazione e verso i partner presenti nelle nostre pagine vengono mostrati (almeno metà del link sullo schermo per almeno un secondo) e cliccati, per quanto tempo sono rimasti visibili e quanti secondi sono trascorsi dalla loro comparsa al clic. Comunichiamo questi totali ai nostri partner. Ogni evento registra soltanto il partner, la posizione, la pagina e il sito, questi tempi, il Suo browser, il tipo di dispositivo, il paese approssimativo e l\'operatore di rete. Il Suo indirizzo IP non viene salvato e sul Suo dispositivo non viene salvato nulla, quindi il conteggio funziona sia che Lei accetti i cookie sia che non li accetti. La base giuridica è il nostro legittimo interesse (art. 6, par. 1, lett. f) a mostrare ai nostri partner che cosa hanno ottenuto i loro spazi.',
         'La base giuridica per le statistiche di visita senza cookie con Umami è il legittimo interesse (Art. 6(1)(f)). Il nostro interesse è sapere quali pagine e moduli funzionano; Umami non salva nulla sul Suo dispositivo e non conserva il Suo indirizzo IP. I dati analitici sono conservati fino a 2 anni in Umami. I trasferimenti verso Umami (Umami Software, Inc., USA; server negli USA e nell\'UE) sono coperti dalle clausole contrattuali tipo.',
+        'Legittimo interesse (Art. 6(1)(f)): per verificare con Cloudflare Turnstile che i messaggi inviati tramite i nostri moduli di contatto provengano da una persona. Il nostro interesse è tenere lontano lo spam automatico, così che i messaggi reali ci raggiungano; la verifica avviene solo quando Lei usa un modulo.',
+        'Cloudflare Turnstile: protezione antispam dei nostri moduli di contatto, solo quando Lei inizia a compilare un modulo.',
       ],
     },
     cookies: {

@@ -7,8 +7,10 @@ export default function Privacy() {
   const tr = useTr();
   // useLang palauttaa koko kontekstin, ei kielikoodia — vrt. LangContextValue.
   const { dataLang } = useLang();
-  const { title, updated, controllerLabel, paragraphs, newsletterBefore, unsubLabel, newsletterAfter } =
-    tr.legal.privacy;
+  const {
+    title, updated, controllerLabel, paragraphs, newsletterBefore, unsubLabel, newsletterAfter,
+    turnstileBefore, turnstileLabel, turnstileAfter,
+  } = tr.legal.privacy;
 
   /**
    * Peruutussivu on koko verkostossa vain hubilla, koska uutiskirjelista on
@@ -34,6 +36,20 @@ export default function Privacy() {
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
+          {/* Cloudflare Turnstile (yhteydenottolomakkeen ihmistarkistus, näkymätön tila):
+              Cloudflaren ehto on, että seloste viittaa Turnstile Privacy Addendum -asiakirjaan. */}
+          <p>
+            {turnstileBefore}
+            <a
+              href="https://www.cloudflare.com/turnstile-privacy-policy/"
+              target="_blank"
+              rel="noopener"
+              className="text-vibe-pink underline hover:text-pink-300"
+            >
+              {turnstileLabel}
+            </a>
+            {turnstileAfter}
+          </p>
           {/* 🔴 Uutiskirje. Sivustolla on NewsletterPopup, joka kerää osoitteita
               verkoston yhteiselle listalle — tämä seloste kuvasi 22.8.2026 asti
               vain yhteydenottolomakkeen, eikä peruutustapaa mainittu missään.

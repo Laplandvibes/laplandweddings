@@ -164,7 +164,7 @@ const t_fi = {
     },
     privacy: {
       title: 'Tietosuojaseloste',
-      updated: 'Viimeksi päivitetty: lokakuu 2026',
+      updated: 'Viimeksi päivitetty: joulukuu 2026',
       // 🔴 Uutiskirjekappale: sivustolla on NewsletterPopup, joka kerää
       // osoitteita verkoston yhteiselle listalle, mutta tämä seloste kuvasi
       // 22.8.2026 asti VAIN yhteydenottolomakkeen. GDPR 13 art. vaatii
@@ -174,6 +174,9 @@ const t_fi = {
       newsletterBefore: 'Kun tilaat uutiskirjeemme, sähköpostiosoitteesi tallennetaan turvallisesti Resendin ja Supabasen kautta. Jotta näemme, mitä uutiskirjeidemme linkkejä klikataan, linkit kulkevat Resendin palvelimen kautta ja jokainen klikkaus yhdistetään sähköpostiosoitteeseesi. Käytämme tietoa vain uutiskirjeen kehittämiseen emmekä seuraa, avataanko viestejämme. Voit perua tilauksesi milloin tahansa jokaisesta viestistä löytyvällä linkillä tai ',
       unsubLabel: 'peruutussivulta',
       newsletterAfter: '.',
+      turnstileBefore: 'Kun lähetät viestin sivustojemme yhteydenottolomakkeella, saamme nimesi, sähköpostiosoitteesi ja viestisi sähköpostiimme. Automaattisen roskapostin torjumiseksi lomakkeissa on käytössä Cloudflare Turnstile. Se latautuu vasta, kun alat täyttää lomaketta, ja tarkistaa taustalla, että viestin lähettää ihminen. Tarkistusta varten Cloudflare käsittelee IP-osoitettasi ja sivuston osoitetta sekä selaintasi ja laitettasi koskevia teknisiä tietoja. Cloudflare käyttää tietoja myös automaattisten ohjelmien tunnistuksen kehittämiseen, ja siitä kerrotaan sen ',
+      turnstileLabel: 'Turnstile Privacy Addendum',
+      turnstileAfter: ' -asiakirjassa.',
       controllerLabel: 'Rekisterinpitäjä',
       paragraphs: [
         'Käytämme yhteydenottolomakkeen tietoja vain tiedustelusi käsittelyyn ja siihen vastaamiseen. Emme luovuta tietojasi muille ilman lupaasi.',
@@ -188,6 +191,8 @@ const t_fi = {
         'GetYourGuide-evästeet: GetYourGuiden kumppaniskripti asettaa ne vasta, kun olet hyväksynyt evästeet. Niiden avulla lasketaan aktiviteettiwidgettien näytöt ja klikkaukset ja kohdistetaan varaukset sivustolle.',
         'Käytämme lisäksi Umami Cloud -palvelua sivujen katselukertojen, joidenkin linkkiemme ja painikkeidemme klikkausten (esimerkiksi sisarsivustoillemme tai sovellukseemme) sekä lomakkeidemme ja työkalujemme vaiheiden laskemiseen, esimerkiksi kun uutiskirjelomake näytetään, sen täyttäminen aloitetaan tai se lähetetään. Umami ei käytä evästeitä eikä tallenna laitteellesi mitään, joten se toimii riippumatta siitä, hyväksytkö evästeet. Se tallentaa sivun osoitteen ja otsikon, sivuston, jolta tulit, selaimen, käyttöjärjestelmän, laitetyypin, näytön koon, kielen ja likimääräisen sijainnin (maa, alue ja kaupunki). IP-osoitettasi käytetään vain tämän sijainnin ja pseudonyymin käyntitunnisteen laskemiseen, eikä sitä tallenneta koskaan. Tunniste on tiiviste, joka vaihtuu jokaisen kuukauden alussa. Näihin tapahtumiin tallentuu vain se, mitä klikattiin tai valittiin ja mikä vaihe oli kyseessä (esimerkiksi sisarsivusto, jolle siirryit), ja jos lomake pysäyttää sinut, kentän nimi (esimerkiksi "email"), ei koskaan kirjoittamaasi tekstiä. Laskemme lisäksi ilman evästeitä, kuinka usein sivujemme kumppanimainokset sekä varaus- ja kumppanilinkit näkyvät (vähintään puolet linkistä ruudulla vähintään sekunnin ajan) ja kuinka usein niitä klikataan, kuinka kauan ne olivat näkyvissä ja kuinka monta sekuntia niiden ilmestymisestä kului klikkaukseen. Raportoimme nämä yhteismäärät kumppaneillemme. Kuhunkin tapahtumaan tallentuu vain kumppani, sijoituspaikka, sivu ja sivusto, nämä ajat, selaimesi, laitetyyppi sekä likimääräinen maasi ja verkko-operaattorisi. IP-osoitettasi ei tallenneta eikä laitteellesi tallenneta mitään, joten laskenta toimii riippumatta siitä, hyväksytkö evästeet. Oikeusperusteena on oikeutettu etumme kertoa kumppaneillemme, mitä niiden mainospaikat saivat aikaan (6 art. 1 kohta f).',
         'Käsittelyn oikeusperuste evästeettömiä kävijätilastoja varten (Umami) on oikeutettu etu (6 art. 1 kohta f). Oikeutettu etumme on tietää, mitkä sivut ja lomakkeet toimivat; Umami ei tallenna laitteellesi mitään eikä säilytä IP-osoitettasi. Analytiikkatietoja säilytetään Umamissa enintään 2 vuotta. Umami (Umami Software, Inc., Yhdysvallat; palvelimet Yhdysvalloissa ja EU:ssa) hyödyntää tiedonsiirroissa vakiosopimuslausekkeita (SCC).',
+        'Oikeutettu etu (6 art. 1 kohta f): sen tarkistamiseen Cloudflare Turnstilella, että yhteydenottolomakkeidemme viestit lähettää ihminen. Oikeutettu etumme on pitää automaattinen roskaposti poissa, jotta aidot viestit tavoittavat meidät. Tarkistus tehdään vain, kun käytät lomaketta.',
+        'Cloudflare Turnstile: yhteydenottolomakkeiden roskapostisuoja, vasta kun alat täyttää lomaketta.',
       ],
     },
     cookies: {
