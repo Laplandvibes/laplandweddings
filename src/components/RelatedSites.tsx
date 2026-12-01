@@ -258,7 +258,7 @@ export default function RelatedSites() {
 
   return (
     <Section eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} className="bg-night-light/30">
-      <div className="grid sm:grid-cols-3 gap-5 max-w-5xl mx-auto">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto sm:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 sm:max-lg:[&>*:last-child:nth-child(odd)]:justify-self-center sm:max-lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%_-_0.625rem)]">
         {t.cards.map((card, i) => (
           <a
             key={card.href}
