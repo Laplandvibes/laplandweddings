@@ -81,26 +81,14 @@ function titleLines(s: string, cjk: boolean): string[] {
 const isSummerSeason = (): boolean => { const m = new Date().getMonth() + 1; return m >= 5 && m <= 8; };
 
 /**
- * Card photographs that differ from the type's own heroImage. Network rule: never an AI image in a hero,
- * and a card never ships without a photo. types/glass-igloo.webp is the site's one remaining AI image
- * (public/images/KUVALAHTEET.json, ai_remaining_20260919), so the hero card shows a real photograph of a
- * glass igloo instead: Kakslauttanen under the northern lights, 20 Feb 2014 (Flickr 14027037371, CC BY 2.0,
- * resized only; the photographer's own notice stays in the frame). Receipt in KUVALAHTEET.json.
+ * A type whose card picture is not a photograph stays out of the hero (network rule: never an AI image
+ * in a hero, and a card never ships without a photo). types/glass-igloo.webp is the site's one remaining
+ * AI image (public/images/KUVALAHTEET.json, ai_remaining_20260919). The one real glass-igloo photograph
+ * found (Flickr 14027037371, CC BY 2.0) carries the photographer's copyright notice inside the frame;
+ * with our own credit line that made two notices on one small photo, and it was taken out again on
+ * 6.12.2026. Remove the slug from this set when the card gets a clean real photograph.
  */
-const CARD_PHOTO: Record<string, { src: string; credit: ImageCredit }> = {
-  'glass-igloo': {
-    src: '/images/stock/type-glass-igloo-kakslauttanen-lim.webp',
-    credit: {
-      name: 'Kelvin Lim', license: 'CC BY 2.0', url: 'https://www.flickr.com/photos/kelvinlls/14027037371/',
-      caption: {
-        en: 'Pictured: Kakslauttanen', fi: 'Kuvassa Kakslauttanen', de: 'Im Bild: Kakslauttanen', ja: '写真：Kakslauttanen',
-        es: 'En la imagen: Kakslauttanen', 'pt-BR': 'Na foto: Kakslauttanen', 'zh-CN': '图为 Kakslauttanen', ko: '사진: Kakslauttanen',
-        fr: 'Sur la photo : Kakslauttanen', it: 'Nella foto: Kakslauttanen', nl: 'Op de foto: Kakslauttanen', sv: 'På bilden: Kakslauttanen',
-      },
-    },
-  },
-};
-const cardPhoto = (wt: WeddingType): { src: string; credit?: ImageCredit } => CARD_PHOTO[wt.slug] ?? { src: wt.heroImage, credit: wt.heroCredit };
+const NOT_A_PHOTOGRAPH = new Set(['glass-igloo']);
 
 /**
  * Where the subject sits in each type's photograph (object-position). The card shows the photo as a wide
@@ -110,7 +98,6 @@ const cardPhoto = (wt: WeddingType): { src: string; credit?: ImageCredit } => CA
 const CARD_FOCUS: Record<string, string> = {
   'northern-lights': '50% 42%',
   'snow-chapel': '50% 60%',
-  'glass-igloo': '70% 100%',
   'midnight-sun': '50% 52%',
   elopement: '50% 14%',
   'vow-renewal': '50% 94%',
@@ -227,7 +214,7 @@ interface TypeRow {
 /** The types shown in the hero, in the order of the cards below it; the midnight-sun type leads in summer. */
 function heroRows(summer: boolean): TypeRow[] {
   const rows = weddingTypes
-    .filter((wt) => !!cardPhoto(wt).src)
+    .filter((wt) => !!wt.heroImage && !NOT_A_PHOTOGRAPH.has(wt.slug))
     .map((wt) => ({ wt, venues: wt.venueSlugs.filter((s) => !!getVenueBySlug(s)).length }));
   if (!summer) return rows;
   return [...rows.filter((r) => r.wt.slug === 'midnight-sun'), ...rows.filter((r) => r.wt.slug !== 'midnight-sun')];
@@ -417,9 +404,9 @@ export default function HeroWeddingTypes() {
           <div className="hwh-tieto" aria-live="polite">
             <div className="hwh-paa">
               <div className="hwh-foto-k">
-                <img key={cardPhoto(row.wt).src} className="hwh-foto" src={cardPhoto(row.wt).src} alt={name(row)} width={640} height={427} decoding="async"
+                <img key={row.wt.heroImage} className="hwh-foto" src={row.wt.heroImage} alt={name(row)} width={640} height={427} decoding="async"
                   style={{ objectPosition: CARD_FOCUS[row.wt.slug] ?? '50% 50%' }} />
-                <ImgCredit credit={cardPhoto(row.wt).credit} lang={lang} />
+                <ImgCredit credit={row.wt.heroCredit} lang={lang} />
               </div>
               <div className="hwh-paa-t" style={{ ['--nimi-em' as string]: (twoLineEm(name(row)) * 1.08).toFixed(2) } as CSSProperties}>
                 <p className="hwh-tieto-nimi">{fraasiLapset(name(row))}</p>
