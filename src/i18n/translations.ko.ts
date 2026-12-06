@@ -31,6 +31,9 @@ const t_ko = {
     heroTitleSummer: '백야의 라플란드 결혼식',
     heroSubtitleSummer: '호숫가 서약 · 펠 정상의 예식 · 어두워지지 않는 하늘 아래 글래스 루프 · 길고 환한 저녁. 핀란드어와 영어로 응대합니다. 원하시는 바를 알려 주시면 저희가 무료로, 아무 조건 없이 직접 답변드립니다.',
     heroReassure: '무료 · 약정 없음 · 저희가 직접 답변',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: '라플란드에서, 어떤 결혼식을?',
+    heroLead: '웨딩 유형을 선택하면 하객 수와 좋은 시기, 어울리는 예식장을 확인할 수 있습니다.',
     whyTitle: '왜 라플란드에서 결혼할까',
     whyP: '라플란드의 결혼식은 글래스 이글루와 스노우 채플, 펠 정상에서 열리며 대부분의 경우 예식은 상징적입니다. 이 사이트는 장소와 시기, 실제로 드는 비용을 정리합니다. 저희는 결혼식을 주최하지 않고 어떤 장소도 대리하지 않습니다. 원하시는 바를 알려 주시면 저희가 직접 답변드립니다.',
     audienceTitle: '핀란드인에게는 핀란드어로, 국제 커플에게는 영어로',

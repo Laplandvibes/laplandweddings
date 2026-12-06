@@ -31,6 +31,9 @@ const t_ptBR = {
     heroSubtitle: 'Aurora boreal acima do teto de vidro, velas na capela de neve, uma rena esperando no pátio. Conte para nós o que você imagina e respondemos pessoalmente, grátis e sem compromisso.',
     heroSubtitleSummer: 'Votos à beira do lago · Cerimônias no topo do monte · Tetos de vidro sob o céu que nunca escurece · Longas noites luminosas. Em finlandês e inglês. Conte para nós o que você imagina e respondemos pessoalmente, grátis e sem compromisso.',
     heroReassure: 'Grátis e sem compromisso · respondemos pessoalmente',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: 'Que casamento queremos na\u00A0Lapônia?',
+    heroLead: 'Escolha um tipo de casamento para ver o número de convidados, a época certa e os locais indicados.',
     whyTitle: 'Por que a Lapônia para seu casamento',
     whyP: 'Na Lapônia os casamentos acontecem em iglus de vidro, capelas de neve e no alto dos montes, e na maioria das vezes a cerimônia é simbólica. Este site reúne os locais, as estações e quanto as coisas custam de verdade. Não organizamos casamentos nem representamos nenhum local: vocês nos contam o que desejam e nós respondemos pessoalmente.',
     audienceTitle: 'Em finlandês para finlandeses, em inglês para casais internacionais',

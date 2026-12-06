@@ -31,8 +31,7 @@ const t_fi = {
     heroTitleSummer: 'Tahdon, yöttömän auringon alla.',
     heroSubtitleSummer: 'Vihkiminen järven rannalla, koristekaari tunturin juurella, valoisa ilta, joka ei pimene. Kerro toiveesi, niin vastaamme henkilökohtaisesti, maksutta ja sitoumuksetta.',
     heroReassure: 'Maksuton ja sitoumukseton · vastaamme henkilökohtaisesti',
-    // Front-page hero (HeroWeddingTypes), draft 6.12.2026. Optional keys: fi + en only for now, the other
-    // locales fall back to heroTitle / heroSubtitle until native copy is written.
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
     heroQuestion: 'Millaiset häät Lapissa?',
     heroLead: 'Valitkaa häätyyppi, niin näette vierasmäärän, parhaan ajankohdan ja sopivat hääpaikat.',
     whyTitle: 'Miksi Lappi häämatkakohteena',

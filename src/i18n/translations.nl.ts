@@ -31,6 +31,9 @@ const t_nl = {
     heroTitleSummer: 'Trouwen onder de middernachtzon in Lapland',
     heroSubtitleSummer: 'Geloften aan het meer · Ceremonies op de fjäll · Glazen daken onder een hemel die nooit donker wordt · Lange lichte avonden. Vertel ons wat u voor ogen hebt en wij reageren persoonlijk, gratis en vrijblijvend.',
     heroReassure: 'Gratis en vrijblijvend · wij reageren persoonlijk',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: 'Wat voor bruiloft in\u00A0Lapland?',
+    heroLead: 'Kies een type bruiloft en u ziet het aantal gasten, de beste periode en de locaties die passen.',
     whyTitle: 'Waarom trouwen in Lapland',
     whyP: 'In Lapland trouwt men in glazen iglo’s, sneeuwkapellen en op de top van een fjäll, en meestal is de ceremonie symbolisch. Deze site verzamelt de plekken, de seizoenen en wat dingen werkelijk kosten. Wij organiseren geen bruiloften en vertegenwoordigen geen enkele locatie: u vertelt ons uw wens, en wij reageren persoonlijk.',
     audienceTitle: 'In het Fins voor Finnen, in het Engels voor internationale stellen',

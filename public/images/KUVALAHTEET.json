@@ -831,10 +831,28 @@
         "/traditions hero"
       ],
       "note": "Henkilökuvat vain ennen 1940 otetuista (Museoviraston ehto: henkilökuvan käyttö markkinoinnissa vaatii kuvatun suostumuksen); 1949 Helsingin häävalssikuva hylättiin siksi."
+    },
+    {
+      "file": "stock/type-glass-igloo-kakslauttanen-lim.webp",
+      "kind": "stock-flickr",
+      "source": "https://www.flickr.com/photos/kelvinlls/14027037371/",
+      "id": "14027037371",
+      "author": "Kelvin Lim (kelvinlls)",
+      "license": "CC BY 2.0 (luettu kuvan Flickr-sivulta 6.12.2026: creativecommons.org/licenses/by/2.0)",
+      "published": "2014 (kuvan oma merkintä; sama sarja kuin hubin Flickr 14027112941)",
+      "location": "Kakslauttanen, Saariselkä (Flickr-otsikko: Aurora Borealis at the Glass Igloo Hotel in Kakslauttanen,Finland)",
+      "original": "3888x2592; ladattu 6.12.2026 Flickrin koko k 2048x1365 (sha1 dd9ae9ab5b0791ebf86e86bfa2c7a09372f348d8)",
+      "crop": "ei rajausta, vain pienennys; kuvaajan oma merkintä 'Copyright (c) 2014 Kelvin Lim' on jätetty kuvaan (CC BY 2.0 4b: tekijänoikeusmerkinnät säilytetään)",
+      "ours": "1600x1066 webp+avif",
+      "note": "Aito valokuva lasi-iglusta revontulten alla, ei ihmisiä. Käytössä vain etusivun aloituksen lasi-iglukortissa (HeroWeddingTypes CARD_PHOTO); types/glass-igloo.webp (tekoäly) on yhä häätyyppikortissa ja /wedding-types/glass-igloo-herossa.",
+      "resized": "2026-12-06",
+      "used": [
+        "etusivun aloitus: lasi-iglukortti"
+      ]
     }
   ],
   "ai_remaining_20260919": [
-    "types/glass-igloo.webp (häätyyppikortti + /wedding-types/glass-igloo hero; Commons/Pexels: 0 aitoa lasi-iglukuvaa Suomesta, tarvitaan kumppanin oma kuva)"
+    "types/glass-igloo.webp (häätyyppikortti + /wedding-types/glass-igloo hero; Commons/Pexels: 0 aitoa lasi-iglukuvaa Suomesta, tarvitaan kumppanin oma kuva) · 6.12.2026: etusivun aloituksen kortissa aito kuva stock/type-glass-igloo-kakslauttanen-lim.webp (Flickr 14027037371, CC BY 2.0); häätyyppikortti ja /wedding-types/glass-igloo yhä tekoälykuva"
   ],
   "venues_provenance_20260919": "Ks. _reissu-2026-07/_stock-candidates/laplandweddings-venues-20260919/KUVALAHTEET-venues.json: 13/21 täsmäsi kohteen omaan sivuun (korrelaatio ≥0,998), 4 kohde oikea mutta ruutua ei löytynyt (snow-village-lainio, lapland-hotels-saaga, lapland-hotels-luostotunturi, arctic-treehouse), 2 alkuperä tuntematon (hotelli-hullu-poro, santas-hotel-aurora), 2 korvattu (levi-panorama, levi-ice-castle), 1 poistettu (santas-hotel-santamus: kohdetta ei ole olemassa).",
   "_poistettu_20260926": "heroes/lainio-snow-village-estormiz.{webp,avif,jpg} poistettu 26.9.2026: tiedosto oli ollut käyttämättä 19.9. illasta (/venues-hero vaihtui Levi Ice Castleen, Vesa: \"liian valkoinen heroksi\"), mutta se oli yhä julkisesti ladattavissa. Sama Commons-kuva (*Lainio Snow Village Kittilä 20190417 02.jpg*, Estormiz, CC0) on laplandactivitiesin käytössä (activities/culture/snow-village.webp)."

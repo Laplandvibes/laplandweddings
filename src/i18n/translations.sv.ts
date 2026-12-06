@@ -31,6 +31,9 @@ const t_sv = {
     heroTitleSummer: 'Midnattssolsbröllop i Lappland',
     heroSubtitleSummer: 'Löften vid sjön · Ceremonier på fjälltoppen · Glastak under en himmel som aldrig mörknar · Långa ljusa kvällar. På finska och engelska. Berätta vad ni har i tankarna, så svarar vi personligen, gratis och utan förbindelse.',
     heroReassure: 'Gratis och utan förbindelse · vi svarar personligen',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: 'Vilken sorts bröllop i\u00A0Lappland?',
+    heroLead: 'Välj en bröllopstyp så ser ni antal gäster, bästa tiden på året och bröllopsplatser som passar.',
     whyTitle: 'Varför gifta sig i Lappland',
     whyP: 'I Lappland hålls bröllop i glasigloor, snökapell och på fjälltoppar, och för det mesta är ceremonin symbolisk. Den här sajten samlar platserna, årstiderna och vad saker faktiskt kostar. Vi arrangerar inga bröllop och företräder ingen plats: ni berättar vad ni önskar, och vi svarar er personligen.',
     audienceTitle: 'På finska för finländare, på engelska för internationella par',

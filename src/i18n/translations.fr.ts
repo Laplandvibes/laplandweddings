@@ -31,6 +31,9 @@ const t_fr = {
     heroTitleSummer: 'Mariages sous le soleil de minuit en Laponie',
     heroSubtitleSummer: 'Vœux au bord du lac · Cérémonies au sommet des fjälls · Toits de verre sous un ciel qui ne s’assombrit jamais · Longues soirées lumineuses. Dites-nous ce que vous imaginez et nous vous répondons personnellement, gratuitement et sans engagement.',
     heroReassure: 'Gratuit et sans engagement · nous répondons personnellement',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: 'Quel mariage pour nous en\u00A0Laponie\u00A0?',
+    heroLead: 'Choisissez un type de mariage pour voir le nombre d’invités, la bonne saison et les lieux adaptés.',
     whyTitle: 'Pourquoi se marier en Laponie',
     whyP: 'En Laponie, on se marie dans des igloos de verre, des chapelles de neige et au sommet des fjälls, et la cérémonie est le plus souvent symbolique. Ce site rassemble les lieux, les saisons et ce que les choses coûtent réellement. Nous n’organisons pas de mariages et ne représentons aucun lieu : vous nous dites ce que vous souhaitez, et nous vous répondons personnellement.',
     audienceTitle: 'En finnois pour les Finlandais en anglais pour les couples internationaux',

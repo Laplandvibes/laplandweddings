@@ -31,6 +31,9 @@ const t_it = {
     heroTitleSummer: 'Matrimoni sotto il sole di mezzanotte in Lapponia',
     heroSubtitleSummer: 'Promesse in riva al lago · Cerimonie in cima ai fjäll · Tetti di vetro sotto un cielo che non si fa mai buio · Lunghe sere luminose. Ci racconti che cosa ha in mente e Le rispondiamo personalmente, gratis e senza impegno.',
     heroReassure: 'Gratis e senza impegno · rispondiamo personalmente',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: 'Che matrimonio per noi in\u00A0Lapponia?',
+    heroLead: 'Scelga un tipo di matrimonio per vedere il numero di ospiti, il periodo giusto e le location adatte.',
     whyTitle: 'Perché sposarsi in Lapponia',
     whyP: 'In Lapponia ci si sposa negli igloo di vetro, nelle cappelle di neve e in cima ai fjäll, e nella maggior parte dei casi la cerimonia è simbolica. Questo sito raccoglie i luoghi, le stagioni e quanto costano davvero le cose. Non organizziamo matrimoni e non rappresentiamo alcuna location: Lei ci dice che cosa desidera e noi Le rispondiamo personalmente.',
     audienceTitle: 'In finlandese per i finlandesi, in inglese per le coppie internazionali',

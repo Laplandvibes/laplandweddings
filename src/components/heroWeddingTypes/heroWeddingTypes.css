@@ -142,13 +142,14 @@
   .hwh-nuoli-e { left: 28px; }
   .hwh-nuoli-s { right: 28px; }
   .hwh-lista { margin: 0 74px 0 72px; }
-  .hwh-tieto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; padding: 22px; }
-  .hwh-paa { grid-column: 1; grid-row: 1 / span 2; grid-template-columns: 1fr; gap: 12px; align-items: start; align-self: start; }
+  /* Kaksi palstaa: kuva ja nimi vasemmalla, faktat ja nappi oikealla. Kelluva palsta, ei ruudukko, koska osat eivät ole kortteja rivissä. */
+  .hwh-tieto { display: flow-root; padding: 22px; }
+  .hwh-paa { float: left; width: calc(50% - 12px); grid-template-columns: 1fr; gap: 12px; align-items: start; }
   .hwh-foto-k { height: auto; aspect-ratio: 16 / 9; border-radius: 14px; }
   .hwh-tieto-nimi { --nimi-max: 38px; }
   .hwh-meta { font-size: 15px; }
-  .hwh-faktat { grid-column: 2; grid-row: 1; align-self: start; margin: 0; }
-  .hwh-tieto-ala { grid-column: 2; grid-row: 2; align-self: start; margin-top: 14px; }
+  .hwh-faktat { margin: 0 0 0 calc(50% + 12px); }
+  .hwh-tieto-ala { margin: 14px 0 0 calc(50% + 12px); }
 }
 
 /* ── Desktop: the photograph across the hero, headline and types left, the card right ── */
@@ -266,6 +267,9 @@
 /* The card name breaks only at the phrase boundaries marked with <wbr> (shared/cjk), and is capped lower: a CJK
    glyph is two and a half times as wide as a Bebas capital. */
 :is(:lang(ja), :lang(zh), :lang(ko)) .hwh-tieto-nimi { --nimi-max: 24px; line-height: 1.2; word-break: keep-all; }
+/* Korean breaks only between words; Japanese between phrases where the browser can tell them apart. */
+:lang(ko) :is(.hwh-lead, .hwh-faktat li, .hwh-nimi) { word-break: keep-all; }
+:lang(ja) .hwh-lead { word-break: auto-phrase; }
 @media (min-width: 640px) {
   :is(:lang(ja), :lang(zh), :lang(ko)) .hwh-iso { --h1-max: 52px; }
   :is(:lang(ja), :lang(zh), :lang(ko)) .hwh-tieto-nimi { --nimi-max: 30px; }

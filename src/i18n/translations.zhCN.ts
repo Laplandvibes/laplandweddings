@@ -31,6 +31,9 @@ const t_zhCN = {
     heroSubtitle: '玻璃屋顶上方是极光，雪教堂里点着烛光，院子里有驯鹿在等候。告诉我们您的想法，我们会亲自回复您，免费且无义务。',
     heroSubtitleSummer: '湖畔誓言 · 山顶仪式 · 永昼天空下的玻璃屋顶 · 漫长的明亮夜晚。提供芬兰语和英语服务。告诉我们您的想法，我们会亲自回复您，免费且无义务。',
     heroReassure: '免费 · 无需承诺 · 我们亲自回复',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: '在拉普兰，办一场怎样的婚礼？',
+    heroLead: '选择婚礼类型，即可查看宾客人数、最佳季节和适合您的场地。',
     whyTitle: '为什么选择拉普兰举办婚礼',
     whyP: '在拉普兰，婚礼在玻璃冰屋、雪教堂和山顶举行，而且多数情况下仪式是象征性的。本站汇集了场地、季节以及各项真实花费。我们不承办婚礼，也不代理任何场地：您告诉我们想要什么，我们会亲自回复您。',
     audienceTitle: '为芬兰新人提供芬兰语服务，为国际新人提供英语服务',

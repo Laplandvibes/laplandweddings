@@ -31,8 +31,7 @@ const t_en = {
     heroTitleSummer: 'Midnight Sun Weddings in Lapland',
     heroSubtitleSummer: 'Lakeside vows · Fell-top ceremonies · Glass roofs under the never-dark sky · Long luminous evenings. In Finnish and English. Tell us what you have in mind and we reply personally, free and without commitment.',
     heroReassure: 'Free and without commitment · we reply personally',
-    // Front-page hero (HeroWeddingTypes), draft 6.12.2026. Optional keys: fi + en only for now, the other
-    // locales fall back to heroTitle / heroSubtitle until native copy is written.
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
     heroQuestion: 'What kind of wedding in Lapland?',
     heroLead: 'Pick a wedding type to see the guest numbers, the best time of year and the venues that suit it.',
     whyTitle: 'Why Lapland for your wedding',

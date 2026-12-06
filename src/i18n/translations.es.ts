@@ -31,6 +31,9 @@ const t_es = {
     heroTitleSummer: 'Bodas bajo el sol de medianoche en Laponia',
     heroSubtitleSummer: 'Votos a la orilla del lago · Ceremonias en la cima de los fells · Techos de cristal bajo un cielo que nunca oscurece · Largas tardes luminosas. En finlandés y en inglés. Cuéntenos qué tiene en mente y le respondemos personalmente, gratis y sin compromiso.',
     heroReassure: 'Gratis y sin compromiso · le respondemos personalmente',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: '¿Qué boda queremos en\u00A0Laponia?',
+    heroLead: 'Elija un tipo de boda para ver el número de invitados, la época adecuada y los lugares que encajan.',
     whyTitle: 'Por qué Laponia para su boda',
     whyP: 'En Laponia las bodas se celebran en iglús de cristal, capillas de nieve y en lo alto de los fells, y la mayoría de las veces la ceremonia es simbólica. Esta web reúne los lugares, las temporadas y lo que cuestan realmente las cosas. No organizamos bodas ni representamos a ningún lugar: usted nos cuenta lo que desea y nosotros le respondemos personalmente.',
     audienceTitle: 'En finlandés para los finlandeses, en inglés para las parejas internacionales',

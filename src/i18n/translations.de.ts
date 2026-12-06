@@ -31,6 +31,9 @@ const t_de = {
     heroTitleSummer: 'Heiraten unter der Mitternachtssonne.',
     heroSubtitleSummer: 'Trauung am Seeufer · Bogen am Fuß des Fjälls · helle Nächte ohne Dunkelheit. Erzählen Sie uns, was Sie sich vorstellen, und wir antworten Ihnen persönlich, kostenlos und unverbindlich.',
     heroReassure: 'Kostenlos und unverbindlich · wir antworten persönlich',
+    // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
+    heroQuestion: 'Welche Hochzeit in\u00A0Lappland?',
+    heroLead: 'Wählen Sie eine Hochzeitsart, um Gästezahl, beste Reisezeit und passende Locations zu sehen.',
     whyTitle: 'Warum Lappland für Ihre Hochzeit',
     whyP: 'In Lappland wird in Glasiglus, Schneekapellen und auf Fjällgipfeln geheiratet, und meistens ist die Zeremonie symbolisch. Diese Seite sammelt die Orte, die Jahreszeiten und die tatsächlichen Kosten. Wir richten keine Hochzeiten aus und vertreten keine Location: Sie nennen uns Ihren Wunsch, und wir antworten Ihnen persönlich.',
     audienceTitle: 'Auf Deutsch für deutschsprachige Paare, auf Finnisch und Englisch für alle anderen',
