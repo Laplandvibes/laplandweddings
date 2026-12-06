@@ -108,7 +108,8 @@ export default function WeddingTypePage() {
         </div>
       </Section>
 
-      <Section title={pickLocalized(P.suitableVenues, lang)}>
+      {/* id: the front-page hero's "See venues" button lands here (scroll-mt = the sticky navigation's height). */}
+      <Section id="venues" className="scroll-mt-16" title={pickLocalized(P.suitableVenues, lang)}>
         {/* Myytävä Esittelykumppani-paikka (KKV: merkitty mainokseksi).
             Tyhjänä = kanoninen vaalea house-ad. Ei-mainoslokaaleilla ei
             renderöidy mitään, ja venue-kortisto alla säilyy ennallaan. */}

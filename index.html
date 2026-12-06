@@ -81,17 +81,19 @@
     </script>
     <!-- /LV-SYNC-LOCALE-REDIRECT -->
 
-    <!-- Hero LCP preload — seasonal homepage hero, responsive AVIF so mobile
-         fetches the 800px variant (~30KB) instead of the 262KB JPG, before mount. -->
+    <!-- Hero LCP preload: the seasonal front-page hero photograph as AVIF, before mount. The srcset is the same
+         string the hero's own <source> carries (HeroWeddingTypes.tsx), or the preload is fetched and not used.
+         Front page only: every other page has its own hero. -->
     <script>
       (function () {
+        if (!/^\/(?:(?:fi|de|ja|es|br|cn|kr|fr|it|nl|sv)\/?)?$/.test(location.pathname)) return;
         var summer = (function () { var m = new Date().getMonth() + 1; return m >= 5 && m <= 8; })();
-        var base = summer ? '/images/heroes/midnight-sun-inari-teker' : '/images/heroes/aurora-fell-davis';
+        var base = summer ? '/images/heroes/midnight-sun-inari-teker' : '/images/heroes/kemi-lumilinna-jaasali';
         var l = document.createElement('link');
         l.rel = 'preload'; l.as = 'image'; l.type = 'image/avif';
         l.setAttribute('fetchpriority', 'high');
         l.imageSizes = '100vw';
-        l.imageSrcset = base + '-800.avif 800w, ' + base + '-1200.avif 1200w';
+        l.imageSrcset = (summer ? base + '-800.avif 800w, ' + base + '-1200.avif 1200w, ' : '') + base + '.avif 2400w';
         document.head.appendChild(l);
       })();
     </script>

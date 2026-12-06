@@ -31,6 +31,10 @@ const t_fi = {
     heroTitleSummer: 'Tahdon, yöttömän auringon alla.',
     heroSubtitleSummer: 'Vihkiminen järven rannalla, koristekaari tunturin juurella, valoisa ilta, joka ei pimene. Kerro toiveesi, niin vastaamme henkilökohtaisesti, maksutta ja sitoumuksetta.',
     heroReassure: 'Maksuton ja sitoumukseton · vastaamme henkilökohtaisesti',
+    // Front-page hero (HeroWeddingTypes), draft 6.12.2026. Optional keys: fi + en only for now, the other
+    // locales fall back to heroTitle / heroSubtitle until native copy is written.
+    heroQuestion: 'Millaiset häät Lapissa?',
+    heroLead: 'Valitkaa häätyyppi, niin näette vierasmäärän, parhaan ajankohdan ja sopivat hääpaikat.',
     whyTitle: 'Miksi Lappi häämatkakohteena',
     whyP: 'Lapissa vietetään häitä lasi-igluissa, lumikappeleissa ja tuntureiden laella, ja useimmiten seremonia on symbolinen. Tälle sivustolle on koottu paikat, ajankohdat ja todelliset kustannukset. Emme järjestä häitä emmekä edusta yhtäkään paikkaa: te kerrotte toiveenne, ja me vastaamme henkilökohtaisesti.',
     audienceTitle: 'Suomeksi suomalaisille pareille, englanniksi kansainvälisille',

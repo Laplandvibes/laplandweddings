@@ -31,6 +31,10 @@ const t_en = {
     heroTitleSummer: 'Midnight Sun Weddings in Lapland',
     heroSubtitleSummer: 'Lakeside vows · Fell-top ceremonies · Glass roofs under the never-dark sky · Long luminous evenings. In Finnish and English. Tell us what you have in mind and we reply personally, free and without commitment.',
     heroReassure: 'Free and without commitment · we reply personally',
+    // Front-page hero (HeroWeddingTypes), draft 6.12.2026. Optional keys: fi + en only for now, the other
+    // locales fall back to heroTitle / heroSubtitle until native copy is written.
+    heroQuestion: 'What kind of wedding in Lapland?',
+    heroLead: 'Pick a wedding type to see the guest numbers, the best time of year and the venues that suit it.',
     whyTitle: 'Why Lapland for your wedding',
     whyP: 'Weddings in Lapland happen in glass igloos, snow chapels and on fell tops, and most of the time the ceremony is symbolic. This site gathers the places, the seasons and what things actually cost. We do not organise weddings and we represent no venue: you tell us what you want and we reply personally.',
     audienceTitle: 'In Finnish for Finns, in English for international couples',

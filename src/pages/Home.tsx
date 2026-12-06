@@ -2,14 +2,15 @@ import { Suspense } from 'react';
 import ProductRail, { type RailLang } from '../shared/ads/ProductRail'
 import nordicnestRail from '../shared/ads/rails/nordicnest'
 import nordicnestPicks from '../shared/ads/data/nordicnestPicks'
-import PageHero from '../components/PageHero';
+import HeroWeddingTypes from '../components/heroWeddingTypes/HeroWeddingTypes';
+import { ui } from '../data/uiStrings';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 import { STATIC_META } from '../lib/staticMeta.mjs';
 import NewsletterSignup from '../components/NewsletterSignup';
 import RelatedSites from '../components/RelatedSites';
 import { useLang } from '../i18n/LangContext';
-import { t as translations, type Lang } from '../i18n/translations';
+import type { Lang } from '../i18n/translations';
 import { locations, locationImage } from '../data/locations';
 import { weddingTypes } from '../data/weddingTypes';
 import { venues } from '../data/venues';
@@ -21,15 +22,8 @@ import VenueCard from '../components/VenueCard';
 import TraditionsSection from '../components/TraditionsSection';
 import { pickLocalized } from '../data/localized';
 import { AppPromoHero } from '../components/AppPromo';
-import { AURORA_VIDEO } from '../data/heroVideo';
-import ImgCredit, { type ImageCredit } from '../components/ImgCredit';
-import { Erotinrivi, erotinOsat, Pinorivi } from '../shared/Erotin';
-
-// Licensed stills for the seasonal hero (receipts: public/images/KUVALAHTEET.json).
-// Talvihero vaihdettu 26.9.2026: Räsäsen Levin revontulikuva oli laplandwellnessillä jo 17.9. Tämä on Pexels-kuva
-// (ei CC BY-SA), koska sivuston talvijakokortti (/og-winter.jpg) rakennetaan tästä kuvasta (lv_permanent_rules §34.2).
-const WINTER_HERO_CREDIT: ImageCredit = { name: 'Mark Davis', license: 'Pexels', url: 'https://www.pexels.com/photo/aurora-lights-during-night-time-11544401/' };
-const SUMMER_HERO_CREDIT: ImageCredit = { name: 'Tevfik Teker', license: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Midnight_Sun_in_Inari_-_panoramio_(5).jpg', cropped: true };
+import ImgCredit from '../components/ImgCredit';
+import { Erotinrivi, erotinOsat } from '../shared/Erotin';
 
 // Per-locale string picker — every visible string lists fi/en/de/ja/es/ko/fr/it/nl/sv.
 // Every locale has native copy here. es was added 2026-09-01, pt-BR 2026-09-19 and
@@ -54,11 +48,6 @@ const pick = (lang: Lang, b: Bag): string => {
   }
 };
 
-// Automatic seasonal hero: summer image 1 May to 31 Aug, aurora season 1 Sep to 30 Apr (runtime, every year).
-// September moved to the aurora side on 19.9.2026: the aurora season in Lapland starts in
-// late August, and the winter-wedding planning traffic peaks in autumn.
-const isSummerSeason = (): boolean => { const m = new Date().getMonth() + 1; return m >= 5 && m <= 8; };
-
 export default function Home() {
   const { lang, dataLang, tr } = useLang();
 
@@ -68,21 +57,6 @@ export default function Home() {
 
   const featuredVenues = venues.slice(0, 6);
 
-
-  // Seasonal hero copy flips with the SAME isSummerSeason() that drives the hero
-  // image. Summer = midnight-sun / white-night wording (no aurora, no snow).
-  // es / pt-BR / zh-CN have no native summer string yet → fall back to the EN
-  // summer copy (consistent with how those locales fall back to EN elsewhere),
-  // never to the static winter title.
-  const summer = isSummerSeason();
-  const enHome = translations.en.home as { heroTitleSummer: string; heroSubtitleSummer: string };
-  const localeHome = tr.home as Partial<{ heroTitleSummer: string; heroSubtitleSummer: string }>;
-  const heroTitle = summer
-    ? (localeHome.heroTitleSummer ?? enHome.heroTitleSummer)
-    : tr.home.heroTitle;
-  const heroSubtitle = summer
-    ? (localeHome.heroSubtitleSummer ?? enHome.heroSubtitleSummer)
-    : tr.home.heroSubtitle;
 
   return (
     <>
@@ -105,66 +79,9 @@ export default function Home() {
         }}
       />
 
-      <PageHero
-        title={heroTitle}
-        subtitle={heroSubtitle}
-        /* Aurora season (Sep–Apr): a real aurora time-lapse frame by a Finnish photographer as
-           the still (poster), and the same clip as an ambient loop on wide screens. Replaced the
-           AI reindeer-sleigh render on 19.9.2026; receipt in src/data/heroVideo.ts. */
-        image={summer ? '/images/heroes/midnight-sun-inari-teker.jpg' : '/images/heroes/aurora-fell-davis.jpg'}
-        credit={summer ? SUMMER_HERO_CREDIT : WINTER_HERO_CREDIT}
-        lang={lang}
-        objectPosition={summer ? '50% 60%' : '50% 40%'}
-        video={summer ? undefined : AURORA_VIDEO}
-        avifSrcSet={summer ? '/images/heroes/midnight-sun-inari-teker-800.avif 800w, /images/heroes/midnight-sun-inari-teker-1200.avif 1200w' : '/images/heroes/aurora-fell-davis-800.avif 800w, /images/heroes/aurora-fell-davis-1200.avif 1200w'}
-        webpSrcSet={summer ? '/images/heroes/midnight-sun-inari-teker-800.webp 800w, /images/heroes/midnight-sun-inari-teker-1200.webp 1200w' : '/images/heroes/aurora-fell-davis-800.webp 800w, /images/heroes/aurora-fell-davis-1200.webp 1200w'}
-        sizes="100vw"
-        imageAlt={summer ? pick(lang, {
-          fi: 'Keskiyön aurinko Inarijärven yllä juhannuksen aikaan',
-          en: 'The midnight sun over Lake Inari around midsummer',
-          de: 'Die Mitternachtssonne über dem Inarisee um die Mittsommerzeit',
-          ja: '夏至の頃、イナリ湖の上に輝く真夜中の太陽',
-          es: 'El sol de medianoche sobre el lago Inari en pleno verano',
-          'pt-BR': 'O sol da meia-noite sobre o lago Inari no auge do verão',
-          'zh-CN': '仲夏时节，伊纳里湖上空的午夜阳光。',
-          ko: '한여름 이나리 호수 위의 백야의 태양',
-          fr: 'Le soleil de minuit sur le lac Inari autour du solstice d’été',
-          it: 'Il sole di mezzanotte sul lago Inari intorno al solstizio d’estate',
-          nl: 'De middernachtzon boven het Inarimeer rond midzomer',
-          sv: 'Midnattssolen över Enare träsk kring midsommar',
-        }) : pick(lang, {
-          fi: 'Revontulet tummien, lumisten tunturien yllä talviyönä',
-          en: 'Northern lights over dark, snowy fells on a winter night',
-          de: 'Polarlichter über dunklen, verschneiten Fjälls in einer Winternacht',
-          ja: '冬の夜、雪に覆われた暗いフェルの上に広がるオーロラ',
-          es: 'Auroras boreales sobre fells oscuros y nevados en una noche de invierno',
-          'pt-BR': 'Aurora boreal sobre montes escuros e nevados numa noite de inverno',
-          'zh-CN': '冬夜里，白雪覆盖的幽暗山丘上空的极光。',
-          ko: '겨울밤, 눈 덮인 어두운 산 위로 펼쳐진 오로라',
-          fr: 'Aurores boréales au-dessus de fjälls sombres et enneigés par une nuit d’hiver',
-          it: 'Aurora boreale sopra fjäll scuri e innevati in una notte d’inverno',
-          nl: 'Noorderlicht boven donkere, besneeuwde fjälls op een winternacht',
-          sv: 'Norrsken över mörka, snötäckta fjäll en vinternatt',
-        })}
-      >
-        <div className="flex flex-col items-center gap-3 w-full">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
-            <L
-              to="/venues"
-              className="inline-flex items-center justify-center text-center px-7 py-3.5 bg-rose hover:bg-pink font-semibold rounded-full shadow-xl shadow-rose/30 transition-colors"
-              style={{ color: '#FFFFFF', background: '#C9466A' }}
-            >
-              {tr.cta.seeVenues}
-            </L>
-          </div>
-          <p
-            className="text-xs sm:text-sm tracking-wide"
-            style={{ color: '#FBF6F0', opacity: 0.82, textShadow: '0 1px 10px rgba(0,0,0,0.55)' }}
-          >
-            <Pinorivi text={tr.home.heroReassure} />
-          </p>
-        </div>
-      </PageHero>
+      {/* Front-page hero (draft 6.12.2026): the wedding types themselves, on the model of the hub's and
+          laplandhoteldeals' hero. The old PageHero (aurora still + video, one button to /venues) is replaced. */}
+      <HeroWeddingTypes />
       {/* Wedding Types: the first thing under the hero (Vesa 19.9.2026, front-page
           rule of 18.9.: what the reader came for, as image cards, before any ad,
           app promo or copy in which the site talks about itself). */}
@@ -343,20 +260,7 @@ export default function Home() {
                 sv: 'Se vigselplatserna',
               }),
               stat: String(venues.length),
-              label: pick(lang, {
-                fi: 'hääpaikkaa kartoitettu',
-                en: 'venues surveyed',
-                de: 'Orte erfasst',
-                ja: '会場を調査',
-                es: 'lugares registrados',
-                'pt-BR': 'locais mapeados',
-                'zh-CN': '家场地已调查',
-                ko: '곳을 조사',
-                fr: 'lieux recensés',
-                it: 'location censite',
-                nl: 'locaties bekeken',
-                sv: 'platser kartlagda',
-              }),
+              label: ui('venuesSurveyed', lang),
               body: pick(lang, {
                 fi: 'Emme edusta yhtäkään niistä emmekä myy niitä. Järjestystä ei voi ostaa.',
                 en: 'We represent none of them and sell none of them. The order cannot be bought.',

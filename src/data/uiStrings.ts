@@ -78,6 +78,13 @@ const STRINGS = {
     es: 'desde el centro', 'pt-BR': 'do centro', 'zh-CN': '距市中心', ko: '중심에서',
     fr: 'du centre', it: 'dal centro', nl: 'vanaf het centrum', sv: 'från centrum',
   },
+  // "venues surveyed", written to follow a number: the "Why Lapland" tile on the front page (19 venues) and the
+  // front-page hero card (the venues of one wedding type). Moved here unchanged from Home.tsx on 6.12.2026.
+  venuesSurveyed: {
+    en: 'venues surveyed', fi: 'hääpaikkaa kartoitettu', de: 'Orte erfasst', ja: '会場を調査',
+    es: 'lugares registrados', 'pt-BR': 'locais mapeados', 'zh-CN': '家场地已调查', ko: '곳을 조사',
+    fr: 'lieux recensés', it: 'location censite', nl: 'locaties bekeken', sv: 'platser kartlagda',
+  },
 } satisfies Record<string, Localized<string>>;
 
 export type UiKey = keyof typeof STRINGS;
