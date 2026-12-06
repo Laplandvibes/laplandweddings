@@ -66,6 +66,15 @@
   font-variant-numeric: tabular-nums; }
 .hwh-arvo svg { width: 15px; height: 15px; flex: none; }
 .hwh-lista button.hwh-on .hwh-arvo { color: #5a4f48; }
+/* Pyyhkäistävä rivi (alle 1024 px): nappi on enintään näkyvän rivin levyinen, ja pitkä nimi jakautuu kahdelle riville.
+   Ilman tätä nimi leikkautui oikeasta reunasta 360 px:n puhelimella 11 kielellä 12:sta. */
+@media (max-width: 1023.98px) {
+  .hwh-nuoli { top: calc(50% - 23px); }
+  .hwh-lista li { display: flex; max-width: calc(100% - 22px); }
+  .hwh-lista button { height: auto; min-height: 42px; max-width: 100%; padding: 5px 16px; white-space: normal; text-align: left; }
+  .hwh-nimi { min-width: 0; line-height: 1.15; text-wrap: balance; }
+  .hwh-arvo { flex: none; white-space: nowrap; }
+}
 
 /* ── The card (all widths) ─────────────────────────────────────────────
    Ivory, opaque. Contrast on #FBF6F0: ink #1F1612 16:1, #5A4F48 7.3:1, #75685E 5.0:1; rose button with white 4.6:1. */
