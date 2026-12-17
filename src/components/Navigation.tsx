@@ -26,7 +26,7 @@ export default function Navigation() {
   const { lang, tr } = useLang();
   // fi/ja 1280–1439 px: standardinavissa (reunat 32 px) kielivalitsin työntyi 9–10 px
   // oikeaan reunatilaan (mitattu 2.10.2026), joten linkkien sivutila 12 → 10 px vain niille.
-  const linkPad = lang === 'fi' || lang === 'ja' ? 'px-2.5 min-[90rem]:px-3' : 'px-3';
+  const linkPad = lang === 'ja' ? 'px-2 min-[90rem]:px-3' : lang === 'fi' ? 'px-2.5 min-[90rem]:px-3' : 'px-3';
 
 
 
