@@ -1,5 +1,5 @@
 import SharedNewsletterPopup from '../shared/NewsletterPopup';
-import { POPUP_THEME, POPUP_COPY } from './newsletterPopupSite';
+import { POPUP_LETTER } from './newsletterPopupSite';
 import { useLang } from '../i18n/LangContext';
 import { NEWSLETTER_SUPABASE_URL, NEWSLETTER_SUPABASE_PUBLISHABLE_KEY } from '../lib/newsletter';
 
@@ -10,14 +10,12 @@ import { NEWSLETTER_SUPABASE_URL, NEWSLETTER_SUPABASE_PUBLISHABLE_KEY } from '..
 // welcome email). It is separate from the wedding ChecklistGate flow, which
 // writes straight to its own Resend audience with a DVV-checklist email.
 
-// Founder popup (2026-08-09): first popup on this site — the shared founder
-// default (Vesa + spiral avatar + social links) with no copy overrides.
+// Ulkoasu ja otsikko ovat verkoston yhteiset, lause, aiheet ja kuvat häiden omat (newsletterPopupSite.ts).
 export default function NewsletterPopup() {
   const { lang } = useLang();
   return (
     <SharedNewsletterPopup
-      theme={POPUP_THEME}
-      copy={POPUP_COPY}
+      letter={POPUP_LETTER}
       lang={lang as 'en' | 'fi' | 'de' | 'ja' | 'es' | 'pt-BR' | 'zh-CN' | 'ko' | 'fr' | 'it' | 'nl' | 'sv'}
       siteId="laplandweddings"
       brandWord="WEDDINGS"
