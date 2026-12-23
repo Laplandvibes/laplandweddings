@@ -18,7 +18,7 @@ export default function CookiePolicy() {
       <Section title={c.title} titleAs="h1">
         <div className="prose prose-invert max-w-3xl mx-auto text-gray-300 space-y-4">
           <p className="text-sm text-gray-400">{c.updated}</p>
-          <h2>{c.essentialTitle}</h2>
+          <h2 className="pt-4 font-heading text-xl tracking-wide text-white">{c.essentialTitle}</h2>
           <p>{c.essentialBody}</p>
           <p>{c.storageIntro}</p>
           <ul>
@@ -29,7 +29,7 @@ export default function CookiePolicy() {
             </li>
             <li>{c.storageLang}</li>
           </ul>
-          <h2>{c.analyticsTitle}</h2>
+          <h2 className="pt-4 font-heading text-xl tracking-wide text-white">{c.analyticsTitle}</h2>
           <p>{c.analyticsBody}</p>
           <p className="text-sm text-gray-400">
             <code>_ga, _ga_*</code>
@@ -37,9 +37,9 @@ export default function CookiePolicy() {
             {c.analyticsDuration}
           </p>
           <p>{c.analyticsCounters}</p>
-          <h2>{c.gygTitle}</h2>
+          <h2 className="pt-4 font-heading text-xl tracking-wide text-white">{c.gygTitle}</h2>
           <p>{c.gygBody}</p>
-          <h2>{c.managingTitle}</h2>
+          <h2 className="pt-4 font-heading text-xl tracking-wide text-white">{c.managingTitle}</h2>
           <p>{c.managing}</p>
           <p>
             <button
