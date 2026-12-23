@@ -3,8 +3,9 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import ScrollToTop from './components/ScrollToTop';
 import Footer from './components/Footer';
-import CookieBanner from './shared/CookieBanner';
-import { LangProvider, useLang } from './i18n/LangContext';
+import Evastelippu from './shared/evasteet/Evastelippu';
+import { EVASTEET } from './evasteasetukset';
+import { LangProvider } from './i18n/LangContext';
 import LocaleAutoRedirect from './i18n/LocaleAutoRedirect';
 import { AppPromoNudge } from './components/AppPromo';
 import NewsletterPopup from './components/NewsletterPopup';
@@ -49,17 +50,6 @@ const routes = [
 
 const LOCALE_PREFIXES = ['fi', 'de', 'ja', 'es', 'br', 'cn', 'kr', 'fr', 'it', 'nl', 'sv'] as const;
 
-function LocalisedCookieBanner() {
-  const { lang, localePath } = useLang();
-  return (
-    <CookieBanner
-      consentKey="laplandweddings_cookie_consent"
-      lang={lang}
-      policyHref={localePath('/cookie-policy')}
-    />
-  );
-}
-
 export default function App() {
   return (
     <LangProvider>
@@ -86,7 +76,7 @@ export default function App() {
           </Suspense>
         </main>
         <Footer />
-        <LocalisedCookieBanner />
+        <Evastelippu asetukset={EVASTEET} />
         <NewsletterPopup />
       </div>
       <AppPromoNudge />
