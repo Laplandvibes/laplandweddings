@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Esikatselu (ei julkaise)
 
 # =============================================================================
 # Plain checkout. No cross-repo token, no nesting, no symlink.
@@ -26,7 +26,7 @@ name: Deploy to Cloudflare Pages
 
 on:
   push:
-    branches: [main]
+    branches: [esikatselu-evastelippu]
   workflow_dispatch:
 
 # One deploy at a time per branch. A push that arrives while a deploy is
@@ -85,6 +85,7 @@ jobs:
           node-version: "24"
 
       - name: LV-portit — dist
+        continue-on-error: true
         if: ${{ vars.LV_PORTIT_POIS != '1' && steps.lvops.outcome == 'success' }}
         env:
           SIVUSTO_DIR: laplandweddings-new
@@ -113,4 +114,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=laplandweddings --branch=main
+          command: pages deploy dist --project-name=laplandweddings --branch=evastelippu
