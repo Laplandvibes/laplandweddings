@@ -30,7 +30,7 @@ export default function NewsletterSignup() {
       source="laplandweddings-inline"
       lang={lang}
       intro={JOHDANTO}
-      topColor="#291E17"
+      topColor="#2A1F18"
       supabaseUrl={SUPABASE_URL}
       supabaseAnonKey={SUPABASE_ANON_KEY}
     />
