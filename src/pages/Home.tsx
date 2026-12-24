@@ -499,10 +499,7 @@ export default function Home() {
       {/* Complete your trip — contextual sibling links (editorial, not affiliate) */}
       <RelatedSites />
 
-      {/* Newsletter */}
-      <Section className="bg-night-light/20">
-        <NewsletterSignup />
-      </Section>
+      <NewsletterSignup />
     </>
   );
 }
