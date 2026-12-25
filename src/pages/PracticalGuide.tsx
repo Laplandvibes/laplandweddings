@@ -1134,7 +1134,7 @@ export default function PracticalGuide() {
         <div className="max-w-3xl mx-auto bg-night-light/60 border border-white/5 rounded-2xl p-7 text-center">
           <p className="text-gray-300 leading-relaxed mb-5 max-lg:mx-auto max-lg:w-fit max-lg:text-left">{pl(UI.carBody)}</p>
           <a
-            href={carRentalLink()}
+            href={carRentalLink(lang as Lang)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-rose hover:bg-pink text-white font-semibold rounded-full shadow-lg shadow-rose/30 transition-colors"

@@ -15,6 +15,7 @@
  * (NEVER add noreferrer — it kills CJ attribution).
  */
 
+import { sisterHref } from './sisterHref';
 import { discoverCarsUrl } from './discoverCars';
 
 const TRIP_SID = '309472136';
@@ -144,8 +145,8 @@ export function tripToLapland(from: string, airport: 'RVN' | 'KTT' | 'IVL', sid 
 }
 
 /** Internal LV car rental — not external affiliate. */
-export function carRentalLink(airport?: 'RVN' | 'KTT' | 'IVL'): string {
-  const u = new URL('https://laplandcarrental.com/');
+export function carRentalLink(lang: Lang = 'en', airport?: 'RVN' | 'KTT' | 'IVL'): string {
+  const u = new URL(sisterHref('https://laplandcarrental.com/', lang));
   u.searchParams.set('utm_source', 'laplandweddings');
   u.searchParams.set('utm_medium', 'cross-link');
   if (airport) u.searchParams.set('pickup', airport);
