@@ -489,3 +489,67 @@ html:lang(ja) :is(summary, b, .ev-nappi, .ev-linkki, h1, h2, h3) { word-break: a
   .wd-lista > li::before { width: 10pt; height: 10pt; border-width: 1pt; border-radius: 2pt; }
   @page { size: A4; margin: 14mm 14mm; }
 }
+
+/* ── Sivupohjien pienet osat ── */
+.ev-kortti-sisus h2 { font-size: 21px; font-weight: 740; line-height: 1.22; letter-spacing: -.014em; color: var(--ev-muste); text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+.wd-paneeli > .wd-osan-nappi { margin-top: 18px; }
+/* Paneeli, jonka linkki tai nappi on aina alareunassa samalla korkeudella */
+.wd-paneeli--linkki, .wd-paneeli--kaavio { display: flex; flex-direction: column; align-items: flex-start; }
+.wd-paneeli--linkki > p + :is(.ev-linkki, .wd-linkkirivit, .wd-teko) { margin-top: auto; padding-top: 18px; }
+.wd-paneeli--kaavio > .wd-kaavio { width: 100%; margin-top: auto; }
+.wd-paneeli--kaavio > p { margin-bottom: 20px; }
+.wd-linkkirivit { display: grid; gap: 12px; }
+.wd-luku > h3 { font-size: 34px; font-weight: 780; line-height: 1.08; letter-spacing: -.03em; color: #002F6C; }
+/* Lyhyt huomautus ja nappi rinnakkain */
+.wd-huomio { display: grid; gap: 18px; justify-items: start; }
+@media (min-width: 1024px) { .wd-huomio { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; } }
+.wd-huomautus { margin-top: 18px; }
+.wd-vertailu { margin-top: 20px; }
+.wd-vertailu .wd-merkit { margin-top: 18px; }
+.wd-kausinauha { margin-bottom: 20px; }
+.wd-sopii { margin-top: calc(var(--ev-vali) * .8); }
+/* Google-arvio: luku, linkki arvosteluihin ja tarkistuspäivä samalla rivillä */
+.wd-arvio { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; font-size: 15.5px; line-height: 1.4; color: #334155; }
+/* Myyty esittelypaikka */
+.wd-myyty { margin-bottom: 22px; }
+.wd-myyty > p { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14.5px; font-weight: 600; color: #334155; }
+.wd-myyty > p > b { padding: 3px 12px; border-radius: 999px; background: #DB2777; color: #fff; }
+/* Kolme kuvatonta perinnettä samalla rivillä */
+.wd-jutut { margin-block: 20px; }
+.wd-juttu-pieni { display: flex; flex-direction: column; scroll-margin-top: 92px; }
+.wd-juttu-pieni > .wd-lahteet { margin-top: auto; padding-top: 16px; }
+.wd-paneeli .wd-ylarivi { margin-bottom: 8px; font-size: 15px; line-height: 1.35; color: #002F6C; }
+.wd-paneeli .wd-nosto { margin-top: 18px; }
+.wd-lahteet b { margin-right: 4px; font-weight: 700; color: #0F172A; }
+.wd-paneeli > .wd-lahteet { margin-top: 18px; }
+
+/* Lomakkeen pienet tekstit paneelin sisällä: paneelin leipätekstin koko ei peri niitä */
+.wd-paneeli .wd-kentta-ohje { margin-top: 0; font-size: 14.5px; line-height: 1.45; color: #334155; }
+.wd-paneeli .wd-virhe { margin-top: 0; font-size: 15px; line-height: 1.4; color: #B42318; }
+.wd-paneeli .wd-kentta-nimi { margin-top: 0; font-size: 16px; line-height: 1.35; }
+.wd-lomake p + p { margin-top: 0; }
+fieldset.wd-kentta { margin: 0; padding: 0; border: 0; }
+fieldset.wd-kentta > legend { margin-bottom: 4px; padding: 0; }
+.wd-ruutu > span { padding-top: 0; }
+.wd-ruutu input:focus-visible { outline: 3px solid #DB2777; outline-offset: 3px; }
+.wd-paneeli .wd-pieni, .wd-huomautus.wd-pieni { font-size: 15px; line-height: 1.5; }
+
+/* ── Tarkistuslistan sivu ── */
+.wd-vain-tuloste { display: none; }
+.wd-tuloste-napit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 22px; }
+.wd-paneeli .wd-tuloste-johdanto { padding: 16px 18px; border-radius: 16px; background: #EFF5FC; }
+.wd-tuloste-osat { display: grid; gap: 26px 44px; margin-top: 26px; }
+.wd-tuloste-osat h2 { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid #002F6C; font-size: 22px; font-weight: 760; line-height: 1.2; letter-spacing: -.018em; }
+@media (min-width: 1024px) { .wd-tuloste-osat { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media print {
+  .wd-hero, [data-print-hide] { display: none !important; }
+  .wd-vain-tuloste { display: block; margin-top: 8pt; font-size: 9pt; }
+  .wd-tuloste-otsikko { margin: 0 0 6pt; font-size: 18pt !important; font-weight: 760; }
+  .wd-paneeli .wd-tuloste-johdanto { padding: 0; background: none; }
+  .wd-tuloste-osat { display: block; margin-top: 6pt; }
+  .wd-tuloste-osat h2 { padding-bottom: 3pt; border-width: 1pt; }
+  .ev-sisus { width: 100% !important; }
+}
+
+/* Japanin pitkät sanat, ajat ja päivämäärät eivät mene kortin reunan yli (työohje, kohta 5) */
+html:lang(ja) :is(li, p, dd, h2, h3, h4) { overflow-wrap: anywhere; }

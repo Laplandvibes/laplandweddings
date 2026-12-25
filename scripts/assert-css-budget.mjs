@@ -26,17 +26,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIR = 'dist/assets';
-// Nykyinen koko 90 117 t (mitattu 2026-08-21). Aiempi ~107 kt oli INFLAATIOTA:
-// @source osoitti monorepon shared/:aan, joten Tailwind skannasi kymmenia
-// komponentteja joita tama sivusto ei renderoi, ja niiden luokat paatyivat
-// CSS:aan kuolleena painona. Vendoroinnin jalkeen skannataan vain src/ +
-// src/shared/, ja 90 117 t on se OIKEA koko — ei regressio.
-// Raja on ~6 % alle mitatun, mutta yha selvasti yli alaskannatun buildin
-// (~81 kt), joka on se tila jonka tama portti on olemassa nappaamaan.
-// Tarkempi vahti on REQUIRED-merkkiluokat alla; tama on karkea varmistus.
-const MIN_BYTES = 85_000;
+// Uusi ilme 25.12.2026: sivuston omat luokat ovat tiedostossa src/weddings.css, ja Tailwindin osuus on yhteisissä osissa. Raja on karkea
+// varmistus siitä, ettei tyylitiedosto jää tyhjäksi. Tarkempi vahti on REQUIRED.
+const MIN_BYTES = 60_000;
 // Luokat jotka tulevat VAIN taman sivuston src/:sta -- ei shared/:sta.
-const REQUIRED = ['text-cream-text', 'font-logo', 'rounded-3xl'];
+const REQUIRED = ['.wd-hero', '.wd-lomake', '.ev-kortti', '.min-h-screen'];
 
 const files = readdirSync(DIR).filter((f) => /^index-.*\.css$/.test(f));
 if (files.length !== 1) {

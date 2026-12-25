@@ -1,35 +1,25 @@
-import type { MouseEvent } from 'react';
 import PageHero from '../components/PageHero';
-import Section from '../components/Section';
 import SEO from '../components/SEO';
 import PartnerForm from '../components/PartnerForm';
+import KuvienTekijat from '../components/KuvienTekijat';
+import { Nuoli, Osio } from '../components/evOsat';
 import { useLang } from '../i18n/LangContext';
+import { ylakuva } from '../data/ylakuvat';
 import { pickLocalized, type Localized } from '../data/localized';
-import { seasonal, type SeasonalImage } from '../data/season';
-import { Inbox, Megaphone, ShieldCheck, Handshake, Globe, Languages, Sun } from 'lucide-react';
 
 /**
- * B2B partner-recruitment page. Localized across all 11 site locales.
- *
- * NOTE (2026-06-12): kept `noindex` and intentionally absent from nav + sitemap +
- * prerender map until Vesa signs off on the public pricing. Reachable only via
- * direct URL /partner-with-us for review. To promote: remove noindex here, add
- * '/partner-with-us' to scripts/generate-sitemap.mjs enPaths + scripts/prerender-meta.mjs
- * top map, and add a nav/footer link.
- *
- * Visitor reach is stated qualitatively + with true facts (25+ sites, 12 languages,
- * year-round) — no fabricated numbers. Add real traffic figures here when available.
+ * Sivu häitä järjestäville yrityksille. Hakukoneilta estetty (noindex), linkki on alaosassa ja viesteissä.
+ * scripts/prerender-meta.mjs lukee tästä tiedostosta lohkot seoTitle ja seoDesc, joten niiden muoto pysyy samana.
+ * Parin tietoja ei anneta yritykselle ilman parin lupaa (Heron päätös 25.12.2026, sama tietosuojaselosteessa).
  */
-
 type Stat = { stat: Localized<string>; label: Localized<string> };
 type Card = { title: Localized<string>; body: Localized<string> };
 type Step = { n: string; title: Localized<string>; body: Localized<string> };
 
-const conceptStats: { icon: typeof Globe; data: Stat }[] = [
+const conceptStats: { data: Stat }[] = [
   {
-    icon: Globe,
     data: {
-      stat: { en: '25+', fi: '25+', de: '25+', ja: '25+', es: '25+', 'pt-BR': '25+', 'zh-CN': '25+', ko: '25+', fr: '25+', it: '25+', nl: '25+' , sv: '25+'},
+      stat: { en: '27', fi: '27', de: '27', ja: '27', es: '27', 'pt-BR': '27', 'zh-CN': '27', ko: '27', fr: '27', it: '27', nl: '27' , sv: '27'},
       label: {
         en: 'websites about Lapland',
         fi: 'matkasivustoa Lapista',
@@ -46,7 +36,6 @@ const conceptStats: { icon: typeof Globe; data: Stat }[] = [
     },
   },
   {
-    icon: Languages,
     data: {
       stat: { en: '12', fi: '12', de: '12', ja: '12', es: '12', 'pt-BR': '12', 'zh-CN': '12', ko: '12', fr: '12', it: '12', nl: '12' , sv: '12'},
       label: {
@@ -65,7 +54,6 @@ const conceptStats: { icon: typeof Globe; data: Stat }[] = [
     },
   },
   {
-    icon: Sun,
     data: {
       stat: {
         en: 'Year-round', fi: 'Ympäri vuoden', de: 'Ganzjährig', ja: '通年',
@@ -73,25 +61,25 @@ const conceptStats: { icon: typeof Globe; data: Stat }[] = [
         fr: 'Toute l’année', it: 'Tutto l’anno', nl: 'Het hele jaar', sv: 'Året runt',
       },
       label: {
-        en: 'Under the Northern Lights in winter, the midnight sun in summer. Weddings every month.',
-        fi: 'Talvella revontulien alla, kesällä keskiyön auringossa. Häitä Lapissa joka kuukausi.',
-        de: 'Im Winter unter den Polarlichtern, im Sommer in der Mitternachtssonne. Hochzeiten in jedem Monat.',
-        ja: '冬はオーロラの下、夏は白夜のもとで、毎月どこかで結婚式が。',
-        es: 'Bajo la aurora boreal en invierno, el sol de medianoche en verano: bodas cada mes.',
-        'pt-BR': 'Sob a aurora boreal no inverno, o sol da meia-noite no verão. Casamentos todos os meses.',
-        'zh-CN': '冬季在北极光下，夏季在午夜阳光中，每个月都有婚礼。',
-        ko: '겨울에는 오로라 아래에서, 여름에는 백야 속에서, 매달 결혼식이 열립니다.',
-        fr: 'Sous les aurores boréales en hiver, le soleil de minuit en été. Des mariages chaque mois.',
-        it: 'Sotto l’aurora boreale d’inverno, il sole di mezzanotte d’estate. Matrimoni ogni mese.',
-        nl: 'Onder het noorderlicht in de winter, de middernachtzon in de zomer. Elke maand bruiloften.', sv: 'Under norrskenet på vintern, midnattssolen på sommaren. Bröllop varje månad.',
+        fi: 'Talvella lunta ja revontulia, kesällä valoisat yöt.',
+        en: 'Snow and northern lights in winter, light nights in summer.',
+        de: 'Im Winter Schnee und Polarlichter, im Sommer helle Nächte.',
+        ja: '冬は雪とオーロラ、夏は明るい夜。',
+        es: 'En invierno nieve y auroras boreales, en verano noches claras.',
+        'pt-BR': 'No inverno há neve e aurora boreal, no verão as noites são claras.',
+        'zh-CN': '冬天有雪和极光，夏天有明亮的夜晚。',
+        ko: '겨울에는 눈과 오로라, 여름에는 환한 밤.',
+        fr: 'En hiver la neige et les aurores boréales, en été les nuits claires.',
+        it: 'In inverno neve e aurora boreale, in estate notti chiare.',
+        nl: 'In de winter sneeuw en noorderlicht, in de zomer lichte nachten.',
+        sv: 'Snö och norrsken på vintern, ljusa nätter på sommaren.',
       },
     },
   },
 ];
 
-const valueProps: { icon: typeof Inbox; data: Card }[] = [
+const valueProps: { data: Card }[] = [
   {
-    icon: Inbox,
     data: {
       title: {
         en: 'Couples looking for a venue', fi: 'Pareja, jotka etsivät hääpaikkaa',
@@ -117,7 +105,6 @@ const valueProps: { icon: typeof Inbox; data: Card }[] = [
     },
   },
   {
-    icon: Megaphone,
     data: {
       title: {
         en: 'We bring the visitors', fi: 'Me tuomme kävijät',
@@ -143,7 +130,6 @@ const valueProps: { icon: typeof Inbox; data: Card }[] = [
     },
   },
   {
-    icon: ShieldCheck,
     data: {
       title: {
         en: 'Your first enquiry is free', fi: 'Ensimmäinen kysely ilmaiseksi',
@@ -169,7 +155,6 @@ const valueProps: { icon: typeof Inbox; data: Card }[] = [
     },
   },
   {
-    icon: Handshake,
     data: {
       title: {
         en: 'You deal with the couple directly', fi: 'Sovitte häistä suoraan parin kanssa',
@@ -180,17 +165,18 @@ const valueProps: { icon: typeof Inbox; data: Card }[] = [
         nl: 'U regelt de bruiloft rechtstreeks met het paar', sv: 'Ni gör upp om bröllopet direkt med paret',
       },
       body: {
-        en: "You get the couple's contact details, make an offer and agree everything yourselves.",
-        fi: 'Saatte parin yhteystiedot, teette tarjouksen ja sovitte kaiken itse.',
-        de: 'Sie erhalten die Kontaktdaten des Paares, machen ein Angebot und vereinbaren alles selbst.',
-        ja: 'カップルの連絡先を受け取り、見積もりを出し、すべてを直接取り決めていただきます。',
-        es: 'Reciben los datos de contacto de la pareja, hacen una oferta y lo acuerdan todo ustedes mismos.',
-        'pt-BR': 'Vocês recebem os dados de contato do casal, fazem uma proposta e combinam tudo por conta própria.',
-        'zh-CN': '您会得到新人的联系方式，提交报价，并自行商定一切。',
-        ko: '커플의 연락처를 받아 견적을 보내고, 모든 것을 직접 협의합니다.',
-        fr: 'Vous recevez les coordonnées du couple, faites un devis et convenez de tout vous-mêmes.',
-        it: 'Ricevete i contatti della coppia, inviate un preventivo e concordate tutto voi.',
-        nl: 'U krijgt de contactgegevens van het paar, maakt een offerte en spreekt alles zelf af.', sv: 'Ni får parets kontaktuppgifter, lämnar en offert och kommer överens om allt själva.',
+        fi: 'Kun pari on antanut luvan, saatte yhteystiedot, teette tarjouksen ja sovitte kaiken itse.',
+        en: 'When the couple has given permission, you get their contact details, make an offer and agree everything yourselves.',
+        de: 'Wenn das Paar zugestimmt hat, erhalten Sie die Kontaktdaten, machen ein Angebot und vereinbaren alles selbst.',
+        ja: 'カップルの同意を得たうえで連絡先をお渡しします。見積もりを出し、すべてを直接取り決めていただきます。',
+        es: 'Cuando la pareja ha dado su permiso, reciben sus datos de contacto, hacen una oferta y lo acuerdan todo ustedes mismos.',
+        'pt-BR': 'Quando o casal autoriza, vocês recebem os dados de contato, fazem uma proposta e combinam tudo por conta própria.',
+        'zh-CN': '在新人同意后，您会得到联系方式，提交报价，并自行商定一切。',
+        ko: '커플의 동의를 받으면 연락처를 전달해 드립니다. 견적을 보내고 모든 것을 직접 협의하시면 됩니다.',
+        fr: 'Avec l’accord du couple, vous recevez ses coordonnées, faites un devis et convenez de tout vous-mêmes.',
+        it: 'Quando la coppia ha dato il permesso, ricevete i suoi contatti, inviate un preventivo e concordate tutto voi.',
+        nl: 'Als het paar toestemming heeft gegeven, krijgt u de contactgegevens, maakt u een offerte en spreekt u alles zelf af.',
+        sv: 'När paret har gett sitt tillstånd får ni kontaktuppgifterna, lämnar en offert och kommer överens om allt själva.',
       },
     },
   },
@@ -328,22 +314,32 @@ const expectations: Card[] = [
 const terms: Card[] = [
   {
     title: {
-      en: 'A clear agreement', fi: 'Sopimus pohjana', de: 'Eine klare Vereinbarung', ja: '明確な合意',
-      es: 'Un acuerdo claro', 'pt-BR': 'Um acordo claro', 'zh-CN': '清晰的协议', ko: '명확한 계약',
-      fr: 'Un accord clair', it: 'Un accordo chiaro', nl: 'Een heldere overeenkomst', sv: 'Ett tydligt avtal',
+      fi: 'Sopimus ensin',
+      en: 'The agreement first',
+      de: 'Zuerst der Vertrag',
+      ja: 'まず契約',
+      es: 'Primero el contrato',
+      'pt-BR': 'Primeiro o contrato',
+      'zh-CN': '先签协议',
+      ko: '먼저 계약',
+      fr: 'Le contrat d’abord',
+      it: 'Prima il contratto',
+      nl: 'Eerst het contract',
+      sv: 'Avtalet först',
     },
     body: {
-      en: 'Every partnership starts from a simple written agreement we walk through together before your first lead. No monthly fees, no lock-in: just fair terms on both sides.',
-      fi: 'Kumppanuus perustuu selkeään sopimukseen, jonka käymme yhdessä läpi ennen ensimmäistä liidiä. Ei kuukausimaksuja eikä sitoutumista: vain reilut ehdot puolin ja toisin.',
-      de: 'Jede Partnerschaft beginnt mit einer einfachen schriftlichen Vereinbarung, die wir vor Ihrem ersten Lead gemeinsam durchgehen. Keine monatlichen Gebühren, keine Bindung: nur faire Bedingungen für beide Seiten.',
-      ja: 'すべてのパートナーシップは、最初のリードの前に一緒に確認するシンプルな書面合意から始まります。月額料金なし、拘束なし。双方にとって公正な条件だけ。',
-      es: 'Toda colaboración parte de un acuerdo escrito sencillo que repasamos juntos antes de su primer lead. Sin cuotas mensuales, sin permanencia: solo condiciones justas para ambas partes.',
-      'pt-BR': 'Toda parceria começa com um acordo escrito simples que revisamos juntos antes do seu primeiro lead. Sem mensalidades, sem fidelidade: apenas condições justas para os dois lados.',
-      'zh-CN': '每段合作都从一份简单的书面协议开始，在你收到第一条线索前我们会一起过一遍。无月费、无锁定，只有对双方公平的条款。',
-      ko: '모든 파트너십은 첫 리드 전에 함께 검토하는 간단한 서면 계약에서 시작됩니다. 월 요금도, 약정도 없습니다. 양측 모두에게 공정한 조건만 있습니다.',
-      fr: 'Chaque partenariat part d’un accord écrit simple que nous parcourons ensemble avant votre premier lead. Pas de frais mensuels, pas d’engagement : juste des conditions équitables des deux côtés.',
-      it: 'Ogni collaborazione parte da un semplice accordo scritto che esaminiamo insieme prima del Suo primo lead. Nessun canone mensile, nessun vincolo: solo condizioni eque per entrambe le parti.',
-      nl: 'Elke samenwerking start vanuit een eenvoudige schriftelijke overeenkomst die we samen doornemen vóór uw eerste lead. Geen maandelijkse kosten, geen vaste binding: alleen eerlijke voorwaarden aan beide kanten.', sv: 'Varje samarbete börjar med ett enkelt skriftligt avtal som vi går igenom tillsammans innan ditt första lead. Inga månadsavgifter, ingen bindningstid: bara rättvisa villkor för båda parter.',
+      fi: 'Käymme sopimuksen yhdessä läpi ennen ensimmäistä kyselyä. Kuukausimaksua ei ole, ja voitte lopettaa milloin vain.',
+      en: 'We go through the agreement together before the first enquiry. There is no monthly fee, and you can stop at any time.',
+      de: 'Wir gehen den Vertrag vor der ersten Anfrage gemeinsam durch. Es gibt keine Monatsgebühr, und Sie können jederzeit aufhören.',
+      ja: '最初のお問い合わせの前に、契約の内容を一緒に確認します。月額料金はなく、いつでもやめられます。',
+      es: 'Repasamos juntos el contrato antes de la primera solicitud. No hay cuota mensual y pueden dejarlo cuando quieran.',
+      'pt-BR': 'Revisamos juntos o contrato antes da primeira solicitação. Não há mensalidade, e vocês podem parar quando quiserem.',
+      'zh-CN': '在第一条咨询之前，我们会一起过一遍协议。没有月费，您可以随时停止合作。',
+      ko: '첫 문의 전에 계약 내용을 함께 확인합니다. 월 이용료가 없으며 언제든 그만둘 수 있습니다.',
+      fr: 'Nous parcourons le contrat ensemble avant la première demande. Il n’y a pas d’abonnement mensuel, et vous pouvez arrêter à tout moment.',
+      it: 'Esaminiamo insieme il contratto prima della prima richiesta. Non c’è alcun canone mensile e potete smettere quando volete.',
+      nl: 'We nemen het contract samen door vóór de eerste aanvraag. Er is geen maandbedrag en u kunt op elk moment stoppen.',
+      sv: 'Vi går igenom avtalet tillsammans före den första förfrågan. Det finns ingen månadsavgift, och ni kan sluta när som helst.',
     },
   },
   {
@@ -353,84 +349,106 @@ const terms: Card[] = [
       fr: 'Qualité et responsabilité', it: 'Qualità e responsabilità', nl: 'Kwaliteit en verantwoordelijkheid', sv: 'Kvalitet och ansvar',
     },
     body: {
-      en: 'We improve lead quality continuously, but couples enter their own details and we cannot guarantee every lead. Once a lead is delivered, the couple is yours to serve and yours to answer for. You own the relationship end to end.',
-      fi: 'Parannamme liidien laatua jatkuvasti, mutta pari täyttää tietonsa itse, emmekä voi taata jokaisen liidin laatua. Kun liidi on toimitettu, parin palvelu ja vastuu siirtyvät sinulle. Omistat asiakassuhteen alusta loppuun.',
-      de: 'Wir verbessern die Lead-Qualität laufend, aber Paare geben ihre Daten selbst ein, und wir können nicht jeden Lead garantieren. Sobald ein Lead übergeben ist, gehen die Betreuung des Paares, und die Verantwortung dafür, auf Sie über. Sie besitzen die Beziehung von Anfang bis Ende.',
-      ja: 'リードの品質は継続的に改善していますが、情報はカップル自身が入力するため、すべてのリードを保証することはできません。リードが引き渡された時点で、カップルへの対応とその責任はあなたに移ります。関係は最初から最後まであなたのものです。',
-      es: 'Mejoramos continuamente la calidad de los leads, pero las parejas introducen sus propios datos y no podemos garantizar cada lead. Una vez entregado el lead, atender a la pareja, y la responsabilidad de ello, pasa a usted. La relación es suya de principio a fin.',
-      'pt-BR': 'Melhoramos a qualidade dos leads continuamente, mas os casais inserem os próprios dados e não podemos garantir cada lead. Depois que o lead é entregue, atender o casal, e a responsabilidade por isso, passa a ser sua. O relacionamento é seu do início ao fim.',
-      'zh-CN': '我们持续提升线索质量，但资料由情侣自行填写，我们无法保证每一条线索。线索一经交付，服务情侣及相应责任便转交给你。这段关系自始至终归你所有。',
-      ko: '리드 품질을 지속적으로 개선하지만, 정보는 커플이 직접 입력하므로 모든 리드를 보장할 수는 없습니다. 리드가 전달되면 커플 응대와 그 책임은 여러분에게 넘어갑니다. 관계는 처음부터 끝까지 여러분의 것입니다.',
-      fr: 'Nous améliorons en continu la qualité des leads, mais les couples saisissent eux-mêmes leurs informations et nous ne pouvons garantir chaque lead. Une fois le lead transmis, le service au couple, et la responsabilité qui en découle, vous revient. La relation vous appartient de bout en bout.',
-      it: 'Miglioriamo costantemente la qualità dei lead, ma sono le coppie a inserire i propri dati e non possiamo garantire ogni lead. Una volta consegnato il lead, la cura della coppia, e la relativa responsabilità, passa a Lei. La relazione è Sua dall’inizio alla fine.',
-      nl: 'We verbeteren de leadkwaliteit voortdurend, maar stellen vullen hun eigen gegevens in en we kunnen niet elke lead garanderen. Zodra een lead is geleverd, gaan de bediening van het stel, en de verantwoordelijkheid daarvoor, naar u over. De relatie is van begin tot eind van u.', sv: 'Vi förbättrar leadkvaliteten löpande, men det är paren själva som fyller i sina uppgifter, så vi kan inte garantera varje lead. När ett lead väl är levererat är det du som tar hand om paret och du som ansvarar för det. Relationen är din från start till slut.',
+      fi: 'Pari täyttää tietonsa itse, joten emme voi taata jokaisen kyselyn laatua. Kun olette saaneet kyselyn, te vastaatte parin palvelusta.',
+      en: 'Couples fill in their details themselves, so we cannot guarantee the quality of every enquiry. Once you have received an enquiry, you are responsible for serving the couple.',
+      de: 'Die Paare geben ihre Daten selbst ein, deshalb können wir nicht für die Qualität jeder Anfrage garantieren. Sobald Sie eine Anfrage erhalten haben, sind Sie für die Betreuung des Paares verantwortlich.',
+      ja: '情報はカップルご自身が入力するため、すべてのお問い合わせの質を保証することはできません。お問い合わせをお受け取りになったあとは、カップルへの対応は貴社の責任となります。',
+      es: 'Las parejas rellenan sus datos ellas mismas, así que no podemos garantizar la calidad de cada solicitud. Cuando reciben una solicitud, la atención a la pareja es responsabilidad de ustedes.',
+      'pt-BR': 'Os próprios casais preenchem os dados, então não podemos garantir a qualidade de cada solicitação. Depois que vocês recebem a solicitação, o atendimento ao casal é responsabilidade de vocês.',
+      'zh-CN': '信息由新人自己填写，因此我们无法保证每条咨询的质量。收到咨询后，由您负责为新人服务。',
+      ko: '정보는 커플이 직접 입력하므로 모든 문의의 품질을 보장할 수는 없습니다. 문의를 받은 뒤에는 커플 응대를 귀사가 책임집니다.',
+      fr: 'Les couples remplissent eux-mêmes leurs informations, nous ne pouvons donc pas garantir la qualité de chaque demande. Une fois la demande reçue, vous êtes responsable du service au couple.',
+      it: 'Le coppie compilano da sole i propri dati, quindi non possiamo garantire la qualità di ogni richiesta. Una volta ricevuta la richiesta, siete voi responsabili del servizio alla coppia.',
+      nl: 'De paren vullen hun gegevens zelf in, dus we kunnen de kwaliteit van elke aanvraag niet garanderen. Zodra u een aanvraag hebt ontvangen, bent u verantwoordelijk voor de service aan het paar.',
+      sv: 'Paren fyller i sina uppgifter själva, så vi kan inte garantera kvaliteten på varje förfrågan. När ni har fått en förfrågan ansvarar ni för servicen till paret.',
     },
   },
   {
     title: {
-      en: 'Report and credit', fi: 'Reklamaatio ja hyvitys', de: 'Melden und gutschreiben', ja: '報告とクレジット',
-      es: 'Avísenos y reciba un crédito', 'pt-BR': 'Reporte e receba crédito', 'zh-CN': '反馈与抵扣', ko: '신고와 크레딧',
-      fr: 'Signaler et créditer', it: 'Segnali e riceva un credito', nl: 'Melden en crediteren', sv: 'Rapportering och kreditering',
+      fi: 'Hyvitys',
+      en: 'Credit',
+      de: 'Gutschrift',
+      ja: '次回分への充当',
+      es: 'Abono',
+      'pt-BR': 'Crédito',
+      'zh-CN': '补偿',
+      ko: '보상',
+      fr: 'Avoir',
+      it: 'Accredito',
+      nl: 'Tegoed',
+      sv: 'Kompensation',
     },
     body: {
-      en: 'If a lead turns out to be clearly invalid (wrong contact details, or not a genuine enquiry), tell us and we credit it against your next lead. You only ever pay for real couples.',
-      fi: 'Jos liidi osoittautuu selvästi virheelliseksi, väärät yhteystiedot tai ei aito tiedustelu, ilmoita meille, ja hyvitämme sen seuraavasta liidistä. Maksat vain aidoista pareista.',
-      de: 'Stellt sich ein Lead als eindeutig ungültig heraus, falsche Kontaktdaten oder keine echte Anfrage, sagen Sie uns Bescheid, und wir rechnen ihn auf Ihren nächsten Lead an. Sie zahlen immer nur für echte Paare.',
-      ja: 'リードが明らかに無効と判明した場合、連絡先が誤っている、または本物の問い合わせでない、お知らせいただければ次のリードで相殺します。お支払いは本物のカップルの分だけです。',
-      es: 'Si un lead resulta claramente inválido, datos de contacto erróneos o no es una consulta genuina, avísenos y lo abonamos en su próximo lead. Usted solo paga por parejas reales.',
-      'pt-BR': 'Se um lead se mostrar claramente inválido, dados de contato errados ou não for uma solicitação genuína, avise-nos e abatemos no seu próximo lead. Você só paga por casais reais.',
-      'zh-CN': '如果某条线索明显无效，联系方式错误或并非真实咨询，请告知我们，我们会在你的下一条线索中予以抵扣。你只为真实的情侣付费。',
-      ko: '리드가 명백히 잘못된 경우, 연락처 오류이거나 진짜 문의가 아닌 경우, 알려주시면 다음 리드에서 차감해 드립니다. 여러분은 오직 실제 커플에 대해서만 비용을 냅니다.',
-      fr: 'Si un lead s’avère clairement invalide, coordonnées erronées ou demande non authentique, signalez-le-nous et nous le créditons sur votre prochain lead. Vous ne payez que pour de vrais couples.',
-      it: 'Se un lead risulta chiaramente non valido, contatti errati o richiesta non autentica, ce lo segnali e lo accreditiamo sul Suo prossimo lead. Lei paga solo per coppie reali.',
-      nl: 'Blijkt een lead duidelijk ongeldig, verkeerde contactgegevens of geen echte aanvraag, laat het ons weten en we crediteren het op uw volgende lead. U betaalt alleen voor echte stellen.', sv: 'Om ett lead visar sig vara uppenbart ogiltigt, fel kontaktuppgifter eller ingen äkta förfrågan, säg till så krediterar vi det mot ditt nästa lead. Du betalar bara för riktiga par.',
+      fi: 'Jos kysely on virheellinen, esimerkiksi yhteystiedot ovat väärät, kertokaa siitä meille. Hyvitämme sen seuraavasta kyselystä.',
+      en: 'If an enquiry is faulty, for example the contact details are wrong, tell us. We credit it against your next enquiry.',
+      de: 'Wenn eine Anfrage fehlerhaft ist, zum Beispiel weil die Kontaktdaten falsch sind, sagen Sie uns Bescheid. Wir schreiben sie Ihnen bei der nächsten Anfrage gut.',
+      ja: '連絡先が間違っているなど、お問い合わせに不備があった場合はお知らせください。次のお問い合わせの料金から差し引きます。',
+      es: 'Si una solicitud es errónea, por ejemplo porque los datos de contacto no son correctos, avísennos. La descontamos de la siguiente solicitud.',
+      'pt-BR': 'Se uma solicitação estiver errada, por exemplo com dados de contato incorretos, avisem-nos. Descontamos o valor na próxima solicitação.',
+      'zh-CN': '如果咨询有误，例如联系方式不正确，请告诉我们。我们会在下一条咨询中抵扣。',
+      ko: '연락처가 틀리는 등 문의에 문제가 있으면 알려 주세요. 다음 문의 비용에서 차감해 드립니다.',
+      fr: 'Si une demande est erronée, par exemple si les coordonnées sont fausses, dites-le-nous. Nous la déduisons de la demande suivante.',
+      it: 'Se una richiesta è sbagliata, per esempio perché i contatti non sono corretti, ditecelo. La scaliamo dalla richiesta successiva.',
+      nl: 'Klopt een aanvraag niet, bijvoorbeeld omdat de contactgegevens onjuist zijn, laat het ons dan weten. We verrekenen die met de volgende aanvraag.',
+      sv: 'Om en förfrågan är felaktig, till exempel om kontaktuppgifterna är fel, säg till oss. Vi drar av den från nästa förfrågan.',
     },
   },
 ];
 
 type CKey =
   | 'seoTitle' | 'seoDesc'
-  | 'heroEyebrow' | 'heroTitle' | 'heroSubtitle' | 'heroImageAlt' | 'heroCta'
-  | 'conceptEyebrow' | 'conceptTitle' | 'conceptSubtitle' | 'conceptFooter'
-  | 'whyEyebrow' | 'whyTitle' | 'whySubtitle'
-  | 'howEyebrow' | 'howTitle'
-  | 'priceEyebrow' | 'priceTitle' | 'priceSubtitle'
-  | 'sharedLead' | 'exclusiveLead' | 'perLead' | 'sharedBody' | 'fromPrice' | 'exclusiveBody' | 'priceFooter'
-  | 'termsEyebrow' | 'termsTitle' | 'termsSubtitle'
-  | 'criteriaEyebrow' | 'criteriaTitle' | 'criteriaSubtitle'
-  | 'applyEyebrow' | 'applyTitle' | 'applySubtitle';
+  | 'heroTitle' | 'heroSubtitle' | 'heroCta'
+  | 'conceptTitle' | 'conceptSubtitle' | 'conceptFooter'
+  | 'whyTitle' | 'whySubtitle'
+  | 'howTitle'
+  | 'priceTitle' | 'priceSubtitle'
+  | 'sharedPrice' | 'sharedLead' | 'exclusiveLead' | 'perLead' | 'sharedBody' | 'fromPrice' | 'exclusiveBody' | 'priceFooter'
+  | 'termsTitle' | 'termsSubtitle'
+  | 'criteriaTitle' | 'criteriaSubtitle'
+  | 'applyTitle' | 'applySubtitle';
 
 const C: Record<CKey, Localized<string>> = {
+  sharedPrice: {
+    fi: '35 €',
+    en: '€35',
+    de: '35 €',
+    ja: '35ユーロ',
+    es: '35 €',
+    'pt-BR': '€ 35',
+    'zh-CN': '35欧元',
+    ko: '35유로',
+    fr: '35 €',
+    it: '35 €',
+    nl: '€ 35',
+    sv: '35 €',
+  },
   seoTitle: {
-    en: 'Become a partner: Lapland wedding leads year-round',
-    fi: 'Liity kumppaniksi: Lapin hääliidejä',
-    de: 'Partner werden: Lappland-Hochzeitsleads',
-    ja: 'パートナーになる：通年でラップランドの結婚式リードを',
-    es: 'Hágase socio: leads de bodas en Laponia',
-    'pt-BR': 'Torne-se parceiro: leads de casamento',
-    'zh-CN': '成为合作伙伴，全年拉普兰婚礼线索',
-    ko: '파트너 되기: 연중 라플란드 웨딩 리드',
-    fr: 'Devenir partenaire : leads de mariage',
-    it: 'Diventare partner: lead di matrimoni',
-    nl: 'Word partner: Laplandse trouwleads', sv: 'Bli partner: bröllopsleads från Lappland året runt',
+    fi: 'Liity kumppaniksi, kyselyitä häistä Lapissa',
+    en: 'Become a partner, Lapland wedding enquiries',
+    de: 'Partner werden, Hochzeitsanfragen für Lappland',
+    ja: 'パートナー募集、ラップランドの結婚式のお問い合わせ',
+    es: 'Háganse socios, solicitudes de bodas en Laponia',
+    'pt-BR': 'Seja parceiro, solicitações de casamento na Lapônia',
+    'zh-CN': '成为合作伙伴，拉普兰婚礼咨询',
+    ko: '파트너 모집, 라플란드 결혼식 문의',
+    fr: 'Devenir partenaire, demandes de mariage en Laponie',
+    it: 'Diventate partner, richieste di matrimonio in Lapponia',
+    nl: 'Word partner, bruiloftsaanvragen voor Lapland',
+    sv: 'Bli partner, bröllopsförfrågningar i Lappland',
   },
   seoDesc: {
-    en: 'Become a LaplandWeddings partner: qualified Lapland wedding leads year-round, pay only for the leads you receive, no monthly fee. First lead free.',
-    fi: 'Liity LaplandWeddings-kumppaniksi: valmiita Lapin hääliidejä ympäri vuoden, maksat vain saamistasi liideistä, ei kuukausimaksuja. Ensimmäinen liidi maksutta.',
-    de: 'Werden Sie LaplandWeddings-Partner: qualifizierte Lappland-Hochzeitsleads das ganze Jahr, zahlen Sie nur für erhaltene Leads, keine monatliche Gebühr.',
-    ja: 'LaplandWeddingsのパートナーに：通年で質の高いラップランドの結婚式リード、受け取ったリードの分だけお支払い、月額料金なし。最初のリードは無料。',
-    es: 'Hágase socio de LaplandWeddings: leads de bodas de Laponia cualificados todo el año, paga solo por los leads que recibe, sin cuota mensual. Primer lead gratis.',
-    'pt-BR': 'Torne-se parceiro da LaplandWeddings: leads qualificados de casamentos na Lapônia o ano todo, pague só pelos leads que receber, sem mensalidade.',
-    'zh-CN': '成为 LaplandWeddings 合作伙伴：全年获得高质量拉普兰婚礼线索，只为你收到的线索付费，无月费。首条线索免费。',
-    ko: 'LaplandWeddings 파트너가 되세요: 연중 검증된 라플란드 웨딩 리드, 받은 리드만큼만 지불, 월 요금 없음. 첫 리드 무료.',
-    fr: 'Devenez partenaire LaplandWeddings : des leads de mariage en Laponie qualifiés toute l’année, payez uniquement les leads reçus, sans frais mensuels.',
-    it: 'Diventi partner LaplandWeddings: lead qualificati di matrimoni in Lapponia tutto l’anno, paghi solo i lead che riceve, nessun canone mensile. Primo lead gratis.',
-    nl: 'Word LaplandWeddings-partner: gekwalificeerde Laplandse trouwleads het hele jaar, betaal alleen voor ontvangen leads, geen maandelijkse kosten.', sv: 'Bli LaplandWeddings-partner: kvalificerade bröllopsleads från Lappland året runt, betala bara för de leads du får, ingen månadsavgift. Första leadet gratis.',
-  },
-  heroEyebrow: {
-    en: 'For wedding professionals', fi: 'Kumppaneille', de: 'Für Hochzeitsprofis', ja: 'ウェディングのプロの方へ',
-    es: 'Para profesionales de bodas', 'pt-BR': 'Para profissionais de casamento', 'zh-CN': '致婚礼从业者', ko: '웨딩 전문가를 위해',
-    fr: 'Pour les professionnels du mariage', it: 'Per i professionisti del wedding', nl: 'Voor trouwprofessionals', sv: 'För bröllopsproffs',
+    fi: 'Saatte sähköpostiin kyselyitä pareilta, jotka haluavat mennä naimisiin Lapissa. Ei kuukausimaksua, ja ensimmäinen kysely on ilmainen.',
+    en: 'Get enquiries by email from couples who want to marry in Lapland. There is no monthly fee, and the first enquiry is free.',
+    de: 'Sie erhalten per E-Mail Anfragen von Paaren, die in Lappland heiraten möchten. Keine Monatsgebühr, und die erste Anfrage ist kostenlos.',
+    ja: 'ラップランドで結婚式を挙げたいカップルからのお問い合わせをメールでお届けします。月額料金はなく、最初の1件は無料です。',
+    es: 'Reciban por correo solicitudes de parejas que quieren casarse en Laponia. No hay cuota mensual y la primera solicitud es gratis.',
+    'pt-BR': 'Recebam por e-mail solicitações de casais que querem se casar na Lapônia. Não há mensalidade, e a primeira solicitação é grátis.',
+    'zh-CN': '通过电子邮件接收想在拉普兰结婚的新人的咨询。没有月费，第一条咨询免费。',
+    ko: '라플란드에서 결혼하려는 커플의 문의를 이메일로 받으세요. 월 이용료가 없고 첫 문의는 무료입니다.',
+    fr: 'Recevez par e-mail les demandes de couples qui veulent se marier en Laponie. Pas d’abonnement mensuel, et la première demande est gratuite.',
+    it: 'Ricevete via email le richieste di coppie che vogliono sposarsi in Lapponia. Nessun canone mensile, e la prima richiesta è gratuita.',
+    nl: 'Ontvang per e-mail aanvragen van paren die in Lapland willen trouwen. Er is geen maandbedrag en de eerste aanvraag is gratis.',
+    sv: 'Få förfrågningar via e-post från par som vill gifta sig i Lappland. Ingen månadsavgift, och den första förfrågan är gratis.',
   },
   heroTitle: {
     en: 'Become a LaplandWeddings partner', fi: 'Liity LaplandWeddings-kumppaniksi',
@@ -453,29 +471,10 @@ const C: Record<CKey, Localized<string>> = {
     it: 'Ricevete via email le richieste di coppie che vogliono sposarsi in Lapponia. Pagate solo le richieste che ricevete.',
     nl: 'U krijgt per e-mail aanvragen van paren die in Lapland willen trouwen. U betaalt alleen voor de aanvragen die u krijgt.', sv: 'Ni får förfrågningar per e-post från par som vill gifta sig i Lappland. Ni betalar bara för de förfrågningar ni får.',
   },
-  heroImageAlt: {
-    en: 'Hikers on the top of Kaunispää in autumn colours, Saariselkä',
-    fi: 'Vaeltajia Kaunispään laella ruska-aikaan Saariselällä',
-    de: 'Wanderer auf dem Gipfel des Kaunispää im Herbstlaub, Saariselkä',
-    ja: '秋の紅葉の中、サーリセルカのカウニスパー山頂を歩くハイカーたち',
-    es: 'Senderistas en la cima del Kaunispää con los colores del otoño, Saariselkä',
-    'pt-BR': 'Caminhantes no topo do Kaunispää nas cores do outono, Saariselkä',
-    'zh-CN': '秋色中萨利色尔卡考尼斯帕山顶的徒步者',
-    ko: '가을빛 속 사리셀카 카우니스패 정상의 하이커들',
-    fr: 'Randonneurs au sommet du Kaunispää aux couleurs de l’automne, Saariselkä',
-    it: 'Escursionisti in cima al Kaunispää nei colori dell’autunno, Saariselkä',
-    nl: 'Wandelaars op de top van de Kaunispää in herfstkleuren, Saariselkä',
-    sv: 'Vandrare på toppen av Kaunispää i höstfärger, Saariselkä',
-  },
   heroCta: {
     en: 'Apply', fi: 'Hae mukaan', de: 'Bewerben Sie sich', ja: '申し込む',
     es: 'Presentar candidatura', 'pt-BR': 'Candidatar-se', 'zh-CN': '申请加入', ko: '신청하기',
     fr: 'Postuler', it: 'Invia la candidatura', nl: 'Aanmelden', sv: 'Ansök',
-  },
-  conceptEyebrow: {
-    en: 'What is LaplandVibes', fi: 'Mikä on LaplandVibes', de: 'Was ist LaplandVibes', ja: 'LaplandVibesとは',
-    es: 'Qué es LaplandVibes', 'pt-BR': 'O que é o LaplandVibes', 'zh-CN': '什么是 LaplandVibes', ko: 'LaplandVibes란',
-    fr: 'Qu’est-ce que LaplandVibes', it: 'Cos’è LaplandVibes', nl: 'Wat is LaplandVibes', sv: 'Vad är LaplandVibes',
   },
   conceptTitle: {
     en: '27 websites about Lapland',
@@ -516,11 +515,6 @@ const C: Record<CKey, Localized<string>> = {
     it: 'I visitatori arrivano tutto l’anno da vari Paesi.',
     nl: 'Het hele jaar komen er bezoekers uit verschillende landen.', sv: 'Besökarna kommer året runt från olika länder.',
   },
-  whyEyebrow: {
-    en: 'Why join', fi: 'Miksi liittyä', de: 'Warum mitmachen', ja: '参加する理由',
-    es: 'Por qué unirse', 'pt-BR': 'Por que entrar', 'zh-CN': '为何加入', ko: '가입 이유',
-    fr: 'Pourquoi rejoindre', it: 'Perché unirsi', nl: 'Waarom meedoen', sv: 'Varför gå med',
-  },
   whyTitle: {
     en: 'Enquiries straight to you', fi: 'Kyselyitä suoraan teille',
     de: 'Anfragen direkt an Sie', ja: 'お問い合わせを直接お届け',
@@ -542,20 +536,10 @@ const C: Record<CKey, Localized<string>> = {
     it: 'Voi organizzate i matrimoni. Noi portiamo le richieste.',
     nl: 'U organiseert de bruiloften. Wij brengen de aanvragen.', sv: 'Ni ordnar bröllopen. Vi står för förfrågningarna.',
   },
-  howEyebrow: {
-    en: 'How it works', fi: 'Näin se toimii', de: 'So funktioniert es', ja: '仕組み',
-    es: 'Cómo funciona', 'pt-BR': 'Como funciona', 'zh-CN': '运作方式', ko: '진행 방식',
-    fr: 'Comment ça marche', it: 'Come funziona', nl: 'Hoe het werkt', sv: 'Så fungerar det',
-  },
   howTitle: {
     en: 'Three steps', fi: 'Kolme askelta', de: 'Drei Schritte', ja: '3つのステップ',
     es: 'Tres pasos', 'pt-BR': 'Três passos', 'zh-CN': '三个步骤', ko: '세 단계',
     fr: 'Trois étapes', it: 'Tre passaggi', nl: 'Drie stappen', sv: 'Tre steg',
-  },
-  priceEyebrow: {
-    en: 'Pricing', fi: 'Hinnoittelu', de: 'Preise', ja: '料金',
-    es: 'Precios', 'pt-BR': 'Preços', 'zh-CN': '价格', ko: '요금',
-    fr: 'Tarifs', it: 'Prezzi', nl: 'Prijzen', sv: 'Priser',
   },
   priceTitle: {
     en: 'Your first enquiry is free', fi: 'Ensimmäinen kysely ilmaiseksi',
@@ -589,27 +573,46 @@ const C: Record<CKey, Localized<string>> = {
     fr: 'Demande exclusive', it: 'Richiesta esclusiva', nl: 'Exclusieve aanvraag', sv: 'Egen förfrågan',
   },
   perLead: {
-    en: 'enquiry', fi: 'kysely', de: 'Anfrage', ja: 'お問い合わせ1件',
-    es: 'solicitud', 'pt-BR': 'solicitação', 'zh-CN': '条咨询', ko: '문의',
-    fr: 'demande', it: 'richiesta', nl: 'aanvraag', sv: 'förfrågan',
+    fi: 'per kysely',
+    en: 'per enquiry',
+    de: 'pro Anfrage',
+    ja: '1件あたり',
+    es: 'por solicitud',
+    'pt-BR': 'por solicitação',
+    'zh-CN': '每条咨询',
+    ko: '문의 1건당',
+    fr: 'par demande',
+    it: 'a richiesta',
+    nl: 'per aanvraag',
+    sv: 'per förfrågan',
   },
   sharedBody: {
-    en: 'The same enquiry goes to at most three companies. The first one is free.',
-    fi: 'Sama kysely lähetetään enintään kolmelle yritykselle. Ensimmäinen on ilmainen.',
-    de: 'Dieselbe Anfrage geht an höchstens drei Unternehmen. Die erste ist kostenlos.',
-    ja: '同じお問い合わせを、最大3社に送ります。最初の1件は無料です。',
-    es: 'La misma solicitud se envía a un máximo de tres empresas. La primera es gratis.',
-    'pt-BR': 'A mesma solicitação é enviada a no máximo três empresas. A primeira é grátis.',
-    'zh-CN': '同一条咨询最多发给三家公司。第一条免费。',
-    ko: '같은 문의를 최대 세 업체에 보냅니다. 첫 문의는 무료입니다.',
-    fr: 'La même demande est envoyée à trois entreprises au maximum. La première est gratuite.',
-    it: 'La stessa richiesta viene inviata a un massimo di tre aziende. La prima è gratuita.',
-    nl: 'Dezelfde aanvraag gaat naar maximaal drie bedrijven. De eerste is gratis.', sv: 'Samma förfrågan skickas till högst tre företag. Den första är gratis.',
+    fi: 'Kun pari on antanut luvan, sama kysely lähetetään enintään kolmelle yritykselle. Ensimmäinen on ilmainen.',
+    en: 'When the couple has given permission, the same enquiry goes to at most three companies. The first one is free.',
+    de: 'Wenn das Paar zugestimmt hat, geht dieselbe Anfrage an höchstens drei Unternehmen. Die erste ist kostenlos.',
+    ja: 'カップルの同意を得たうえで、同じお問い合わせを最大3社に送ります。最初の1件は無料です。',
+    es: 'Cuando la pareja ha dado su permiso, la misma solicitud se envía a un máximo de tres empresas. La primera es gratis.',
+    'pt-BR': 'Quando o casal autoriza, a mesma solicitação é enviada a no máximo três empresas. A primeira é grátis.',
+    'zh-CN': '在新人同意后，同一条咨询最多发给三家公司。第一条免费。',
+    ko: '커플의 동의를 받은 뒤 같은 문의를 최대 세 업체에 보냅니다. 첫 문의는 무료입니다.',
+    fr: 'Avec l’accord du couple, la même demande est envoyée à trois entreprises au maximum. La première est gratuite.',
+    it: 'Quando la coppia ha dato il permesso, la stessa richiesta viene inviata a un massimo di tre aziende. La prima è gratuita.',
+    nl: 'Als het paar toestemming heeft gegeven, gaat dezelfde aanvraag naar maximaal drie bedrijven. De eerste is gratis.',
+    sv: 'När paret har gett sitt tillstånd skickas samma förfrågan till högst tre företag. Den första är gratis.',
   },
   fromPrice: {
-    en: 'from €75', fi: 'alk. €75', de: 'ab 75 €', ja: '75ユーロ〜',
-    es: 'desde 75 €', 'pt-BR': 'a partir de € 75', 'zh-CN': '75 欧元起', ko: '75유로부터',
-    fr: 'à partir de 75 €', it: 'da 75 €', nl: 'vanaf € 75', sv: 'från 75 €',
+    fi: 'alkaen 75 €',
+    en: 'from €75',
+    de: 'ab 75 €',
+    ja: '75ユーロ〜',
+    es: 'desde 75 €',
+    'pt-BR': 'a partir de € 75',
+    'zh-CN': '75欧元起',
+    ko: '75유로부터',
+    fr: 'à partir de 75 €',
+    it: 'da 75 €',
+    nl: 'vanaf € 75',
+    sv: 'från 75 €',
   },
   exclusiveBody: {
     en: 'Only you receive the enquiry.',
@@ -637,36 +640,33 @@ const C: Record<CKey, Localized<string>> = {
     it: 'Pagate le richieste, non le vendite. Potete smettere in qualsiasi momento.',
     nl: 'U betaalt voor aanvragen, niet voor verkoop. U kunt op elk moment stoppen.', sv: 'Ni betalar för förfrågningar, inte för försäljning. Ni kan sluta när som helst.',
   },
-  termsEyebrow: {
-    en: 'How we work together', fi: 'Pelisäännöt', de: 'Wie wir zusammenarbeiten', ja: '協働の進め方',
-    es: 'Cómo trabajamos juntos', 'pt-BR': 'Como trabalhamos juntos', 'zh-CN': '我们如何合作', ko: '함께 일하는 방식',
-    fr: 'Comment nous collaborons', it: 'Come lavoriamo insieme', nl: 'Hoe we samenwerken', sv: 'Så samarbetar vi',
-  },
   termsTitle: {
-    en: 'Fair, transparent terms', fi: 'Reilut, läpinäkyvät ehdot',
-    de: 'Faire, transparente Bedingungen', ja: '公正で透明な条件',
-    es: 'Condiciones justas y transparentes', 'pt-BR': 'Condições justas e transparentes',
-    'zh-CN': '公平、透明的条款', ko: '공정하고 투명한 조건',
-    fr: 'Des conditions justes et transparentes', it: 'Condizioni eque e trasparenti',
-    nl: 'Eerlijke, transparante voorwaarden', sv: 'Rättvisa, transparenta villkor',
+    fi: 'Yhteistyön ehdot',
+    en: 'Terms of working together',
+    de: 'Bedingungen der Zusammenarbeit',
+    ja: '提携の条件',
+    es: 'Condiciones de la colaboración',
+    'pt-BR': 'Condições da parceria',
+    'zh-CN': '合作条款',
+    ko: '협력 조건',
+    fr: 'Conditions de la collaboration',
+    it: 'Condizioni della collaborazione',
+    nl: 'Voorwaarden van de samenwerking',
+    sv: 'Villkor för samarbetet',
   },
   termsSubtitle: {
-    en: 'Clear ground rules from day one: you know exactly what you pay for, what you commit to, and how we handle the rare bad lead.',
-    fi: 'Selkeät pelisäännöt alusta alkaen: tiedät tarkalleen mistä maksat, mihin sitoudut ja miten epäselvät tilanteet hoidetaan.',
-    de: 'Klare Grundregeln von Anfang an: Sie wissen genau, wofür Sie zahlen, welche Verpflichtungen Sie eingehen und wie wir mit dem seltenen ungültigen Lead umgehen.',
-    ja: '初日から明確な基本ルール：何にお金を払い、何に同意し、まれにある不適切なリードをどう扱うかが正確に分かります。',
-    es: 'Reglas claras desde el primer día: usted sabe exactamente por qué paga, a qué se compromete y cómo gestionamos el raro lead fallido.',
-    'pt-BR': 'Regras claras desde o primeiro dia: você sabe exatamente pelo que paga, com o que se compromete e como lidamos com o raro lead inválido.',
-    'zh-CN': '从第一天起就有清晰的规则，你确切知道你为什么付费、承诺了什么，以及我们如何处理偶尔出现的无效线索。',
-    ko: '첫날부터 명확한 기본 원칙: 무엇에 대해 지불하는지, 무엇을 약속하는지, 드물게 발생하는 잘못된 리드를 어떻게 처리하는지 정확히 알 수 있습니다.',
-    fr: 'Des règles claires dès le premier jour : vous savez exactement ce que vous payez, ce à quoi vous vous engagez et comment nous gérons le rare lead invalide.',
-    it: 'Regole chiare fin dal primo giorno: Lei sa esattamente per che cosa paga, a che cosa si impegna e come gestiamo il raro lead non valido.',
-    nl: 'Heldere basisregels vanaf dag één: u weet precies waarvoor u betaalt, waaraan u zich verbindt en hoe we de zeldzame ongeldige lead afhandelen.', sv: 'Tydliga spelregler från dag ett: du vet exakt vad du betalar för, vad du förbinder dig till och hur vi hanterar det sällsynta felaktiga leadet.',
-  },
-  criteriaEyebrow: {
-    en: 'Who we partner with', fi: 'Kumppanikriteerit', de: 'Mit wem wir zusammenarbeiten', ja: 'パートナーの条件',
-    es: 'Con quién colaboramos', 'pt-BR': 'Com quem fazemos parceria', 'zh-CN': '我们与谁合作', ko: '우리가 함께하는 파트너',
-    fr: 'Avec qui nous nous associons', it: 'Con chi collaboriamo', nl: 'Met wie we samenwerken', sv: 'Vilka vi samarbetar med',
+    fi: 'Näistä sovimme ennen ensimmäistä kyselyä.',
+    en: 'We agree on these before the first enquiry.',
+    de: 'Das vereinbaren wir vor der ersten Anfrage.',
+    ja: '最初のお問い合わせをお送りする前に、次のことを取り決めます。',
+    es: 'Acordamos esto antes de la primera solicitud.',
+    'pt-BR': 'Combinamos isto antes da primeira solicitação.',
+    'zh-CN': '在发送第一条咨询之前，我们会先约定以下事项。',
+    ko: '첫 문의를 보내기 전에 다음 사항을 함께 정합니다.',
+    fr: 'Nous convenons de ces points avant la première demande.',
+    it: 'Concordiamo questi punti prima della prima richiesta.',
+    nl: 'Dit spreken we af vóór de eerste aanvraag.',
+    sv: 'Det här kommer vi överens om före den första förfrågan.',
   },
   criteriaTitle: {
     en: 'The companies we look for',
@@ -694,11 +694,6 @@ const C: Record<CKey, Localized<string>> = {
     it: 'Spesso la coppia vuole una sola azienda che si occupi di tutto.',
     nl: 'Een paar wil vaak één bedrijf dat alles regelt.', sv: 'Paret vill ofta ha ett enda företag som sköter allt.',
   },
-  applyEyebrow: {
-    en: 'Apply', fi: 'Hae mukaan', de: 'Bewerben', ja: '申し込み',
-    es: 'Solicitar', 'pt-BR': 'Candidatar-se', 'zh-CN': '申请', ko: '신청',
-    fr: 'Postuler', it: 'Candidarsi', nl: 'Aanmelden', sv: 'Ansök',
-  },
   applyTitle: {
     en: 'Apply', fi: 'Hae mukaan', de: 'Bewerben Sie sich', ja: '申し込む',
     es: 'Presentar candidatura', 'pt-BR': 'Candidatar-se', 'zh-CN': '申请加入', ko: '신청하기',
@@ -719,232 +714,70 @@ const C: Record<CKey, Localized<string>> = {
   },
 };
 
-const HERO_SUMMER: SeasonalImage = {
-  src: '/images/heroes/saariselka-kaunispaa-hikers-rasanen.jpg',
-  avifSrcSet: '/images/heroes/saariselka-kaunispaa-hikers-rasanen-800.avif 800w, /images/heroes/saariselka-kaunispaa-hikers-rasanen-1200.avif 1200w',
-  webpSrcSet: '/images/heroes/saariselka-kaunispaa-hikers-rasanen-800.webp 800w, /images/heroes/saariselka-kaunispaa-hikers-rasanen-1200.webp 1200w',
-  credit: { name: 'Simo Räsänen', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Hikers_on_Kaunisp%C3%A4%C3%A4_in_Saariselk%C3%A4,_Inari,_Lapland,_Finland,_2021_September.jpg' },
-  alt: C.heroImageAlt,
-};
-const HERO_WINTER: SeasonalImage = {
-  src: '/images/heroes/lommoltunturi-panorama-winter.jpg',
-  /* Panoraama rajaamatta (CC BY-SA: vain pienennys, 25.9.2026). object-cover skaalaa korkeuden
-     mukaan, joten piirretty leveys ≈ heron korkeus (compact: 68vh) × kuvasuhde. */
-  avifSrcSet: '/images/heroes/lommoltunturi-panorama-winter-1200.avif 1200w, /images/heroes/lommoltunturi-panorama-winter-2400.avif 2400w, /images/heroes/lommoltunturi-panorama-winter.avif 3713w',
-  webpSrcSet: '/images/heroes/lommoltunturi-panorama-winter-1200.webp 1200w, /images/heroes/lommoltunturi-panorama-winter-2400.webp 2400w, /images/heroes/lommoltunturi-panorama-winter.webp 3713w',
-  sizes: '(min-aspect-ratio: 187/100) 100vw, 187vh',
-  credit: { name: 'Simo Räsänen', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Moody_view_towards_Keimi%C3%B6tunturi_and_Sammaltunturi_from_Lommoltunturi_in_Muonio,_Lapland,_Finland,_2019_January.jpg' },
-  alt: {
-    en: 'Wind-carved snow on the top of Lommoltunturi, distant fells under a pink winter sky',
-    fi: 'Tuulen muovaamaa hankea Lommoltunturin laella, kaukana Keimiötunturi ruskean vaaleanpunaisen taivaan alla',
-    de: 'Windgeformter Schnee auf dem Gipfel des Lommoltunturi, ferne Fjälls unter rosa Winterhimmel',
-    ja: 'ロンモルトゥントゥリの山頂、風が削った雪と桃色の冬空の下に遠い山々',
-    es: 'Nieve esculpida por el viento en la cima de Lommoltunturi, con fells lejanos bajo un cielo invernal rosado',
-    'pt-BR': 'Neve esculpida pelo vento no alto de Lommoltunturi, com montes distantes sob um céu de inverno rosado',
-    'zh-CN': '洛莫尔山顶被风塑形的积雪，远处群山映着粉色的冬日天空',
-    ko: '바람이 깎은 롬몰툰투리 정상의 눈, 분홍빛 겨울 하늘 아래 멀리 보이는 산들',
-    fr: 'Neige sculptée par le vent au sommet du Lommoltunturi, fjälls lointains sous un ciel d’hiver rose',
-    it: 'Neve scolpita dal vento sulla cima del Lommoltunturi, fjäll lontani sotto un cielo invernale rosa',
-    nl: 'Door de wind gevormde sneeuw op de top van Lommoltunturi, verre fjälls onder een roze winterhemel',
-    sv: 'Vindformad snö på toppen av Lommoltunturi, avlägsna fjäll under en rosa vinterhimmel',
-  },
-};
-
 export default function PartnerWithUs() {
-  const hero = seasonal(HERO_WINTER, HERO_SUMMER);
   const { lang } = useLang();
+  const hero = ylakuva('/partner-with-us');
   const c = (k: CKey) => pickLocalized(C[k], lang);
-
-  // Robust in-page scroll to the application form — works regardless of the
-  // browser's native hash behaviour or the SPA router.
-  const scrollToApply = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const el = document.getElementById('apply');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      try { history.replaceState(null, '', '#apply'); } catch { /* ignore */ }
-    }
-  };
+  const kortti = (k: Card) => (
+    <article key={k.title.en} className="wd-paneeli">
+      <h3>{pickLocalized(k.title, lang)}</h3>
+      <p>{pickLocalized(k.body, lang)}</p>
+    </article>
+  );
 
   return (
-    <>
-      <SEO
-        noindex
-        title={c('seoTitle')}
-        description={c('seoDesc')}
-        path="/partner-with-us"
-      />
-
-      <PageHero
-        compact
-        eyebrow={c('heroEyebrow')}
-        title={c('heroTitle')}
-        subtitle={c('heroSubtitle')}
-        image={hero.src}
-        avifSrcSet={hero.avifSrcSet}
-        webpSrcSet={hero.webpSrcSet}
-        sizes={hero.sizes ?? '100vw'}
-        objectPosition={hero.objectPosition}
-        credit={hero.credit}
-        lang={lang}
-        imageAlt={c('heroImageAlt')}
-      >
-        <a
-          href="#apply"
-          onClick={scrollToApply}
-          className="inline-flex items-center justify-center mt-6 px-7 py-3.5 bg-rose hover:bg-pink text-white font-semibold rounded-full transition-colors shadow-lg shadow-rose/30"
-        >
-          {c('heroCta')}
-        </a>
+    <div className="wd-sivu">
+      <SEO noindex title={c('seoTitle')} description={c('seoDesc')} path="/partner-with-us" />
+      <PageHero title={c('heroTitle')} lead={c('heroSubtitle')} photo={hero.src} photoAlt={pickLocalized(hero.alt, lang)} position={hero.position}>
+        <div className="wd-teko"><a href="#apply" className="ev-nappi ev-nappi--teko">{c('heroCta')}<Nuoli suunta="alas" /></a></div>
       </PageHero>
 
-      {/* What is LaplandVibes — the concept + reach */}
-      <Section
-        eyebrow={c('conceptEyebrow')}
-        title={c('conceptTitle')}
-        subtitle={c('conceptSubtitle')}
-      >
-        <div className="grid sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
-          {conceptStats.map(({ icon: Icon, data }) => {
-            const label = pickLocalized(data.label, lang);
-            return (
-              <div key={label} className="bg-night-light border border-line-light rounded-2xl p-7 text-center">
-                <span className="inline-flex w-12 h-12 rounded-full border border-gold/45 bg-gold/10 items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-gold" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <p className="font-heading text-3xl text-white mb-2 tracking-wide">{pickLocalized(data.stat, lang)}</p>
-                <p className="text-sm text-gray-300 leading-relaxed max-lg:mx-auto max-lg:w-fit max-lg:text-left">{label}</p>
-              </div>
-            );
-          })}
-        </div>
-        <p className="text-sm text-gray-400 leading-relaxed text-center max-w-2xl mx-auto max-lg:w-fit max-lg:text-left mt-7">
-          {c('conceptFooter')}
-        </p>
-      </Section>
-
-      {/* Why join */}
-      <Section
-        className="bg-night-light/40"
-        eyebrow={c('whyEyebrow')}
-        title={c('whyTitle')}
-        subtitle={c('whySubtitle')}
-      >
-        <div className="grid sm:grid-cols-2 gap-5">
-          {valueProps.map(({ icon: Icon, data }) => {
-            const title = pickLocalized(data.title, lang);
-            return (
-              <article key={title} className="bg-night-light border border-line-light rounded-2xl p-7">
-                <span className="inline-flex w-12 h-12 rounded-full border border-gold/45 bg-gold/10 items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-gold" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <h3 className="font-heading text-xl text-white tracking-wide mb-2">{title}</h3>
-                <p className="text-sm text-gray-300 leading-relaxed">{pickLocalized(data.body, lang)}</p>
-              </article>
-            );
-          })}
-        </div>
-      </Section>
-
-      {/* How it works */}
-      <Section
-        eyebrow={c('howEyebrow')}
-        title={c('howTitle')}
-      >
-        <div className="grid md:grid-cols-3 gap-6">
-          {steps.map((step) => (
-            <div key={step.n} className="text-center sm:text-left">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-rose to-pink text-white font-heading tracking-wide text-2xl flex items-center justify-center mx-auto sm:mx-0 mb-4 shadow-lg shadow-rose/30">
-                {step.n}
-              </div>
-              <h3 className="font-heading text-xl text-white tracking-wide mb-2">{pickLocalized(step.title, lang)}</h3>
-              <p className="text-sm text-gray-300 leading-relaxed max-sm:mx-auto max-sm:w-fit max-sm:text-left">{pickLocalized(step.body, lang)}</p>
-            </div>
+      <Osio otsikko={c('conceptTitle')} johdanto={c('conceptSubtitle')}>
+        <div className="wd-kolme">
+          {conceptStats.map(({ data }) => (
+            <div key={data.label.en} className="wd-paneeli wd-luku"><h3>{pickLocalized(data.stat, lang)}</h3><p>{pickLocalized(data.label, lang)}</p></div>
           ))}
         </div>
-      </Section>
+      </Osio>
 
-      {/* Pricing */}
-      <Section
-        className="bg-night-light/40"
-        eyebrow={c('priceEyebrow')}
-        title={c('priceTitle')}
-        subtitle={c('priceSubtitle')}
-      >
-        <div className="grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-          <article className="bg-night-light border border-white/10 rounded-2xl p-7">
-            <p className="text-xs uppercase tracking-wider text-aurora-pink font-semibold mb-2">{c('sharedLead')}</p>
-            <p className="font-heading tracking-wide text-4xl text-white mb-1">€35<span className="text-lg text-gray-400 font-body"> / {c('perLead')}</span></p>
-            <p className="text-sm text-gray-300 leading-relaxed mt-3">
-              {c('sharedBody')}
-            </p>
+      <Osio otsikko={c('whyTitle')} johdanto={c('whySubtitle')}>
+        <div className="wd-kaksi">{valueProps.map(({ data }) => kortti(data))}</div>
+      </Osio>
+
+      <Osio otsikko={c('howTitle')}>
+        <ol className="wd-vaiheet wd-vaiheet--3">
+          {steps.map((s) => <li key={s.n}><div><h3>{pickLocalized(s.title, lang)}</h3><p>{pickLocalized(s.body, lang)}</p></div></li>)}
+        </ol>
+      </Osio>
+
+      <Osio otsikko={c('priceTitle')} johdanto={c('priceSubtitle')}>
+        <div className="wd-hinnat">
+          <article className="wd-hinta">
+            <h3>{c('sharedLead')}</h3>
+            <p className="wd-hinta-luku">{c('sharedPrice')}<small>{c('perLead')}</small></p>
+            <div><p>{c('sharedBody')}</p></div>
           </article>
-          <article className="bg-night-light border border-gold/30 rounded-2xl p-7">
-            <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">{c('exclusiveLead')}</p>
-            <p className="font-heading tracking-wide text-4xl text-white mb-1">{c('fromPrice')}<span className="text-lg text-gray-400 font-body"> / {c('perLead')}</span></p>
-            <p className="text-sm text-gray-300 leading-relaxed mt-3">
-              {c('exclusiveBody')}
-            </p>
+          <article className="wd-hinta">
+            <h3>{c('exclusiveLead')}</h3>
+            <p className="wd-hinta-luku">{c('fromPrice')}<small>{c('perLead')}</small></p>
+            <div><p>{c('exclusiveBody')}</p></div>
           </article>
         </div>
-        <p className="text-sm text-gray-400 leading-relaxed text-center max-w-2xl mx-auto max-lg:w-fit max-lg:text-left mt-6">
-          {c('priceFooter')}
-        </p>
-      </Section>
+        <p className="wd-pieni wd-huomautus">{c('priceFooter')}</p>
+      </Osio>
 
-      {/* Fair terms — agreement basis, liability, complaint→credit */}
-      <Section
-        eyebrow={c('termsEyebrow')}
-        title={c('termsTitle')}
-        subtitle={c('termsSubtitle')}
-      >
-        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-          {terms.map((term) => {
-            const title = pickLocalized(term.title, lang);
-            return (
-              <div key={title} className="bg-night-light border border-line-light rounded-2xl p-7">
-                <h3 className="font-heading text-lg text-white tracking-wide mb-2">{title}</h3>
-                <p className="text-sm text-gray-300 leading-relaxed">{pickLocalized(term.body, lang)}</p>
-              </div>
-            );
-          })}
-        </div>
-      </Section>
+      <Osio otsikko={c('termsTitle')} johdanto={c('termsSubtitle')}>
+        <div className="wd-kolme">{terms.map(kortti)}</div>
+      </Osio>
 
-      {/* What we look for */}
-      <Section
-        eyebrow={c('criteriaEyebrow')}
-        title={c('criteriaTitle')}
-        subtitle={c('criteriaSubtitle')}
-      >
-        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-          {expectations.map((item) => {
-            const title = pickLocalized(item.title, lang);
-            return (
-              <div key={title} className="bg-night-light border border-white/5 rounded-2xl p-6">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-aurora-green text-lg">✓</span>
-                  <h3 className="font-heading text-lg text-white tracking-wide">{title}</h3>
-                </div>
-                <p className="text-sm text-gray-300 leading-relaxed">{pickLocalized(item.body, lang)}</p>
-              </div>
-            );
-          })}
-        </div>
-      </Section>
+      <Osio otsikko={c('criteriaTitle')} johdanto={c('criteriaSubtitle')}>
+        <div className="wd-kolme">{expectations.map(kortti)}</div>
+      </Osio>
 
-      {/* Apply */}
-      <Section
-        id="apply"
-        className="bg-night-light/40"
-        eyebrow={c('applyEyebrow')}
-        title={c('applyTitle')}
-        subtitle={c('applySubtitle')}
-      >
-        <div className="max-w-3xl mx-auto">
-          <PartnerForm />
-        </div>
-      </Section>
-    </>
+      <Osio id="apply" otsikko={c('applyTitle')} johdanto={c('applySubtitle')}>
+        <PartnerForm />
+      </Osio>
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: pickLocalized(hero.alt, lang), credit: hero.credit }]} />
+    </div>
   );
 }

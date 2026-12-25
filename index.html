@@ -5,7 +5,7 @@
     <script>
       (function () {
         try {
-          var T = {"en":"Lapland Weddings: 20 Arctic Venues and What They Cost","fi":"Häät Lapissa: 20 hääpaikkaa jääkappelista lasi-igluun","de":"Hochzeit in Lappland: Locations & Heiratspapiere","ja":"ラップランドの結婚式：会場と婚姻手続き","es":"Bodas en Laponia: lugares y trámites de boda","pt-br":"Casamentos na Lapônia: locais e documentação","zh-cn":"拉普兰婚礼：婚礼场地与结婚手续","kr":"라플란드 결혼식: 예식장과 혼인 서류","fr":"Mariage en Laponie : lieux, prix et démarches","it":"Matrimonio in Lapponia: location e pratiche di nozze","nl":"Trouwen in Lapland: locaties en huwelijkspapieren","sv":"Bröllop i Lappland: vigselplatser och äktenskapspapper"};
+          var T = {"en":"Lapland Weddings, Arctic Venues and What They Cost","fi":"Häät Lapissa, hääpaikat jääkappelista lasi-igluun","de":"Heiraten in Lappland, Hochzeitslocations und Papiere","ja":"フィンランド・ラップランドの結婚式、会場と婚姻手続き","es":"Bodas en Laponia, lugares y trámites de boda","pt-br":"Casamento na Lapônia, locais e documentação","zh-cn":"拉普兰婚礼，婚礼场地与结婚手续","kr":"라플란드 결혼식, 예식장과 혼인 서류","fr":"Mariage en Laponie, lieux, prix et démarches","it":"Matrimonio in Lapponia, location e documenti per sposarsi","nl":"Trouwen in Lapland, locaties en huwelijkspapieren","sv":"Bröllop i Lappland, vigselplatser och papper inför vigseln"};
           var path = location.pathname || '/';
           var map = { fi: 'fi', de: 'de', ja: 'ja', es: 'es', br: 'pt-br', cn: 'zh-cn', kr: 'kr', fr: 'fr', it: 'it', nl: 'nl', sv: 'sv' };
           var loc = 'en';
@@ -16,7 +16,7 @@
           // reitti kantaa yha kuoren EN-oletusta (= esirenderoimaton reitti). Vertailu tehdaan
           // readyState 'interactive' -hetkella, kun title-elementti on jasennetty.
           // Lahde: scripts/lib/otsikkovartija.mjs, ala muokkaa kasin.
-          var oletus = "Lapland Weddings: 20 Arctic Venues and What They Cost";
+          var oletus = "Lapland Weddings, Arctic Venues and What They Cost";
           var aseta = function () {
             try {
               var nyt = (document.title || '').trim();
@@ -81,19 +81,18 @@
     </script>
     <!-- /LV-SYNC-LOCALE-REDIRECT -->
 
-    <!-- Hero LCP preload: the seasonal front-page hero photograph as AVIF, before mount. The srcset is the same
-         string the hero's own <source> carries (HeroWeddingTypes.tsx), or the preload is fetched and not used.
-         Front page only: every other page has its own hero. -->
+    <!-- Etusivun yläkuva haetaan heti AVIF:nä. srcset ja sizes ovat samat kuin kuvan omassa <source>-merkinnässä (src/data/kuvat.ts ja
+         pages/Home.tsx), muuten kuva haettaisiin kahdesti. Muilla sivuilla on oma yläkuvansa. -->
     <script>
       (function () {
         if (!/^\/(?:(?:fi|de|ja|es|br|cn|kr|fr|it|nl|sv)\/?)?$/.test(location.pathname)) return;
-        var summer = (function () { var m = new Date().getMonth() + 1; return m >= 5 && m <= 8; })();
-        var base = summer ? '/images/heroes/midnight-sun-inari-teker' : '/images/heroes/kemi-lumilinna-jaasali';
+        var m = new Date().getMonth() + 1;
+        var nimi = m >= 5 && m <= 8 ? 'midnight-sun-lake-inari' : 'ice-hall-kemi-snowcastle';
         var l = document.createElement('link');
         l.rel = 'preload'; l.as = 'image'; l.type = 'image/avif';
         l.setAttribute('fetchpriority', 'high');
-        l.imageSizes = '100vw';
-        l.imageSrcset = (summer ? base + '-800.avif 800w, ' + base + '-1200.avif 1200w, ' : '') + base + '.avif 2400w';
+        l.imageSizes = '(min-width: 1680px) 126vw, (min-width: 1024px) 134vw, 100vw';
+        l.imageSrcset = [800, 1200, 1600, 2000, 2560].map(function (w) { return '/images/k/' + nimi + '-' + w + '.avif ' + w + 'w'; }).join(', ');
         document.head.appendChild(l);
       })();
     </script>
@@ -101,8 +100,8 @@
     <meta charset="UTF-8" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="An independent guide to getting married in Lapland: 20 venues, 8 regions, symbolic and legal ceremonies, real costs. We represent none of the venues." />
-    <title>Lapland Weddings: 20 Arctic Venues and What They Cost</title>
+    <meta name="description" content="An independent guide to getting married in Lapland. 19 venues, 8 regions, symbolic and legal ceremonies, real costs. We represent none of the venues." />
+    <title>Lapland Weddings, Arctic Venues and What They Cost</title>
 
 
     <!-- Evästelupa ja sen takana olevat mittaukset. Rakennus kirjoittaa ne seuraavan merkin kohdalle tiedostoista src/evasteasetukset.ts
@@ -111,22 +110,22 @@
 
 
       <!-- Open Graph image (1200×630 JPEG) -->
-    <meta property="og:image" content="https://laplandweddings.fi/og.jpg?v=f6fbe936" />
-    <meta property="og:image:secure_url" content="https://laplandweddings.fi/og.jpg?v=f6fbe936" />
+    <meta property="og:image" content="https://laplandweddings.fi/og.jpg" />
+    <meta property="og:image:secure_url" content="https://laplandweddings.fi/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Northern lights over dark, snowy fells on a winter night. #LAPLANDWEDDINGS" />
+    <meta property="og:image:alt" content="The ice hall of Kemi SnowCastle. LaplandWeddings" />
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://laplandweddings.fi/og.jpg?v=f6fbe936" />
-    <meta name="twitter:image:alt" content="Northern lights over dark, snowy fells on a winter night. #LAPLANDWEDDINGS" />
+    <meta name="twitter:image" content="https://laplandweddings.fi/og.jpg" />
+    <meta name="twitter:image:alt" content="The ice hall of Kemi SnowCastle. LaplandWeddings" />
       <!-- Favicon stack (LV ecosystem unified design) -->
     <link rel="icon" href="/favicon.svg?v=20261114" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.ico?v=20261114" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261114" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0F172A" />
+    <meta name="theme-color" content="#F1F6FC" />
     <meta name="apple-mobile-web-app-title" content="LaplandWeddings" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -135,15 +134,8 @@
     {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://laplandweddings.fi/#organization","name":"LaplandWeddings","url":"https://laplandweddings.fi","description":"Destination weddings in Finnish Lapland: venues, real costs and practical guides for Northern Lights ceremonies, snow chapels and midnight-sun celebrations.","parentOrganization":{"@type":"Organization","name":"Lapeso Oy"}},{"@type":"WebSite","@id":"https://laplandweddings.fi/#website","url":"https://laplandweddings.fi","name":"LaplandWeddings","publisher":{"@id":"https://laplandweddings.fi/#organization"}}]}
     </script>
       <script async src="https://cloud.umami.is/script.js" data-website-id="f602b771-ded0-4943-a94d-00ea52f9d3e3" data-domains="laplandweddings.fi,www.laplandweddings.fi,laplandweddings.online,www.laplandweddings.online" data-exclude-hash="true"></script>
-    <!-- Self-hosted heading + body faces. Without these the browser cannot
-         discover the fonts until the bundled CSS has parsed, which guarantees a
-         visible pass in the fallback sans (33 % wider than Bebas). crossorigin is
-         required even same-origin — fonts are fetched in CORS mode and a preload
-         without it downloads the file twice. -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin
-          href="/fonts/v16-JTUSjIg69CK48gW7PXoo9Wlhyw.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin
-          href="/fonts/v17-rP2Hp2ywxg089UriCZOIHQ.woff2" />
+    <!-- Sivuston ainoa fontti (Schibsted Grotesk). crossorigin tarvitaan myös omalta palvelimelta, koska fontit haetaan CORS-tilassa. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/SchibstedGrotesk-latin.woff2" />
   </head>
   <body>
     <div id="root"></div>
