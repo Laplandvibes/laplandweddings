@@ -131,11 +131,16 @@ const pura = (s) => s
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
   .replace(/&([a-z]+);/gi, (m, n) => MERKIT[n.toLowerCase()] ?? m);
 
-/** Sivun näkyvä teksti kappaleina: ilman lomakkeita, kuvioita, nappeja ja ruudunlukijan apusanoja. */
-function kappaleet(html, h1) {
+/**
+ * Sivun näkyvä teksti kappaleina: ilman kuvioita, nappeja ja ruudunlukijan apusanoja. Lomakkeen kenttien nimet ja ohjeet ovat mukana vain
+ * sivuilla, joiden pääasia on lomake, jotta sama teksti ei toistu kaikilla paikkakunta-, häätyyppi- ja hääpaikkasivuilla.
+ */
+function kappaleet(html, h1, lomake) {
   const rivit = html
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<(script|style|form|svg|select|nav|figure)\b[\s\S]*?<\/\1>/g, '\n')
+    .replace(lomake ? /<(script|style|svg|select|nav|figure)\b[\s\S]*?<\/\1>/g : /<(script|style|form|svg|select|nav|figure)\b[\s\S]*?<\/\1>/g, '\n')
+    .replace(/<span aria-hidden="true">[\s\S]*?<\/span>/g, '')
+    .replace(/<\/(?:label|legend)>/g, '\n')
     .replace(/<(button|a|span)\b[^>]*class="[^"]*(?:ev-nappi|ev-linkki|sr-only)[^"]*"[^>]*>[\s\S]*?<\/\1>/g, '\n')
     .replace(/<\/dt>/g, ' ')
     .replace(/<br\s*\/?>/g, '\n')
@@ -392,6 +397,8 @@ try {
 
 let count = 0;
 const LYHYET = [];
+const SANAT = [];
+const LOMAKESIVUT = new Set(['/contact', '/checklist/dvv-foreign-couples', '/partner-with-us']);
 const sanoja = (t) => t.split(/\s+/).filter(Boolean).length;
 for (const r of ROUTES) {
   for (const L of LOCALES) {
@@ -399,8 +406,10 @@ for (const r of ROUTES) {
     const osoite = r.canonical === '/' ? (L.prefix || '/') : L.prefix + r.canonical;
     const html = await D.sivunHtml(osoite);
     const h1 = m.h1 ?? pura((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]?.replace(/<[^>]+>/g, '') || m.title);
-    const paragraphs = kappaleet(html, h1);
-    if (!r.noindex && !/^(?:ja|ko|zh)/.test(L.lang) && sanoja(paragraphs.join(' ')) < 120) LYHYET.push(`${osoite} ${sanoja(paragraphs.join(' '))}`);
+    const paragraphs = kappaleet(html, h1, LOMAKESIVUT.has(r.canonical));
+    const n = sanoja(paragraphs.join(' '));
+    if (!r.noindex && !/^(?:ja|ko|zh)/.test(L.lang) && !/^\/(?:terms|privacy|cookie-policy)$/.test(r.canonical) && n < 120) LYHYET.push(`${osoite} ${n}`);
+    if (L.lang === 'fi') SANAT.push(`${r.canonical} ${n}`);
     writeFileSync(pathToFile(osoite), patchHtml({
       lang: L.lang, title: m.title, h1, description: m.description, image: OLETUSKUVA, canonical: r.canonical, ogLocaleStr: L.og,
       noindex: r.noindex, schema: r.noindex ? undefined : schemat(L, r.canonical, m), paragraphs,
@@ -408,9 +417,10 @@ for (const r of ROUTES) {
     count++;
   }
 }
-if (LYHYET.length > 24) {
-  // Muutama lyhyt lakisivu on oikein, mutta jos teksti jää pois kymmeniltä sivuilta, sivun piirtäminen on rikki.
-  console.error(`[prerender] sivun teksti jäi alle 120 sanaan ${LYHYET.length} sivulla: ${LYHYET.slice(0, 12).join(', ')} — rakennus pysähtyy.`);
+console.log('[prerender] sanoja suomeksi: ' + SANAT.join(', '));
+if (LYHYET.length > 12) {
+  // Jos teksti jää pois monelta sivulta, sivun piirtäminen on rikki.
+  console.error(`[prerender] sivun teksti jäi alle 120 sanaan ${LYHYET.length} sivulla: ${LYHYET.slice(0, 40).join(', ')} — rakennus pysähtyy.`);
   process.exit(1);
 }
 console.log(`Prerendered ${count} routes across ${LOCALES.length} locales (${count / LOCALES.length} routes × ${LOCALES.length} languages), lyhyitä ${LYHYET.length}: ${LYHYET.slice(0, 6).join(', ')}`);
