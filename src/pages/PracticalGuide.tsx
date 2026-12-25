@@ -5,7 +5,8 @@ import SeasonBand from '../components/SeasonBand';
 import L from '../components/L';
 import Kuva from '../components/Kuva';
 import KuvienTekijat from '../components/KuvienTekijat';
-import { Kysymykset, Nuoli, Osio, TekstiJaNuoli, taustat } from '../components/evOsat';
+import { tarkistuslistanNimi } from '../components/PageBreadcrumb';
+import { Kysymykset, Nuoli, Osio, taustat } from '../components/evOsat';
 import { useLang } from '../i18n/LangContext';
 import type { Lang } from '../i18n/translations';
 import { useOtsikot } from '../lib/otsikot';
@@ -928,7 +929,7 @@ export default function PracticalGuide() {
       />
       <PageHero title={o.h1} lead={tr.practical.subtitle} photo={hero.src} photoAlt={pl(hero.alt)} position={hero.position}>
         <div className="wd-teko">
-          <L to="/checklist/dvv-foreign-couples" className="ev-nappi ev-nappi--teko">{pl(UI.downloadOpen)}<Nuoli /></L>
+          <L to="/checklist/dvv-foreign-couples" className="ev-nappi ev-nappi--teko">{tarkistuslistanNimi(lang)}<Nuoli /></L>
           <a href="#steps" className="ev-nappi wd-nappi-reuna">{pl(UI.stepsTitle)}<Nuoli suunta="alas" /></a>
         </div>
       </PageHero>
@@ -952,7 +953,7 @@ export default function PracticalGuide() {
                 <p>{pl(s.p)}</p>
                 {s.link && (
                   <a href={s.link} target="_blank" rel="noopener" className="ev-linkki">
-                    <TekstiJaNuoli teksti={`${tr.cta.learnMore}, ${new URL(s.link).hostname}`} suunta="ulos" />
+                    {tr.cta.learnMore}, {new URL(s.link).hostname.replace('www.', '')}<Nuoli suunta="ulos" />
                   </a>
                 )}
               </div>

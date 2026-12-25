@@ -21,6 +21,8 @@ export interface Venue {
   weddingTypeSlugs: string[];
   contact?: { email?: string; phone?: string };
   yearRound: boolean;
+  /** Kuvaus kertoo tarkan kiinnioloajan, joten sivulla ei lue lisäksi "Ympäri vuoden". */
+  aukiKuvauksessa?: true;
 }
 
 /**
@@ -1245,6 +1247,7 @@ const venueRegistry: Venue[] = [
     },
     weddingTypeSlugs: ['midnight-sun', 'vow-renewal'],
     yearRound: true,
+    aukiKuvauksessa: true,
   },
   {
     slug: 'tundrea-kilpisjarvi',

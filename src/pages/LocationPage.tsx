@@ -8,7 +8,7 @@ import VenueCard from '../components/VenueCard';
 import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
 import KuvienTekijat from '../components/KuvienTekijat';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
-import { locations, locationImage } from '../data/locations';
+import { kentta, locations, locationImage } from '../data/locations';
 import { getVenueBySlug } from '../data/venues';
 import { KUVAT } from '../data/kuvat';
 import { useLang } from '../i18n/LangContext';
@@ -68,7 +68,7 @@ export default function LocationPage() {
       />
       <PageHero title={o.h1} lead={loc.intro[dataLang]} photo={kuva.src} photoAlt={kuva.alt[dataLang]} crumb={loc.name[dataLang]}>
         <dl className="wd-tiedot">
-          <div><dt>{tr.sections.airport}</dt><dd>{loc.airport}, {loc.airportDistanceKm} km</dd></div>
+          <div><dt>{tr.sections.airport}</dt><dd>{kentta(loc, dataLang)}</dd></div>
           {venues.length > 0 && <div><dt>{ui('eyebrowVenues', lang)}</dt><dd>{venues.length}</dd></div>}
         </dl>
         <div className="wd-teko">

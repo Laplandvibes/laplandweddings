@@ -92,21 +92,24 @@ export default function Traditions() {
       </Osio>
 
       <Osio>
-        <div className="wd-kaksi">
-          <section className="wd-paneeli">
-            <h2>{page.sami.title}</h2>
-            {page.sami.body.map((p) => <p key={p}>{p}</p>)}
-            <Lahteet otsikko={page.sourcesLabel} lahteet={[SAMI_SOURCE]} />
-          </section>
-          <section className="wd-paneeli wd-paneeli--linkki">
-            <h2>{page.cta.title}</h2>
+        <section className="wd-paneeli">
+          <h2>{page.sami.title}</h2>
+          {page.sami.body.map((p) => <p key={p}>{p}</p>)}
+          <Lahteet otsikko={page.sourcesLabel} lahteet={[SAMI_SOURCE]} />
+        </section>
+      </Osio>
+
+      <Osio>
+        <section className="wd-paneeli wd-huomio">
+          <div>
+            <h2 className="wd-paneeli-ots">{page.cta.title}</h2>
             <p>{page.cta.body}</p>
-            <div className="wd-teko">
-              <L to="/contact" className="ev-nappi ev-nappi--teko" data-umami-event="cta_traditions_enquiry">{page.cta.enquiry}<Nuoli /></L>
-              <L to="/venues" className="ev-nappi wd-nappi-reuna" data-umami-event="cta_traditions_venues">{page.cta.venues}<Nuoli /></L>
-            </div>
-          </section>
-        </div>
+          </div>
+          <div className="wd-teko">
+            <L to="/contact" className="ev-nappi ev-nappi--teko" data-umami-event="cta_traditions_enquiry">{page.cta.enquiry}<Nuoli /></L>
+            <L to="/venues" className="ev-nappi wd-nappi-reuna" data-umami-event="cta_traditions_venues">{page.cta.venues}<Nuoli /></L>
+          </div>
+        </section>
       </Osio>
 
       <KuvienTekijat

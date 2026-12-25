@@ -2,7 +2,7 @@ import PageHero from '../components/PageHero';
 import SEO from '../components/SEO';
 import ChecklistGate from '../components/ChecklistGate';
 import KuvienTekijat from '../components/KuvienTekijat';
-import { Nuoli, Osio, TekstiJaNuoli } from '../components/evOsat';
+import { Nuoli, Osio } from '../components/evOsat';
 import { useLang } from '../i18n/LangContext';
 import { useOtsikot } from '../lib/otsikot';
 import { ylakuva } from '../data/ylakuvat';
@@ -344,7 +344,7 @@ export default function Checklist() {
                         <div>
                           <b>{it.do}</b>
                           <p>{it.why}</p>
-                          {it.link && <a href={it.link} target="_blank" rel="noopener" className="ev-linkki"><TekstiJaNuoli teksti={`${pickLocalized(DIAG.legExam, lang)}, dvv.fi`} suunta="ulos" /></a>}
+                          {it.link && <a href={it.link} target="_blank" rel="noopener" className="ev-linkki">{pickLocalized(DIAG.legExam, lang)}, dvv.fi<Nuoli suunta="ulos" /></a>}
                         </div>
                       </li>
                     ))}

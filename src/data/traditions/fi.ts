@@ -58,7 +58,7 @@ export const page: TraditionsPage = {
       teaser: home.items['wedding-crashers']!.teaser,
       body: [
         'Kuokkavieras tulee juhliin ilman kutsua. Erään selityksen mukaan ensimmäiset olivat kerjäläisiä, joilla oli mukana koukkupäinen keppi eli kuokka.',
-        'Latviassa ja liettuassa on samanlainen sana.',
+        'Latvian ja liettuan kielessä on samanlainen sana.',
       ],
     },
     'wedding-waltz': {

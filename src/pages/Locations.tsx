@@ -7,7 +7,7 @@ import { Nuoli, Osio } from '../components/evOsat';
 import { useLang } from '../i18n/LangContext';
 import { useOtsikot } from '../lib/otsikot';
 import { cardBlurb } from '../lib/cardBlurb';
-import { locations, locationImage } from '../data/locations';
+import { kentta, locations, locationImage } from '../data/locations';
 import { ylakuva } from '../data/ylakuvat';
 import { pickLocalized } from '../data/localized';
 
@@ -50,7 +50,7 @@ export default function Locations() {
                   <h2>{loc.name[dataLang]}</h2>
                   <p className="ev-kortti-teksti">{cardBlurb(loc.intro[dataLang], 130)}</p>
                   <dl className="wd-rivit">
-                    <div><dt>{tr.sections.airport}</dt><dd>{loc.airport}, {loc.airportDistanceKm} km</dd></div>
+                    <div><dt>{tr.sections.airport}</dt><dd>{kentta(loc, dataLang)}</dd></div>
                   </dl>
                   <span className="ev-linkki">{tr.cta.learnMore}<Nuoli /></span>
                 </div>

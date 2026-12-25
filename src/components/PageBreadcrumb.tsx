@@ -22,6 +22,8 @@ const MURUT_ARIA: Localized<string> = {
 };
 
 /** Hääperinteiden lyhyt nimi valikkoon ja murupolkuun. */
+/** DVV:n tarkistuslistan lyhyt nimi nappeihin ja murupolkuun. */
+export const tarkistuslistanNimi = (lang: keyof Localized<string>): string => pickLocalized(CHECKLIST, lang);
 export const perinteidenNimi = (lang: keyof Localized<string>): string => pickLocalized(TRADITIONS, lang);
 
 /**

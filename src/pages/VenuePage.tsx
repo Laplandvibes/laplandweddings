@@ -7,7 +7,8 @@ import VenueCard, { VIERAITA } from '../components/VenueCard';
 import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
 import GoogleRatingRow from '../components/GoogleRatingRow';
 import KuvienTekijat from '../components/KuvienTekijat';
-import { Nuoli, Osio, OsionOtsikko, Pallot } from '../components/evOsat';
+import Kuva, { RIVI_3 } from '../components/Kuva';
+import { Nuoli, Osio, Pallot } from '../components/evOsat';
 import { getVenueBySlug, venues } from '../data/venues';
 import { weddingTypes } from '../data/weddingTypes';
 import { priceTierLabel } from '../data/hintataso';
@@ -175,7 +176,7 @@ export default function VenuePage() {
         <dl className="wd-tiedot">
           <div><dt>{pickLocalized(VIERAITA, lang)}</dt><dd>{v.capacity.min}–{v.capacity.max}</dd></div>
           <div><dt>{tr.sections.priceRange}</dt><dd>{priceTierLabel(v.priceTier, lang)}</dd></div>
-          <div><dt>{vt('open')}</dt><dd>{v.yearRound ? vt('yearRound') : vt('winterSeason')}</dd></div>
+          {!v.aukiKuvauksessa && <div><dt>{vt('open')}</dt><dd>{v.yearRound ? vt('yearRound') : vt('winterSeason')}</dd></div>}
         </dl>
         <GoogleRatingRow venue={v} />
         <div className="wd-teko">
@@ -199,14 +200,19 @@ export default function VenuePage() {
             <Pallot rivit={v.weddingSpaces[dataLang]} />
           </section>
         </div>
-        <div className="wd-sopii">
-          <OsionOtsikko otsikko={vt('stylesItFits').replace('{name}', nimi)} />
-          <ul className="wd-merkit">
-            {v.weddingTypeSlugs.map((s) => {
-              const tyyppi = weddingTypes.find((w) => w.slug === s);
-              return tyyppi && <li key={s}><L to={`/wedding-types/${s}`}>{tyyppi.name[dataLang]}</L></li>;
-            })}
-          </ul>
+      </Osio>
+
+      <Osio otsikko={vt('stylesItFits').replace('{name}', nimi)}>
+        <div className="ev-kortit ev-kortit--3 ev-kortit--rivit">
+          {weddingTypes.filter((w) => v.weddingTypeSlugs.includes(w.slug)).map((w) => (
+            <L key={w.slug} to={`/wedding-types/${w.slug}`} className="ev-kortti">
+              <div className="ev-kortti-kuva"><Kuva src={w.heroImage} alt={w.heroAlt[dataLang]} sizes={RIVI_3} /></div>
+              <div className="ev-kortti-sisus">
+                <h3>{w.name[dataLang]}</h3>
+                <p className="ev-kortti-teksti">{w.tagline[dataLang]}</p>
+              </div>
+            </L>
+          ))}
         </div>
       </Osio>
 
@@ -223,7 +229,7 @@ export default function VenuePage() {
         <LeadForm presetVenue={v.name} presetLocation={v.locationSlug} />
       </Osio>
 
-      <KuvienTekijat pohja="#E4EDF8" kumppanit kuvat={[]} />
+      <KuvienTekijat pohja="#E4EDF8" kumppanit kuvat={weddingTypes.filter((w) => v.weddingTypeSlugs.includes(w.slug)).map((w) => ({ nimi: w.heroAlt[dataLang], credit: w.heroCredit }))} />
     </div>
   );
 }

@@ -30,6 +30,9 @@ body { background: #F1F6FC; color: #0F172A; font-family: var(--font-body); font-
 @media (min-width: 640px) { .lvf { --lvf-reuna: 32px; } }
 main.lv-light { --hanki: clamp(30px, 4.4vw, 64px); padding-bottom: var(--hanki); }
 main.lv-light > .lvuk:last-child { margin-bottom: calc(-1 * var(--hanki)); }
+/* Alaosan hanki piirtyy sivun oman pohjavärin päälle, jotta sivun loppuun ei jää vaaleaa raitaa. */
+main.lv-light:has(> .wd-sivu) { background: #E4EDF8; }
+main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 .lvuk::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 48px; background: linear-gradient(180deg, rgb(220 233 247 / 0), #DCE9F7); pointer-events: none; }
 @media (min-width: 1024px) { .lvf-palsta--opas ul:has(> :nth-child(7)) { display: grid; flex: 0 0 100%; grid-template-columns: repeat(4, max-content); gap: 2px 44px; } }
 @media (min-width: 640px) and (max-width: 1023.98px) { html:lang(ja) .lvf-palsta { min-width: 0; } html:lang(ja) .lvf-palsta :is(a, h3, span) { word-break: normal; overflow-wrap: anywhere; } }
@@ -176,7 +179,7 @@ main.lv-light > .lvuk:last-child { margin-bottom: calc(-1 * var(--hanki)); }
 .ev-kortti-sisus { display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; padding: 16px 16px 18px; text-align: left; }
 .ev-kortti-sisus h3 { font-size: 19px; }
 .ev-kortti-sisus .ev-kortti-teksti { display: block; flex: none; padding: 0; }
-.wd-kortin-paikka { font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #002F6C; }
+.ev-kortti .wd-kortin-paikka { font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #002F6C; }
 /* Kortin tietorivit: nimi vasemmalla, arvo oikealla, aina samassa järjestyksessä (SAANNOT 45, 108) */
 .wd-rivit { margin-top: auto; border-top: 1px solid #DBE6F2; }
 .wd-rivit > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #DBE6F2; }
@@ -281,15 +284,15 @@ main.lv-light > .lvuk:last-child { margin-bottom: calc(-1 * var(--hanki)); }
 .wd-hinta { display: grid; gap: 10px; padding: 20px 18px 22px; border-top: 1px solid #D5E2F0; }
 .wd-hinta:first-child { border-top: 0; }
 .wd-hinta h3 { font-size: 20px; font-weight: 740; line-height: 1.22; letter-spacing: -.016em; color: #0F172A; text-wrap: balance; }
-.wd-hinta-luku { font-size: 28px; font-weight: 780; line-height: 1.05; letter-spacing: -.03em; color: #002F6C; white-space: nowrap; }
-.wd-hinta-luku small { display: block; margin-top: 5px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: #334155; }
+.wd-hinta .wd-hinta-luku { font-size: 28px; font-weight: 780; line-height: 1.05; letter-spacing: -.03em; color: #002F6C; white-space: nowrap; }
+.wd-hinta .wd-hinta-luku small { display: block; margin-top: 5px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: #334155; }
 .wd-hinta p { font-size: 16.5px; line-height: 1.58; color: #0F172A; text-wrap: pretty; }
 .wd-hinta p + p { margin-top: 8px; }
 .wd-hinta .wd-pieni { font-size: 15px; }
 @media (min-width: 768px) {
   .wd-hinta { grid-template-columns: minmax(0, 1fr) 230px; gap: 8px 40px; padding: 26px 32px 28px; }
   .wd-hinta h3 { font-size: 22px; }
-  .wd-hinta-luku { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: 34px; }
+  .wd-hinta .wd-hinta-luku { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: 34px; }
   .wd-hinta > div { max-width: 78ch; }
 }
 /* Hinnat rinnakkain: pylväs alkaa halvimmasta ja päättyy kalleimpaan */
@@ -374,14 +377,14 @@ main.lv-light > .lvuk:last-child { margin-bottom: calc(-1 * var(--hanki)); }
 @media (min-width: 640px) { .wd-lomake-rivi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; } }
 @media (min-width: 1024px) { .wd-lomake-rivi--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .wd-kentta { display: grid; gap: 6px; align-content: start; min-width: 0; }
-.wd-kentta > label, .wd-kentta-nimi { font-size: 16px; font-weight: 700; line-height: 1.35; color: #0F172A; }
+.wd-kentta > label:not(.wd-ruutu), .wd-kentta-nimi { font-size: 16px; font-weight: 700; line-height: 1.35; color: #0F172A; }
 .wd-kentta-ohje { font-size: 14.5px; line-height: 1.45; color: #334155; }
-.wd-kentta :is(input, textarea), .wd-valinta { width: 100%; min-height: 50px; padding: 12px 15px; border: 1.5px solid #7C93B2; border-radius: 13px; background: #fff; font: 500 16.5px/1.4 var(--font-body); color: #0F172A; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.wd-kentta :is(input:not([type=checkbox]), textarea), .wd-valinta { width: 100%; min-height: 50px; padding: 12px 15px; border: 1.5px solid #7C93B2; border-radius: 13px; background: #fff; font: 500 16.5px/1.4 var(--font-body); color: #0F172A; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
 .wd-kentta textarea { min-height: 132px; resize: vertical; }
 .wd-kentta ::placeholder { color: #56657B; opacity: 1; }
-.wd-kentta :is(input, textarea):hover, .wd-valinta:hover { border-color: #002F6C; }
-.wd-kentta :is(input, textarea):focus-visible, .wd-valinta:has(select:focus-visible) { border-color: #002F6C; box-shadow: 0 0 0 3px rgb(0 47 108 / .22); }
-.wd-kentta--virhe :is(input, textarea), .wd-kentta--virhe .wd-valinta { border-color: #B42318; box-shadow: 0 0 0 1px #B42318; }
+.wd-kentta :is(input:not([type=checkbox]), textarea):hover, .wd-valinta:hover { border-color: #002F6C; }
+.wd-kentta :is(input:not([type=checkbox]), textarea):focus-visible, .wd-valinta:has(select:focus-visible) { border-color: #002F6C; box-shadow: 0 0 0 3px rgb(0 47 108 / .22); }
+.wd-kentta--virhe :is(input:not([type=checkbox]), textarea), .wd-kentta--virhe .wd-valinta { border-color: #B42318; box-shadow: 0 0 0 1px #B42318; }
 .wd-virhe { font-size: 15px; font-weight: 650; line-height: 1.4; color: #B42318; }
 /* Vetolaatikko (SAANNOT 64): oma nuoli, ja valittu teksti rivittyy eikä leikkaudu. Selaimen oma valikko avautuu läpinäkyvästä kentästä. */
 .wd-valinta { position: relative; display: flex; align-items: center; padding-right: 62px; cursor: pointer; }

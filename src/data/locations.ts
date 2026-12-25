@@ -157,18 +157,18 @@ export const locations: Location[] = [
   {
     slug: 'saariselka',
     name: {
-      fi: 'Saariselkä & Inari',
-      en: 'Saariselkä & Inari',
-      de: 'Saariselkä & Inari',
-      ja: 'サーリセルカ＆イナリ',
+      fi: 'Saariselkä ja Inari',
+      en: 'Saariselkä and Inari',
+      de: 'Saariselkä und Inari',
+      ja: 'サーリセルカとイナリ',
       es: 'Saariselkä e Inari',
       'pt-BR': 'Saariselkä e Inari',
       'zh-CN': '萨利色尔卡与伊纳里',
-      ko: '사리셀카 & 이나리',
+      ko: '사리셀카와 이나리',
       fr: 'Saariselkä et Inari',
       it: 'Saariselkä e Inari',
-      nl: 'Saariselkä & Inari',
-      sv: 'Saariselkä & Inari',
+      nl: 'Saariselkä en Inari',
+      sv: 'Saariselkä och Inari',
     },
     region: {
       fi: 'Pohjois-Lappi',
@@ -283,18 +283,18 @@ export const locations: Location[] = [
   {
     slug: 'levi',
     name: {
-      fi: 'Levi & Kittilä',
-      en: 'Levi & Kittilä',
-      de: 'Levi & Kittilä',
-      ja: 'レヴィ＆キッティラ',
+      fi: 'Levi ja Kittilä',
+      en: 'Levi and Kittilä',
+      de: 'Levi und Kittilä',
+      ja: 'レヴィとキッティラ',
       es: 'Levi y Kittilä',
       'pt-BR': 'Levi e Kittilä',
       'zh-CN': '莱维与基蒂莱',
-      ko: '레비 & 키틸래',
+      ko: '레비와 키틸래',
       fr: 'Levi et Kittilä',
       it: 'Levi e Kittilä',
-      nl: 'Levi & Kittilä',
-      sv: 'Levi & Kittilä',
+      nl: 'Levi en Kittilä',
+      sv: 'Levi och Kittilä',
     },
     region: {
       fi: 'Hiihtokeskus Kittilässä',
@@ -1037,3 +1037,12 @@ export const locations: Location[] = [
     },
   },
 ];
+
+/** Lentokentän nimi lukijan kielellä ja koodi, esimerkiksi "Kittilä (KTT)". */
+const KENTAT: Record<string, Localized<string>> = {
+  RVN: { fi: 'Rovaniemi', en: 'Rovaniemi', de: 'Rovaniemi', ja: 'ロヴァニエミ', es: 'Rovaniemi', 'pt-BR': 'Rovaniemi', 'zh-CN': '罗瓦涅米', ko: '로바니에미', fr: 'Rovaniemi', it: 'Rovaniemi', nl: 'Rovaniemi', sv: 'Rovaniemi' },
+  KTT: { fi: 'Kittilä', en: 'Kittilä', de: 'Kittilä', ja: 'キッティラ', es: 'Kittilä', 'pt-BR': 'Kittilä', 'zh-CN': '基蒂莱', ko: '키틸래', fr: 'Kittilä', it: 'Kittilä', nl: 'Kittilä', sv: 'Kittilä' },
+  IVL: { fi: 'Ivalo', en: 'Ivalo', de: 'Ivalo', ja: 'イヴァロ', es: 'Ivalo', 'pt-BR': 'Ivalo', 'zh-CN': '伊瓦洛', ko: '이발로', fr: 'Ivalo', it: 'Ivalo', nl: 'Ivalo', sv: 'Ivalo' },
+  OUL: { fi: 'Oulu', en: 'Oulu', de: 'Oulu', ja: 'オウル', es: 'Oulu', 'pt-BR': 'Oulu', 'zh-CN': '奥卢', ko: '오울루', fr: 'Oulu', it: 'Oulu', nl: 'Oulu', sv: 'Oulu' },
+};
+export const kentta = (loc: Location, lang: keyof Localized<string>): string => `${KENTAT[loc.airport][lang]} (${loc.airport}), ${loc.airportDistanceKm} km`;
