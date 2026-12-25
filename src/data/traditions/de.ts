@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'Hochzeit in Lappland mit Ihren eigenen Bräuchen',
+    title: 'Bringen Sie Ihre eigenen Bräuche mit',
     body: 'Schreiben Sie ins Formular, was Sie sich für Ihre Hochzeit wünschen.',
     venues: 'Locations ansehen',
     enquiry: 'Hochzeitsanfrage senden',

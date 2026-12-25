@@ -122,9 +122,9 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'A Lapland wedding with your own traditions',
+    title: 'Bring your own customs',
     body: 'Tell us in the form what you want at your wedding.',
     venues: 'See the venues',
-    enquiry: 'Send a wedding enquiry',
+    enquiry: 'Send an enquiry',
   },
 };

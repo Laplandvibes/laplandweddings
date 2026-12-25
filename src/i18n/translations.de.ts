@@ -38,8 +38,8 @@ const t_de = {
     whyP: 'In Lappland kann man in einer Schneekapelle, im Fjäll oder am See heiraten. Auf dieser Seite sehen Sie Orte, Zeiten und Preise. Wir organisieren keine Hochzeiten und vertreten keine Orte, aber wir beantworten Fragen.',
     audienceTitle: 'Auf Finnisch und in 11 weiteren Sprachen',
     audienceEn: 'Internationales Paar? Erhalten Sie finnische Hochzeitsplaner mit Erfahrung in ausländischem Papierkram, wir kümmern uns um die DVV.',
-    typesTitle: 'Wovon träumen Sie für Ihre Hochzeit',
-    locationsTitle: 'Wählen Sie Ihre Lappland-Region',
+    typesTitle: 'Was für eine Hochzeit möchten Sie?',
+    locationsTitle: 'Wo in Lappland',
     newsletterTitle: 'Hochzeitstipps per E-Mail',
     newsletterSub: "Wir schreiben über Hochzeitsorte, Zeitplan und Papiere. Sie können den Newsletter jederzeit abbestellen.",
     newsletterEmail: 'ihre-email@beispiel.de',
@@ -85,7 +85,7 @@ const t_de = {
     noResults: 'Mit dieser Auswahl haben wir keine Location gefunden. Versuchen Sie eine andere.',
   },
   planners: {
-    threeQuotesTitle: 'Schildern Sie uns Ihre Pläne in einem Formular',
+    threeQuotesTitle: 'Erzählen Sie uns von Ihren Plänen',
     threeQuotesP: 'Das Formular ist in fünf Minuten ausgefüllt. Wir sagen Ihnen, welche Orte zu Ihnen passen und an wen Sie sich wenden können. Das ist kostenlos.',
   },
   practical: {

@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: '融入您自己传统的拉普兰婚礼',
+    title: '带上你们自己的习俗',
     body: '请在表单里告诉我们，你们希望婚礼上有什么。',
     venues: '查看婚礼场地',
     enquiry: '发送婚礼咨询',

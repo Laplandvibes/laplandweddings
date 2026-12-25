@@ -1,5 +1,7 @@
+import { useLocation } from 'react-router-dom';
 import Breadcrumbs from '../shared/Breadcrumbs';
 import { useLang } from '../i18n/LangContext';
+import L from './L';
 import { ui } from '../data/uiStrings';
 import { pickLocalized, type Localized } from '../data/localized';
 
@@ -9,38 +11,48 @@ const TRADITIONS: Localized<string> = {
   it: 'Tradizioni nuziali', nl: 'Bruiloftstradities', sv: 'Bröllopstraditioner',
 };
 
+const CHECKLIST: Localized<string> = {
+  fi: 'DVV:n tarkistuslista', en: 'DVV checklist', de: 'DVV-Checkliste', ja: 'DVVチェックリスト', es: 'Lista de la DVV',
+  'pt-BR': 'Lista da DVV', 'zh-CN': 'DVV清单', ko: 'DVV 체크리스트', fr: 'Liste DVV', it: 'Lista DVV', nl: 'DVV-checklist', sv: 'DVV-checklista',
+};
+
+const MURUT_ARIA: Localized<string> = {
+  en: 'Breadcrumb', fi: 'Murupolku', de: 'Brotkrümelnavigation', ja: 'パンくずリスト', es: 'Ruta de navegación', 'pt-BR': 'Trilha de navegação',
+  'zh-CN': '面包屑导航', ko: '탐색 경로', fr: 'Fil d’Ariane', it: 'Percorso di navigazione', nl: 'Kruimelpad', sv: 'Brödsmulor',
+};
+
+/** Hääperinteiden lyhyt nimi valikkoon ja murupolkuun. */
+export const perinteidenNimi = (lang: keyof Localized<string>): string => pickLocalized(TRADITIONS, lang);
+
 /**
- * Ecosystem breadcrumb ("murupolku"), rendered BELOW the hero (mounted once
- * inside PageHero) so it reads as the first line of page content instead of a
- * bar wedged between the nav and the hero. Self-hides on home + unmapped routes
- * (shared/Breadcrumbs returns null there), so PageHero can mount it
- * unconditionally. checklist + partner-with-us are intentionally unmapped (no
- * short localized label exists for them) → they show no crumb, the component's
- * documented fallback. Background matches the deep espresso page bg (bg-night)
- * so the strip reads as the first content band under the hero.
+ * Murupolku yläosan ensimmäisenä rivinä. Ylätason sivuilla se on verkoston yhteinen osa (Etusivu › Sivu). Paikkakunnan, häätyypin ja
+ * hääpaikan sivulla välissä on luettelosivu, josta lukija pääsee takaisin muihin vaihtoehtoihin.
  */
-export default function PageBreadcrumb() {
+export default function PageBreadcrumb({ label }: { label?: string }) {
   const { lang, localePath, tr } = useLang();
+  const { pathname } = useLocation();
   const labelMap: Record<string, string> = {
     '/locations': ui('eyebrowRegions', lang),
     '/wedding-types': ui('eyebrowTypes', lang),
     '/venues': ui('eyebrowVenues', lang),
-    '/planners': ui('eyebrowPlanners', lang),
     '/photographers': ui('eyebrowPhotographers', lang),
     '/practical-guide': tr.nav.practical,
     '/pricing': tr.nav.pricing,
-    '/traditions': pickLocalized(TRADITIONS, lang),
+    '/traditions': perinteidenNimi(lang),
     '/contact': tr.nav.contact,
+    '/checklist/dvv-foreign-couples': pickLocalized(CHECKLIST, lang),
   };
-  return (
-    <Breadcrumbs
-      lang={lang}
-      to={localePath}
-      labelMap={labelMap}
-      className="bg-night text-cream-text border-b border-white/10"
-      accentClassName="hover:text-rose hover:opacity-100"
-      // Alle 1024 px murupolku keskelle samalle akselille kuin keskitetty otsikko (Vesa 17.10.2026); tietokoneella vasen reuna ennallaan.
-      containerClassName="max-w-7xl mx-auto px-4 sm:px-6 max-lg:justify-center"
-    />
-  );
+  const ylempi = (['/locations', '/wedding-types', '/venues'] as const).find((p) => new RegExp(`${p}/[^/]+/?$`).test(pathname));
+  if (ylempi && label) {
+    return (
+      <nav aria-label={pickLocalized(MURUT_ARIA, lang)} className="w-full">
+        <ol className="flex items-center flex-wrap gap-x-2 gap-y-1 text-sm font-body">
+          <li className="flex items-center"><L to="/" className="inline-flex items-center min-h-[44px]">{tr.nav.home}</L></li>
+          <li className="flex items-center gap-x-2"><span aria-hidden="true">›</span><L to={ylempi} className="inline-flex items-center min-h-[44px]">{labelMap[ylempi]}</L></li>
+          <li className="flex items-center gap-x-2 min-w-0"><span aria-hidden="true">›</span><span aria-current="page" className="font-semibold truncate">{label}</span></li>
+        </ol>
+      </nav>
+    );
+  }
+  return <Breadcrumbs lang={lang} to={localePath} labelMap={labelMap} className="text-[#334155]" accentClassName="hover:text-[#002F6C]" containerClassName="p-0" />;
 }

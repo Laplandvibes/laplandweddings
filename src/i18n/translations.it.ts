@@ -14,8 +14,8 @@ const t_it = {
     blog: 'Blog',
   },
   cta: {
-    getQuote: 'Invii la Sua richiesta',
-    getThreeQuotes: 'Invii la Sua richiesta',
+    getQuote: 'Inviate la vostra richiesta',
+    getThreeQuotes: 'Inviate la vostra richiesta',
     getThreeQuotesShort: 'Ci scriva',
     planYourWedding: 'Pianifichi il matrimonio',
     seeVenues: 'Scopra le location',
@@ -38,8 +38,8 @@ const t_it = {
     whyP: 'In Lapponia ci si può sposare in una cappella di neve, su un fjäll o in riva a un lago. In questa pagina trovate luoghi, periodi e prezzi. Non organizziamo matrimoni e non rappresentiamo i luoghi, ma rispondiamo alle domande.',
     audienceTitle: 'In finlandese e in altre 11 lingue',
     audienceEn: 'Coppia internazionale? Le proponiamo wedding planner finlandesi esperti nelle pratiche legali per stranieri, con il DVV gestito per Lei.',
-    typesTitle: 'Che tipo di matrimonio sta sognando',
-    locationsTitle: 'Scelga la Sua zona della Lapponia',
+    typesTitle: 'Che tipo di matrimonio desiderate?',
+    locationsTitle: 'In quale zona della Lapponia',
     newsletterTitle: 'Consigli per le nozze via email',
     newsletterSub: "Vi scriviamo di location, tempi e documenti. Potete annullare l’iscrizione in qualsiasi momento.",
     newsletterEmail: 'nome@esempio.com',
@@ -85,7 +85,7 @@ const t_it = {
     noResults: 'Con queste scelte non abbiamo trovato nessun luogo. Provatene altre.',
   },
   planners: {
-    threeQuotesTitle: 'Ci racconti il Suo progetto con un solo modulo',
+    threeQuotesTitle: 'Raccontateci il vostro progetto',
     threeQuotesP: 'Il modulo si compila in cinque minuti. Vi diciamo quali luoghi sono adatti a voi e chi contattare. È gratuito.',
   },
   practical: {
@@ -99,7 +99,7 @@ const t_it = {
   contact: {
     title: 'Ci contatti',
     subtitle: 'Diteci in breve che tipo di matrimonio volete. Vi rispondiamo personalmente.',
-    formTitle: 'Invii la Sua richiesta',
+    formTitle: 'Inviate la vostra richiesta',
     formSub: 'Gratis e senza impegno.',
   },
   form: {

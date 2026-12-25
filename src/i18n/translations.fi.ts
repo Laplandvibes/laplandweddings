@@ -14,8 +14,8 @@ const t_fi = {
     blog: 'Blogi',
   },
   cta: {
-    getQuote: 'Lähetä hääkysely',
-    getThreeQuotes: 'Lähetä hääkysely',
+    getQuote: 'Lähettäkää kysely',
+    getThreeQuotes: 'Lähettäkää kysely',
     getThreeQuotesShort: 'Kysy meiltä',
     planYourWedding: 'Suunnittele häät',
     seeVenues: 'Katso hääpaikat',
@@ -34,12 +34,12 @@ const t_fi = {
     // Front-page hero (HeroWeddingTypes): the question headline and the one-sentence lead under it.
     heroQuestion: 'Millaiset häät Lapissa?',
     heroLead: 'Valitkaa häätyyppi, niin näette vieraiden määrän, parhaan ajan ja sopivat paikat.',
-    whyTitle: 'Miksi Lappi häämatkakohteena',
+    whyTitle: 'Miksi häät Lapissa',
     whyP: 'Lapissa voi mennä vihille lumikappelissa, tunturissa tai järven rannalla. Tältä sivulta näette paikat, ajat ja hinnat. Emme järjestä häitä emmekä edusta paikkoja, mutta vastaamme kysymyksiin.',
     audienceTitle: 'Suomeksi ja 11 muulla kielellä',
     audienceEn: 'Are you coming from abroad? Our guide shows which papers you need from the DVV.',
-    typesTitle: 'Mistä häistä unelmoitte',
-    locationsTitle: 'Mihin Lappiin',
+    typesTitle: 'Millaiset häät haluatte?',
+    locationsTitle: 'Missä päin Lappia',
     newsletterTitle: 'Vinkkejä häihin sähköpostiin',
     newsletterSub: "Kerromme hääpaikoista, aikataulusta ja papereista. Voitte perua tilauksen milloin vain.",
     newsletterEmail: 'sähköpostiosoite@example.com',
@@ -85,7 +85,7 @@ const t_fi = {
     noResults: 'Näillä valinnoilla ei löytynyt paikkaa. Kokeilkaa muita.',
   },
   planners: {
-    threeQuotesTitle: 'Kertokaa toiveenne yhdellä lomakkeella',
+    threeQuotesTitle: 'Kertokaa toiveenne',
     threeQuotesP: 'Lomakkeen täyttää viidessä minuutissa. Kerromme, mitkä paikat sopivat teille ja keneen otatte yhteyttä. Se on ilmaista.',
   },
   practical: {
@@ -99,7 +99,7 @@ const t_fi = {
   contact: {
     title: 'Ota yhteyttä',
     subtitle: 'Kertokaa lyhyesti, millaiset häät haluatte. Vastaamme itse.',
-    formTitle: 'Lähetä hääkysely',
+    formTitle: 'Lähettäkää kysely',
     formSub: 'Ilmainen, eikä sido mihinkään.',
   },
   form: {

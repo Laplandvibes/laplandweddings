@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: '두 분의 전통을 담은 라플란드 결혼식',
+    title: '두 분의 풍습을 더해 보세요',
     body: '결혼식에서 원하는 것을 양식에 적어 주세요.',
     venues: '예식장 보기',
     enquiry: '결혼식 문의 보내기',

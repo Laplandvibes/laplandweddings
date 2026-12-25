@@ -1,525 +1,62 @@
-/* Self-hosted Google Fonts (Bebas Neue + DM Sans variable), 2026-07-26.
-   The old CSS @import to fonts.googleapis.com failed intermittently per
-   page load, rendering whole documents in the fallback sans (Vesa saw blog
-   pages without Bebas). Files live in public/fonts/; rules below are
-   Google's own css2 output with URLs rewritten. */
-/* latin-ext */
-@font-face {
-  font-family: 'Bebas Neue';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/v16-JTUSjIg69CK48gW7PXoo9Wdhyzbi.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Bebas Neue';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/v16-JTUSjIg69CK48gW7PXoo9Wlhyw.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: italic;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url(/fonts/v17-rP2Fp2ywxg089UriCZa4ET-DNl0.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: italic;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url(/fonts/v17-rP2Fp2ywxg089UriCZa4Hz-D.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url(/fonts/v17-rP2Hp2ywxg089UriCZ2IHSeH.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url(/fonts/v17-rP2Hp2ywxg089UriCZOIHQ.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 @import "tailwindcss";
 
+/* Tailwind v4 lukee jaetut osat (alaosa, evästelippu, uutiskirje) omista tiedostoistaan. */
 @source "./shared/**/*.{ts,tsx}";
+@source not "../scripts";
+@source not "../public";
+@source not "../dist";
+@source not "../node_modules";
 
 @theme {
-  /* LV ecosystem tokens required by shared/ components (added 2026-08-04:
-     without them Tailwind v4 silently drops e.g. bg-vibe-pink from the build). */
-  --color-deep-night: #0F172A;
-  --color-snow: #F9FAFB;
-  --color-arctic-cyan: #06B6D4;
-  /* Network rule (Vesa 2026-07-24): the #LAPLAND* wordmark renders in Bebas Neue
-     on every site, variant fonts stay for headings/body. */
-  --font-logo: 'Bebas Neue', 'Arial Narrow', sans-serif;
-  /* Network standard (Vesa 2026-07-29). Was Cormorant Garamond; this site was
-     never on CLAUDE.md's list of approved font variants and the Command Center
-     already described it as Standard LV. Same unification laplandstays got
-     2026-07-23 and laplandchristmas 2026-07-24: the cream palette stays as the
-     site's own trait, the typography returns to the network's.
-     Bebas is condensed and caps-only, so never pair it with tracking-tight. */
-  --font-heading: 'Bebas Neue', 'Arial Narrow', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-heading: "Schibsted Grotesk", sans-serif;
+  --font-body: "Schibsted Grotesk", sans-serif;
 
-  /* WARM LUXE WEDDING PALETTE — deep espresso bg + cream cards.
-     Magnolia Rouge / Vogue Weddings spread aesthetic: rich warm dark
-     background, cream cards floating on top with strong shadows,
-     blush + gold + rose accents. */
-  --color-cream: #1F1612;          /* page bg — deep espresso, warm not cold */
-  --color-cream-light: #2A1F18;    /* slightly lighter espresso for variation */
-  --color-blush: #3A2A24;           /* warm dark accent for alternating sections */
-  --color-blush-light: #2A1F18;    /* deep band */
-  --color-ivory: #FBF6F0;           /* cards — pure cream, pops off the dark bg */
-  --color-charcoal: #1F1612;        /* text on cream cards */
-  --color-stone: #5A4F48;           /* secondary muted text on cards */
-  --color-stone-light: #75685E;     /* tertiary text on cards — 5.0:1 on ivory.
-                                       Was #8B7E73 (3.67:1), which failed AA on the
-                                       form helper lines ("WhatsApp fungerar bra…").
-                                       Only ever used on ivory cards (see the
-                                       .text-gray-400/500 rules below), so darkening
-                                       it cannot affect any dark surface. */
-  --color-line: #4A382F;            /* warm hairline borders on dark bg */
-  --color-line-light: #DCCEC0;     /* borders on cream cards */
+  /* LaplandVibesin brändikitti (Shared/brandi/BRANDIKITTI.md 23.12.2026) */
+  --color-deep-night:   #F1F6FC;
+  --color-vibe-pink:    #DB2777;
+  --color-snow:         #0F172A;
+  --color-arctic-cyan:  #002F6C;
+  --color-aurora-green: #047857;
+  --color-surface:      #FFFFFF;
+  --color-surface-2:    #E4EDF8;
+  --color-surface-3:    #DCE9F7;
+}
 
-  /* Light text colors for use ON the dark bg */
-  --color-cream-text: #F5EBE0;     /* primary text on dark bg */
-  --color-cream-mute: #C9B5A4;     /* secondary text on dark bg */
-
-  /* Accent colors — keep romantic warm tones */
-  --color-pink: #EC4899;
-  /* Network ad-marker pink. shared/PartnerSlot uses `bg-vibe-pink/90` for the
-     KKV advertising badge on a SOLD partner card; without this token that badge
-     renders with no background on this site. */
-  --color-vibe-pink: #EC4899;
-  --color-rose: #E5879C;            /* softer warm rose, romantic */
-  --color-rose-deep: #C9466A;       /* deeper rose for buttons — WHITE text on it = 4.6:1, AA ok.
-                                       Do NOT use as TEXT colour: it fails AA on both surfaces
-                                       (4.28:1 on ivory cards, 3.5–3.9:1 on the espresso bg).
-                                       Use the two surface-specific tokens below instead. */
-  --color-rose-ink: #B03A5B;        /* rose TEXT on ivory cards (#FBF6F0) — 5.42:1, AA */
-  --color-rose-glow: #DD6E86;       /* rose TEXT on espresso bg (#1F1612 / #2A1F18) — 5.6 / 5.1:1, AA */
-  --color-gold: #D4A574;            /* warm gold accent */
-  --color-sage: #9CAF9D;
-
-  /* Legacy tokens — re-mapped to WARM LUXE theme */
-  --color-night: #1F1612;           /* page bg = deep espresso */
-  --color-night-light: #FBF6F0;     /* cards = ivory cream */
-  --color-gray: #5A4F48;
-  --color-aurora-green: #D4A574;   /* gold instead of teal */
-  --color-aurora-purple: #B8915C;
-  /* Section eyebrows (shared Section.tsx) use this as TEXT on the espresso bg on
-     every page. At the old #C9466A that was 3.5–3.9:1 — below AA. Lightened to
-     the same value as --color-rose-glow so every eyebrow site-wide passes.
-     Unaffected: `.on-image .text-aurora-pink` (forced #FCD9A8) and
-     `.border-aurora-pink/40` (hardcoded rgba). */
-  --color-aurora-pink: #DD6E86;    /* deep rose — AA as text on dark (5.1–5.6:1) */
+@theme inline {
+  --text-color-vibe-pink:    var(--lv-ink-pink);
+  --text-color-arctic-cyan:  var(--lv-ink-cyan);
+  --text-color-aurora-green: var(--lv-ink-green);
+  --border-color-vibe-pink:    var(--lv-line);
+  --border-color-arctic-cyan:  var(--lv-line);
+  --background-color-vibe-pink:   var(--lv-fill-pink);
+  --background-color-arctic-cyan: var(--lv-fill-cyan);
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  :root {
+    --lv-ink-pink:  #BE185D;
+    --lv-ink-cyan:  #002F6C;
+    --lv-ink-green: #047857;
+    --lv-line:      #9DB4D2;
+    --lv-fill-pink: #DB2777;
+    --lv-fill-cyan: #002F6C;
   }
+  [data-lv-sanamerkki], .notranslate { --lv-ink-pink: #EC4899; }
 
   body {
     font-family: var(--font-body);
-    color: var(--color-cream-text);
-    background-color: var(--color-cream);
+    font-weight: 450;
+    color: #0F172A;
+    background-color: #F1F6FC;
   }
 
-  /* On the deep page bg, default text-white stays light. */
-  .text-white {
-    color: var(--color-cream-text) !important;
-  }
-
-  /* Cream-card scope — any descendant of a cream card uses dark text.
-     Matches .on-card explicit class and .bg-night-light* card backgrounds. */
-  .on-card .text-white,
-  .on-card.text-white,
-  .bg-night-light .text-white,
-  [class*="bg-night-light\/6"] .text-white,
-  [class*="bg-night-light\/7"] .text-white {
-    color: var(--color-charcoal) !important;
-    text-shadow: none !important;
-  }
-  .on-card .text-gray-200,
-  .bg-night-light .text-gray-200,
-  [class*="bg-night-light\/6"] .text-gray-200,
-  [class*="bg-night-light\/7"] .text-gray-200 {
-    color: #3F3935 !important;
-  }
-  .on-card .text-gray-300,
-  .bg-night-light .text-gray-300,
-  [class*="bg-night-light\/6"] .text-gray-300,
-  [class*="bg-night-light\/7"] .text-gray-300 {
-    color: var(--color-stone) !important;
-  }
-  .on-card .text-gray-400,
-  .bg-night-light .text-gray-400,
-  [class*="bg-night-light\/6"] .text-gray-400,
-  [class*="bg-night-light\/7"] .text-gray-400 {
-    color: var(--color-stone-light) !important;
-  }
-  .on-card .text-gray-500,
-  .bg-night-light .text-gray-500,
-  [class*="bg-night-light\/6"] .text-gray-500,
-  [class*="bg-night-light\/7"] .text-gray-500 {
-    color: var(--color-stone-light) !important;
-  }
-
-  /* IMAGE-OVERLAY SCOPE — must come AFTER cream-card rules so it wins
-     when a card has BOTH .on-image and .bg-night-light (e.g. wedding-type
-     cards on Home where the image fills the card). */
-  .on-image .text-white,
-  .on-image.text-white,
-  .text-on-image,
-  .on-image.bg-night-light .text-white,
-  .on-image .text-white {
-    color: #FFFFFF !important;
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55), 0 0 32px rgba(0, 0, 0, 0.4) !important;
-  }
-  .on-image .text-gray-200,
-  .on-image .text-gray-300 {
-    color: rgba(255, 255, 255, 0.95) !important;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5) !important;
-  }
-  /* Headings inside .on-image stay white too */
-  .on-image h1,
-  .on-image h2,
-  .on-image h3,
-  .on-image h4 {
-    color: #FFFFFF !important;
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55), 0 0 32px rgba(0, 0, 0, 0.4) !important;
-  }
-  /* Inputs inside cards use light bg — match any bg-night-light variant */
-  .bg-night-light input,
-  .bg-night-light textarea,
-  .bg-night-light select,
-  [class*="bg-night-light"] input,
-  [class*="bg-night-light"] textarea,
-  [class*="bg-night-light"] select {
-    background-color: #F8EFE5 !important;
-    color: var(--color-charcoal) !important;
-    border-color: var(--color-line-light) !important;
-  }
-  [class*="bg-night-light"] input::placeholder,
-  [class*="bg-night-light"] textarea::placeholder {
-    color: rgba(31, 22, 18, 0.45) !important;
-  }
-  /* Mail/lock icon inside email input — make it visible on cream */
-  [class*="bg-night-light"] .relative > svg,
-  [class*="bg-night-light"] label svg {
-    color: var(--color-stone) !important;
-  }
-
-  /* Partner application form — cream-on-cream made the fields illegible.
-     White fields + a clear warm border so each control stands out on the
-     cream card. Same specificity as the global rule above but later in
-     source, so it wins. */
-  .partner-form input,
-  .partner-form textarea,
-  .partner-form select {
-    background-color: #FFFFFF !important;
-    border-color: #B0997F !important;
-  }
-  .partner-form input:focus,
-  .partner-form textarea:focus,
-  .partner-form select:focus {
-    border-color: var(--color-aurora-pink) !important;
-  }
-
-  /* CTA buttons must always have white text on rose/pink backgrounds,
-     even when inside a cream card where text-white → charcoal globally. */
-  .bg-rose,
-  .bg-pink,
-  button.bg-rose,
-  button.bg-pink,
-  a.bg-rose,
-  a.bg-pink {
-    color: #FFFFFF !important;
-  }
-  .bg-rose .text-white,
-  .bg-pink .text-white,
-  .bg-rose *,
-  .bg-pink * {
-    color: #FFFFFF !important;
-  }
-  .bg-rose:hover,
-  .bg-pink:hover {
-    color: #FFFFFF !important;
-  }
-  /* Pink/rose icons inside CTA buttons stay white */
-  .bg-rose svg,
-  .bg-pink svg {
-    color: #FFFFFF !important;
-  }
-
-  .text-night {
-    color: var(--color-charcoal) !important;
-  }
-  .text-night-light {
-    color: var(--color-stone) !important;
-  }
-  /* Default text-gray-* on the dark page bg = light cream tones */
-  .text-gray-200 {
-    color: rgba(245, 235, 224, 0.95) !important;
-  }
-  .text-gray-300 {
-    color: var(--color-cream-mute) !important;
-  }
-  .text-gray-400 {
-    color: rgba(201, 181, 164, 0.7) !important;
-  }
-  .text-gray-500 {
-    color: rgba(201, 181, 164, 0.55) !important;
-  }
-  .text-gray-700 {
-    color: var(--color-charcoal) !important;
-  }
-  .text-gray-800 {
-    color: var(--color-charcoal) !important;
-  }
-
-  /* Background overrides */
-  .bg-night {
-    background-color: var(--color-cream) !important;
-  }
-  .bg-night-light {
-    background-color: var(--color-ivory) !important;
-  }
-  .bg-night-light\/20 {
-    background-color: var(--color-cream-light) !important;
-  }
-  .bg-night-light\/30 {
-    background-color: var(--color-cream-light) !important;
-  }
-  .bg-night-light\/40 {
-    background-color: var(--color-blush) !important;
-  }
-  .bg-night-light\/60 {
-    background-color: var(--color-ivory) !important;
-  }
-  .bg-night-light\/70 {
-    background-color: var(--color-ivory) !important;
-  }
-
-  /* Borders */
-  .border-white\/5 {
-    border-color: rgba(245, 235, 224, 0.08) !important;
-  }
-  .border-white\/10 {
-    border-color: rgba(245, 235, 224, 0.12) !important;
-  }
-  .border-white\/15 {
-    border-color: rgba(245, 235, 224, 0.18) !important;
-  }
-  .border-white\/20 {
-    border-color: rgba(245, 235, 224, 0.22) !important;
-  }
-  .border-white\/30 {
-    border-color: rgba(245, 235, 224, 0.32) !important;
-  }
-  .bg-white\/5 {
-    background-color: rgba(245, 235, 224, 0.04) !important;
-  }
-  .bg-white\/10 {
-    background-color: rgba(245, 235, 224, 0.08) !important;
-  }
-  .hover\:bg-white\/5:hover {
-    background-color: rgba(245, 235, 224, 0.06) !important;
-  }
-  .hover\:bg-white\/10:hover {
-    background-color: rgba(245, 235, 224, 0.10) !important;
-  }
-  .border-aurora-pink\/40 {
-    border-color: rgba(229, 135, 156, 0.5) !important;
-  }
-  .border-rose\/40 {
-    border-color: rgba(229, 135, 156, 0.5) !important;
-  }
-  .placeholder-gray-500::placeholder {
-    color: rgba(201, 181, 164, 0.55) !important;
-  }
-
-  /* Headings — by default light cream on dark bg */
   h1, h2, h3, h4, h5, h6 {
-    /* Pitkä yhdyssana katkeaa ennemmin kuin leikkautuu reunaan (auditti 4.8.:
-       "Tietosuojaseloste" 411 px 311 px:n laatikossa @375). hyphens tuottaa
-       tavurajan siellä missä selaimella on sanakirja, break-word on verkko. */
     overflow-wrap: break-word;
-    hyphens: auto;
-    /* 🔴 Mitattu blogiarkki-portilla 19.9. (transport) ja 20.9. (hubi): selaimen
-       tavutussanakirja katkoi 375 px:lla LYHYITA sanoja otsikoissa — "Nacht-zug",
-       "Rei-sende", "Lap-pland", "ve-rano". Tavutus on pitkan yhdyssanan hatavara,
-       ei ladontakeino: vain >= 12-merkkinen sana saa katketa ja kummallekin
-       riville jaa >= 5 merkkia. Selaimet jotka eivat tue tata kayttaytyvat
-       kuten ennen — ei huonone. */
+    hyphens: manual;
     hyphenate-limit-chars: 12 5 5;
-    color: var(--color-cream-text);
+    font-family: var(--font-body);
+    font-weight: 740;
   }
-  /* Inside cream cards, headings turn charcoal */
-  .on-card h1,
-  .on-card h2,
-  .on-card h3,
-  .on-card h4,
-  .on-card h5,
-  .on-card h6,
-  .bg-night-light h1,
-  .bg-night-light h2,
-  .bg-night-light h3,
-  .bg-night-light h4,
-  .bg-night-light h5,
-  .bg-night-light h6 {
-    color: var(--color-charcoal);
-  }
-
-  /* FINAL OVERRIDE — on-image cards must always show white text,
-     even when they also have .bg-night-light placeholder bg.
-     This rule is last in source order so it wins over earlier rules. */
-  .on-image,
-  .on-image .text-white,
-  .on-image.text-white,
-  .on-image h1,
-  .on-image h2,
-  .on-image h3,
-  .on-image h4,
-  .on-image h5,
-  .on-image h6,
-  .on-image p,
-  .on-image span:not(.step-num) {
-    color: #FFFFFF !important;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7), 0 0 36px rgba(0, 0, 0, 0.5) !important;
-  }
-  .on-image .text-gold,
-  .on-image .text-aurora-pink {
-    color: #FCD9A8 !important;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7) !important;
-  }
-
-  /* Surface-aware rose, same pattern as the .on-image override above.
-     `--color-rose` and `--color-aurora-pink` are tuned for the espresso bg; on
-     the ivory cards (`bg-night-light` / `bg-ivory`, both #FBF6F0) they dropped to
-     2.4–2.9:1. Re-point them at the ink token there, which is 5.4:1. Measured in
-     the live DOM on /sv/pricing, where 21 rose elements sat on ivory.
-     Opacity variants matter: `/30` composites DARK, `/6*` and `/7*` composite to
-     ivory — the same split the .text-white / .text-gray-* rules above already use,
-     so this follows that convention rather than inventing a second one. */
-  .bg-night-light .text-aurora-pink,
-  [class*="bg-night-light\/6"] .text-aurora-pink,
-  [class*="bg-night-light\/7"] .text-aurora-pink,
-  .bg-ivory .text-aurora-pink,
-  .bg-night-light .text-rose,
-  [class*="bg-night-light\/6"] .text-rose,
-  [class*="bg-night-light\/7"] .text-rose,
-  .bg-ivory .text-rose {
-    color: var(--color-rose-ink) !important;
-  }
-
-  /* Third surface: rose text on a rose-tinted chip (`bg-rose/20`, e.g. the step
-     numbers in the DVV guide). That composites lighter still, so even the ink
-     token only reached 3.4:1 at 20px/400. Measured chip bg rgb(201,197,192);
-     this value is 4.8:1 there. Scoped to chips INSIDE an ivory card — the same
-     chip on the espresso bg (hero eyebrows) must keep the light rose, and an
-     unscoped rule dropped it to 2.2:1. Must stay AFTER the rule above. */
-  [class*="bg-night-light\/6"] [class*="bg-rose\/"].text-rose,
-  [class*="bg-night-light\/7"] [class*="bg-rose\/"].text-rose,
-  .bg-night-light [class*="bg-rose\/"].text-rose,
-  .bg-ivory [class*="bg-rose\/"].text-rose {
-    color: #8E2842 !important;
-  }
-
-  /* MUST stay after the surface rules above. A card can carry BOTH `.on-image`
-     and `bg-night-light` (the region cards on the home page do), and since the
-     surface rules have equal specificity and came later, they repainted text
-     sitting ON TOP OF A PHOTO to dark rose — unreadable. Text over an image has
-     no predictable background, so it always wins with the light warm tone plus
-     a shadow. Regression found 2026-07-27 on /sv region cards. */
-  .on-image .text-gold,
-  .on-image .text-aurora-pink,
-  .on-image .text-rose {
-    color: #FCD9A8 !important;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7) !important;
-  }
-
-  /* Hero text always white */
-  .hero-text-light {
-    color: #FFFFFF !important;
-  }
-
-  /* Image dynamics — punchy contrast/saturation on card images */
-  img {
-    image-rendering: -webkit-optimize-contrast;
-  }
-  .group img,
-  a img,
-  .aspect-\[3\/4\] img,
-  .aspect-\[4\/3\] img,
-  .aspect-square img {
-    filter: contrast(1.06) saturate(1.08);
-  }
-  /* Hero image stays untouched */
-  section > .absolute > img,
-  .checklist-print img {
-    filter: none !important;
-  }
-
-  /* Section bg overrides — alternating warm dark bands */
-  section.bg-night-light\/30,
-  section.bg-night-light\/20,
-  section.bg-night-light\/40 {
-    background-color: var(--color-cream-light) !important;
-  }
-
-  /* Card shadows for depth on dark bg — cards "lift" off the page */
-  .bg-night-light,
-  [class*="bg-night-light/"] {
-    box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.5),
-                0 2px 8px -2px rgba(0, 0, 0, 0.3);
-  }
-
-  /* All-card content gets dark text by default */
-  .bg-night-light p,
-  .bg-night-light li,
-  .bg-night-light span,
-  [class*="bg-night-light/6"] p,
-  [class*="bg-night-light/6"] li,
-  [class*="bg-night-light/6"] span,
-  [class*="bg-night-light/7"] p,
-  [class*="bg-night-light/7"] li,
-  [class*="bg-night-light/7"] span {
-    color: inherit;
-  }
-}
-
-/* Aurora gradient keyframes */
-@keyframes aurora {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
 }
 
 /* LV-ORPOSANA:alku
@@ -559,17 +96,6 @@ h1 > span, h2 > span, h3 > span, h4 > span, button > span, summary > span {
 }
 /* LV-ORPOSANA:loppu */
 
-/* ── KOSKETUSKOKO: pieni tekstilinkki ─────────────────────────────────────────
-   Mitattu 14.9.2026 (768 px): kortin lopun tekstilinkit ("Katso kaikki",
-   "Lue lisaa") ovat 15-24 px korkeita, koska laatikko on tasan tekstirivin
-   korkuinen. WCAG 2.5.5 vaatii 44x44.
-
-   🔴 Korkeutta EI kasvateta: se tyontaisi kaiken alla olevan 24 px alaspain
-   196 paikassa. Sen sijaan piirretaan nakymaton 44 px korkea osuma-alue
-   linkin paalle. Nakyva koko ja asettelu pysyvat tasmalleen ennallaan.
-
-   🔴 Vain alle 1024 px: tyopoydalla osoitin osuu 20 px:n linkkiin hyvin, eika
-   ylimaaraista osuma-aluetta kannata jattaa sinne missa se voi peittaa muuta. */
 @media (max-width: 1023px) {
   .lv-tap { position: relative; }
   .lv-tap::after {
@@ -588,7 +114,7 @@ h1 > span, h2 > span, h3 > span, h4 > span, button > span, summary > span {
    ohjainten välissä, koko --lv-wm-max (28 px; 768 px:stä --lv-wm-max-md, 30 px) tai pienempi vain sen
    verran, että väli kumpaankin naapuriin on vähintään 11 px.
    Rakenne: rivi .lv-navrivi > vasen ryhmä .lv-navvasen > [verkostonappi, .lv-wm-paikka > linkki > .lv-wm].
-   --lv-wm-k = sanamerkin leveys 1 px:n fontilla (Bebas Neue + tracking-wide), asetetaan .lv-wm:lle.
+   --lv-wm-k = sanamerkin leveys 1 px:n fontilla, asetetaan .lv-wm:lle.
    Valitsimissa kaksi luokkaa: ne voittavat Tailwindin yhden luokan apuluokat (text-*, gap-*, shrink-0)
    myös sivustoilla, joiden @tailwind utilities tulostuu tämän lohkon jälkeen.
    Leikkausraja 1280 px = tämän navin hampurilaisraja. */
@@ -610,19 +136,10 @@ h1 > span, h2 > span, h3 > span, h4 > span, button > span, summary > span {
 }
 /* LV-NAV-SANAMERKKI:loppu */
 
-/* LV-LOGO:alku  Uusi logo (Vesa 20.12.2026 "logo kyllä"). Sama korkeus kaikilla sivustoilla: puhelin 19 px, 768 px:stä 22,3 px,
-   linkkirivin kanssa 18,6 px (ei leveämpi kuin entinen merkki) ja 1720 px:stä 22,3 px. --lv-wm-s = kuvan leveys / korkeus.
-   Kuvan alareunassa on p-kirjaimen häntä, joten L-kirjain siirretään nappien keskilinjalle. */
-.lv-wm.lv-wm { display: inline-flex; align-items: center; gap: 0; --lv-wm-k: calc(var(--lv-wm-s) * .679); }
-.lv-wm .lv-merkki { width: calc(var(--lv-wm-k) * 1em); max-width: none; height: auto; transform: translateY(6.3%); }
-@media (min-width: 768px) { .lv-wm.lv-wm { --lv-wm-k: calc(var(--lv-wm-s) * .7433); --lv-wm-max-md: 30px; } }
-@media (min-width: 1280px) and (max-width: 1719.98px) { .lv-wm.lv-wm { --lv-wm-k: calc(var(--lv-wm-s) * .62); } }
-/* LV-LOGO:loppu */
+/* ── Vaalea pinta (BRANDIKITTI.md) ── */
+.lv-light { background-color: #F1F6FC; color: #0F172A; }
 
-/* Evästelipun fontti (src/shared/evasteet). Haetaan vasta, kun lippu tulee näkyviin. */
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-weight: 400 900;
-  font-display: swap;
-  src: url('/kirje/schibsted-grotesk-latin.woff2') format('woff2');
-}
+/* Jaettujen osien vanhat border-white / bg-white -luokat vaalealla pohjalla. */
+.lv-light :is([class~="border-white/5"], [class~="border-white/10"], [class~="border-white/12"]) { border-color: #C9DAEE; }
+.lv-light :is([class~="border-white/15"], [class~="border-white/20"], [class~="border-white/25"]) { border-color: #B4C7DD; }
+.lv-light :is([class~="bg-white/5"], [class~="bg-white/10"]) { background-color: #EFF5FC; }

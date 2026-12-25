@@ -1,169 +1,129 @@
-import { useState, useEffect } from 'react';
-import L, { NL } from './L';
-
-import { Menu, X} from 'lucide-react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
+import { useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import L from './L';
 import { useLang } from '../i18n/LangContext';
-import type { Lang } from '../i18n/translations';
+import type { Localized } from '../data/localized';
 import EcosystemMenu from '../shared/EcosystemMenu';
 import LanguageSwitcher from '../i18n/LanguageSwitcher';
-import type { CSSProperties } from 'react';
+import { perinteidenNimi } from './PageBreadcrumb';
+import '../shared/uusiIlme/ylapalkki.css';
 
-// Uusi logo (Vesa 20.12.2026): kuva public/brand, virallinen kopio kansiosta Shared/brandi. Leveys / korkeus; koko ja keskilinja: index.css LV-LOGO.
-const WM_STYLE = { '--lv-wm-s': 10.635 } as CSSProperties;
+/* Valkoinen yläpalkki ja sininen vasen pää, sama kuin muilla uuden ilmeen sivustoilla. Sanamerkki on virallinen tiedosto
+   (Shared/brandi/sivustot/tummalle), 1518 x 143. Leveys em-yksikköinä niin, että merkin korkeus on sama kuin muilla sivustoilla. */
+const SANAMERKKI_SUHDE = 6.13;
+const WM_STYLE = { '--lv-wm-k': SANAMERKKI_SUHDE } as CSSProperties;
 
+const AVAA: Localized<string> = {
+  en: 'Open menu', fi: 'Avaa valikko', de: 'Menü öffnen', ja: 'メニューを開く', es: 'Abrir el menú', 'pt-BR': 'Abrir o menu',
+  'zh-CN': '打开菜单', ko: '메뉴 열기', fr: 'Ouvrir le menu', it: 'Apri il menu', nl: 'Menu openen', sv: 'Öppna menyn',
+};
+const SULJE: Localized<string> = {
+  en: 'Close menu', fi: 'Sulje valikko', de: 'Menü schließen', ja: 'メニューを閉じる', es: 'Cerrar el menú', 'pt-BR': 'Fechar o menu',
+  'zh-CN': '关闭菜单', ko: '메뉴 닫기', fr: 'Fermer le menu', it: 'Chiudi il menu', nl: 'Menu sluiten', sv: 'Stäng menyn',
+};
+
+/** Osoite voi päättyä kauttaviivaan tai olla ilman sitä (sääntö 60). Alasivulla näkyy valittuna sen luettelosivu. */
+const siisti = (p: string) => p.replace(/\/+$/, '') || '/';
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
-  // LV-VALIKKO-VAAKA (8.10.2026): Escape sulkee mobiilivalikon.
+  const [vieritetty, setVieritetty] = useState(false);
+  const { lang, tr, localePath } = useLang();
+  const { pathname } = useLocation();
+
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    const onScroll = () => setVieritetty(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  // Valikko auki: sivu ei vierity sen takana, ja Esc sulkee.
   useEffect(() => {
     if (!open) return;
+    const ennen = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = ennen; document.removeEventListener('keydown', onKey); };
   }, [open]);
-  const { lang, tr } = useLang();
-  // fi/ja 1280–1439 px: standardinavissa (reunat 32 px) kielivalitsin työntyi 9–10 px
-  // oikeaan reunatilaan (mitattu 2.10.2026), joten linkkien sivutila 12 → 10 px vain niille.
-  const linkPad = lang === 'ja' ? 'px-2 min-[90rem]:px-3' : lang === 'fi' ? 'px-2.5 min-[90rem]:px-3' : 'px-3';
 
-
-
-
-  // Accessibility aria translations (KO/FR/IT/NL screen-reader leaks fix).
-  const ARIA: Record<Lang, { switchLang: string; language: string; menu: string }> = {
-    en:      { switchLang: 'Switch language',     language: 'Language', menu: 'Menu' },
-    fi:      { switchLang: 'Vaihda kieli',        language: 'Kieli',    menu: 'Valikko' },
-    de:      { switchLang: 'Sprache wechseln',    language: 'Sprache',  menu: 'Menü' },
-    ja:      { switchLang: '言語を切り替える',     language: '言語',     menu: 'メニュー' },
-    es:      { switchLang: 'Cambiar idioma',      language: 'Idioma',   menu: 'Menú' },
-    'pt-BR': { switchLang: 'Mudar idioma',        language: 'Idioma',   menu: 'Menu' },
-    'zh-CN': { switchLang: '切换语言',             language: '语言',     menu: '菜单' },
-    ko:      { switchLang: '언어 변경',            language: '언어',     menu: '메뉴' },
-    fr:      { switchLang: 'Changer de langue',   language: 'Langue',   menu: 'Menu' },
-    it:      { switchLang: 'Cambia lingua',         language: 'Lingua',   menu: 'Menu' },
-    nl:      { switchLang: 'Taal wijzigen',       language: 'Taal',     menu: 'Menu' },
-    sv:      { switchLang: 'Byt språk',           language: 'Språk',    menu: 'Meny' },
+  const nyt = (to: string) => {
+    const oma = siisti(localePath(to)), p = siisti(pathname);
+    return p === oma || p.startsWith(`${oma}/`);
   };
-  const aria = ARIA[lang] ?? ARIA.en;
-
-  const items = [
+  const linkit = [
+    { to: '/venues', label: tr.nav.venues },
     { to: '/locations', label: tr.nav.locations },
     { to: '/wedding-types', label: tr.nav.types },
-    { to: '/venues', label: tr.nav.venues },
-    // /photographers was in the sitemap in 9 locales with ZERO internal links
-    // anywhere on the site (measured 2026-08-02) — a real page listing six named
-    // photographers that no visitor could reach by navigating.
-    { to: '/photographers', label: tr.nav.photographers },
     { to: '/practical-guide', label: tr.nav.practical },
     { to: '/pricing', label: tr.nav.pricing },
+    { to: '/photographers', label: tr.nav.photographers },
   ];
 
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-md" style={{ background: 'rgba(31, 22, 18, 0.92)', borderBottom: '1px solid rgba(245,235,224,0.10)' }}>
-      <div className="lv-navrivi max-w-screen-2xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3 px-2 sm:px-6 py-2.5 sm:py-3 xl:h-16 xl:px-8 xl:py-0">
-        <div className="lv-navvasen flex items-center gap-3 sm:gap-5 shrink-0">
-          <EcosystemMenu lang={lang} currentDomain="laplandweddings.fi" />
+    <header className={`yp${vieritetty ? ' yp--vieritetty' : ''} fixed top-0 inset-x-0 z-50`}>
+      <div className="lv-navrivi max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6 h-16">
+        <div className="lv-navvasen flex items-center gap-2 sm:gap-5 min-w-0">
+          <EcosystemMenu lang={lang} currentDomain="laplandweddings.fi" variant="light" />
           <div className="lv-wm-paikka">
-            <L translate="no" to="/" className="notranslate lv-wm font-logo text-2xl sm:text-3xl tracking-wide whitespace-nowrap inline-flex items-center min-h-11" data-lv-sanamerkki="" style={WM_STYLE} onClick={() => setOpen(false)}>
-              {/* Virallinen logo kuvana, aina yhdellä rivillä (Vesa 20.12.2026). Teksti ruudunlukijalle ja hakukoneelle. */}
-              <img src="/brand/laplandweddings-tummalle.svg" alt="" width={1518} height={143} className="lv-merkki" draggable={false} />
-              <span className="sr-only">#LAPLANDWEDDINGS</span>
+            <L to="/" className="flex items-center shrink-0 xl:mr-2 min-h-11" style={{ textDecoration: 'none' }}>
+              <span translate="no" className="notranslate lv-wm text-3xl leading-none inline-block" data-lv-sanamerkki="" style={WM_STYLE}>
+                <img src="/brand/laplandweddings-tummalle.svg" alt="" width={1518} height={143} style={{ width: `${SANAMERKKI_SUHDE}em`, maxWidth: 'none', height: 'auto', display: 'inline-block', verticalAlign: 'middle' }} />
+                <span className="sr-only">#LAPLANDWEDDINGS</span>
+              </span>
             </L>
           </div>
         </div>
 
-        <nav className="hidden xl:flex items-center gap-1">
-          {items.map((it) => (
-            <NL
-              key={it.to}
-              to={it.to}
-              className={({ isActive }) =>
-                `${linkPad} py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
-                  isActive ? 'bg-rose/20 text-rose' : 'text-gray-300 hover:text-white hover:bg-white/5'
-                }`
-              }
-            >
-              {it.label}
-            </NL>
+        <nav className="hidden xl:flex items-center gap-0.5">
+          {linkit.map((l) => (
+            <L key={l.to} to={l.to} aria-current={nyt(l.to) ? 'page' : undefined} className={`inline-flex min-h-9 items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium no-underline transition-colors ${nyt(l.to) ? 'yp-linkki yp-nyt' : 'yp-linkki'}`}>
+              {l.label}
+            </L>
           ))}
-          {/* Vesa 19.9.2026: "lomake pitäisi olla paremmin löydettävissä, liidejä tullut
-              tosi vähän" — the quote form gets a button in the bar on every page. */}
-          <L
-            to="/contact"
-            data-umami-event="cta_quote_nav"
-            className="ml-2 inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap shadow-md shadow-rose/30 hover:bg-pink transition-colors"
-            style={{ color: '#FFFFFF', background: '#C9466A' }}
-          >
+          <div className="ml-1.5 mr-2"><LanguageSwitcher tone="light" /></div>
+          <L to="/contact" data-umami-event="cta_quote_nav" className="px-5 py-2 text-sm font-semibold rounded-full transition-colors hover:bg-[#BE185D] bg-[#DB2777] text-white whitespace-nowrap shrink-0 no-underline">
             {tr.cta.getThreeQuotesShort}
           </L>
         </nav>
 
-        <div className="flex items-center gap-2">
-          {/* Desktop dropdown */}
-          <div className="hidden xl:block relative">
-            <LanguageSwitcher tone={'dark'} />
-          </div>
-
-          {/* Mobile language switcher, next to the hamburger — the network pattern
-              (cf. laplandskiresorts Header.tsx). It had been dropped here to stop the
-              375px header overflowing, which left the only mobile control buried at
-              the bottom of the drawer. Restored as the compact ISO-code select: the
-              wordmark + ecosystem button already crowd this bar, so it shows `label`
-              (FR) rather than `native` (Français) and is width-capped. At 360px the bar is
-              8 + 228.5 (ecosystem 57 + 12 + wordmark 159.5) + 6 + 108 (switcher 68 + 4 +
-              button 44 − 8) + 8 = 358.5px, so the two gaps here are 6 and 4px: at 8 and 6
-              it came to 362.5px and every page scrolled sideways by 2px. */}
-          <div className="xl:hidden flex items-center gap-1 shrink-0">
-            <div className="relative inline-block">
-              <LanguageSwitcher tone={'dark'} />
-            </div>
-
-            <button
-              className="p-2 -mr-2 text-white/80 hover:text-white inline-flex items-center justify-center min-h-11 min-w-11"
-              onClick={() => setOpen(!open)}
-              aria-label={aria.menu}
-            >
-              {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+        <div className="xl:hidden flex items-center gap-2 shrink-0">
+          <LanguageSwitcher tone="light" />
+          <button
+            type="button"
+            className="yp-nappi shrink-0 flex h-11 w-11 items-center justify-center rounded-full transition-colors"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? SULJE[lang] : AVAA[lang]}
+            aria-expanded={open}
+          >
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
 
-      {/* LV-VALIKKO-VAAKA (8.10.2026): laatikko oli navin sisällä ilman korkeusrajaa, joten vaakapuhelimessa
-          alimmat linkit jäivät ruudun ulkopuolelle. Nyt enintään näkyvän ruudun korkuinen ja vierittyvä,
-          ≥ 640 px palstoina; z-[45] verkostovalikon vihjeen (z 40) yli. */}
-      {open && (
-        <div className="xl:hidden border-t border-white/10 bg-night-light max-h-[calc(100vh_-_4.5rem)] supports-[height:100dvh]:max-h-[calc(100dvh_-_4.5rem)] overflow-y-auto overscroll-contain relative z-[45]">
-          <nav className="px-4 py-3 flex flex-col gap-1 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-x-4 sm:content-start">
-            <L
-              to="/contact"
-              onClick={() => setOpen(false)}
-              data-umami-event="cta_quote_nav"
-              className="mb-1 inline-flex items-center justify-center px-4 py-3 rounded-lg text-sm font-semibold sm:col-span-full"
-              style={{ color: '#FFFFFF', background: '#C9466A' }}
-            >
-              {tr.cta.getThreeQuotes}
-            </L>
-            {items.map((it) => (
-              <NL
-                key={it.to}
-                to={it.to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `px-3 py-3 rounded-lg text-sm font-medium ${
-                    isActive ? 'bg-rose/20 text-rose' : 'text-gray-300 hover:bg-white/5'
-                  }`
-                }
-              >
-                {it.label}
-              </NL>
-            ))}
-            {/* The 12-language pill grid that used to sit here is gone: the switcher
-                now lives in the top bar next to the hamburger, as on the rest of the
-                network. Keeping both duplicated the control and was what made this
-                drawer feel unlike the other sites. */}
+      {/* Puhelimen ja tabletin valikko koko korkeudelta palkin alla, tabletilla oikeassa reunassa. */}
+      {open && createPortal(
+        <>
+          <button type="button" aria-label={SULJE[lang]} onClick={() => setOpen(false)} className="xl:hidden fixed inset-x-0 top-[67px] bottom-0 z-[45] hidden bg-[#002F6C]/40 md:block" />
+          <nav className="xl:hidden fixed inset-x-0 top-[67px] bottom-0 z-[45] yp-peite overflow-y-auto overscroll-contain pb-10 md:left-auto md:w-[400px] md:border-l md:border-[#B4C7DD]">
+            <div className="p-4">
+              <L to="/contact" data-umami-event="cta_quote_nav" className="flex min-h-14 items-center justify-center rounded-xl bg-[#DB2777] px-4 text-center font-body text-[17px] font-bold text-white no-underline">
+                {tr.cta.getThreeQuotes}
+              </L>
+            </div>
+            {[{ to: '/', label: tr.nav.home }, ...linkit, { to: '/traditions', label: perinteidenNimi(lang) }].map((l) => {
+              const valittu = l.to === '/' ? siisti(pathname) === siisti(localePath('/')) : nyt(l.to);
+              return (
+                <L key={l.to} to={l.to} aria-current={valittu ? 'page' : undefined} className={`flex min-h-[52px] items-center border-l-[3px] pl-[13px] pr-4 py-2.5 font-body text-[17px] font-semibold text-[#0F172A] no-underline ${valittu ? 'border-[#DB2777] bg-[#EAF2FB]' : 'border-transparent'}`}>
+                  {l.label}
+                </L>
+              );
+            })}
           </nav>
-        </div>
+        </>,
+        document.body,
       )}
     </header>
   );

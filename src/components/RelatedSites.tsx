@@ -128,7 +128,7 @@ type Block = { eyebrow: string; title: string; subtitle: string; cards: Card[] }
 const COPY: Record<Lang, Block> = {
   en: {
     eyebrow: 'Planning your Lapland wedding',
-    title: 'Get everyone there, and somewhere to stay',
+    title: 'Travel and accommodation for your guests',
     subtitle: 'These guides help when your guests book their trip.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Where your guests can stay', body: 'Cabins, hotels and glass igloos across Lapland.' },
@@ -138,7 +138,7 @@ const COPY: Record<Lang, Block> = {
   },
   fi: {
     eyebrow: 'Lapin-häidesi suunnittelu',
-    title: 'Tuo kaikki paikalle ja järjestä majoitus',
+    title: 'Matka ja majoitus vieraille',
     subtitle: 'Näistä oppaista on apua, kun vieraat varaavat matkaa.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Missä vieraat yöpyvät', body: 'Mökkejä, hotelleja ja lasi-igluja eri puolilla Lappia.' },
@@ -148,7 +148,7 @@ const COPY: Record<Lang, Block> = {
   },
   de: {
     eyebrow: 'Ihre Hochzeit in Lappland planen',
-    title: 'Alle hinbringen und unterbringen',
+    title: 'Anreise und Unterkunft für Ihre Gäste',
     subtitle: 'Diese Ratgeber helfen, wenn Ihre Gäste die Reise buchen.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Wo die Gäste übernachten', body: 'Hütten, Hotels und Glasiglus in ganz Lappland.' },
@@ -158,7 +158,7 @@ const COPY: Record<Lang, Block> = {
   },
   ja: {
     eyebrow: 'ラップランドの結婚式を計画する',
-    title: '全員を呼び、泊まる場所も用意',
+    title: 'ゲストの交通と宿泊',
     subtitle: 'ゲストが旅行を予約するときに役立つガイドです。',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'ゲストの宿泊先', body: 'ラップランド各地のコテージ、ホテル、ガラスイグルー。' },
@@ -168,7 +168,7 @@ const COPY: Record<Lang, Block> = {
   },
   es: {
     eyebrow: 'Cómo planear su boda en Laponia',
-    title: 'Lleve a todos, y dónde alojarse',
+    title: 'Viaje y alojamiento para los invitados',
     subtitle: 'Estas guías ayudan cuando los invitados reservan el viaje.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Dónde se alojan los invitados', body: 'Cabañas, hoteles e iglús de cristal en distintos puntos de Laponia.' },
@@ -178,7 +178,7 @@ const COPY: Record<Lang, Block> = {
   },
   'pt-BR': {
     eyebrow: 'Planejando seu casamento na Lapônia',
-    title: 'Leve todos até lá, e onde se hospedar',
+    title: 'Viagem e hospedagem para os convidados',
     subtitle: 'Estes guias ajudam quando os convidados reservam a viagem.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Onde os convidados ficam', body: 'Cabanas, hotéis e iglus de vidro em várias partes da Lapônia.' },
@@ -188,7 +188,7 @@ const COPY: Record<Lang, Block> = {
   },
   'zh-CN': {
     eyebrow: '筹备你的拉普兰婚礼',
-    title: '让所有人抵达，并安排住宿',
+    title: '宾客的交通与住宿',
     subtitle: '宾客预订行程时，这些指南能帮上忙。',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: '宾客住在哪里', body: '拉普兰各地的木屋、酒店和玻璃冰屋。' },
@@ -198,7 +198,7 @@ const COPY: Record<Lang, Block> = {
   },
   ko: {
     eyebrow: '라플란드 결혼식 준비하기',
-    title: '모두를 데려오고, 머물 곳도 마련하세요',
+    title: '하객을 위한 교통과 숙소',
     subtitle: '하객이 여행을 예약할 때 도움이 되는 가이드입니다.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: '하객이 묵을 곳', body: '라플란드 곳곳의 오두막, 호텔, 글래스 이글루.' },
@@ -208,7 +208,7 @@ const COPY: Record<Lang, Block> = {
   },
   fr: {
     eyebrow: 'Organiser votre mariage en Laponie',
-    title: 'Faites venir tout le monde, et où loger',
+    title: 'Voyage et hébergement pour vos invités',
     subtitle: 'Ces guides sont utiles quand vos invités réservent leur voyage.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Où dorment les invités', body: 'Chalets, hôtels et igloos de verre dans toute la Laponie.' },
@@ -218,7 +218,7 @@ const COPY: Record<Lang, Block> = {
   },
   it: {
     eyebrow: 'Organizzare il Suo matrimonio in Lapponia',
-    title: 'Porti tutti, e dove alloggiare',
+    title: 'Viaggio e alloggio per gli invitati',
     subtitle: 'Queste guide sono utili quando gli invitati prenotano il viaggio.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Dove dormono gli invitati', body: 'Baite, hotel e igloo di vetro in varie zone della Lapponia.' },
@@ -228,7 +228,7 @@ const COPY: Record<Lang, Block> = {
   },
   nl: {
     eyebrow: 'Uw bruiloft in Lapland plannen',
-    title: 'Breng iedereen erheen, en een plek om te slapen',
+    title: 'Reis en verblijf voor uw gasten',
     subtitle: 'Deze gidsen helpen als uw gasten hun reis boeken.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Waar gasten overnachten', body: 'Huisjes, hotels en glazen iglo’s in heel Lapland.' },
@@ -240,7 +240,7 @@ const COPY: Record<Lang, Block> = {
      the new alt texts, not by any gate (a Swedish reader saw English here on every visit). */
   sv: {
     eyebrow: 'Planera ert Lapplandsbröllop',
-    title: 'Ta dit alla, och någonstans att bo',
+    title: 'Resa och boende för gästerna',
     subtitle: 'De här guiderna är till hjälp när gästerna bokar sin resa.',
     cards: [
       { href: 'https://laplandstays.com/property-types/', label: 'Var gästerna kan övernatta', body: 'Stugor, hotell och glasigloor på olika håll i Lappland.' },

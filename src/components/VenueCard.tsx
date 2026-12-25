@@ -1,67 +1,43 @@
 import L from './L';
+import Kuva, { KORTTI_3, RIVI_3 } from './Kuva';
 import { useLang } from '../i18n/LangContext';
 import { pickLocalized, type Localized } from '../data/localized';
 import { cardBlurb } from '../lib/cardBlurb';
 import type { Venue } from '../data/venues';
-import { Erotinrivi, erotinOsat } from '../shared/Erotin';
+import { ui } from '../data/uiStrings';
+import { Nuoli } from './evOsat';
 
 /**
- * One venue card, the same on every surface (front page, /venues, region,
- * wedding type, "other venues" on a venue page).
- *
- * Vesa 19.10.2026: "mitä ihmettä näissä lukee? sivun paras google arvio jne.
- * aika todella kamalan näköistä" — and on the venue form: "kun meillä ei ole
- * vielä sopimusta esim Kakslauttasen kautta … ihan kuin olisi jo sopimus?"
- * So the card carries no badge, no rating pill and no "Request a quote"
- * button: the whole card is one link to the venue page, where the Google
- * rating (with its date) and the enquiry form live. The text is whole
- * sentences (cardBlurb), never a line cut off at "…".
+ * Hääpaikan kortti, sama joka sivulla. Koko kortti on yksi linkki hääpaikan omalle sivulle, jossa ovat Google-arvio päiväyksineen ja kysely.
+ * Kortissa ei ole merkkejä eikä Pyydä tarjous -nappia (Vesa 19.10.2026): meillä ei ole sopimusta hääpaikkojen kanssa.
+ * Samat tiedot ovat jokaisessa kortissa samassa kohdassa: paikka, nimi, kuvaus, vieraiden määrä (SAANNOT 108, 123).
  */
 const VIEW: Localized<string> = {
-  fi: 'Tutustu hääpaikkaan',
-  en: 'View the venue',
-  de: 'Zur Location',
-  ja: '会場を見る',
-  es: 'Ver el lugar',
-  'pt-BR': 'Ver o local',
-  'zh-CN': '查看场地',
-  ko: '웨딩 장소 보기',
-  fr: 'Voir le lieu',
-  it: 'Scopri la location',
-  nl: 'Bekijk de locatie',
-  sv: 'Se platsen',
+  fi: 'Tutustu hääpaikkaan', en: 'View the venue', de: 'Zur Location', ja: '会場を見る', es: 'Ver el lugar', 'pt-BR': 'Ver o local',
+  'zh-CN': '查看场地', ko: '웨딩 장소 보기', fr: 'Voir le lieu', it: 'Scopri la location', nl: 'Bekijk de locatie', sv: 'Se platsen',
+};
+export const VIERAITA: Localized<string> = {
+  fi: 'Vieraita', en: 'Guests', de: 'Gäste', ja: 'ゲスト', es: 'Invitados', 'pt-BR': 'Convidados', 'zh-CN': '宾客', ko: '하객',
+  fr: 'Invités', it: 'Ospiti', nl: 'Gasten', sv: 'Gäster',
 };
 
-export default function VenueCard({ venue: v, sid }: { venue: Venue; sid: string }) {
+export default function VenueCard({ venue: v, sid, rivi = false, taso = 'h3' }: { venue: Venue; sid: string; /** Puhelimella kapea rivikortti. */ rivi?: boolean; taso?: 'h2' | 'h3' }) {
   const { lang, dataLang } = useLang();
+  const Otsikko = taso;
   return (
-    <L
-      to={`/venues/${v.slug}`}
-      data-umami-event="venue_card"
-      data-umami-event-surface={sid}
-      className="group flex flex-col bg-night-light border border-white/5 hover:border-rose/40 rounded-2xl overflow-hidden transition-colors"
-    >
-      <div className="aspect-[4/3] overflow-hidden">
-        <img
-          src={v.image}
-          alt={v.imageAlt[dataLang]}
-          loading="lazy"
-          decoding="async"
-          width="800"
-          height="600"
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+    <L to={`/venues/${v.slug}`} data-umami-event="venue_card" data-umami-event-surface={sid} className="ev-kortti">
+      <div className="ev-kortti-kuva">
+        <Kuva src={v.image} alt={v.imageAlt[dataLang]} sizes={rivi ? RIVI_3 : KORTTI_3} />
       </div>
-      <div className="flex flex-col flex-1 px-5 pt-5 pb-5">
-        <Erotinrivi className="text-xs uppercase tracking-wider font-semibold mb-1" style={{ color: 'var(--color-rose-ink)' }} osat={erotinOsat(v.region[dataLang])} />
-        <h3 className="font-heading text-xl text-white mb-2 tracking-wide leading-tight">{v.name}</h3>
-        <p className="text-sm text-gray-400 leading-relaxed">{cardBlurb(v.description[dataLang])}</p>
-        <span
-          className="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-semibold group-hover:underline underline-offset-4"
-          style={{ color: 'var(--color-rose-ink)' }}
-        >
-          {pickLocalized(VIEW, lang)} <span aria-hidden="true">→</span>
-        </span>
+      <div className="ev-kortti-sisus">
+        <p className="wd-kortin-paikka">{v.region[dataLang]}</p>
+        <Otsikko>{v.name}</Otsikko>
+        <p className="ev-kortti-teksti">{cardBlurb(v.description[dataLang], rivi ? 90 : 130)}</p>
+        <dl className="wd-rivit">
+          <div><dt>{pickLocalized(VIERAITA, lang)}</dt><dd>{v.capacity.min}–{v.capacity.max}</dd></div>
+        </dl>
+        <span className="ev-linkki">{pickLocalized(VIEW, lang)}<Nuoli /></span>
+        <span className="sr-only">{ui('eyebrowVenues', lang)}</span>
       </div>
     </L>
   );

@@ -1,0 +1,278 @@
+{
+ "/": {
+  "title": "Häät Lapissa, hääpaikat jääkappelista lasi-igluun",
+  "description": "19 hääpaikkaa Lapissa. Jääkappelit, lasi-iglut ja tunturihotellit. Hinnat, varausajat ja se, miten avioliiton esteiden tutkinta hoituu ulkomailta.",
+  "h1": "Häät Lapissa",
+  "jako": "Häät Lapissa / Hääpaikat jääkappelista lasi-igluun"
+ },
+ "/contact": {
+  "title": "Häät Lapissa. Vastaamme henkilökohtaisesti",
+  "description": "Kuvatkaa lyhyesti toiveenne häistä Lapissa. Kysely tulee suoraan meille, ja vastaamme henkilökohtaisesti. Maksuton ja sitoumukseton.",
+  "h1": "Lähetä hääkysely",
+  "jako": "Lähetä hääkysely"
+ },
+ "/cookie-policy": {
+  "title": "Evästekäytäntö",
+  "description": "Mitä evästeitä laplandweddings.fi käyttää, mihin ne on tarkoitettu, kuinka kauan ne säilyvät ja miten suostumuksen voi muuttaa tai perua milloin tahansa.",
+  "h1": "Evästekäytäntö",
+  "jako": "Evästekäytäntö"
+ },
+ "/locations": {
+  "title": "Häät Lapin paikkakunnilla. Rovaniemi, Levi ja Ylläs",
+  "description": "Seitsemän aluetta häille Lapissa ja kaupunkivaihtoehto Oulu. Rovaniemi, Saariselkä, Levi, Ylläs, Pyhä-Luosto, Kilpisjärvi, Kemijärvi, Oulu.",
+  "h1": "Häät Lapin paikkakunnilla",
+  "jako": "Häät Lapin paikkakunnilla / Rovaniemi, Levi ja Ylläs"
+ },
+ "/photographers": {
+  "title": "Hääkuvaus Lapissa. Hinnat, kysymykset ja ajoitus",
+  "description": "Mitä hääkuvaaja maksaa Lapissa, neljä kysymystä ennen varausta ja milloin talven päivät täyttyvät. Riippumaton opas, emme edusta yhtäkään kuvaajaa.",
+  "h1": "Hääkuvaus Lapissa",
+  "jako": "Hääkuvaus Lapissa / Hinnat, kysymykset ja ajoitus"
+ },
+ "/practical-guide": {
+  "title": "Avioliiton esteiden tutkinta ja vihkiminen Lapissa",
+  "description": "Avioliiton esteiden tutkinta, vihkijä, kaksi todistajaa ja todistus vaihe vaiheelta. Ulkomaisten papereiden käsittely kestää DVV:ssä noin viisi viikkoa.",
+  "h1": "Avioliiton esteiden tutkinta ja vihkiminen Lapissa",
+  "jako": "Avioliiton esteiden tutkinta ja vihkiminen Lapissa"
+ },
+ "/pricing": {
+  "title": "Mitä häät Lapissa maksavat. Hinnat lähteineen",
+  "description": "Lappilaisten yritysten julkaisemat hinnat häihin. Vihkijä, valokuvaus, lasi-iglu ja vieraiden ohjelma. Mistä summa koostuu ja mikä sitä nostaa.",
+  "h1": "Mitä häät Lapissa maksavat",
+  "jako": "Mitä häät Lapissa maksavat / Hinnat lähteineen"
+ },
+ "/privacy": {
+  "title": "Tietosuojaseloste",
+  "description": "Tietosuojaseloste laplandweddings.fi. Miten käsittelemme tiedustelutietoja ja analytiikkaa.",
+  "h1": "Tietosuojaseloste",
+  "jako": "Tietosuojaseloste"
+ },
+ "/terms": {
+  "title": "Käyttöehdot",
+  "description": "Käyttöehdot. Mitä laplandweddings.fi on, miten hääpaikka- ja hintatiedot on koottu, mitä kumppanilinkit ovat ja miten vastuu on rajattu.",
+  "h1": "Käyttöehdot",
+  "jako": "Käyttöehdot"
+ },
+ "/traditions": {
+  "title": "Hääperinteet. Morsiussauna, häävalssi ja kuokkavieraat",
+  "description": "Morsiussauna, kuokkavieraat, häävalssi, morsiusryöstö ja Lapin tunturikappelit. Suomalaiset hääperinteet lähteineen ja miten ne näkyvät häissä nyt.",
+  "h1": "Hääperinteet",
+  "jako": "Hääperinteet / Morsiussauna, häävalssi ja kuokkavieraat"
+ },
+ "/venues": {
+  "title": "Hääpaikat Lapissa. Jääkappelit, lasi-iglut ja hotellit",
+  "description": "Kakslauttanen, Northern Lights Ranch, Arctic SnowHotel, Snow Village ja muita. 19 hääpaikkaa Lapin paikkakunnilla.",
+  "h1": "Hääpaikat Lapissa",
+  "jako": "Hääpaikat Lapissa / Jääkappelit, lasi-iglut ja hotellit"
+ },
+ "/wedding-types": {
+  "title": "Häätyypit Lapissa",
+  "description": "Kuusi tapaa pitää häät Lapissa. Revontulet, lumikappeli, lasi-iglu, yötön yö, häät kahdestaan ja lupausten uusiminen.",
+  "h1": "Häätyypit Lapissa",
+  "jako": "Häätyypit Lapissa"
+ },
+ "/checklist/dvv-foreign-couples": {
+  "title": "DVV-tarkistuslista ulkomaalaisille pareille, vihille Lapissa",
+  "description": "Yksisivuinen DVV-tarkistuslista ulkomaalaisille pareille, jotka aikovat vihille Suomen Lapissa. Printtaa tai tallenna PDF:nä.",
+  "h1": "DVV-tarkistuslista ulkomaalaisille pareille",
+  "jako": "DVV-tarkistuslista ulkomaalaisille pareille / Vihille Lapissa"
+ },
+ "/locations/kemijarvi": {
+  "title": "Häät Kemijärvellä Suomen Lapissa",
+  "description": "Suomen pohjoisin kaupunki Itä-Lapissa. Järven ympäröimä keskusta, 7 029 asukasta ja suora junayhteys Helsingistä. Viisi tunturia ajomatkan päässä.",
+  "h1": "Häät Kemijärvellä",
+  "jako": "Häät Kemijärvellä"
+ },
+ "/locations/kilpisjarvi": {
+  "title": "Häät Kilpisjärvellä. Hääpaikat Suomen Lapissa",
+  "description": "Pienet häät Kilpisjärvellä korkeiden tunturien keskellä. Tundrean lasikattoiset mökit järven rannalla ja retki Suomen, Ruotsin ja Norjan rajapyykille.",
+  "h1": "Häät Kilpisjärvellä",
+  "jako": "Häät Kilpisjärvellä / Hääpaikat Suomen Lapissa"
+ },
+ "/locations/levi": {
+  "title": "Häät Levillä ja Kittilässä. Hääpaikat Suomen Lapissa",
+  "description": "Häät Levin seudulla. Lainion lumikylän jääkappeli ja Northern Lights Ranchin lumikappeli. Kittilän lentoasemalta on Leville 15 km.",
+  "h1": "Häät Levillä ja Kittilässä",
+  "jako": "Häät Levillä ja Kittilässä / Hääpaikat Suomen Lapissa"
+ },
+ "/locations/oulu": {
+  "title": "Häät Oulussa. Kaupunkihäät matkalla Lappiin",
+  "description": "Kaupunkivaihtoehto matkalla Lappiin, Suomen viidenneksi suurin kaupunki Perämeren rannalla.",
+  "h1": "Häät Oulussa",
+  "jako": "Häät Oulussa / Kaupunkihäät matkalla Lappiin"
+ },
+ "/locations/pyha-luosto": {
+  "title": "Häät Pyhällä ja Luostolla. Hääpaikat Suomen Lapissa",
+  "description": "Itä-Lapin hiljaisempi puoli. Kaksi hotellia Luoston hirsikylässä Pyhä-Luoston kansallispuiston laidalla.",
+  "h1": "Häät Pyhällä ja Luostolla",
+  "jako": "Häät Pyhällä ja Luostolla / Hääpaikat Suomen Lapissa"
+ },
+ "/locations/rovaniemi": {
+  "title": "Häät Rovaniemellä. Hääpaikat Suomen Lapissa",
+  "description": "Lapin pääkaupunki, helpoin saavuttaa kansainvälisen lennon kautta. Hääpaikkoja jääkappelista lasi-igluihin Joulupukin pajakylän tuntumassa.",
+  "h1": "Häät Rovaniemellä",
+  "jako": "Häät Rovaniemellä / Hääpaikat Suomen Lapissa"
+ },
+ "/locations/saariselka": {
+  "title": "Häät Saariselällä ja Inarissa. Hääpaikat Suomen Lapissa",
+  "description": "Pohjois-Lapin sydän. Revontulia keskimäärin joka toisena yönä (Ilmatieteen laitos) ja Kakslauttasen lasi-teepee-kappeli.",
+  "h1": "Häät Saariselällä ja Inarissa",
+  "jako": "Häät Saariselällä ja Inarissa / Hääpaikat Suomen Lapissa"
+ },
+ "/locations/yllas": {
+  "title": "Häät Ylläksellä. Hääpaikat Suomen Lapissa",
+  "description": "Ylläs on Leviä hiljaisempi. Lapland Hotels Saaga sopii häihin, siellä on kylpylä, ja Lainion lumikylään on lyhyt matka.",
+  "h1": "Häät Ylläksellä",
+  "jako": "Häät Ylläksellä / Hääpaikat Suomen Lapissa"
+ },
+ "/venues/apukka-resort": {
+  "title": "Apukka Resort. Häät ja hääpaikka Rovaniemellä",
+  "description": "Lomakylä Olkkajärven rannalla Rovaniemellä. Aurora Cabinit, kaksikerroksinen Kammi Glass Igloo Suite, neljä ravintolaa ja huskyt.",
+  "h1": "Apukka Resort, häät ja hääpaikka Rovaniemellä",
+  "jako": "Apukka Resort, häät ja hääpaikka Rovaniemellä"
+ },
+ "/venues/arctic-snowhotel": {
+  "title": "Arctic SnowHotel. Häät ja hääpaikka Rovaniemellä",
+  "description": "Lumihotelli 26 km Rovaniemeltä, rakennetaan joka talvi uudelleen. Jääkappeli noin 30–50 hengelle, jääravintola, jääbaari ja lasi-iglut.",
+  "h1": "Arctic SnowHotel, häät ja hääpaikka Rovaniemellä",
+  "jako": "Arctic SnowHotel, häät ja hääpaikka Rovaniemellä"
+ },
+ "/venues/arctic-treehouse": {
+  "title": "Arctic TreeHouse Hotel. Häät ja hääpaikka Rovaniemellä",
+  "description": "Lasiseinäiset puumajat Rovaniemellä, SantaParkin vieressä ja 2,2 km Joulupukin pajakylästä. Ravintola Rakas on samassa paikassa.",
+  "h1": "Arctic TreeHouse Hotel, häät ja hääpaikka Rovaniemellä",
+  "jako": "Arctic TreeHouse Hotel, häät ja hääpaikka Rovaniemellä"
+ },
+ "/venues/hotelli-hullu-poro": {
+  "title": "Hotelli Hullu Poro. Häät ja hääpaikka Levillä",
+  "description": "Hotelli- ja ravintolakeskus Levin keskustassa, yli kymmenen ravintolaa. Areena 150–350 vieraalle ja Tonttulan ravintola 300 hengelle.",
+  "h1": "Hotelli Hullu Poro, häät ja hääpaikka Levillä",
+  "jako": "Hotelli Hullu Poro, häät ja hääpaikka Levillä"
+ },
+ "/venues/kakslauttanen": {
+  "title": "Kakslauttanen. Häät ja hääpaikka Saariselällä",
+  "description": "Lasi-iglu-resortti Saariselällä. 2 hengen lasi-igluja, lasinen Glass Teepee -kappeli ja 250 vieraan Celebration House.",
+  "h1": "Kakslauttanen, häät ja hääpaikka Saariselällä",
+  "jako": "Kakslauttanen, häät ja hääpaikka Saariselällä"
+ },
+ "/venues/lapland-hotels-luostotunturi": {
+  "title": "Lapland Hotels Luostotunturi. Häät ja hääpaikka Lapissa",
+  "description": "Hotelli Luoston hirsikylässä. Amethyst Spa, 500 m rinteille, Pyhä-Luoston kansallispuiston vieressä.",
+  "h1": "Lapland Hotels Luostotunturi, häät ja hääpaikka Lapissa",
+  "jako": "Lapland Hotels Luostotunturi, häät ja hääpaikka Lapissa"
+ },
+ "/venues/lapland-hotels-saaga": {
+  "title": "Lapland Hotels Saaga. Häät ja hääpaikka Ylläksellä",
+  "description": "Lapland Hotelsin hotelli Ylläksellä. Kolme ravintolaa (Biegga, Bistro ja Tsohka) ja kylpylä, jossa 20 metrin allas ja kiviluolan porealtaat.",
+  "h1": "Lapland Hotels Saaga, häät ja hääpaikka Ylläksellä",
+  "jako": "Lapland Hotels Saaga, häät ja hääpaikka Ylläksellä"
+ },
+ "/venues/levi-panorama": {
+  "title": "Hotel Levi Panorama. Häät ja hääpaikka Lapissa",
+  "description": "Kassiopeian hotelli Levillä rinteiden vieressä. Juhlatiloista näkymä eturinteille ja Levin kylään, tapahtumatiloihin jopa 450 vierasta.",
+  "h1": "Hotel Levi Panorama, häät ja hääpaikka Lapissa",
+  "jako": "Hotel Levi Panorama, häät ja hääpaikka Lapissa"
+ },
+ "/venues/levin-iglut": {
+  "title": "Levin Iglut. Häät ja hääpaikka Levillä",
+  "description": "Lasi-iglut Utsuvaaran rinteellä Levillä, noin 340 m mpy. Superior 23 m², Suite 53 m², auki elokuun lopusta huhtikuun alkuun.",
+  "h1": "Levin Iglut, häät ja hääpaikka Levillä",
+  "jako": "Levin Iglut, häät ja hääpaikka Levillä"
+ },
+ "/venues/northern-lights-ranch": {
+  "title": "Northern Lights Ranch. Häät ja hääpaikka Köngäksessä",
+  "description": "Premium-tason resortti Köngäksessä Levin lähellä. Lasiseinämökit ja lumesta ja jäästä rakennettu kappeli.",
+  "h1": "Northern Lights Ranch, häät ja hääpaikka Köngäksessä",
+  "jako": "Northern Lights Ranch, häät ja hääpaikka Köngäksessä"
+ },
+ "/venues/northern-lights-village-levi": {
+  "title": "Northern Lights Village Levi. Häät ja hääpaikka",
+  "description": "Saariselän Northern Lights Villagen sisarkohde Levillä. Aurora Cabinit lasikatolla, 16 km Levin keskustaan, päivittäinen kuljetus.",
+  "h1": "Northern Lights Village Levi, häät ja hääpaikka",
+  "jako": "Northern Lights Village Levi, häät ja hääpaikka"
+ },
+ "/venues/northern-lights-village-saariselka": {
+  "title": "Northern Lights Village Saariselkä. Häät ja hääpaikka",
+  "description": "80 Aurora-mökkiä ja 20 Polar Sky -sviittiä lasikatolla Saariselän keskustassa.",
+  "h1": "Northern Lights Village Saariselkä, häät ja hääpaikka",
+  "jako": "Northern Lights Village Saariselkä, häät ja hääpaikka"
+ },
+ "/venues/nova-skyland": {
+  "title": "Nova Skyland Hotel. Häät ja hääpaikka Rovaniemellä",
+  "description": "Kompakti, moderni boutique-hotelli 300 metrin päässä Joulupukin pajakylästä. Pienille hääseurueille, jotka haluavat majoittua lähellä.",
+  "h1": "Nova Skyland Hotel, häät ja hääpaikka Rovaniemellä",
+  "jako": "Nova Skyland Hotel, häät ja hääpaikka Rovaniemellä"
+ },
+ "/venues/santas-hotel-aurora": {
+  "title": "Santa’s Hotel Aurora. Häät ja hääpaikka Luostolla",
+  "description": "Butiikkihotelli Luoston keskustassa. Oma sauna joka huoneessa, lasi-iglut, Pyhä-Luoston kansallispuiston vieressä.",
+  "h1": "Santa’s Hotel Aurora, häät ja hääpaikka Luostolla",
+  "jako": "Santa’s Hotel Aurora, häät ja hääpaikka Luostolla"
+ },
+ "/venues/snow-village-lainio": {
+  "title": "Lapland Hotels SnowVillage. Häät ja hääpaikka Lainiossa",
+  "description": "Lapland Hotels SnowVillage Lainiossa rakennetaan joka talvi uudelleen. Jääkappeli noin 50 hengelle ja hirsinen erämaakappeli noin 20 hengelle.",
+  "h1": "Lapland Hotels SnowVillage, häät ja hääpaikka Lainiossa",
+  "jako": "Lapland Hotels SnowVillage, häät ja hääpaikka Lainiossa"
+ },
+ "/venues/tundrea-kilpisjarvi": {
+  "title": "Tundrea Kilpisjärvi. Häät ja hääpaikka Lapissa",
+  "description": "Kolme kaksikerroksista lasikattoista Igloo Housea Kilpisjärven rannalla tuntureiden keskellä, noin 500 m mpy, lähellä Kolmen valtakunnan rajapyykkiä.",
+  "h1": "Tundrea Kilpisjärvi, häät ja hääpaikka Lapissa",
+  "jako": "Tundrea Kilpisjärvi, häät ja hääpaikka Lapissa"
+ },
+ "/venues/wilderness-hotel-inari": {
+  "title": "Wilderness Hotel Inari. Häät ja hääpaikka Lapissa",
+  "description": "Inarijärven rannalla Inarissa, saamelaiskulttuurin keskuksessa. Rannan aurora-mökeistä on suora näkymä järven yli.",
+  "h1": "Wilderness Hotel Inari, häät ja hääpaikka Lapissa",
+  "jako": "Wilderness Hotel Inari, häät ja hääpaikka Lapissa"
+ },
+ "/venues/wilderness-hotel-juutua": {
+  "title": "Wilderness Hotel Juutua. Häät ja hääpaikka Inarissa",
+  "description": "Hotelli Juutuanjoen rannalla Inarin keskustassa, ja talossa on ravintola Aanaar. Sopii pareille, jotka haluavat majoittua Inarin keskustassa.",
+  "h1": "Wilderness Hotel Juutua, häät ja hääpaikka Inarissa",
+  "jako": "Wilderness Hotel Juutua, häät ja hääpaikka Inarissa"
+ },
+ "/venues/wilderness-hotel-muotka": {
+  "title": "Wilderness Hotel Muotka. Häät ja hääpaikka Lapissa",
+  "description": "Erämaahotelli Saariselän lähellä, kansallispuiston kupeessa. Aurora Cabin -mökit (30 m², enintään 4) hääyöksi. Pieni paikka pienille häille.",
+  "h1": "Wilderness Hotel Muotka, häät ja hääpaikka Lapissa",
+  "jako": "Wilderness Hotel Muotka, häät ja hääpaikka Lapissa"
+ },
+ "/wedding-types/elopement": {
+  "title": "Häät kahdestaan Lapissa, elopement",
+  "description": "Häät kahdestaan Lapissa ilman vieraita. Mukana ovat vihkijä ja kaksi todistajaa. Mitä papereita tarvitaan ja milloin ne pitää hoitaa.",
+  "h1": "Häät kahdestaan Lapissa, elopement",
+  "jako": "Häät kahdestaan Lapissa, elopement"
+ },
+ "/wedding-types/glass-igloo": {
+  "title": "Häät lasi-iglussa Lapissa",
+  "description": "Hääyö revontulien alla lämpimässä lasikuvussa. Kakslauttanen, Levin Iglut, Apukka.",
+  "h1": "Häät lasi-iglussa Lapissa",
+  "jako": "Häät lasi-iglussa Lapissa"
+ },
+ "/wedding-types/midnight-sun": {
+  "title": "Yöttömän yön häät Lapissa",
+  "description": "Vihille ulkona keskellä valoisaa yötä. Inarissa aurinko ei laske 22.5.–22.7. ja Rovaniemellä 6.6.–7.7. Varatkaa sisätila sateen varalle.",
+  "h1": "Yöttömän yön häät Lapissa",
+  "jako": "Yöttömän yön häät Lapissa"
+ },
+ "/wedding-types/northern-lights": {
+  "title": "Revontulihäät Lapissa",
+  "description": "Vihkiminen revontulien alla. Pohjois-Lapissa revontulia nähdään keskimäärin joka toisena yönä (Ilmatieteen laitos).",
+  "h1": "Revontulihäät Lapissa",
+  "jako": "Revontulihäät Lapissa"
+ },
+ "/wedding-types/snow-chapel": {
+  "title": "Häät lumikappelissa ja jääkappelissa Lapissa",
+  "description": "Vihille lumesta tai jäästä veistetyssä kappelissa. Lainio, Northern Lights Ranch ja Arctic SnowHotel.",
+  "h1": "Häät lumikappelissa ja jääkappelissa Lapissa",
+  "jako": "Häät lumikappelissa ja jääkappelissa Lapissa"
+ },
+ "/wedding-types/vow-renewal": {
+  "title": "Lupausten uusiminen Lapissa",
+  "description": "Uudistakaa lupauksenne Lapin lumessa. Ei papereita, täysin räätälöity seremonia.",
+  "h1": "Lupausten uusiminen Lapissa",
+  "jako": "Lupausten uusiminen Lapissa"
+ }
+}

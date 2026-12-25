@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import ScrollToTop from './components/ScrollToTop';
+import OsioonVieritys from './shared/OsioonVieritys';
 import Footer from './components/Footer';
 import Evastelippu from './shared/evasteet/Evastelippu';
 import { EVASTEET } from './evasteasetukset';
@@ -53,12 +54,13 @@ const LOCALE_PREFIXES = ['fi', 'de', 'ja', 'es', 'br', 'cn', 'kr', 'fr', 'it', '
 export default function App() {
   return (
     <LangProvider>
-      <div className="min-h-screen bg-night text-gray-200">
+      <div className="min-h-screen bg-[#F1F6FC] text-[#0F172A]">
         <ScrollToTop />
+        <OsioonVieritys />
         <LocaleAutoRedirect />
         <Navigation />
-        <main>
-          <Suspense fallback={<div className="min-h-screen" />}>
+        <main className="lv-light">
+          <Suspense fallback={<div className="min-h-screen bg-[#F1F6FC]" />}>
             <Routes>
             {routes.map((r) => (
               <Route key={`en-${r.path}`} path={`/${r.path}`} element={r.element} />

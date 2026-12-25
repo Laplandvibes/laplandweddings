@@ -38,8 +38,8 @@ const t_ptBR = {
     whyP: 'Na Lapônia é possível se casar em uma capela de neve, em um fell ou à beira de um lago. Nesta página vocês veem os lugares, as épocas e os preços. Não organizamos casamentos e não representamos os locais, mas respondemos às suas perguntas.',
     audienceTitle: 'Em finlandês e em mais 11 idiomas',
     audienceEn: 'Casal internacional? Organizadores de casamento finlandeses com experiência em documentação estrangeira: o DVV fica por nossa conta.',
-    typesTitle: 'Que tipo de casamento vocês sonham?',
-    locationsTitle: 'Escolha seu canto da Lapônia',
+    typesTitle: 'Que tipo de casamento vocês querem?',
+    locationsTitle: 'Em que parte da Lapônia',
     newsletterTitle: 'Dicas para o casamento por e-mail',
     newsletterSub: "Falamos sobre locais de casamento, prazos e papéis. Vocês podem cancelar a assinatura quando quiserem.",
     newsletterEmail: 'seu-email@example.com',
@@ -85,7 +85,7 @@ const t_ptBR = {
     noResults: 'Nenhum lugar encontrado com estas opções. Tentem outras.',
   },
   planners: {
-    threeQuotesTitle: 'Conte seus planos em um único formulário',
+    threeQuotesTitle: 'Contem seus planos',
     threeQuotesP: 'O formulário leva cinco minutos. Dizemos quais lugares combinam com vocês e com quem entrar em contato. É grátis.',
   },
   practical: {

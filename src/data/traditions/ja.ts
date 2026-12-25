@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'お二人の伝統を取り入れた、ラップランドの結婚式',
+    title: 'お二人の習慣を取り入れて',
     body: '結婚式で何をしたいか、フォームで教えてください。',
     venues: '会場を見る',
     enquiry: '結婚式について問い合わせる',

@@ -122,9 +122,9 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'Häät Lapissa, omilla perinteillänne',
+    title: 'Ottakaa mukaan omat tapanne',
     body: 'Kertokaa lomakkeella, mitä haluatte häihinne.',
     venues: 'Katso hääpaikat',
-    enquiry: 'Lähetä hääkysely',
+    enquiry: 'Lähettäkää kysely',
   },
 };

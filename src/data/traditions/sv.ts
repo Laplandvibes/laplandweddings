@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'Bröllop i Lappland med era egna traditioner',
+    title: 'Ta med era egna traditioner',
     body: 'Berätta i formuläret vad ni vill ha på ert bröllop.',
     venues: 'Se vigselplatserna',
     enquiry: 'Skicka en bröllopsförfrågan',

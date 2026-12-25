@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'Trouwen in Lapland met uw eigen tradities',
+    title: 'Neem uw eigen gebruiken mee',
     body: 'Vertel in het formulier wat u op uw bruiloft wilt.',
     venues: 'Bekijk de locaties',
     enquiry: 'Trouwaanvraag versturen',

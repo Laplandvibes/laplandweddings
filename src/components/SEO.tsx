@@ -106,7 +106,7 @@ function injectInLanguage(node: unknown, bcp47: string): unknown {
 // - polullinen osoite -> kieliversio + kauttaviiva (/fi/locations/rovaniemi/)
 // - juuri -> https://laplandweddings.fi/ ; murupolun item saisi kielijuuren (/fi/)
 // - tiedostot (.jpg), ankkurit (#org) ja ulkoiset osoitteet jäävät ennalleen
-const INTERNAL_URL = /^https:\/\/laplandweddings\.online((?:\/[A-Za-z0-9_-]+)*)\/?$/;
+const INTERNAL_URL = /^https:\/\/laplandweddings\.fi((?:\/[A-Za-z0-9_-]+)*)\/?$/;
 function localizeUrls(node: unknown, lang: Lang, key = ''): unknown {
   if (typeof node === 'string') {
     const m = INTERNAL_URL.exec(node);

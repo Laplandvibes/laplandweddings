@@ -38,8 +38,8 @@ const t_ja = {
     whyP: 'ラップランドでは、雪のチャペル、フェル、湖のほとりで挙式ができます。このサイトでは、会場、時期、料金を見られます。私たちは結婚式の手配も会場の代理もしませんが、ご質問にはお答えします。',
     audienceTitle: 'フィンランド語とほかの11言語で',
     audienceEn: '海外カップルの方へ。外国人の法的手続きに精通したフィンランド人ウェディングプランナーをご紹介、DVVの手続きはお任せください。',
-    typesTitle: 'どのような結婚式をお考えですか',
-    locationsTitle: 'ラップランドのどのエリアで',
+    typesTitle: 'どんな結婚式にしたいですか',
+    locationsTitle: 'ラップランドのどこで',
     newsletterTitle: '結婚式のヒントをメールで',
     newsletterSub: "結婚式会場、スケジュール、書類についてお伝えします。配信はいつでも停止できます。",
     newsletterEmail: 'your-email@example.com',
@@ -85,7 +85,7 @@ const t_ja = {
     noResults: 'この条件に合う会場は見つかりませんでした。ほかの条件でお試しください。',
   },
   planners: {
-    threeQuotesTitle: '一つのフォームでご希望をお聞かせください',
+    threeQuotesTitle: 'ご希望をお聞かせください',
     threeQuotesP: 'フォームは5分で記入できます。お二人に合う会場と、誰に連絡すればよいかをお伝えします。無料です。',
   },
   practical: {

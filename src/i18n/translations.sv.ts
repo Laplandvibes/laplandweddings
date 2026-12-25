@@ -38,8 +38,8 @@ const t_sv = {
     whyP: 'I Lappland kan man gifta sig i ett snökapell, på fjället eller vid en sjö. På den här sidan ser ni platser, tider och priser. Vi ordnar inte bröllop och representerar inte platserna, men vi svarar på frågor.',
     audienceTitle: 'På finska och 11 andra språk',
     audienceEn: 'Internationellt par? Få finländska bröllopsplanerare med vana vid utländskt pappersarbete, DVV sköter vi åt er.',
-    typesTitle: 'Vad för slags bröllop drömmer du om',
-    locationsTitle: 'Välj din del av Lappland',
+    typesTitle: 'Vad för slags bröllop vill ni ha?',
+    locationsTitle: 'Var i Lappland',
     newsletterTitle: 'Bröllopstips per e-post',
     newsletterSub: "Vi berättar om bröllopsplatser, tidsplan och papper. Ni kan avsluta prenumerationen när som helst.",
     newsletterEmail: 'din-epost@exempel.se',
@@ -85,7 +85,7 @@ const t_sv = {
     noResults: 'Vi hittade ingen plats med de här valen. Prova andra.',
   },
   planners: {
-    threeQuotesTitle: 'Berätta om era planer i ett enda formulär',
+    threeQuotesTitle: 'Berätta om era planer',
     threeQuotesP: 'Formuläret tar fem minuter att fylla i. Vi berättar vilka platser som passar er och vem ni ska kontakta. Det är gratis.',
   },
   practical: {

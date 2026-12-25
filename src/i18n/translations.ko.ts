@@ -38,8 +38,8 @@ const t_ko = {
     whyP: '라플란드에서는 눈 채플, 펠, 호숫가에서 결혼할 수 있습니다. 이 페이지에서 장소와 시기, 가격을 볼 수 있습니다. 저희는 결혼식을 주관하지 않으며 장소를 대리하지도 않지만, 질문에는 답변드립니다.',
     audienceTitle: '핀란드어와 다른 11개 언어로',
     audienceEn: '국제 커플이신가요? 외국인 법적 서류 처리에 능숙한 핀란드 웨딩 플래너, DVV는 저희가 처리합니다.',
-    typesTitle: '어떤 결혼식을 꿈꾸시나요',
-    locationsTitle: '라플란드의 어디에서 결혼할까요',
+    typesTitle: '어떤 결혼식을 원하시나요',
+    locationsTitle: '라플란드 어디에서',
     newsletterTitle: '이메일로 받는 결혼식 팁',
     newsletterSub: "결혼식 장소, 일정, 서류에 대해 알려 드립니다. 구독은 언제든 취소할 수 있습니다.",
     newsletterEmail: 'your-email@example.com',
@@ -85,7 +85,7 @@ const t_ko = {
     noResults: '이 조건에 맞는 장소가 없습니다. 다른 조건을 골라 보세요.',
   },
   planners: {
-    threeQuotesTitle: '한 양식으로 계획을 알려 주세요',
+    threeQuotesTitle: '계획을 알려 주세요',
     threeQuotesP: '양식은 5분이면 작성할 수 있습니다. 어떤 장소가 잘 맞고 어디에 연락하면 되는지 알려 드립니다. 무료입니다.',
   },
   practical: {

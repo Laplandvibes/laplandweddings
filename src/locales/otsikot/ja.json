@@ -1,0 +1,278 @@
+{
+ "/": {
+  "title": "フィンランド・ラップランドの結婚式、会場と婚姻手続き",
+  "description": "ラップランドでの結婚式を独立した立場でまとめたガイド。19か所の会場、婚姻手続き、実際の価格、実用的なガイド。",
+  "h1": "ラップランドの結婚式",
+  "jako": "ラップランドの結婚式"
+ },
+ "/contact": {
+  "title": "ラップランド挙式のお問い合わせ｜個別にお返事します",
+  "description": "ラップランドでの結婚式のご計画を簡単にお聞かせください。お問い合わせは当サイトに直接届き、私たちが個別にお返事します。無料で、契約の義務はありません。",
+  "h1": "結婚式のお問い合わせ",
+  "jako": "結婚式のお問い合わせ"
+ },
+ "/cookie-policy": {
+  "title": "クッキーポリシー",
+  "description": "laplandweddings.fi が使用するクッキーの種類、その目的、保存期間、そして同意をいつでも変更・撤回する方法を説明します。",
+  "h1": "クッキーポリシー",
+  "jako": "クッキーポリシー"
+ },
+ "/locations": {
+  "title": "ラップランドの結婚式地域｜ロヴァニエミ、レヴィほか",
+  "description": "ラップランドの7つの結婚式地域と、街で挙式できるオウル。ロヴァニエミ、サーリセルカ、レヴィ、ユッラス、ピュハ・ルオスト、キルピスヤルヴィ、ケミヤルヴィの季節、フライト、会場を比較。",
+  "h1": "ラップランドの結婚式地域",
+  "jako": "ラップランドの結婚式地域 / ロヴァニエミ、レヴィほか"
+ },
+ "/photographers": {
+  "title": "フィンランド・ラップランドでフォトウェディング｜費用と準備",
+  "description": "ラップランドの結婚式撮影の費用、予約前に確認したい4つの質問、冬の日程が埋まる時期。独立した立場のガイドで、特定のフォトグラファーを代理していません。",
+  "h1": "フィンランド・ラップランドでフォトウェディング",
+  "jako": "フィンランド・ラップランドでフォトウェディング / 費用と準備"
+ },
+ "/practical-guide": {
+  "title": "ラップランドで結婚｜書類、婚姻執行者、実践ガイド",
+  "description": "外国人カップルのための実践ガイド。必要書類、婚姻障害の調査（約5週間）、証人2名、司式者、母国での登録までを順に説明します。",
+  "h1": "ラップランドで結婚",
+  "jako": "ラップランドで結婚 / 書類、婚姻執行者、実践ガイド"
+ },
+ "/pricing": {
+  "title": "ラップランドの結婚式の費用｜事業者の公開価格",
+  "description": "ラップランドの事業者が公開している結婚式関連の価格。司式者、写真撮影、グラスイグルー、ゲスト向けアクティビティ。総額の内訳と、費用を押し上げる要因をご紹介します。",
+  "h1": "ラップランドの結婚式の費用",
+  "jako": "ラップランドの結婚式の費用 / 事業者の公開価格"
+ },
+ "/privacy": {
+  "title": "プライバシーポリシー",
+  "description": "laplandweddings.fi のプライバシーポリシー。お問い合わせデータとアクセス解析の扱い、保存期間、そしてお客様の権利について説明します。",
+  "h1": "プライバシーポリシー",
+  "jako": "プライバシーポリシー"
+ },
+ "/terms": {
+  "title": "利用規約",
+  "description": "laplandweddings.fi の利用規約。本ガイドの内容、会場・料金情報の出典、アフィリエイトリンク、および責任の範囲について説明します。",
+  "h1": "利用規約",
+  "jako": "利用規約"
+ },
+ "/traditions": {
+  "title": "フィンランドの結婚式の伝統｜花嫁サウナ、ワルツ、花嫁の冠",
+  "description": "花嫁サウナ、招かれざる客、ウェディングワルツ、花嫁の連れ去り、ラップランドのフェルの礼拝堂。フィンランドの結婚式の伝統を出典とともに紹介します。",
+  "h1": "フィンランドの結婚式の伝統",
+  "jako": "フィンランドの結婚式の伝統 / 花嫁サウナ、ワルツ、花嫁の冠"
+ },
+ "/venues": {
+  "title": "ラップランドの結婚式会場｜氷の礼拝堂とガラスイグルー",
+  "description": "Kakslauttanen、Northern Lights Ranch、Arctic SnowHotel、Snow Villageなど。地域を横断する19か所の結婚式会場。",
+  "h1": "ラップランドの結婚式会場",
+  "jako": "ラップランドの結婚式会場 / 氷の礼拝堂とガラスイグルー"
+ },
+ "/wedding-types": {
+  "title": "ラップランドの結婚式の種類｜オーロラ、雪の礼拝堂ほか",
+  "description": "ラップランドの6つの結婚式タイプ。オーロラ、雪の礼拝堂、グラスイグルー、白夜、二人だけの結婚式、誓いの更新。",
+  "h1": "ラップランドの結婚式の種類",
+  "jako": "ラップランドの結婚式の種類 / オーロラ、雪の礼拝堂ほか"
+ },
+ "/checklist/dvv-foreign-couples": {
+  "title": "外国人カップル向けDVV結婚式チェックリスト（印刷可PDF）",
+  "description": "フィンランドのラップランドで結婚を計画する外国人カップルのための1ページDVV婚姻許可チェックリスト。印刷またはPDF保存。",
+  "h1": "外国人カップル向けDVV結婚式チェックリスト（印刷可PDF）",
+  "jako": "外国人カップル向けDVV結婚式チェックリスト（印刷可PDF）"
+ },
+ "/locations/kemijarvi": {
+  "title": "ケミヤルヴィの結婚式、フィンランド・ラップランド",
+  "description": "東ラップランドにあるフィンランド最北の市。湖に囲まれた中心街、人口7,029人、ヘルシンキからの直通列車。車で行ける距離に5つの山があります。",
+  "h1": "ケミヤルヴィの結婚式",
+  "jako": "ケミヤルヴィの結婚式 / フィンランド・ラップランド"
+ },
+ "/locations/kilpisjarvi": {
+  "title": "キルピスヤルヴィの結婚式、フィンランド・ラップランド",
+  "description": "高いフェルに囲まれたキルピスヤルヴィでの小さな結婚式。湖畔にはガラス屋根のキャビンがあるTundrea。フィンランド、スウェーデン、ノルウェーの三国国境への散策も。",
+  "h1": "キルピスヤルヴィの結婚式",
+  "jako": "キルピスヤルヴィの結婚式 / フィンランド・ラップランド"
+ },
+ "/locations/levi": {
+  "title": "レヴィとキッティラの結婚式、フィンランド・ラップランド",
+  "description": "レヴィ周辺の結婚式。Lainio Snow Villageの氷の礼拝堂とNorthern Lights Ranchの雪の礼拝堂。キッティラ空港からレヴィまでは15kmです。",
+  "h1": "レヴィとキッティラの結婚式",
+  "jako": "レヴィとキッティラの結婚式 / フィンランド・ラップランド"
+ },
+ "/locations/oulu": {
+  "title": "オウルの結婚式、ラップランドへ向かう途中の街で",
+  "description": "ラップランドへ向かう途中の都市型の選択肢。Perämeri沿岸にある、フィンランドで5番目に大きい都市です。レストランとナイトライフのある都会的なウェディングの夜、Helsinkiから直行便で約1時間。",
+  "h1": "オウルの結婚式",
+  "jako": "オウルの結婚式 / ラップランドへ向かう途中の街で"
+ },
+ "/locations/pyha-luosto": {
+  "title": "ピュハとルオストの結婚式、フィンランド・ラップランド",
+  "description": "東ラップランドの静かな一角。ルオストのログハウス村には国立公園の縁に2軒のホテルが建ち、その上のフェルにはランピヴァーラのアメジスト鉱山があります。",
+  "h1": "ピュハとルオストの結婚式",
+  "jako": "ピュハとルオストの結婚式 / フィンランド・ラップランド"
+ },
+ "/locations/rovaniemi": {
+  "title": "ロヴァニエミの結婚式、フィンランド・ラップランド",
+  "description": "ラップランドの州都で、国際線でもっとも行きやすい町。Santa Claus Village周辺には、氷のチャペルからグラスイグルーまでの挙式会場があります。",
+  "h1": "ロヴァニエミの結婚式",
+  "jako": "ロヴァニエミの結婚式 / フィンランド・ラップランド"
+ },
+ "/locations/saariselka": {
+  "title": "サーリセルカとイナリの結婚式、フィンランド・ラップランド",
+  "description": "北ラップランドの中心地。フィンランド気象研究所によれば、この緯度では平均して二晩に一度オーロラが観測されます。カクスラウッタネンのグラスイグルーとアイスチャペルは、この地域で最も有名な結婚式会場。",
+  "h1": "サーリセルカとイナリの結婚式",
+  "jako": "サーリセルカとイナリの結婚式 / フィンランド・ラップランド"
+ },
+ "/locations/yllas": {
+  "title": "ユッラスの結婚式、フィンランド・ラップランド",
+  "description": "ユッラスはレヴィより静かなエリア。Lapland Hotels Saagaは結婚式に向き、スパもあります。Lainio Snow Villageもすぐ近くです。",
+  "h1": "ユッラスの結婚式",
+  "jako": "ユッラスの結婚式 / フィンランド・ラップランド"
+ },
+ "/venues/apukka-resort": {
+  "title": "Apukka Resort｜ロヴァニエミの結婚式会場",
+  "description": "ロヴァニエミのオルッカヤルヴィ湖畔にあるリゾート。Aurora Cabin、二階建てのKammi Glass Igloo Suite、レストラン四軒があり、ハスキーたちもリゾートで暮らしています。",
+  "h1": "Apukka Resort、ロヴァニエミの結婚式会場",
+  "jako": "Apukka Resort、ロヴァニエミの結婚式会場"
+ },
+ "/venues/arctic-snowhotel": {
+  "title": "Arctic SnowHotel｜ロヴァニエミの結婚式会場",
+  "description": "ロヴァニエミから26kmのスノーホテル。毎冬建て直され、約30〜50名収容のアイスチャペル、アイスレストラン、アイスバーがあります。グラスイグルーは9月〜3月の営業です。",
+  "h1": "Arctic SnowHotel、ロヴァニエミの結婚式会場",
+  "jako": "Arctic SnowHotel、ロヴァニエミの結婚式会場"
+ },
+ "/venues/arctic-treehouse": {
+  "title": "Arctic TreeHouse Hotel｜ロヴァニエミの結婚式会場",
+  "description": "ロヴァニエミにあるガラス張りのツリーハウス。SantaParkのすぐ隣、サンタクロース村から2.2kmで、敷地内にレストランRakasがあります。少人数のエロープメントやハネムーンに。",
+  "h1": "Arctic TreeHouse Hotel、ロヴァニエミの結婚式会場",
+  "jako": "Arctic TreeHouse Hotel、ロヴァニエミの結婚式会場"
+ },
+ "/venues/hotelli-hullu-poro": {
+  "title": "Hotelli Hullu Poro｜レヴィの結婚式会場",
+  "description": "レヴィ中心部のホテルとレストランの複合施設で、レストランは十軒を超えます。結婚式には150〜350名のAreena、300名のTonttulaレストランなどを利用できます。",
+  "h1": "Hotelli Hullu Poro、レヴィの結婚式会場",
+  "jako": "Hotelli Hullu Poro、レヴィの結婚式会場"
+ },
+ "/venues/kakslauttanen": {
+  "title": "Kakslauttanen｜サーリセルカの結婚式会場",
+  "description": "サーリセルカのグラスイグルーリゾート。2名用のグラスイグルー、ガラスのチャペルGlass Teepee、250名収容のCelebration Houseが同じ敷地にあります。",
+  "h1": "Kakslauttanen、サーリセルカの結婚式会場",
+  "jako": "Kakslauttanen、サーリセルカの結婚式会場"
+ },
+ "/venues/lapland-hotels-luostotunturi": {
+  "title": "Lapland Hotels Luostotunturi｜ラップランドの結婚式会場",
+  "description": "ルオストのログハウス村に建つホテル。ゲレンデまで500メートル、ピュハ-ルオスト国立公園に隣接しています。館内のAmethyst Spaのアメジストは、約5キロ離れたランピヴァーラ鉱山から来ています。",
+  "h1": "Lapland Hotels Luostotunturi、ラップランドの結婚式会場",
+  "jako": "Lapland Hotels Luostotunturi、ラップランドの結婚式会場"
+ },
+ "/venues/lapland-hotels-saaga": {
+  "title": "Lapland Hotels Saaga｜ユッラスの結婚式会場",
+  "description": "ユッラスにあるLapland Hotelsのホテル。レストランは三軒（Biegga、Bistro、Tsohka）で、20mプールと岩の洞窟のジャグジーを備えたスパがあります。",
+  "h1": "Lapland Hotels Saaga、ユッラスの結婚式会場",
+  "jako": "Lapland Hotels Saaga、ユッラスの結婚式会場"
+ },
+ "/venues/levi-panorama": {
+  "title": "Hotel Levi Panorama｜ラップランドの結婚式会場",
+  "description": "レヴィのゲレンデのそばに建つKassiopeiaのホテル。宴会場からは村側のゲレンデとレヴィ村が見渡せ、Express Gondolaが村まで運行。イベントスペースは最大450名です。",
+  "h1": "Hotel Levi Panorama、ラップランドの結婚式会場",
+  "jako": "Hotel Levi Panorama、ラップランドの結婚式会場"
+ },
+ "/venues/levin-iglut": {
+  "title": "Levin Iglut｜レヴィの結婚式会場",
+  "description": "レヴィのウツヴァーラの斜面、標高約340mに建つグラスイグルー。Superior 23m²、Suite 53m²、最大6名のNorthern Lights House。8月下旬から4月上旬まで営業。",
+  "h1": "Levin Iglut、レヴィの結婚式会場",
+  "jako": "Levin Iglut、レヴィの結婚式会場"
+ },
+ "/venues/northern-lights-ranch": {
+  "title": "Northern Lights Ranch｜ケンガスの結婚式会場",
+  "description": "レヴィ中心部から車で約15分、ケンガスにあるプレミアムリゾート。ガラス張りのキャビンと雪と氷でできたスノーチャペルが同じ敷地内にあり、挙式も披露宴も宿泊もすべて歩いて移動できます。",
+  "h1": "Northern Lights Ranch、ケンガスの結婚式会場",
+  "jako": "Northern Lights Ranch、ケンガスの結婚式会場"
+ },
+ "/venues/northern-lights-village-levi": {
+  "title": "Northern Lights Village Levi｜結婚式会場",
+  "description": "Northern Lights Village Saariselkäのレヴィの姉妹施設。ガラス屋根のAurora Cabinがあり、レヴィ中心部まで16km、毎日シャトルが運行しています。",
+  "h1": "Northern Lights Village Levi、結婚式会場",
+  "jako": "Northern Lights Village Levi、結婚式会場"
+ },
+ "/venues/northern-lights-village-saariselka": {
+  "title": "Northern Lights Village Saariselkä｜結婚式会場",
+  "description": "Aurora Cabin 80室とPolar Sky Suite 20室。すべてガラス天井で、サーリセルカの各種サービスへアクセスしやすい中心立地です。",
+  "h1": "Northern Lights Village Saariselkä、結婚式会場",
+  "jako": "Northern Lights Village Saariselkä、結婚式会場"
+ },
+ "/venues/nova-skyland": {
+  "title": "Nova Skyland Hotel｜ロヴァニエミの結婚式会場",
+  "description": "サンタクロース村から300メートルのところにある、コンパクトでモダンなブティックホテル。村の近くに泊まりたい少人数の結婚式のゲストに向いています。",
+  "h1": "Nova Skyland Hotel、ロヴァニエミの結婚式会場",
+  "jako": "Nova Skyland Hotel、ロヴァニエミの結婚式会場"
+ },
+ "/venues/santas-hotel-aurora": {
+  "title": "Santa’s Hotel Aurora｜ルオストの結婚式会場",
+  "description": "ピュハ-ルオスト国立公園に隣接する、ルオストの中心部に建つブティックホテル。客室にはそれぞれサウナが備わり、多くの部屋には暖炉もあります。グラスイグルーからは夜空がそのまま見上げられます。",
+  "h1": "Santa’s Hotel Aurora、ルオストの結婚式会場",
+  "jako": "Santa’s Hotel Aurora、ルオストの結婚式会場"
+ },
+ "/venues/snow-village-lainio": {
+  "title": "Lapland Hotels SnowVillage｜ライニオの結婚式会場",
+  "description": "ユッラスとレヴィの間、ライニオのLapland Hotels SnowVillage。毎冬建て直され、約50名収容のアイスチャペルと約20名収容のログ造りのウィルダネスチャペルがあります。",
+  "h1": "Lapland Hotels SnowVillage、ライニオの結婚式会場",
+  "jako": "Lapland Hotels SnowVillage、ライニオの結婚式会場"
+ },
+ "/venues/tundrea-kilpisjarvi": {
+  "title": "Tundrea Kilpisjärvi｜ラップランドの結婚式会場",
+  "description": "フィンランド北西端、標高約500mのフェルに囲まれたキルピスヤルヴィ湖畔に、二階建てでガラス屋根のIgloo Houseが三棟あります。三国国境標も近くです。",
+  "h1": "Tundrea Kilpisjärvi、ラップランドの結婚式会場",
+  "jako": "Tundrea Kilpisjärvi、ラップランドの結婚式会場"
+ },
+ "/venues/wilderness-hotel-inari": {
+  "title": "Wilderness Hotel Inari｜ラップランドの結婚式会場",
+  "description": "イナリ湖のほとり、サーミ文化の中心地にあるWilderness Hotel Inari。湖畔のオーロラキャビンからは、湖をまっすぐ見渡せます。",
+  "h1": "Wilderness Hotel Inari、ラップランドの結婚式会場",
+  "jako": "Wilderness Hotel Inari、ラップランドの結婚式会場"
+ },
+ "/venues/wilderness-hotel-juutua": {
+  "title": "Wilderness Hotel Juutua｜イナリの結婚式会場",
+  "description": "イナリ中心部、ユートゥアン川のほとりに立つホテルで、レストランAanaarを備えています。イナリの中心部に泊まりたいカップルに向いています。",
+  "h1": "Wilderness Hotel Juutua、イナリの結婚式会場",
+  "jako": "Wilderness Hotel Juutua、イナリの結婚式会場"
+ },
+ "/venues/wilderness-hotel-muotka": {
+  "title": "Wilderness Hotel Muotka｜ラップランドの結婚式会場",
+  "description": "サーリセルカ近郊、国立公園のすぐそばのウィルダネスホテル。Aurora Cabin（30m²、最大4名）は初夜の宿に向いています。小さな結婚式のための小さな会場です。",
+  "h1": "Wilderness Hotel Muotka、ラップランドの結婚式会場",
+  "jako": "Wilderness Hotel Muotka、ラップランドの結婚式会場"
+ },
+ "/wedding-types/elopement": {
+  "title": "二人だけの結婚式、ラップランドのエロープメント",
+  "description": "ゲストを招かず、ラップランドで二人だけの結婚式を。必要なのは司式者と証人2名です。どんな書類が必要か、いつまでに準備するかを説明します。",
+  "h1": "二人だけの結婚式、ラップランドのエロープメント",
+  "jako": "二人だけの結婚式、ラップランドのエロープメント"
+ },
+ "/wedding-types/glass-igloo": {
+  "title": "ガラスイグルーの結婚式、ラップランド",
+  "description": "グラスイグルーは挙式そのものの場ではなく、二人の特別な初夜のための空間です。多くのカップルは、氷または木造チャペルでの挙式とグラスイグルーでの宿泊を組み合わせます。",
+  "h1": "ガラスイグルーの結婚式、ラップランド",
+  "jako": "ガラスイグルーの結婚式、ラップランド"
+ },
+ "/wedding-types/midnight-sun": {
+  "title": "白夜の結婚式、ラップランド",
+  "description": "明るい夜の真ん中に屋外で挙式を。イナリでは5月22日〜7月22日、ロヴァニエミでは6月6日〜7月7日に太陽が沈みません。雨に備えて屋内の会場も予約しましょう。",
+  "h1": "白夜の結婚式、ラップランド",
+  "jako": "白夜の結婚式、ラップランド"
+ },
+ "/wedding-types/northern-lights": {
+  "title": "オーロラの下の結婚式、ラップランド",
+  "description": "オーロラはラップランドで最も多くリクエストされる結婚式の願い、それも当然です。北ラップランドの高緯度では、フィンランド気象研究所によれば平均して二晩に一度オーロラが観測されます。",
+  "h1": "オーロラの下の結婚式、ラップランド",
+  "jako": "オーロラの下の結婚式、ラップランド"
+ },
+ "/wedding-types/snow-chapel": {
+  "title": "雪の礼拝堂の結婚式、ラップランド",
+  "description": "純粋な雪と氷から削り出したチャペルで挙式。Lainio、Northern Lights Ranch、Arctic SnowHotel。雪と氷の会場は冬季のみ利用できるため、日程は早めに確認を。",
+  "h1": "雪の礼拝堂の結婚式、ラップランド",
+  "jako": "雪の礼拝堂の結婚式、ラップランド"
+ },
+ "/wedding-types/vow-renewal": {
+  "title": "ラップランドで誓いの更新",
+  "description": "ラップランドの雪の中で、誓いをもう一度。法的な書類は必要なく、セレモニーはお二人に合わせて一から組み立てます。",
+  "h1": "ラップランドで誓いの更新",
+  "jako": "ラップランドで誓いの更新"
+ }
+}

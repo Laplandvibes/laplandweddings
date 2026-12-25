@@ -14,8 +14,8 @@ const t_es = {
     blog: 'Blog',
   },
   cta: {
-    getQuote: 'Envíe su consulta de boda',
-    getThreeQuotes: 'Envíe su consulta de boda',
+    getQuote: 'Envíen su consulta de boda',
+    getThreeQuotes: 'Envíen su consulta de boda',
     getThreeQuotesShort: 'Pregúntenos',
     planYourWedding: 'Planifique su boda',
     seeVenues: 'Ver lugares',
@@ -38,8 +38,8 @@ const t_es = {
     whyP: 'En Laponia es posible casarse en una capilla de nieve, en un fell o a orillas de un lago. En esta página ven los lugares, las épocas y los precios. No organizamos bodas ni representamos a los lugares, pero respondemos a sus preguntas.',
     audienceTitle: 'En finés y en otros 11 idiomas',
     audienceEn: '¿Pareja internacional? Le proponemos organizadores de boda finlandeses con experiencia en la documentación legal para extranjeros, y nosotros nos encargamos del papeleo del DVV.',
-    typesTitle: '¿Con qué tipo de boda sueña?',
-    locationsTitle: 'Elija su rincón de Laponia',
+    typesTitle: '¿Qué tipo de boda quieren?',
+    locationsTitle: 'En qué parte de Laponia',
     newsletterTitle: 'Consejos para la boda por correo electrónico',
     newsletterSub: "Escribimos sobre lugares para bodas, plazos y papeles. Pueden darse de baja cuando quieran.",
     newsletterEmail: 'su-correo@example.com',
@@ -85,7 +85,7 @@ const t_es = {
     noResults: 'No hay ningún lugar con estas opciones. Prueben con otras.',
   },
   planners: {
-    threeQuotesTitle: 'Cuéntenos sus planes en un solo formulario',
+    threeQuotesTitle: 'Cuéntennos sus planes',
     threeQuotesP: 'El formulario se rellena en cinco minutos. Les decimos qué lugares les convienen y con quién ponerse en contacto. Es gratis.',
   },
   practical: {
@@ -99,7 +99,7 @@ const t_es = {
   contact: {
     title: 'Contáctenos',
     subtitle: 'Cuéntennos brevemente qué tipo de boda quieren. Respondemos nosotros mismos.',
-    formTitle: 'Envíe su consulta de boda',
+    formTitle: 'Envíen su consulta de boda',
     formSub: 'Gratis y sin compromiso.',
   },
   form: {

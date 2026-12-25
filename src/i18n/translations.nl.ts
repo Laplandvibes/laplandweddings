@@ -38,8 +38,8 @@ const t_nl = {
     whyP: 'In Lapland kunt u trouwen in een sneeuwkapel, op de fjäll of aan een meer. Op deze site ziet u locaties, periodes en prijzen. We organiseren geen bruiloften en vertegenwoordigen geen locaties, maar we beantwoorden wel vragen.',
     audienceTitle: 'In het Fins en 11 andere talen',
     audienceEn: 'Internationaal stel? Krijg Finse weddingplanners met ervaring in buitenlands papierwerk, DVV nemen we uit handen.',
-    typesTitle: 'Wat voor bruiloft droomt u',
-    locationsTitle: 'Kies uw deel van Lapland',
+    typesTitle: 'Wat voor bruiloft wilt u?',
+    locationsTitle: 'Waar in Lapland',
     newsletterTitle: 'Bruiloftstips per e-mail',
     newsletterSub: "We vertellen over trouwlocaties, planning en papieren. U kunt zich op elk moment afmelden.",
     newsletterEmail: 'your-email@example.com',
@@ -85,7 +85,7 @@ const t_nl = {
     noResults: 'Met deze keuzes vonden we geen locatie. Probeer andere.',
   },
   planners: {
-    threeQuotesTitle: 'Vertel ons uw plannen in één formulier',
+    threeQuotesTitle: 'Vertel ons uw plannen',
     threeQuotesP: 'Het formulier invullen duurt vijf minuten. We vertellen welke locaties bij u passen en met wie u contact opneemt. Het is gratis.',
   },
   practical: {

@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'Un matrimonio in Lapponia con le Sue tradizioni',
+    title: 'Portate le vostre tradizioni',
     body: 'Scrivete nel modulo che cosa volete per il vostro matrimonio.',
     venues: 'Scopra le location',
     enquiry: 'Invia una richiesta',

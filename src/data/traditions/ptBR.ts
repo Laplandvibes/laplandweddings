@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'Um casamento na Lapônia com as tradições de vocês',
+    title: 'Tragam seus próprios costumes',
     body: 'Contem no formulário o que vocês querem no seu casamento.',
     venues: 'Ver os locais',
     enquiry: 'Enviar uma consulta',

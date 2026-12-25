@@ -20,12 +20,8 @@ const TEXT: Record<string, string> = {
   sv: 'Sidan innehåller partnerlänkar. När du bokar via dem får vi en liten provision, och du betalar samma pris.',
 };
 
+/** Lause kumppanilinkeistä sivun lopussa, samassa reunassa kuin muu sisältö (SAANNOT 63). Näytetään KuvienTekijat-osan yläpuolella. */
 export default function AffiliateDisclosure() {
   const { lang } = useLang();
-  const text = TEXT[lang] ?? TEXT.en;
-  return (
-    <p className="text-[11px] sm:text-xs text-gray-500 leading-relaxed max-w-3xl mx-auto px-4 text-center">
-      {text}
-    </p>
-  );
+  return <p>{TEXT[lang] ?? TEXT.en}</p>;
 }

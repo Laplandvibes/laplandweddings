@@ -14,8 +14,8 @@ const t_en = {
     blog: 'Blog',
   },
   cta: {
-    getQuote: 'Send a wedding enquiry',
-    getThreeQuotes: 'Send a wedding enquiry',
+    getQuote: 'Send an enquiry',
+    getThreeQuotes: 'Send an enquiry',
     getThreeQuotesShort: 'Ask us',
     planYourWedding: 'Plan your wedding',
     seeVenues: 'See venues',
@@ -38,8 +38,8 @@ const t_en = {
     whyP: 'In Lapland you can marry in a snow chapel, on a fell or by a lake. Here you see places, dates and prices. We do not organise weddings or represent venues, but we answer questions.',
     audienceTitle: 'In Finnish and 11 other languages',
     audienceEn: 'Are you coming from abroad? Our guide shows which papers you need from the DVV.',
-    typesTitle: 'What kind of wedding are you dreaming of',
-    locationsTitle: 'Pick your part of Lapland',
+    typesTitle: 'What kind of wedding do you want?',
+    locationsTitle: 'Where in Lapland',
     newsletterTitle: 'Wedding tips by email',
     newsletterSub: "We write about venues, timing and paperwork. You can unsubscribe at any time.",
     newsletterEmail: 'your-email@example.com',
@@ -85,7 +85,7 @@ const t_en = {
     noResults: 'No venues match. Try other choices.',
   },
   planners: {
-    threeQuotesTitle: 'Tell us your plans in one form',
+    threeQuotesTitle: 'Tell us your plans',
     threeQuotesP: 'The form takes five minutes. We tell you which places suit you and who to contact. It is free.',
   },
   practical: {
@@ -99,7 +99,7 @@ const t_en = {
   contact: {
     title: 'Get in touch',
     subtitle: 'Tell us briefly what kind of wedding you want. We reply ourselves.',
-    formTitle: 'Send a wedding enquiry',
+    formTitle: 'Send an enquiry',
     formSub: 'Free and without commitment.',
   },
   form: {

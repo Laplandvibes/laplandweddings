@@ -122,7 +122,7 @@ export const page: TraditionsPage = {
     ],
   },
   cta: {
-    title: 'Una boda en Laponia con sus propias tradiciones',
+    title: 'Traigan sus propias costumbres',
     body: 'Cuéntennos en el formulario qué quieren en su boda.',
     venues: 'Ver los lugares',
     enquiry: 'Enviar una consulta de boda',

@@ -38,8 +38,8 @@ const t_zhCN = {
     whyP: '在拉普兰，可以在雪教堂、山丘上或湖边举行仪式。在本网站可以看到场地、时间和价格。我们不承办婚礼，也不代表场地，但会回答问题。',
     audienceTitle: '芬兰语和其他11种语言',
     audienceEn: '国际新人？熟悉外国法律文件的芬兰婚礼策划师，DVV 由我们代办。',
-    typesTitle: '您梦想中的是什么样的婚礼？',
-    locationsTitle: '选择您的拉普兰目的地',
+    typesTitle: '你们想要什么样的婚礼？',
+    locationsTitle: '在拉普兰的哪里',
     newsletterTitle: '婚礼建议发到邮箱',
     newsletterSub: "我们介绍婚礼场地、时间安排和文件。你们可以随时退订。",
     newsletterEmail: 'your-email@example.com',
@@ -85,7 +85,7 @@ const t_zhCN = {
     noResults: '没有符合这些条件的场地。请试试其他条件。',
   },
   planners: {
-    threeQuotesTitle: '一份表格，告诉我们您的计划',
+    threeQuotesTitle: '告诉我们您的计划',
     threeQuotesP: '填写表单只需五分钟。我们会告诉你们哪些场地合适，以及该联系谁。这是免费的。',
   },
   practical: {

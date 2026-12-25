@@ -38,8 +38,8 @@ const t_fr = {
     whyP: 'En Laponie, on peut se marier dans une chapelle de neige, sur le fjäll ou au bord d’un lac. Sur ce site, vous voyez les lieux, les périodes et les prix. Nous n’organisons pas de mariages et ne représentons pas les lieux, mais nous répondons aux questions.',
     audienceTitle: 'En finnois et dans 11 autres langues',
     audienceEn: 'Couple international ? Obtenez des organisateurs de mariage finlandais expérimentés avec les démarches juridiques étrangères, DVV pris en charge.',
-    typesTitle: 'De quel type de mariage rêvez-vous',
-    locationsTitle: 'Choisissez votre coin de Laponie',
+    typesTitle: 'Quel type de mariage souhaitez-vous ?',
+    locationsTitle: 'Où en Laponie',
     newsletterTitle: 'Des conseils de mariage par e-mail',
     newsletterSub: "Nous parlons des lieux de mariage, du calendrier et des papiers. Vous pouvez vous désinscrire à tout moment.",
     newsletterEmail: 'your-email@example.com',
@@ -85,7 +85,7 @@ const t_fr = {
     noResults: 'Aucun lieu ne correspond à ces choix. Essayez-en d’autres.',
   },
   planners: {
-    threeQuotesTitle: 'Parlez-nous de votre projet en un seul formulaire',
+    threeQuotesTitle: 'Parlez-nous de votre projet',
     threeQuotesP: 'Le formulaire se remplit en cinq minutes. Nous vous disons quels lieux vous conviennent et qui contacter. C’est gratuit.',
   },
   practical: {

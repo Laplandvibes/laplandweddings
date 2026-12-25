@@ -1,0 +1,278 @@
+{
+ "/": {
+  "title": "라플란드 결혼식, 예식장과 혼인 서류",
+  "description": "라플란드 결혼식을 위한 독립적인 안내서입니다. 19곳의 예식장, 혼인 서류, 실제 가격과 실용적인 가이드.",
+  "h1": "라플란드 결혼식",
+  "jako": "라플란드 결혼식 / 예식장과 혼인 서류"
+ },
+ "/contact": {
+  "title": "라플란드 결혼식 문의, 저희가 직접 답변드립니다",
+  "description": "라플란드 결혼식 계획을 간단히 알려 주세요. 문의는 저희에게 바로 전달되며, 저희가 직접 답변드립니다. 무료이며 부담 없이 문의하실 수 있습니다.",
+  "h1": "결혼식 문의 보내기",
+  "jako": "결혼식 문의 보내기"
+ },
+ "/cookie-policy": {
+  "title": "쿠키 정책",
+  "description": "laplandweddings.fi이 사용하는 쿠키의 종류와 목적, 보관 기간, 그리고 언제든지 동의를 변경하거나 철회하는 방법을 안내합니다.",
+  "h1": "쿠키 정책",
+  "jako": "쿠키 정책"
+ },
+ "/locations": {
+  "title": "라플란드 결혼식 지역, 로바니에미·레비·사리셀카",
+  "description": "라플란드의 웨딩 지역 7곳과 도시 옵션 오울루. 로바니에미, 사리셀카, 레비, 윌래스, 퓌해-루오스토, 킬피스야르비, 케미야르비, 오울루. 시즌, 항공편, 웨딩 장소를 비교하세요.",
+  "h1": "라플란드 결혼식 지역",
+  "jako": "라플란드 결혼식 지역 / 로바니에미·레비·사리셀카"
+ },
+ "/photographers": {
+  "title": "라플란드 웨딩 촬영 | 비용, 질문, 예약 시기",
+  "description": "라플란드 웨딩 촬영 비용, 예약 전 확인할 네 가지 질문, 겨울 날짜가 마감되는 시기. 독립적인 안내서이며 어떤 포토그래퍼도 대리하지 않습니다.",
+  "h1": "라플란드 웨딩 촬영",
+  "jako": "라플란드 웨딩 촬영 / 비용, 질문, 예약 시기"
+ },
+ "/practical-guide": {
+  "title": "라플란드에서 결혼하기 | 서류, 주례, 실용 가이드",
+  "description": "외국인 커플을 위한 실용 가이드. 필요 서류, 혼인 요건 심사(약 5주), 증인 두 명, 주례, 본국 등록까지 단계별로 안내합니다.",
+  "h1": "라플란드에서 결혼하기",
+  "jako": "라플란드에서 결혼하기 / 서류, 주례, 실용 가이드"
+ },
+ "/pricing": {
+  "title": "라플란드 결혼식 비용, 업체들이 공개한 가격",
+  "description": "라플란드 업체들이 공개한 결혼식 관련 가격. 주례, 사진 촬영, 글래스 이글루, 하객 액티비티. 총액의 구성과 비용을 높이는 요인을 정리했습니다.",
+  "h1": "라플란드 결혼식 비용",
+  "jako": "라플란드 결혼식 비용 / 업체들이 공개한 가격"
+ },
+ "/privacy": {
+  "title": "개인정보 처리방침",
+  "description": "laplandweddings.fi 개인정보 처리방침. 문의 데이터와 분석 정보의 처리 방식, 보관 기간, 그리고 이용자의 권리를 설명합니다.",
+  "h1": "개인정보 처리방침",
+  "jako": "개인정보 처리방침"
+ },
+ "/terms": {
+  "title": "이용약관",
+  "description": "laplandweddings.fi 이용약관. 가이드의 성격, 웨딩 장소 및 가격 정보의 출처, 제휴 링크, 그리고 책임의 범위를 설명합니다.",
+  "h1": "이용약관",
+  "jako": "이용약관"
+ },
+ "/traditions": {
+  "title": "핀란드 결혼 전통 | 신부 사우나, 웨딩 왈츠, 신부 왕관",
+  "description": "신부 사우나, 초대받지 않은 손님, 웨딩 왈츠, 신부 납치 놀이, 라플란드의 펠 예배당까지. 출처와 함께 소개하는 핀란드의 결혼 전통입니다.",
+  "h1": "핀란드 결혼 전통",
+  "jako": "핀란드 결혼 전통 / 신부 사우나, 웨딩 왈츠, 신부 왕관"
+ },
+ "/venues": {
+  "title": "라플란드 결혼식 장소, 얼음 채플과 글래스 이글루",
+  "description": "Kakslauttanen, Northern Lights Ranch, Arctic SnowHotel, Snow Village 외. 라플란드 전역에 걸친 19곳의 예식장입니다.",
+  "h1": "라플란드 결혼식 장소",
+  "jako": "라플란드 결혼식 장소 / 얼음 채플과 글래스 이글루"
+ },
+ "/wedding-types": {
+  "title": "라플란드 결혼식 유형 | 오로라, 눈 채플, 글래스 이글루",
+  "description": "라플란드에서 올리는 결혼식 유형 6가지. 오로라, 눈 채플, 글래스 이글루, 백야, 둘만의 결혼식, 서약 갱신을 소개합니다.",
+  "h1": "라플란드 결혼식 유형",
+  "jako": "라플란드 결혼식 유형 / 오로라, 눈 채플, 글래스 이글루"
+ },
+ "/checklist/dvv-foreign-couples": {
+  "title": "외국인 커플을 위한 DVV 결혼식 체크리스트(인쇄용 PDF)",
+  "description": "핀란드 라플란드에서 결혼식을 계획하는 외국인 커플을 위한 한 페이지 분량의 DVV 혼인 허가 체크리스트. 인쇄하거나 PDF으로 저장하실 수 있습니다.",
+  "h1": "외국인 커플을 위한 DVV 결혼식 체크리스트(인쇄용 PDF)",
+  "jako": "외국인 커플을 위한 DVV 결혼식 체크리스트(인쇄용 PDF)"
+ },
+ "/locations/kemijarvi": {
+  "title": "케미야르비 결혼식, 핀란드 라플란드",
+  "description": "동부 라플란드에 있는 핀란드 최북단 도시. 호수가 감싸는 도심, 인구 7,029명, Helsinki에서 오는 직통 열차. 차로 갈 수 있는 거리에 펠 다섯 곳이 있습니다.",
+  "h1": "케미야르비 결혼식",
+  "jako": "케미야르비 결혼식 / 핀란드 라플란드"
+ },
+ "/locations/kilpisjarvi": {
+  "title": "킬피스야르비 결혼식, 핀란드 라플란드",
+  "description": "높은 펠에 둘러싸인 킬피스야르비에서 올리는 작은 결혼식. 호숫가에는 유리 지붕 캐빈이 있는 Tundrea가 있고, 핀란드·스웨덴·노르웨이 국경 표지까지 다녀올 수 있습니다.",
+  "h1": "킬피스야르비 결혼식",
+  "jako": "킬피스야르비 결혼식 / 핀란드 라플란드"
+ },
+ "/locations/levi": {
+  "title": "레비·키틸래 결혼식, 핀란드 라플란드",
+  "description": "레비 일대의 결혼식. Lainio Snow Village의 얼음 채플과 Northern Lights Ranch의 눈 채플. 키틸래 공항에서 레비까지 15km입니다.",
+  "h1": "레비·키틸래 결혼식",
+  "jako": "레비·키틸래 결혼식 / 핀란드 라플란드"
+ },
+ "/locations/oulu": {
+  "title": "오울루 결혼식, 라플란드로 가는 길의 도시",
+  "description": "라플란드로 가는 길목의 대도시 선택지입니다. Perämeri 연안에 자리한 핀란드에서 다섯 번째로 큰 도시로, 레스토랑과 나이트라이프가 어우러진 도심 결혼식이 가능합니다. Helsinki에서 직항으로 약 1시간.",
+  "h1": "오울루 결혼식",
+  "jako": "오울루 결혼식 / 라플란드로 가는 길의 도시"
+ },
+ "/locations/pyha-luosto": {
+  "title": "퓌해·루오스토 결혼식, 핀란드 라플란드",
+  "description": "동부 라플란드의 조용한 쪽. 루오스토 통나무 마을에는 국립공원 가장자리에 호텔 두 곳이 있고, 위쪽 펠에는 람피바라 자수정 광산이 있습니다.",
+  "h1": "퓌해·루오스토 결혼식",
+  "jako": "퓌해·루오스토 결혼식 / 핀란드 라플란드"
+ },
+ "/locations/rovaniemi": {
+  "title": "로바니에미 결혼식, 핀란드 라플란드",
+  "description": "라플란드의 주도이자 국제선으로 가장 쉽게 닿는 도시. 산타클로스 마을 인근에 얼음 예배당부터 글래스 이글루까지 결혼식 장소가 모여 있습니다.",
+  "h1": "로바니에미 결혼식",
+  "jako": "로바니에미 결혼식 / 핀란드 라플란드"
+ },
+ "/locations/saariselka": {
+  "title": "사리셀카·이나리 결혼식, 핀란드 라플란드",
+  "description": "북부 라플란드의 중심. 평균 이틀에 하루꼴로 오로라가 나타나며(FMI), Kakslauttanen의 Glass Teepee 예배당이 있습니다.",
+  "h1": "사리셀카·이나리 결혼식",
+  "jako": "사리셀카·이나리 결혼식 / 핀란드 라플란드"
+ },
+ "/locations/yllas": {
+  "title": "윌래스 결혼식, 핀란드 라플란드",
+  "description": "윌래스는 레비보다 조용합니다. Lapland Hotels Saaga는 결혼식에 알맞고 스파가 있으며, Lainio Snow Village도 가깝습니다.",
+  "h1": "윌래스 결혼식",
+  "jako": "윌래스 결혼식 / 핀란드 라플란드"
+ },
+ "/venues/apukka-resort": {
+  "title": "Apukka Resort, 로바니에미 결혼식 장소",
+  "description": "로바니에미 올카야르비 호숫가의 리조트. Aurora Cabin, 복층 Kammi Glass Igloo Suite, 레스토랑 네 곳이 있고 허스키들이 리조트 안에서 지냅니다.",
+  "h1": "Apukka Resort, 로바니에미 결혼식 장소",
+  "jako": "Apukka Resort, 로바니에미 결혼식 장소"
+ },
+ "/venues/arctic-snowhotel": {
+  "title": "Arctic SnowHotel, 로바니에미 결혼식 장소",
+  "description": "로바니에미에서 26km 떨어진 스노우 호텔로 매 겨울 다시 짓습니다. 약 30~50명 규모의 아이스 채플, 아이스 레스토랑, 아이스 바가 있고 글래스 이글루는 9월~3월에 운영합니다.",
+  "h1": "Arctic SnowHotel, 로바니에미 결혼식 장소",
+  "jako": "Arctic SnowHotel, 로바니에미 결혼식 장소"
+ },
+ "/venues/arctic-treehouse": {
+  "title": "Arctic TreeHouse Hotel, 로바니에미 결혼식 장소",
+  "description": "로바니에미의 유리 벽 트리하우스 캐빈. SantaPark 바로 옆, 산타클로스 마을에서 2.2km 거리이며 같은 곳에 레스토랑 Rakas가 있습니다. 소규모 엘로프먼트와 허니문에 알맞습니다.",
+  "h1": "Arctic TreeHouse Hotel, 로바니에미 결혼식 장소",
+  "jako": "Arctic TreeHouse Hotel, 로바니에미 결혼식 장소"
+ },
+ "/venues/hotelli-hullu-poro": {
+  "title": "Hotelli Hullu Poro, 레비 결혼식 장소",
+  "description": "레비 중심부의 호텔·레스토랑 복합 시설로 레스토랑이 열 곳이 넘습니다. 결혼식에는 150~350명 규모의 Areena, 300명 규모의 Tonttula 레스토랑 등을 이용할 수 있습니다.",
+  "h1": "Hotelli Hullu Poro, 레비 결혼식 장소",
+  "jako": "Hotelli Hullu Poro, 레비 결혼식 장소"
+ },
+ "/venues/kakslauttanen": {
+  "title": "Kakslauttanen, 사리셀카 결혼식 장소",
+  "description": "사리셀카의 글래스 이글루 리조트. 같은 부지에 2인용 글래스 이글루, 유리 채플 Glass Teepee, 250명 규모의 Celebration House가 있습니다.",
+  "h1": "Kakslauttanen, 사리셀카 결혼식 장소",
+  "jako": "Kakslauttanen, 사리셀카 결혼식 장소"
+ },
+ "/venues/lapland-hotels-luostotunturi": {
+  "title": "Lapland Hotels Luostotunturi, 라플란드 결혼식 장소",
+  "description": "루오스토 통나무 마을에 자리한 호텔로, 슬로프까지 500미터, 퓌해-루오스토 국립공원 바로 옆입니다. 호텔의 Amethyst Spa 자수정은 약 5km 떨어진 람피바라 광산에서 나옵니다.",
+  "h1": "Lapland Hotels Luostotunturi, 라플란드 결혼식 장소",
+  "jako": "Lapland Hotels Luostotunturi, 라플란드 결혼식 장소"
+ },
+ "/venues/lapland-hotels-saaga": {
+  "title": "Lapland Hotels Saaga, 윌래스 결혼식 장소",
+  "description": "윌래스에 있는 Lapland Hotels의 호텔. 레스토랑 세 곳(Biegga, Bistro, Tsohka)과 20m 수영장, 암석 동굴 속 자쿠지를 갖춘 스파가 있습니다.",
+  "h1": "Lapland Hotels Saaga, 윌래스 결혼식 장소",
+  "jako": "Lapland Hotels Saaga, 윌래스 결혼식 장소"
+ },
+ "/venues/levi-panorama": {
+  "title": "Hotel Levi Panorama, 라플란드 결혼식 장소",
+  "description": "레비 슬로프 옆에 있는 Kassiopeia의 호텔. 연회장에서 앞쪽 슬로프와 레비 마을이 내다보이고 Express Gondola가 마을까지 운행하며, 이벤트 공간은 최대 450명을 수용합니다.",
+  "h1": "Hotel Levi Panorama, 라플란드 결혼식 장소",
+  "jako": "Hotel Levi Panorama, 라플란드 결혼식 장소"
+ },
+ "/venues/levin-iglut": {
+  "title": "Levin Iglut, 레비 결혼식 장소",
+  "description": "레비 우츠바라 비탈, 해발 약 340m의 글래스 이글루. Superior 23m², Suite 53m², 최대 6명의 Northern Lights House가 있으며 8월 말부터 4월 초까지 운영합니다.",
+  "h1": "Levin Iglut, 레비 결혼식 장소",
+  "jako": "Levin Iglut, 레비 결혼식 장소"
+ },
+ "/venues/northern-lights-ranch": {
+  "title": "Northern Lights Ranch, 쾽개스 결혼식 장소",
+  "description": "레비 중심가에서 차로 약 15분 거리, 쾽개스에 자리한 프리미엄 리조트입니다. 유리 벽 캐빈과 눈과 얼음으로 지은 눈 채플이 같은 부지에 있어 예식과 피로연, 숙박이 모두 걸어서 오갈 수 있습니다.",
+  "h1": "Northern Lights Ranch, 쾽개스 결혼식 장소",
+  "jako": "Northern Lights Ranch, 쾽개스 결혼식 장소"
+ },
+ "/venues/northern-lights-village-levi": {
+  "title": "Northern Lights Village Levi, 결혼식 장소",
+  "description": "Northern Lights Village Saariselkä의 레비 자매 시설입니다. 유리 지붕 Aurora Cabin이 있고 레비 중심부까지 16km, 매일 셔틀이 운행합니다.",
+  "h1": "Northern Lights Village Levi, 결혼식 장소",
+  "jako": "Northern Lights Village Levi, 결혼식 장소"
+ },
+ "/venues/northern-lights-village-saariselka": {
+  "title": "Northern Lights Village Saariselkä, 결혼식 장소",
+  "description": "Aurora Cabin 80개와 Polar Sky Suite 20개. 전 객실이 유리 지붕이며 사리셀카 편의시설과 가까운 중심 위치입니다.",
+  "h1": "Northern Lights Village Saariselkä, 결혼식 장소",
+  "jako": "Northern Lights Village Saariselkä, 결혼식 장소"
+ },
+ "/venues/nova-skyland": {
+  "title": "Nova Skyland Hotel, 로바니에미 결혼식 장소",
+  "description": "Nova Skyland Hotel은 산타클로스 마을에서 300미터 떨어진 아담하고 모던한 부티크 호텔입니다. 마을 가까이에 머물고 싶은 소규모 웨딩 일행에게 알맞습니다.",
+  "h1": "Nova Skyland Hotel, 로바니에미 결혼식 장소",
+  "jako": "Nova Skyland Hotel, 로바니에미 결혼식 장소"
+ },
+ "/venues/santas-hotel-aurora": {
+  "title": "Santa’s Hotel Aurora, 루오스토 결혼식 장소",
+  "description": "퓌해-루오스토 국립공원 옆, 루오스토 중심에 자리한 부티크 호텔. 모든 객실에 전용 사우나가 있고 상당수 객실에는 벽난로도 있으며, 글래스 이글루에서는 밤하늘이 그대로 올려다보입니다.",
+  "h1": "Santa’s Hotel Aurora, 루오스토 결혼식 장소",
+  "jako": "Santa’s Hotel Aurora, 루오스토 결혼식 장소"
+ },
+ "/venues/snow-village-lainio": {
+  "title": "Lapland Hotels SnowVillage, 라이니오 결혼식 장소",
+  "description": "윌래스와 레비 사이 라이니오의 Lapland Hotels SnowVillage. 매 겨울 다시 지으며, 약 50명 규모의 아이스 채플과 약 20명 규모의 통나무 황야 채플이 있습니다.",
+  "h1": "Lapland Hotels SnowVillage, 라이니오 결혼식 장소",
+  "jako": "Lapland Hotels SnowVillage, 라이니오 결혼식 장소"
+ },
+ "/venues/tundrea-kilpisjarvi": {
+  "title": "Tundrea Kilpisjärvi, 라플란드 결혼식 장소",
+  "description": "핀란드 북서쪽 끝 킬피스야르비 호숫가, 펠에 둘러싸인 해발 약 500m 지점에 복층 유리 지붕 Igloo House 세 채가 있습니다. 삼국 국경 표지석이 가깝습니다.",
+  "h1": "Tundrea Kilpisjärvi, 라플란드 결혼식 장소",
+  "jako": "Tundrea Kilpisjärvi, 라플란드 결혼식 장소"
+ },
+ "/venues/wilderness-hotel-inari": {
+  "title": "Wilderness Hotel Inari, 라플란드 결혼식 장소",
+  "description": "Wilderness Hotel Inari는 이나리 호숫가, 사미 문화의 중심에 자리합니다. 호숫가의 오로라 캐빈에서는 호수 너머가 곧바로 내다보입니다.",
+  "h1": "Wilderness Hotel Inari, 라플란드 결혼식 장소",
+  "jako": "Wilderness Hotel Inari, 라플란드 결혼식 장소"
+ },
+ "/venues/wilderness-hotel-juutua": {
+  "title": "Wilderness Hotel Juutua, 이나리 결혼식 장소",
+  "description": "이나리 중심부 유투아강 기슭의 호텔로 Aanaar 레스토랑이 있습니다. 이나리 중심부에 머물고 싶은 커플에게 알맞습니다.",
+  "h1": "Wilderness Hotel Juutua, 이나리 결혼식 장소",
+  "jako": "Wilderness Hotel Juutua, 이나리 결혼식 장소"
+ },
+ "/venues/wilderness-hotel-muotka": {
+  "title": "Wilderness Hotel Muotka, 라플란드 결혼식 장소",
+  "description": "사리셀카 인근, 국립공원 바로 옆의 황야 호텔. Aurora Cabin(30m², 최대 4명)은 첫날밤을 보내기에 알맞으며, 작은 결혼식을 위한 작은 장소입니다.",
+  "h1": "Wilderness Hotel Muotka, 라플란드 결혼식 장소",
+  "jako": "Wilderness Hotel Muotka, 라플란드 결혼식 장소"
+ },
+ "/wedding-types/elopement": {
+  "title": "라플란드 둘만의 결혼식, 엘로프먼트",
+  "description": "하객 없이 라플란드에서 올리는 둘만의 결혼식. 주례와 증인 두 명이 필요합니다. 어떤 서류를 언제 준비해야 하는지 안내합니다.",
+  "h1": "라플란드 둘만의 결혼식, 엘로프먼트",
+  "jako": "라플란드 둘만의 결혼식, 엘로프먼트"
+ },
+ "/wedding-types/glass-igloo": {
+  "title": "라플란드 글래스 이글루 결혼식",
+  "description": "글래스 이글루는 예식 공간 자체가 아니라 두 사람만의 특별한 첫날밤을 위한 곳입니다. 대부분의 커플은 아이스 또는 통나무 채플 예식과 글래스 이글루 숙박을 결합합니다.",
+  "h1": "라플란드 글래스 이글루 결혼식",
+  "jako": "라플란드 글래스 이글루 결혼식"
+ },
+ "/wedding-types/midnight-sun": {
+  "title": "라플란드 백야 결혼식",
+  "description": "밝은 한밤중에 야외에서 올리는 결혼식. 이나리는 5월 22일~7월 22일, 로바니에미는 6월 6일~7월 7일에 해가 지지 않습니다. 비에 대비해 실내도 예약하세요.",
+  "h1": "라플란드 백야 결혼식",
+  "jako": "라플란드 백야 결혼식"
+ },
+ "/wedding-types/northern-lights": {
+  "title": "라플란드 오로라 결혼식",
+  "description": "오로라는 라플란드에서 가장 많이 요청되는 결혼식 소망입니다. 그럴 만한 이유가 있습니다. 북부 라플란드의 고위도 지역에서는 핀란드 기상청 기준 평균 이틀에 한 번 오로라가 관측됩니다.",
+  "h1": "라플란드 오로라 결혼식",
+  "jako": "라플란드 오로라 결혼식"
+ },
+ "/wedding-types/snow-chapel": {
+  "title": "라플란드 눈 채플 결혼식",
+  "description": "순수한 눈과 얼음을 깎아 만든 예배당에서 올리는 결혼식. Lainio, Northern Lights Ranch, Arctic SnowHotel.",
+  "h1": "라플란드 눈 채플 결혼식",
+  "jako": "라플란드 눈 채플 결혼식"
+ },
+ "/wedding-types/vow-renewal": {
+  "title": "라플란드 리마인드 웨딩, 서약 갱신",
+  "description": "라플란드의 눈 속에서 서약을 다시 나누세요. 법적 서류가 필요 없고, 예식은 두 분에게 맞춰 처음부터 구성합니다.",
+  "h1": "라플란드 리마인드 웨딩, 서약 갱신",
+  "jako": "라플란드 리마인드 웨딩, 서약 갱신"
+ }
+}
