@@ -94,7 +94,7 @@ const t_ptBR = {
   },
   pricing: {
     title: 'Faixas de preço para casamentos na Lapônia',
-    subtitle: 'Preços publicados pelas empresas, que verificamos em 19 de outubro de 2026.',
+    subtitle: 'Preços publicados pelas empresas, que verificamos em 25 de dezembro de 2026.',
   },
   contact: {
     title: 'Entre em contato',

@@ -259,7 +259,8 @@ export default function LeadForm({ presetWeddingType, presetLocation, presetVenu
   }
 
   const seuraavaVuosi = String(new Date().getFullYear() + 1);
-  const eiValintaa = ['', tr.form.noPreference] as const;
+  // Oletus on aina "Ei vielä tiedossa", joka lähtee tyhjänä: kyselyyn tulee vain se, minkä pari itse valitsi (Hero 25.12.2026).
+  const eiValintaa = ['', lomakeTeksti('eiTiedossa', lang)] as const;
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="wd-paneeli wd-lomake">
@@ -289,13 +290,13 @@ export default function LeadForm({ presetWeddingType, presetLocation, presetVenu
           <input id="preferredDate" name="preferredDate" placeholder={pickLocalized(L11.datePlaceholder, lang).replace('2027', seuraavaVuosi)} onFocus={trackStart} {...kuvaus('preferredDate', undefined, tr.form.preferredDateHelp)} />
         </Kentta>
         <Kentta id="flexibility" nimi={tr.form.flexibility}>
-          <Valinta id="flexibility" name="flexibility" oletus="flexMonth" onFocus={trackStart} rivit={[
-            ['flexFixed', tr.form.flexFixed], ['flexWeek', tr.form.flexWeek], ['flexMonth', tr.form.flexMonth], ['flexAny', tr.form.flexAny],
+          <Valinta id="flexibility" name="flexibility" onFocus={trackStart} rivit={[
+            eiValintaa, ['flexFixed', tr.form.flexFixed], ['flexWeek', tr.form.flexWeek], ['flexMonth', tr.form.flexMonth], ['flexAny', tr.form.flexAny],
           ]} />
         </Kentta>
         <Kentta id="budget" nimi={tr.form.budget}>
-          <Valinta id="budget" name="budget" oletus="budget2" onFocus={trackStart} rivit={[
-            ['budget1', tr.form.budget1], ['budget2', tr.form.budget2], ['budget3', tr.form.budget3], ['budget4', tr.form.budget4], ['budget5', tr.form.budget5],
+          <Valinta id="budget" name="budget" onFocus={trackStart} rivit={[
+            eiValintaa, ['budget1', tr.form.budget1], ['budget2', tr.form.budget2], ['budget3', tr.form.budget3], ['budget4', tr.form.budget4], ['budget5', tr.form.budget5],
           ]} />
         </Kentta>
         <Kentta id="weddingType" nimi={tr.form.weddingType}>
@@ -312,12 +313,12 @@ export default function LeadForm({ presetWeddingType, presetLocation, presetVenu
       <div className="wd-lomake-rivi">
         <Kentta id="ceremonyType" nimi={tr.form.ceremonyType} ohje={tr.form.ceremonyHelp}>
           <Valinta id="ceremonyType" name="ceremonyType" onFocus={trackStart} rivit={[
-            eiValintaa, ['legal', tr.form.ceremonyLegal], ['symbolic', tr.form.ceremonySymbolic], ['unsure', tr.form.ceremonyUnsure],
+            eiValintaa, ['legal', tr.form.ceremonyLegal], ['symbolic', tr.form.ceremonySymbolic],
           ]} />
         </Kentta>
         <Kentta id="accommodation" nimi={tr.form.accommodation} ohje={tr.form.accommodationHelp}>
           <Valinta id="accommodation" name="accommodation" onFocus={trackStart} rivit={[
-            eiValintaa, ['include', tr.form.accInclude], ['separate', tr.form.accSeparate], ['unsure', tr.form.accUnsure],
+            eiValintaa, ['include', tr.form.accInclude], ['separate', tr.form.accSeparate],
           ]} />
         </Kentta>
       </div>

@@ -12,6 +12,7 @@ import type { Lang } from '../i18n/translations';
 import { useOtsikot } from '../lib/otsikot';
 import { tripToLapland, carRentalLink, AFFILIATE_REL } from '../lib/affiliate';
 import { ylakuva } from '../data/ylakuvat';
+import { OHJEET } from '../data/ohjeet';
 import { pickLocalized, type Localized } from '../data/localized';
 
 interface Step {
@@ -157,17 +158,17 @@ const STEPS: Step[] = [
       nl: 'De plechtigheid en de akte', sv: 'Vigseln och intyget',
     },
     p: {
-      fi: 'Ottakaa passit mukaan. Tilatkaa DVV:ltä vihkimistodistus englanniksi, jos tarvitsette sen kotimaassa. Paperitodistus maksaa 25 €, käsin laadittuna 85 €. Apostille maksaa 38 €, mutta EU-maissa sitä ei yleensä tarvita.',
-      en: 'Bring your passports. Order a marriage certificate in English from the DVV if you need it at home. A paper certificate costs €25, or €85 if it is prepared by hand. An apostille costs €38, but EU countries usually do not need one.',
-      de: 'Nehmen Sie die Pässe mit. Bestellen Sie bei der DVV eine Eheurkunde auf Englisch, wenn Sie sie zu Hause brauchen. Eine Urkunde auf Papier kostet 25 €, von Hand erstellt 85 €. Eine Apostille kostet 38 €, in EU-Ländern ist sie aber meist nicht nötig.',
-      ja: 'パスポートをお持ちください。母国で必要なら、DVVに英語の婚姻証明書を注文してください。紙の証明書は25ユーロ、手作業で作成する場合は85ユーロです。アポスティーユは38ユーロですが、EUの国ではたいてい必要ありません。',
-      es: 'Lleven los pasaportes. Pidan al DVV un certificado de matrimonio en inglés si lo necesitan en su país. En papel cuesta 25 €, u 85 € si se prepara a mano. La apostilla cuesta 38 €, pero en los países de la UE no suele hacer falta.',
-      'pt-BR': 'Levem os passaportes. Peçam ao DVV uma certidão de casamento em inglês se precisarem dela no seu país. Em papel ela custa € 25, ou € 85 se for feita à mão. A apostila custa € 38, mas nos países da UE geralmente não é necessária.',
-      'zh-CN': '请带上护照。如果在本国需要，请向DVV订一份英文结婚证明。纸质证明价格为25欧元，人工制作的为85欧元。海牙认证价格为38欧元，但在欧盟国家一般不需要。',
-      ko: '여권을 챙기세요. 본국에서 필요하면 DVV에 영문 혼인 증명서를 신청하세요. 종이 증명서는 25유로이고, 수작업으로 작성하면 85유로입니다. 아포스티유는 38유로지만 EU 국가에서는 대개 필요 없습니다.',
-      fr: 'Prenez vos passeports. Commandez au DVV un certificat de mariage en anglais si vous en avez besoin dans votre pays. Un certificat papier coûte 25 €, ou 85 € s’il est établi à la main. Une apostille coûte 38 €, mais elle n’est en général pas nécessaire dans les pays de l’UE.',
-      it: 'Portate i passaporti. Ordinate al DVV un certificato di matrimonio in inglese se vi serve nel vostro Paese. Un certificato cartaceo costa 25 €, oppure 85 € se preparato a mano. L’apostille costa 38 €, ma nei Paesi dell’UE di solito non serve.',
-      nl: 'Neem uw paspoorten mee. Bestel bij het DVV een huwelijksakte in het Engels als u die thuis nodig hebt. Een papieren akte kost € 25, of € 85 als die met de hand wordt opgemaakt. Een apostille kost € 38, maar in EU-landen is die meestal niet nodig.', sv: 'Ta med passen. Beställ ett vigselintyg på engelska från DVV om ni behöver det i hemlandet. Ett pappersintyg kostar 25 €, eller 85 € om det görs för hand. En apostille kostar 38 €, men i EU-länder behövs den oftast inte.',
+      fi: 'Ottakaa passit mukaan. Tilatkaa DVV:ltä vihkimistodistus englanniksi, jos tarvitsette sen kotimaassa. Paperitodistus maksaa 1.1.2027 alkaen 33 €, käsin laadittuna 85 €. Apostille maksaa 38 €, mutta EU-maissa sitä ei yleensä tarvita.',
+      en: 'Bring your passports. Order a marriage certificate in English from the DVV if you need it at home. From 1 January 2027 a paper certificate costs €33, or €85 if it is prepared by hand. An apostille costs €38, but EU countries usually do not need one.',
+      de: 'Nehmen Sie die Pässe mit. Bestellen Sie bei der DVV eine Eheurkunde auf Englisch, wenn Sie sie zu Hause brauchen. Ab 1. Januar 2027 kostet eine Urkunde auf Papier 33 €, von Hand erstellt 85 €. Eine Apostille kostet 38 €, in EU-Ländern ist sie aber meist nicht nötig.',
+      ja: 'パスポートをお持ちください。母国で必要なら、DVVに英語の婚姻証明書を注文してください。2027年1月1日から、紙の証明書は33ユーロ、手作業で作成する場合は85ユーロです。アポスティーユは38ユーロですが、EUの国ではたいてい必要ありません。',
+      es: 'Lleven los pasaportes. Pidan al DVV un certificado de matrimonio en inglés si lo necesitan en su país. A partir del 1 de enero de 2027, en papel cuesta 33 €, u 85 € si se prepara a mano. La apostilla cuesta 38 €, pero en los países de la UE no suele hacer falta.',
+      'pt-BR': 'Levem os passaportes. Peçam ao DVV uma certidão de casamento em inglês se precisarem dela no seu país. A partir de 1º de janeiro de 2027, em papel ela custa € 33, ou € 85 se for feita à mão. A apostila custa € 38, mas nos países da UE geralmente não é necessária.',
+      'zh-CN': '请带上护照。如果在本国需要，请向DVV订一份英文结婚证明。自2027年1月1日起，纸质证明价格为33欧元，人工制作的为85欧元。海牙认证价格为38欧元，但在欧盟国家一般不需要。',
+      ko: '여권을 챙기세요. 본국에서 필요하면 DVV에 영문 혼인 증명서를 신청하세요. 2027년 1월 1일부터 종이 증명서는 33유로이고, 수작업으로 작성하면 85유로입니다. 아포스티유는 38유로지만 EU 국가에서는 대개 필요 없습니다.',
+      fr: 'Prenez vos passeports. Commandez au DVV un certificat de mariage en anglais si vous en avez besoin dans votre pays. À partir du 1er janvier 2027, un certificat papier coûte 33 €, ou 85 € s’il est établi à la main. Une apostille coûte 38 €, mais elle n’est en général pas nécessaire dans les pays de l’UE.',
+      it: 'Portate i passaporti. Ordinate al DVV un certificato di matrimonio in inglese se vi serve nel vostro Paese. Dal 1° gennaio 2027 un certificato cartaceo costa 33 €, oppure 85 € se preparato a mano. L’apostille costa 38 €, ma nei Paesi dell’UE di solito non serve.',
+      nl: 'Neem uw paspoorten mee. Bestel bij het DVV een huwelijksakte in het Engels als u die thuis nodig hebt. Vanaf 1 januari 2027 kost een papieren akte € 33, of € 85 als die met de hand wordt opgemaakt. Een apostille kost € 38, maar in EU-landen is die meestal niet nodig.', sv: 'Ta med passen. Beställ ett vigselintyg på engelska från DVV om ni behöver det i hemlandet. Från den 1 januari 2027 kostar ett pappersintyg 33 €, eller 85 € om det görs för hand. En apostille kostar 38 €, men i EU-länder behövs den oftast inte.',
     },
     link: 'https://um.fi/registration-of-marriage-in-the-population-information-system',
   },
@@ -808,32 +809,33 @@ const FAQ: { q: Localized<string>; a: Localized<string> }[] = [
       nl: 'Is een in Finland voltrokken huwelijk geldig in mijn thuisland?', sv: 'Är en vigsel i Finland giltig i mitt hemland?',
     },
     a: {
-      fi: 'Yleensä on, mutta ilmoittakaa siitä kotimaassa. Tilatkaa DVV:ltä todistus englanniksi. Paperitodistus maksaa 25 €, käsin laadittuna 85 €. Kysykää oman maanne viranomaiselta, mitä muuta tarvitaan.',
-      en: 'Usually yes, but you must register it at home. Order a certificate in English from the DVV. A paper certificate costs €25, or €85 if it is prepared by hand. Ask the authorities in your country what else they need.',
-      de: 'Meist ja, aber melden Sie sie zu Hause. Bestellen Sie bei der DVV eine Urkunde auf Englisch. Auf Papier kostet sie 25 €, von Hand erstellt 85 €. Fragen Sie die Behörde in Ihrem Land, was sonst noch nötig ist.',
-      ja: 'たいていは有効ですが、母国で届け出てください。DVVに英語の証明書を注文してください。紙の証明書は25ユーロ、手作業で作成する場合は85ユーロです。ほかに何が必要かは、母国の役所に確認してください。',
-      es: 'Normalmente sí, pero regístrenlo en su país. Pidan al DVV un certificado en inglés. En papel cuesta 25 €, u 85 € si se prepara a mano. Pregunten a las autoridades de su país qué más hace falta.',
-      'pt-BR': 'Geralmente sim, mas registrem no seu país. Peçam ao DVV uma certidão em inglês. Em papel ela custa € 25, ou € 85 se for feita à mão. Perguntem às autoridades do seu país o que mais é necessário.',
-      'zh-CN': '一般有效，但请在本国登记。请向DVV订一份英文证明。纸质证明价格为25欧元，人工制作的为85欧元。还需要什么，请向本国主管部门询问。',
-      ko: '대개 그렇지만 본국에 신고하세요. DVV에 영문 증명서를 신청하세요. 종이 증명서는 25유로이고, 수작업으로 작성하면 85유로입니다. 그 밖에 무엇이 필요한지는 본국의 관청에 물어보세요.',
-      fr: 'En général oui, mais déclarez-le dans votre pays. Commandez au DVV un certificat en anglais. Le certificat papier coûte 25 €, ou 85 € s’il est établi à la main. Demandez aux autorités de votre pays ce qu’il faut d’autre.',
-      it: 'Di solito sì, ma registratelo nel vostro Paese. Ordinate al DVV un certificato in inglese. Quello cartaceo costa 25 €, oppure 85 € se preparato a mano. Chiedete alle autorità del vostro Paese che cos’altro serve.',
-      nl: 'Meestal wel, maar registreer het in uw thuisland. Bestel bij het DVV een akte in het Engels. Op papier kost die € 25, of € 85 als die met de hand wordt opgemaakt. Vraag de autoriteiten in uw land wat er verder nodig is.', sv: 'Oftast ja, men anmäl det i hemlandet. Beställ ett intyg på engelska från DVV. Ett pappersintyg kostar 25 €, eller 85 € om det görs för hand. Fråga myndigheten i ert eget land vad som behövs i övrigt.',
+      fi: 'Yleensä on, mutta ilmoittakaa siitä kotimaassa. Tilatkaa DVV:ltä todistus englanniksi. Paperitodistus maksaa 1.1.2027 alkaen 33 €, käsin laadittuna 85 €. Kysykää oman maanne viranomaiselta, mitä muuta tarvitaan.',
+      en: 'Usually yes, but you must register it at home. Order a certificate in English from the DVV. From 1 January 2027 a paper certificate costs €33, or €85 if it is prepared by hand. Ask the authorities in your country what else they need.',
+      de: 'Meist ja, aber melden Sie sie zu Hause. Bestellen Sie bei der DVV eine Urkunde auf Englisch. Ab 1. Januar 2027 kostet eine Urkunde auf Papier 33 €, von Hand erstellt 85 €. Fragen Sie die Behörde in Ihrem Land, was sonst noch nötig ist.',
+      ja: 'たいていは有効ですが、母国で届け出てください。DVVに英語の証明書を注文してください。2027年1月1日から、紙の証明書は33ユーロ、手作業で作成する場合は85ユーロです。ほかに何が必要かは、母国の役所に確認してください。',
+      es: 'Normalmente sí, pero regístrenlo en su país. Pidan al DVV un certificado en inglés. A partir del 1 de enero de 2027, en papel cuesta 33 €, u 85 € si se prepara a mano. Pregunten a las autoridades de su país qué más hace falta.',
+      'pt-BR': 'Geralmente sim, mas registrem no seu país. Peçam ao DVV uma certidão em inglês. A partir de 1º de janeiro de 2027, em papel ela custa € 33, ou € 85 se for feita à mão. Perguntem às autoridades do seu país o que mais é necessário.',
+      'zh-CN': '一般有效，但请在本国登记。请向DVV订一份英文证明。自2027年1月1日起，纸质证明价格为33欧元，人工制作的为85欧元。还需要什么，请向本国主管部门询问。',
+      ko: '대개 그렇지만 본국에 신고하세요. DVV에 영문 증명서를 신청하세요. 2027년 1월 1일부터 종이 증명서는 33유로이고, 수작업으로 작성하면 85유로입니다. 그 밖에 무엇이 필요한지는 본국의 관청에 물어보세요.',
+      fr: 'En général oui, mais déclarez-le dans votre pays. Commandez au DVV un certificat en anglais. À partir du 1er janvier 2027, un certificat papier coûte 33 €, ou 85 € s’il est établi à la main. Demandez aux autorités de votre pays ce qu’il faut d’autre.',
+      it: 'Di solito sì, ma registratelo nel vostro Paese. Ordinate al DVV un certificato in inglese. Dal 1° gennaio 2027 un certificato cartaceo costa 33 €, oppure 85 € se preparato a mano. Chiedete alle autorità del vostro Paese che cos’altro serve.',
+      nl: 'Meestal wel, maar registreer het in uw thuisland. Bestel bij het DVV een akte in het Engels. Vanaf 1 januari 2027 kost een papieren akte € 33, of € 85 als die met de hand wordt opgemaakt. Vraag de autoriteiten in uw land wat er verder nodig is.', sv: 'Oftast ja, men anmäl det i hemlandet. Beställ ett intyg på engelska från DVV. Från den 1 januari 2027 kostar ett pappersintyg 33 €, eller 85 € om det görs för hand. Fråga myndigheten i ert eget land vad som behövs i övrigt.',
     },
   },
   {
     q: {
-      fi: 'Mikä on häiden kustannus Lapissa?',
-      en: 'How much do Lapland weddings cost?',
-      de: 'Wie viel kosten Hochzeiten in Lappland?',
-      ja: 'ラップランドの結婚式の費用はどれくらいですか？',
+      fi: 'Mitä häät Lapissa maksavat?',
+      en: 'What does a wedding in Lapland cost?',
+      de: 'Was kostet eine Hochzeit in Lappland?',
+      ja: 'ラップランドの結婚式はいくらかかりますか？',
       es: '¿Cuánto cuesta una boda en Laponia?',
       'pt-BR': 'Quanto custa um casamento na Lapônia?',
-      'zh-CN': '在拉普兰举办婚礼要花多少钱？',
-      ko: '라플란드 결혼식 비용은 얼마인가요?',
+      'zh-CN': '在拉普兰办婚礼要花多少钱？',
+      ko: '라플란드 결혼식은 비용이 얼마나 드나요?',
       fr: 'Combien coûte un mariage en Laponie ?',
       it: 'Quanto costa un matrimonio in Lapponia?',
-      nl: 'Hoeveel kost een bruiloft in Lapland?', sv: 'Vad kostar ett bröllop i Lappland?',
+      nl: 'Wat kost een bruiloft in Lapland?',
+      sv: 'Vad kostar ett bröllop i Lappland?',
     },
     a: {
       fi: 'Se riippuu eniten vieraiden määrästä ja ajasta. Yritysten julkaisemat hinnat näette hintasivulta.',
@@ -953,7 +955,7 @@ export default function PracticalGuide() {
                 <p>{pl(s.p)}</p>
                 {s.link && (
                   <a href={s.link} target="_blank" rel="noopener" className="ev-linkki">
-                    {tr.cta.learnMore}, {new URL(s.link).hostname.replace('www.', '')}<Nuoli suunta="ulos" />
+                    {pl(s.link.includes('um.fi') ? OHJEET.um : OHJEET.dvv)}<Nuoli suunta="ulos" />
                   </a>
                 )}
               </div>

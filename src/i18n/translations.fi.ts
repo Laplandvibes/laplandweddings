@@ -94,7 +94,7 @@ const t_fi = {
   },
   pricing: {
     title: 'Hinta-arviot Lapin häille',
-    subtitle: 'Yritysten julkaisemia hintoja, jotka tarkistimme 19.10.2026.',
+    subtitle: 'Yritysten julkaisemia hintoja, jotka tarkistimme 25.12.2026.',
   },
   contact: {
     title: 'Ota yhteyttä',

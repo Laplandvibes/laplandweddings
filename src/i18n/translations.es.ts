@@ -94,7 +94,7 @@ const t_es = {
   },
   pricing: {
     title: 'Rangos de precio para bodas en Laponia',
-    subtitle: 'Precios publicados por las empresas, que comprobamos el 19 de octubre de 2026.',
+    subtitle: 'Precios publicados por las empresas, que comprobamos el 25 de diciembre de 2026.',
   },
   contact: {
     title: 'Contáctenos',

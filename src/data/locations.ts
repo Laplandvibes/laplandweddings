@@ -311,7 +311,7 @@ export const locations: Location[] = [
       sv: 'Skidort i Kittilä',
     },
     airport: 'KTT',
-    airportDistanceKm: 14,
+    airportDistanceKm: 15,
     intro: {
       fi: 'Levillä on paljon hotelleja, ravintoloita ja tekemistä vieraille. Vihille voi mennä Lainion jääkappelissa tai Northern Lights Ranchin lumikappelissa. Lentokenttä on lähellä.',
       en: 'Levi has many hotels, restaurants and things for guests to do. You can marry in the ice chapel in Lainio or the snow chapel at Northern Lights Ranch. The airport is close.',

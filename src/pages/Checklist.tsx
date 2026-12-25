@@ -6,7 +6,7 @@ import { Nuoli, Osio } from '../components/evOsat';
 import { useLang } from '../i18n/LangContext';
 import { useOtsikot } from '../lib/otsikot';
 import { ylakuva } from '../data/ylakuvat';
-import { DIAG } from '../data/diagramText';
+import { OHJEET } from '../data/ohjeet';
 import { pickLocalized, type Localized } from '../data/localized';
 
 /**
@@ -54,7 +54,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Arrange two witnesses', why: 'They must be 15 or over and understand the language of the ceremony. They do not have to be Finnish. Ask them to bring identification.' },
       { sec: 'C', do: 'Check rides and rooms for your guests', why: 'It can be very cold in winter, so nobody should be left waiting outside.' },
       { sec: 'C', do: 'Confirm the time and bring your passports', why: 'You need a valid passport or identity card at the ceremony. It is 0 to −5 °C in a snow chapel.' },
-      { sec: 'D', do: 'Order a marriage certificate in English', why: 'You need it to register the marriage at home. A paper certificate from the DVV costs €25, or €85 if it is prepared by hand.' },
+      { sec: 'D', do: 'Order a marriage certificate in English', why: 'You need it to register the marriage at home. From 1 January 2027 a paper certificate costs €33, or €85 if it is prepared by hand.' },
       { sec: 'D', do: 'Ask if you need an apostille', why: 'It is a stamp that proves a document is genuine. EU countries usually do not need it. An apostille from the DVV costs €38.' },
       { sec: 'D', do: 'Register the marriage at home', why: 'Ask the authorities in your country how and when to do it.' },
     ],
@@ -77,7 +77,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Sopikaa kaksi todistajaa', why: 'Heidän pitää olla vähintään 15-vuotiaita ja ymmärtää vihkimisen kieltä. Heidän ei tarvitse olla suomalaisia. Pyytäkää heitä ottamaan henkilöllisyystodistus mukaan.' },
       { sec: 'C', do: 'Tarkistakaa vieraiden kyydit ja huoneet', why: 'Talvella voi olla kova pakkanen, joten kukaan ei saa jäädä odottamaan ulos.' },
       { sec: 'C', do: 'Varmistakaa kellonaika ja ottakaa passit mukaan', why: 'Tarvitsette vihkimisessä voimassa olevan passin tai henkilökortin. Lumikappelissa on 0–5 astetta pakkasta.' },
-      { sec: 'D', do: 'Tilatkaa vihkimistodistus englanniksi', why: 'Tarvitsette sen, kun ilmoitatte avioliitosta kotimaassa. DVV:n paperitodistus maksaa 25 €, käsin laadittuna 85 €.' },
+      { sec: 'D', do: 'Tilatkaa vihkimistodistus englanniksi', why: 'Tarvitsette sen, kun ilmoitatte avioliitosta kotimaassa. Paperitodistus maksaa 1.1.2027 alkaen 33 €, käsin laadittuna 85 €.' },
       { sec: 'D', do: 'Kysykää, tarvitsetteko apostillen', why: 'Se on leima, joka todistaa paperin oikeaksi. EU-maissa sitä ei yleensä tarvita. DVV:n apostille maksaa 38 €.' },
       { sec: 'D', do: 'Ilmoittakaa avioliitosta kotimaassa', why: 'Kysykää oman maanne viranomaiselta, miten ja milloin se tehdään.' },
     ],
@@ -100,7 +100,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Vereinbaren Sie zwei Trauzeugen', why: 'Sie müssen mindestens 15 Jahre alt sein und die Sprache der Trauung verstehen. Sie müssen nicht aus Finnland kommen. Bitten Sie sie, einen Ausweis mitzubringen.' },
       { sec: 'C', do: 'Prüfen Sie Fahrten und Zimmer der Gäste', why: 'Im Winter kann es sehr kalt sein, deshalb darf niemand draußen warten müssen.' },
       { sec: 'C', do: 'Bestätigen Sie die Uhrzeit und nehmen Sie die Pässe mit', why: 'Bei der Trauung brauchen Sie einen gültigen Reisepass oder Personalausweis. In der Schneekapelle sind es 0 bis −5 °C.' },
-      { sec: 'D', do: 'Bestellen Sie eine Eheurkunde auf Englisch', why: 'Sie brauchen sie, wenn Sie die Ehe zu Hause melden. Eine Urkunde auf Papier kostet bei der DVV 25 €, von Hand erstellt 85 €.' },
+      { sec: 'D', do: 'Bestellen Sie eine Eheurkunde auf Englisch', why: 'Sie brauchen sie, wenn Sie die Ehe zu Hause melden. Ab 1. Januar 2027 kostet eine Urkunde auf Papier 33 €, von Hand erstellt 85 €.' },
       { sec: 'D', do: 'Fragen Sie, ob Sie eine Apostille brauchen', why: 'Das ist ein Stempel, der das Dokument amtlich bestätigt. In EU-Ländern ist er meist nicht nötig. Eine Apostille der DVV kostet 38 €.' },
       { sec: 'D', do: 'Melden Sie die Ehe zu Hause', why: 'Fragen Sie die Behörde in Ihrem Land, wie und wann das geht.' },
     ],
@@ -123,7 +123,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: '証人2名を決める', why: '15歳以上で、挙式の言語がわかる人でなければなりません。フィンランド人でなくてもかまいません。身分証明書を持ってきてもらってください。' },
       { sec: 'C', do: 'ゲストの送迎と部屋を確認する', why: '冬は厳しい寒さになることがあるので、誰も外で待たせないようにしてください。' },
       { sec: 'C', do: '時間を確認し、パスポートを持っていく', why: '挙式には有効なパスポートか身分証明書が必要です。雪の礼拝堂の中は0〜−5℃です。' },
-      { sec: 'D', do: '英語の婚姻証明書を注文する', why: '母国で結婚を届け出るときに必要です。DVVの紙の証明書は25ユーロ、手作業で作成する場合は85ユーロです。' },
+      { sec: 'D', do: '英語の婚姻証明書を注文する', why: '母国で結婚を届け出るときに必要です。2027年1月1日から、紙の証明書は33ユーロ、手作業で作成する場合は85ユーロです。' },
       { sec: 'D', do: 'アポスティーユが必要か確認する', why: '書類が正式なものだと証明するスタンプです。EUの国ではたいてい必要ありません。DVVのアポスティーユは38ユーロです。' },
       { sec: 'D', do: '母国で結婚を届け出る', why: '届け出の方法と時期は、母国の役所に確認してください。' },
     ],
@@ -146,7 +146,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Busquen dos testigos', why: 'Deben tener al menos 15 años y entender el idioma de la ceremonia. No hace falta que sean finlandeses. Pídanles que lleven un documento de identidad.' },
       { sec: 'C', do: 'Revisen el transporte y las habitaciones de los invitados', why: 'En invierno puede hacer mucho frío, así que nadie debe quedarse esperando fuera.' },
       { sec: 'C', do: 'Confirmen la hora y lleven los pasaportes', why: 'En la ceremonia necesitan un pasaporte o documento de identidad en vigor. En la capilla de nieve la temperatura es de 0 a −5 °C.' },
-      { sec: 'D', do: 'Pidan un certificado de matrimonio en inglés', why: 'Lo necesitan para registrar el matrimonio en su país. Un certificado en papel del DVV cuesta 25 €, u 85 € si se prepara a mano.' },
+      { sec: 'D', do: 'Pidan un certificado de matrimonio en inglés', why: 'Lo necesitan para registrar el matrimonio en su país. A partir del 1 de enero de 2027, en papel cuesta 33 €, u 85 € si se prepara a mano.' },
       { sec: 'D', do: 'Pregunten si necesitan una apostilla', why: 'Es un sello que certifica que el documento es válido. En los países de la UE no suele hacer falta. La apostilla del DVV cuesta 38 €.' },
       { sec: 'D', do: 'Registren el matrimonio en su país', why: 'Pregunten a las autoridades de su país cómo y cuándo se hace.' },
     ],
@@ -169,7 +169,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Combinem com duas testemunhas', why: 'Elas precisam ter pelo menos 15 anos e entender o idioma da cerimônia. Não precisam ser finlandesas. Peçam que levem um documento de identidade.' },
       { sec: 'C', do: 'Confiram o transporte e os quartos dos convidados', why: 'No inverno pode fazer muito frio, então ninguém deve ficar esperando do lado de fora.' },
       { sec: 'C', do: 'Confirmem o horário e levem os passaportes', why: 'Na cerimônia vocês precisam de passaporte ou documento de identidade válido. Na capela de neve faz de 0 a −5 °C.' },
-      { sec: 'D', do: 'Peçam uma certidão de casamento em inglês', why: 'Vocês precisam dela para registrar o casamento no seu país. Uma certidão em papel do DVV custa € 25, ou € 85 se for feita à mão.' },
+      { sec: 'D', do: 'Peçam uma certidão de casamento em inglês', why: 'Vocês precisam dela para registrar o casamento no seu país. A partir de 1º de janeiro de 2027, em papel ela custa € 33, ou € 85 se for feita à mão.' },
       { sec: 'D', do: 'Perguntem se vocês precisam de apostila', why: 'É um carimbo que atesta a validade do documento. Nos países da UE geralmente não é necessário. A apostila do DVV custa € 38.' },
       { sec: 'D', do: 'Registrem o casamento no seu país', why: 'Perguntem às autoridades do seu país como e quando fazer isso.' },
     ],
@@ -192,7 +192,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: '约好两名见证人', why: '他们必须年满15岁，并且听得懂仪式使用的语言。不必是芬兰人。请他们带上身份证件。' },
       { sec: 'C', do: '确认宾客的交通和房间', why: '冬天可能非常寒冷，不要让任何人在室外等候。' },
       { sec: 'C', do: '确认时间，带上护照', why: '仪式上需要有效的护照或身份证。雪教堂里的温度是0至−5 °C。' },
-      { sec: 'D', do: '订一份英文结婚证明', why: '在本国登记婚姻时需要它。DVV的纸质证明价格为25欧元，人工制作的为85欧元。' },
+      { sec: 'D', do: '订一份英文结婚证明', why: '在本国登记婚姻时需要它。自2027年1月1日起，纸质证明价格为33欧元，人工制作的为85欧元。' },
       { sec: 'D', do: '问清是否需要海牙认证', why: '这是证明文件有效的印章。在欧盟国家一般不需要。DVV的海牙认证价格为38欧元。' },
       { sec: 'D', do: '在本国登记婚姻', why: '请向本国主管部门询问怎样办理、何时办理。' },
     ],
@@ -215,7 +215,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: '증인 두 명을 정하세요', why: '15세 이상이고 결혼식 언어를 이해해야 합니다. 핀란드 사람이 아니어도 됩니다. 신분증을 가져오도록 부탁하세요.' },
       { sec: 'C', do: '하객의 교통편과 객실을 확인하세요', why: '겨울에는 매우 추울 수 있으니 아무도 밖에서 기다리게 해서는 안 됩니다.' },
       { sec: 'C', do: '시간을 확인하고 여권을 챙기세요', why: '결혼식에는 유효한 여권이나 신분증이 필요합니다. 눈 채플 안은 0~−5°C입니다.' },
-      { sec: 'D', do: '영문 혼인 증명서를 신청하세요', why: '본국에 혼인을 신고할 때 필요합니다. DVV의 종이 증명서는 25유로이고, 수작업으로 작성하면 85유로입니다.' },
+      { sec: 'D', do: '영문 혼인 증명서를 신청하세요', why: '본국에 혼인을 신고할 때 필요합니다. 2027년 1월 1일부터 종이 증명서는 33유로이고, 수작업으로 작성하면 85유로입니다.' },
       { sec: 'D', do: '아포스티유가 필요한지 물어보세요', why: '서류가 공식 문서임을 증명하는 도장입니다. EU 국가에서는 대개 필요 없습니다. DVV의 아포스티유는 38유로입니다.' },
       { sec: 'D', do: '본국에 혼인을 신고하세요', why: '방법과 시기는 본국의 관청에 물어보세요.' },
     ],
@@ -238,7 +238,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Trouvez deux témoins', why: 'Ils doivent avoir au moins 15 ans et comprendre la langue de la cérémonie. Ils n’ont pas besoin d’être finlandais. Demandez-leur d’apporter une pièce d’identité.' },
       { sec: 'C', do: 'Vérifiez les trajets et les chambres des invités', why: 'Il peut faire très froid en hiver, personne ne doit donc attendre dehors.' },
       { sec: 'C', do: 'Confirmez l’heure et prenez vos passeports', why: 'Pour la cérémonie, il vous faut un passeport ou une carte d’identité en cours de validité. Dans la chapelle de neige, il fait entre 0 et −5 °C.' },
-      { sec: 'D', do: 'Commandez un certificat de mariage en anglais', why: 'Vous en aurez besoin pour déclarer le mariage dans votre pays. Un certificat papier du DVV coûte 25 €, ou 85 € s’il est établi à la main.' },
+      { sec: 'D', do: 'Commandez un certificat de mariage en anglais', why: 'Vous en aurez besoin pour déclarer le mariage dans votre pays. À partir du 1er janvier 2027, un certificat papier coûte 33 €, ou 85 € s’il est établi à la main.' },
       { sec: 'D', do: 'Demandez s’il vous faut une apostille', why: 'C’est un cachet qui certifie le document. Dans les pays de l’UE, il n’est en général pas nécessaire. L’apostille du DVV coûte 38 €.' },
       { sec: 'D', do: 'Déclarez le mariage dans votre pays', why: 'Demandez aux autorités de votre pays comment et quand le faire.' },
     ],
@@ -261,7 +261,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Trovate due testimoni', why: 'Devono avere almeno 15 anni e capire la lingua della cerimonia. Non devono essere finlandesi. Chiedete loro di portare un documento d’identità.' },
       { sec: 'C', do: 'Controllate i trasporti e le camere degli invitati', why: 'In inverno può fare molto freddo, quindi nessuno deve restare fuori ad aspettare.' },
       { sec: 'C', do: 'Confermate l’orario e portate i passaporti', why: 'Alla cerimonia vi serve un passaporto o una carta d’identità validi. Nella cappella di neve ci sono da 0 a −5 °C.' },
-      { sec: 'D', do: 'Ordinate un certificato di matrimonio in inglese', why: 'Vi serve per registrare il matrimonio nel vostro Paese. Un certificato cartaceo del DVV costa 25 €, oppure 85 € se preparato a mano.' },
+      { sec: 'D', do: 'Ordinate un certificato di matrimonio in inglese', why: 'Vi serve per registrare il matrimonio nel vostro Paese. Dal 1° gennaio 2027 un certificato cartaceo costa 33 €, oppure 85 € se preparato a mano.' },
       { sec: 'D', do: 'Chiedete se vi serve un’apostille', why: 'È un timbro che attesta la validità del documento. Nei Paesi dell’UE di solito non serve. L’apostille del DVV costa 38 €.' },
       { sec: 'D', do: 'Registrate il matrimonio nel vostro Paese', why: 'Chiedete alle autorità del vostro Paese come e quando farlo.' },
     ],
@@ -284,7 +284,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Regel twee getuigen', why: 'Ze moeten minstens 15 jaar zijn en de taal van de plechtigheid begrijpen. Ze hoeven niet Fins te zijn. Vraag hun een identiteitsbewijs mee te nemen.' },
       { sec: 'C', do: 'Controleer het vervoer en de kamers van uw gasten', why: 'In de winter kan het heel koud zijn, dus niemand mag buiten hoeven wachten.' },
       { sec: 'C', do: 'Bevestig de tijd en neem uw paspoorten mee', why: 'Bij de plechtigheid hebt u een geldig paspoort of een geldige identiteitskaart nodig. In de sneeuwkapel is het 0 tot −5 °C.' },
-      { sec: 'D', do: 'Bestel een huwelijksakte in het Engels', why: 'U hebt die nodig om het huwelijk in uw thuisland te registreren. Een papieren akte van het DVV kost € 25, of € 85 als die met de hand wordt opgemaakt.' },
+      { sec: 'D', do: 'Bestel een huwelijksakte in het Engels', why: 'U hebt die nodig om het huwelijk in uw thuisland te registreren. Vanaf 1 januari 2027 kost een papieren akte € 33, of € 85 als die met de hand wordt opgemaakt.' },
       { sec: 'D', do: 'Vraag of u een apostille nodig hebt', why: 'Dat is een stempel die aantoont dat het document geldig is. In EU-landen is die meestal niet nodig. Een apostille van het DVV kost € 38.' },
       { sec: 'D', do: 'Registreer het huwelijk in uw thuisland', why: 'Vraag de autoriteiten in uw land hoe en wanneer dat moet.' },
     ],
@@ -306,7 +306,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Kom överens med två vittnen', why: 'De måste vara minst 15 år och förstå språket vid vigseln. De behöver inte vara finländare. Be dem ta med legitimation.' },
       { sec: 'C', do: 'Kontrollera gästernas resor och rum', why: 'På vintern kan det vara mycket kallt, så ingen får bli stående och vänta utomhus.' },
       { sec: 'C', do: 'Bekräfta tiden och ta med passen', why: 'Vid vigseln behöver ni ett giltigt pass eller identitetskort. I snökapellet är det mellan 0 och −5 °C.' },
-      { sec: 'D', do: 'Beställ ett vigselintyg på engelska', why: 'Ni behöver det när ni anmäler äktenskapet i hemlandet. Ett pappersintyg från DVV kostar 25 €, eller 85 € om det görs för hand.' },
+      { sec: 'D', do: 'Beställ ett vigselintyg på engelska', why: 'Ni behöver det när ni anmäler äktenskapet i hemlandet. Från den 1 januari 2027 kostar ett pappersintyg 33 €, eller 85 € om det görs för hand.' },
       { sec: 'D', do: 'Fråga om ni behöver en apostille', why: 'Det är en stämpel som bekräftar handlingen. I EU-länder behövs den oftast inte. En apostille från DVV kostar 38 €.' },
       { sec: 'D', do: 'Anmäl äktenskapet i hemlandet', why: 'Fråga myndigheten i ert eget land hur och när det görs.' },
     ],
@@ -344,7 +344,7 @@ export default function Checklist() {
                         <div>
                           <b>{it.do}</b>
                           <p>{it.why}</p>
-                          {it.link && <a href={it.link} target="_blank" rel="noopener" className="ev-linkki">{pickLocalized(DIAG.legExam, lang)}, dvv.fi<Nuoli suunta="ulos" /></a>}
+                          {it.link && <a href={it.link} target="_blank" rel="noopener" className="ev-linkki">{pickLocalized(OHJEET.dvv, lang)}<Nuoli suunta="ulos" /></a>}
                         </div>
                       </li>
                     ))}

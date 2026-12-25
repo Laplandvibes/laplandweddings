@@ -38,17 +38,18 @@ const GATE: Record<GateKey, Localized<string>> = {
     nl: 'Gratis checklist', sv: 'Gratis checklista',
   },
   sub: {
-    en: 'Give your email address and you see the list right away. You also get our newsletter about Lapland weddings. You can unsubscribe at any time.',
-    fi: 'Antakaa sähköpostiosoitteenne, niin näette listan heti. Saatte myös uutiskirjeen Lapin häistä. Voitte perua sen milloin vain.',
-    de: 'Geben Sie Ihre E-Mail-Adresse ein, dann sehen Sie die Liste sofort. Sie bekommen auch unseren Newsletter zu Hochzeiten in Lappland. Sie können ihn jederzeit abbestellen.',
-    ja: 'メールアドレスを入力すると、すぐにリストをご覧いただけます。ラップランドの結婚式についてのニュースレターもお届けします。配信はいつでも停止できます。',
-    es: 'Dejen su correo electrónico y verán la lista al momento. También recibirán el boletín sobre bodas en Laponia. Pueden darse de baja cuando quieran.',
-    'pt-BR': 'Informem seu e-mail e vejam a lista na hora. Vocês também recebem a newsletter sobre casamentos na Lapônia. Podem cancelar quando quiserem.',
-    'zh-CN': '留下您的邮箱地址，马上就能看到清单。您还会收到关于拉普兰婚礼的电子简报。您可以随时退订。',
-    ko: '이메일 주소를 입력하시면 바로 목록을 볼 수 있습니다. 라플란드 결혼식 뉴스레터도 함께 받게 됩니다. 구독은 언제든 취소할 수 있습니다.',
-    fr: 'Indiquez votre adresse e-mail et vous verrez la liste tout de suite. Vous recevrez aussi notre newsletter sur les mariages en Laponie. Vous pouvez vous désinscrire à tout moment.',
-    it: 'Inserite il vostro indirizzo email e vedrete subito la lista. Riceverete anche la newsletter sui matrimoni in Lapponia. Potete annullare l’iscrizione in qualsiasi momento.',
-    nl: 'Vul uw e-mailadres in, dan ziet u de lijst meteen. U krijgt ook onze nieuwsbrief over bruiloften in Lapland. U kunt zich op elk moment afmelden.', sv: 'Ange er e-postadress så ser ni listan direkt. Ni får också vårt nyhetsbrev om bröllop i Lappland. Ni kan avsluta det när som helst.',
+    fi: 'Antakaa sähköpostiosoitteenne, niin lista aukeaa heti. Lähetämme linkin myös sähköpostiin. Uutiskirjeen saatte vain, jos rastitatte sen.',
+    en: 'Give your email address and the list opens right away. We also send the link by email. You get the newsletter only if you tick the box.',
+    de: 'Geben Sie Ihre E-Mail-Adresse ein, dann öffnet sich die Liste sofort. Den Link schicken wir Ihnen auch per E-Mail. Den Newsletter bekommen Sie nur, wenn Sie das Kästchen ankreuzen.',
+    ja: 'メールアドレスを入力すると、すぐにリストが開きます。リンクはメールでもお送りします。ニュースレターは、チェックを入れた場合にだけお届けします。',
+    es: 'Dejen su correo electrónico y la lista se abre al momento. También les enviamos el enlace por correo. Solo reciben el boletín si marcan la casilla.',
+    'pt-BR': 'Informem seu e-mail e a lista abre na hora. Também enviamos o link por e-mail. Vocês só recebem a newsletter se marcarem a caixa.',
+    'zh-CN': '留下您的邮箱地址，清单马上打开。我们也会把链接发到您的邮箱。只有勾选方框，您才会收到电子简报。',
+    ko: '이메일 주소를 입력하시면 바로 목록이 열립니다. 링크는 이메일로도 보내 드립니다. 뉴스레터는 체크하신 경우에만 받게 됩니다.',
+    fr: 'Indiquez votre adresse e-mail et la liste s’ouvre tout de suite. Nous vous envoyons aussi le lien par e-mail. Vous ne recevez la newsletter que si vous cochez la case.',
+    it: 'Inserite il vostro indirizzo email e la lista si apre subito. Vi mandiamo il link anche via email. Ricevete la newsletter solo se spuntate la casella.',
+    nl: 'Vul uw e-mailadres in, dan gaat de lijst meteen open. We sturen de link ook per e-mail. De nieuwsbrief krijgt u alleen als u het vakje aanvinkt.',
+    sv: 'Ange er e-postadress så öppnas listan direkt. Vi skickar också länken med e-post. Nyhetsbrevet får ni bara om ni kryssar i rutan.',
   },
   bulletA: {
     en: 'All the paperwork on one page',
@@ -142,17 +143,18 @@ const GATE: Record<GateKey, Localized<string>> = {
     nl: 'uw@email.com', sv: 'du@epost.com',
   },
   consent: {
-    en: 'You may email me about weddings in Lapland. I can withdraw this at any time.',
-    fi: 'Saatte lähettää minulle sähköpostia häistä Lapissa. Voin perua luvan milloin vain.',
-    de: 'Sie dürfen mir E-Mails zu Hochzeiten in Lappland schicken. Ich kann diese Einwilligung jederzeit widerrufen.',
-    ja: 'ラップランドの結婚式について、私にメールを送ることに同意します。同意はいつでも取り消せます。',
-    es: 'Pueden enviarme correos electrónicos sobre bodas en Laponia. Puedo retirar este permiso en cualquier momento.',
-    'pt-BR': 'Vocês podem me enviar e-mails sobre casamentos na Lapônia. Posso retirar esta autorização a qualquer momento.',
-    'zh-CN': '我同意你们给我发送关于拉普兰婚礼的电子邮件。我可以随时撤回同意。',
-    ko: '라플란드 결혼식에 관한 이메일을 저에게 보내는 것에 동의합니다. 이 동의는 언제든 철회할 수 있습니다.',
-    fr: 'Vous pouvez m’envoyer des e-mails sur les mariages en Laponie. Je peux retirer cet accord à tout moment.',
-    it: 'Potete inviarmi email sui matrimoni in Lapponia. Posso revocare il consenso in qualsiasi momento.',
-    nl: 'U mag mij e-mails sturen over bruiloften in Lapland. Ik kan mijn toestemming op elk moment intrekken.', sv: 'Ni får skicka e-post till mig om bröllop i Lappland. Jag kan ta tillbaka mitt samtycke när som helst.',
+    fi: 'Haluan myös uutiskirjeen häistä Lapissa. Voin perua sen milloin vain.',
+    en: 'I also want the newsletter about weddings in Lapland. I can unsubscribe at any time.',
+    de: 'Ich möchte auch den Newsletter über Hochzeiten in Lappland. Ich kann ihn jederzeit abbestellen.',
+    ja: 'ラップランドの結婚式についてのニュースレターも受け取ります。配信はいつでも停止できます。',
+    es: 'También quiero el boletín sobre bodas en Laponia. Puedo darme de baja cuando quiera.',
+    'pt-BR': 'Também quero a newsletter sobre casamentos na Lapônia. Posso cancelar quando quiser.',
+    'zh-CN': '我也想收到关于拉普兰婚礼的电子简报。我可以随时退订。',
+    ko: '라플란드 결혼식 뉴스레터도 받겠습니다. 언제든 구독을 취소할 수 있습니다.',
+    fr: 'Je veux aussi recevoir la newsletter sur les mariages en Laponie. Je peux me désinscrire à tout moment.',
+    it: 'Voglio anche la newsletter sui matrimoni in Lapponia. Posso annullare l’iscrizione in qualsiasi momento.',
+    nl: 'Ik wil ook de nieuwsbrief over bruiloften in Lapland. Ik kan me op elk moment afmelden.',
+    sv: 'Jag vill också ha nyhetsbrevet om bröllop i Lappland. Jag kan avsluta det när som helst.',
   },
   submit: {
     en: 'Open the checklist',
@@ -211,7 +213,8 @@ const GATE_ERROR: Localized<string> = {
 };
 
 /**
- * Tarkistuslista avautuu, kun lukija tilaa uutiskirjeen. Tilaus lähtee osoitteeseen /api/newsletter, ja lista näkyy samalla sivulla heti.
+ * Tarkistuslista avautuu heti, kun lukija antaa sähköpostiosoitteensa. Palvelin (/api/newsletter) lähettää siihen listan linkin. Uutiskirjeen
+ * listalle osoite menee vain, jos lukija rastittaa ruudun (Hero 25.12.2026), joten rasti ei ole pakollinen.
  * Jos lähetys epäonnistuu, nimi ja osoite jäävät kenttiin ja ilmoitus näkyy napin yläpuolella.
  */
 export default function ChecklistGate({ johdanto, children }: { /** Listan tärkein ohje, näkyy ennen tilausta. */ johdanto: string; children: ReactNode }) {
@@ -222,7 +225,7 @@ export default function ChecklistGate({ johdanto, children }: { /** Listan tärk
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [virheet, setVirheet] = useState<{ email?: string; consent?: string }>({});
+  const [virheet, setVirheet] = useState<{ email?: string }>({});
 
   useEffect(() => {
     try { if (window.localStorage.getItem(STORAGE_KEY) === 'true') setUnlocked(true); } catch { /* selain estää muistin */ }
@@ -253,15 +256,11 @@ export default function ChecklistGate({ johdanto, children }: { /** Listan tärk
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const v: { email?: string; consent?: string } = {};
-    if (!email.trim()) v.email = lomakeTeksti('pakollinen', lang);
-    else if (!onSahkoposti(email)) v.email = lomakeTeksti('sahkoposti', lang);
-    if (!consent) v.consent = lomakeTeksti('suostumus', lang);
-    setVirheet(v);
-    const eka = v.email ? 'email' : v.consent ? 'consent' : null;
-    if (eka) {
-      track('checklist_blocked', { ...funnelData, reason: eka });
-      form.querySelector<HTMLElement>(`[name="${eka}"]`)?.focus();
+    const virhe = !email.trim() ? lomakeTeksti('pakollinen', lang) : onSahkoposti(email) ? undefined : lomakeTeksti('sahkoposti', lang);
+    setVirheet({ email: virhe });
+    if (virhe) {
+      track('checklist_blocked', { ...funnelData, reason: 'email' });
+      form.querySelector<HTMLElement>('[name="email"]')?.focus();
       return;
     }
     setSubmitting(true);
@@ -271,7 +270,7 @@ export default function ChecklistGate({ johdanto, children }: { /** Listan tärk
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), firstName: firstName.trim(), lang, consent }),
+        body: JSON.stringify({ email: email.trim(), firstName: firstName.trim(), lang, newsletter: consent }),
       });
       if (!res.ok) throw new Error('failed');
       try { window.localStorage.setItem(STORAGE_KEY, 'true'); } catch { /* selain estää muistin */ }
@@ -301,7 +300,7 @@ export default function ChecklistGate({ johdanto, children }: { /** Listan tärk
           <p>{t('sub')}</p>
           <div className="wd-lomake-rivi">
             <Kentta id="email" nimi={t('emailLabel')} pakollinen virhe={virheet.email}>
-              <input id="email" name="email" type="email" autoComplete="email" required value={email} placeholder={t('emailPlaceholder')} onFocus={trackStart} onChange={(e) => { setEmail(e.target.value); setVirheet((v) => ({ ...v, email: undefined })); }} {...kuvaus('email', virheet.email)} />
+              <input id="email" name="email" type="email" autoComplete="email" required value={email} placeholder={t('emailPlaceholder')} onFocus={trackStart} onChange={(e) => { setEmail(e.target.value); setVirheet({}); }} {...kuvaus('email', virheet.email)} />
             </Kentta>
             <Kentta id="firstName" nimi={t('firstNameLabel')}>
               <input id="firstName" name="firstName" autoComplete="given-name" value={firstName} onFocus={trackStart} onChange={(e) => setFirstName(e.target.value)} />
@@ -309,10 +308,9 @@ export default function ChecklistGate({ johdanto, children }: { /** Listan tärk
           </div>
           <div className="wd-kentta">
             <label className="wd-ruutu">
-              <input type="checkbox" name="consent" required checked={consent} onFocus={trackStart} onChange={(e) => { setConsent(e.target.checked); setVirheet((v) => ({ ...v, consent: undefined })); }} {...kuvaus('consent', virheet.consent)} />
+              <input type="checkbox" name="newsletter" checked={consent} onFocus={trackStart} onChange={(e) => setConsent(e.target.checked)} />
               <span>{t('consent')}</span>
             </label>
-            {virheet.consent && <p id="consent-virhe" className="wd-virhe" role="alert">{virheet.consent}</p>}
           </div>
           {error && <p className="wd-virhe" role="alert">{error}</p>}
           <button type="submit" disabled={submitting} className="ev-nappi ev-nappi--teko">{submitting ? t('submitting') : <>{t('submit')}<Nuoli /></>}</button>

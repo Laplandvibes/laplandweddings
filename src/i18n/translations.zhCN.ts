@@ -94,7 +94,7 @@ const t_zhCN = {
   },
   pricing: {
     title: '拉普兰婚礼价格范围',
-    subtitle: '各公司公布的价格，我们于2026年10月19日核对。',
+    subtitle: '各公司公布的价格，我们于2026年12月25日核对。',
   },
   contact: {
     title: '联系我们',

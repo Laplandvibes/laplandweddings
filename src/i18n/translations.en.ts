@@ -94,7 +94,7 @@ const t_en = {
   },
   pricing: {
     title: 'Lapland wedding price ranges',
-    subtitle: 'Prices published by companies, checked on 19 October 2026.',
+    subtitle: 'Prices published by companies, checked on 25 December 2026.',
   },
   contact: {
     title: 'Get in touch',

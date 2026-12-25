@@ -94,7 +94,7 @@ const t_it = {
   },
   pricing: {
     title: 'Fasce di prezzo per matrimoni in Lapponia',
-    subtitle: 'Prezzi pubblicati dalle aziende, che abbiamo controllato il 19 ottobre 2026.',
+    subtitle: 'Prezzi pubblicati dalle aziende, che abbiamo controllato il 25 dicembre 2026.',
   },
   contact: {
     title: 'Ci contatti',

@@ -94,7 +94,7 @@ const t_nl = {
   },
   pricing: {
     title: 'Prijsklassen voor bruiloften in Lapland',
-    subtitle: 'Prijzen die bedrijven publiceren en die we op 19 oktober 2026 hebben gecontroleerd.',
+    subtitle: 'Prijzen die bedrijven publiceren en die we op 25 december 2026 hebben gecontroleerd.',
   },
   contact: {
     title: 'Neem contact op',

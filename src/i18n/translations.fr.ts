@@ -94,7 +94,7 @@ const t_fr = {
   },
   pricing: {
     title: 'Fourchettes de prix des mariages en Laponie',
-    subtitle: 'Des prix publiés par les entreprises, que nous avons vérifiés le 19 octobre 2026.',
+    subtitle: 'Des prix publiés par les entreprises, que nous avons vérifiés le 25 décembre 2026.',
   },
   contact: {
     title: 'Contactez-nous',

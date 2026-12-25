@@ -94,7 +94,7 @@ const t_de = {
   },
   pricing: {
     title: 'Preisrahmen für Hochzeiten in Lappland',
-    subtitle: 'Von Unternehmen veröffentlichte Preise, die wir am 19. Oktober 2026 geprüft haben.',
+    subtitle: 'Von Unternehmen veröffentlichte Preise, die wir am 25. Dezember 2026 geprüft haben.',
   },
   contact: {
     title: 'Kontakt aufnehmen',

@@ -94,7 +94,7 @@ const t_sv = {
   },
   pricing: {
     title: 'Prisintervall för bröllop i Lappland',
-    subtitle: 'Priser som företagen har publicerat och som vi kontrollerade den 19 oktober 2026.',
+    subtitle: 'Priser som företagen har publicerat och som vi kontrollerade den 25 december 2026.',
   },
   contact: {
     title: 'Hör av dig',
