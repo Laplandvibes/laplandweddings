@@ -1,40 +1,24 @@
 import PageHero from '../components/PageHero';
-import Section from '../components/Section';
 import SEO from '../components/SEO';
-import { STATIC_META } from '../lib/staticMeta.mjs';
 import LeadForm from '../components/LeadForm';
 import SeasonBand from '../components/SeasonBand';
-import { seasonal, type SeasonalImage } from '../data/season';
 import L from '../components/L';
+import KuvienTekijat from '../components/KuvienTekijat';
+import { Nuoli, Osio } from '../components/evOsat';
 import { useLang } from '../i18n/LangContext';
+import { useOtsikot } from '../lib/otsikot';
+import { ylakuva } from '../data/ylakuvat';
 import { pickLocalized, type Localized } from '../data/localized';
-import { ui } from '../data/uiStrings';
 
 /**
- * /photographers, rewritten 19.9.2026 as an editorial guide.
- *
- * Until today this page was a directory of six named photographers with texts
- * copied from their own sites (awards, magazine features), free outbound links
- * and no agreement with any of them. Vesa, looking at it live: "pitääkö nämä
- * paikkansa ja millä funktiolla me näitä yhteystietoja edes jaamme täällä?"
- * The same class of surface was hidden on 4.7.2026 (planner directory, memory
- * weddings_planners_hidden_no_consent) and the 11.9.2026 rule says no free
- * referrals ("ei me nyt ohjata minnekään ilman että siitä saadaan rahaa").
- *
- * The page now answers what a couple actually searches for (ja: フォトウェディング,
- * fi: hääkuvaaja, de: Hochzeitsfotograf) without naming or linking any business,
- * and ends in our own form. `src/data/photographers.ts` stays in the repo,
- * unrendered, for the day a photographer signs a partnership.
- *
- * The price figures below are the ones already published on /pricing with their
- * source (a Rovaniemi photographer's public price list, laplandphotographer.com);
- * no number here is new to the site.
+ * Hääkuvauksen opas. Sivulla ei nimetä eikä linkitetä yhtään kuvaajaa, koska meillä ei ole sopimusta kenenkään kanssa (Vesa 19.9.2026).
+ * Hinnat ovat samat kuin hintasivulla, jossa on niiden lähde ja päivä.
  */
 
 type Bag = Localized<string>;
 
 const P: Record<
-  | 'title' | 'subtitle' | 'imageAlt'
+  | 'subtitle'
   | 'costTitle' | 'costBody' | 'costLink'
   | 'askTitle' | 'ask1' | 'ask2' | 'ask3' | 'ask4'
   | 'whenTitle' | 'whenBody' | 'whenPeak' | 'whenOff'
@@ -42,20 +26,6 @@ const P: Record<
   | 'note',
   Bag
 > = {
-  title: {
-    en: 'Wedding photography in Lapland',
-    fi: 'Hääkuvaus Lapissa',
-    de: 'Hochzeitsfotografie in Lappland',
-    ja: 'ラップランドでフォトウェディング',
-    es: 'Fotografía de boda en Laponia',
-    'pt-BR': 'Fotografia de casamento na Lapônia',
-    'zh-CN': '拉普兰婚礼摄影',
-    ko: '라플란드 웨딩 촬영',
-    fr: 'Photographe de mariage en Laponie',
-    it: 'Fotografia di matrimonio in Lapponia',
-    nl: 'Trouwfotografie in Lapland',
-    sv: 'Bröllopsfotografering i Lappland',
-  },
   subtitle: {
     en: 'What photos cost, what to ask and when to book.',
     fi: 'Mitä kuvaus maksaa, mitä kysyä ja milloin varata.',
@@ -69,20 +39,6 @@ const P: Record<
     it: 'Quanto costa il servizio fotografico, cosa chiedere e quando prenotare.',
     nl: 'Wat fotografie kost, wat u moet vragen en wanneer u moet boeken.',
     sv: 'Vad fotograferingen kostar, vad ni ska fråga och när ni ska boka.',
-  },
-  imageAlt: {
-    en: 'People in silhouette on a jetty in the midnight sun at Lake Inari',
-    fi: 'Ihmisiä siluetteina laiturilla keskiyön auringossa Inarijärvellä',
-    de: 'Menschen als Silhouetten auf einem Steg in der Mitternachtssonne am Inarisee',
-    ja: 'イナリ湖の桟橋、真夜中の太陽を背にした人々のシルエット',
-    es: 'Siluetas de personas en un embarcadero bajo el sol de medianoche en el lago Inari',
-    'pt-BR': 'Silhuetas de pessoas num píer sob o sol da meia-noite no lago Inari',
-    'zh-CN': '伊纳里湖码头，午夜太阳下的人物剪影',
-    ko: '이나리 호수 선착장, 백야의 태양을 등진 사람들의 실루엣',
-    fr: 'Silhouettes de personnes sur un ponton sous le soleil de minuit au lac Inari',
-    it: 'Sagome di persone su un pontile nel sole di mezzanotte al lago Inari',
-    nl: 'Silhouetten van mensen op een steiger in de middernachtzon bij het Inarimeer',
-    sv: 'Människor i siluett på en brygga i midnattssolen vid Enare träsk',
   },
   costTitle: {
     en: 'What wedding photography costs in Lapland',
@@ -122,7 +78,7 @@ const P: Record<
     'zh-CN': '查看价格页',
     ko: '요금 페이지 보기',
     fr: 'Voir la page des prix',
-    it: 'Vedi la pagina dei prezzi',
+    it: 'Vedete la pagina dei prezzi',
     nl: 'Bekijk de prijzenpagina',
     sv: 'Se prissidan',
   },
@@ -138,7 +94,7 @@ const P: Record<
     fr: 'Quatre questions avant de réserver',
     it: 'Quattro domande prima di prenotare',
     nl: 'Vier vragen voor u boekt',
-    sv: 'Fyra frågor innan du bokar',
+    sv: 'Fyra frågor innan ni bokar',
   },
   ask1: {
     en: 'Can I see photos of couples under the northern lights? That is harder than photographing the sky alone.',
@@ -184,7 +140,7 @@ const P: Record<
   },
   ask4: {
     en: 'When do we get the photos, and may we publish them? Ask for the answer in writing.',
-    fi: 'Milloin saamme kuvat, ja saammeko julkaista ne? Pyydä vastaus kirjallisena.',
+    fi: 'Milloin saamme kuvat, ja saammeko julkaista ne? Pyytäkää vastaus kirjallisena.',
     de: 'Wann bekommen wir die Fotos, und dürfen wir sie veröffentlichen? Lassen Sie sich die Antwort schriftlich geben.',
     ja: '写真はいつ受け取れますか？公開してもいいですか？返事は書面でもらってください。',
     es: '¿Cuándo recibimos las fotos? ¿Podemos publicarlas? Pidan la respuesta por escrito.',
@@ -208,7 +164,7 @@ const P: Record<
     fr: 'Quand réserver',
     it: 'Quando prenotare',
     nl: 'Wanneer boeken',
-    sv: 'När du bör boka',
+    sv: 'När ni bör boka',
   },
   whenBody: {
     en: 'Winter weekends are booked first. If your wedding is symbolic, you can choose the day by when the photographer is free.',
@@ -281,18 +237,18 @@ const P: Record<
     sv: 'Lägg till datum och plats, så svarar vi er.',
   },
   formPreset: {
-    en: 'We are looking for a wedding photographer. Date and place: ',
-    fi: 'Etsimme hääkuvaajaa. Päivä ja paikka: ',
-    de: 'Wir suchen einen Hochzeitsfotografen. Datum und Ort: ',
-    ja: 'ウェディングフォトグラファーを探しています。日付と場所：',
-    es: 'Buscamos un fotógrafo para nuestra boda. Fecha y lugar: ',
-    'pt-BR': 'Estamos procurando um fotógrafo de casamento. Data e local: ',
-    'zh-CN': '我们在找婚礼摄影师。日期和地点：',
-    ko: '웨딩 사진작가를 찾고 있습니다. 날짜와 장소: ',
-    fr: 'Nous cherchons un photographe pour notre mariage. Date et lieu : ',
-    it: 'Cerchiamo un fotografo per il nostro matrimonio. Data e luogo: ',
-    nl: 'Wij zoeken een trouwfotograaf. Datum en plaats: ',
-    sv: 'Vi söker en bröllopsfotograf. Datum och plats: ',
+    en: 'We are looking for a wedding photographer. The date and place are ',
+    fi: 'Etsimme hääkuvaajaa. Päivä ja paikka ovat ',
+    de: 'Wir suchen einen Hochzeitsfotografen. Datum und Ort sind ',
+    ja: '結婚式のフォトグラファーを探しています。日にちと場所は',
+    es: 'Buscamos un fotógrafo para nuestra boda. La fecha y el lugar son ',
+    'pt-BR': 'Estamos procurando um fotógrafo de casamento. A data e o local são ',
+    'zh-CN': '我们在找婚礼摄影师。日期和地点是',
+    ko: '결혼식 사진작가를 찾고 있습니다. 날짜와 장소는 ',
+    fr: 'Nous cherchons un photographe pour notre mariage. La date et le lieu sont ',
+    it: 'Cerchiamo un fotografo per il nostro matrimonio. La data e il luogo sono ',
+    nl: 'Wij zoeken een trouwfotograaf. De datum en plaats zijn ',
+    sv: 'Vi söker en bröllopsfotograf. Datum och plats är ',
   },
   note: {
     en: 'We do not represent photographers and get no commission from them.',
@@ -310,112 +266,55 @@ const P: Record<
   },
 };
 
-const HERO_SUMMER: SeasonalImage = {
-  src: '/images/heroes/inari-midnight-sun-pier-teker.jpg',
-  avifSrcSet: '/images/heroes/inari-midnight-sun-pier-teker-800.avif 800w, /images/heroes/inari-midnight-sun-pier-teker-1200.avif 1200w',
-  webpSrcSet: '/images/heroes/inari-midnight-sun-pier-teker-800.webp 800w, /images/heroes/inari-midnight-sun-pier-teker-1200.webp 1200w',
-  credit: { name: 'Tevfik Teker', license: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Midnight_Sun_in_Inari_-_panoramio_(4).jpg', cropped: true },
-  alt: P.imageAlt,
-};
-/* Talvella hääkuvaajan kysytyin tilaus on revontulikuva — hero näyttää sen (Vesa 20.9.2026). */
-const HERO_WINTER: SeasonalImage = {
-  src: '/images/heroes/aurora-saana-winter.jpg',
-  avifSrcSet: '/images/heroes/aurora-saana-winter-800.avif 800w, /images/heroes/aurora-saana-winter-1200.avif 1200w',
-  webpSrcSet: '/images/heroes/aurora-saana-winter-800.webp 800w, /images/heroes/aurora-saana-winter-1200.webp 1200w',
-  credit: { name: 'WikiLucas00', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Saana_fell.jpg' },
-  alt: {
-    en: 'Northern lights above the Saana fell beyond snow-covered tundra',
-    fi: 'Revontulet Saana-tunturin yllä lumisen tunturikankaan takana',
-    de: 'Polarlichter über dem Saana hinter verschneiter Fjälltundra',
-    ja: '雪のツンドラの向こう、サーナ山の上に広がるオーロラ',
-    es: 'Auroras boreales sobre el fell Saana tras la tundra nevada',
-    'pt-BR': 'Aurora boreal acima do monte Saana, atrás da tundra nevada',
-    'zh-CN': '雪原之上，极光在萨纳山上空舞动',
-    ko: '눈 덮인 툰드라 너머 사나 산 위로 펼쳐진 오로라',
-    fr: 'Aurores boréales au-dessus du fjäll Saana, derrière la toundra enneigée',
-    it: 'Aurora boreale sopra il fjäll Saana, oltre la tundra innevata',
-    nl: 'Noorderlicht boven de Saana-fjäll achter besneeuwde toendra',
-    sv: 'Norrsken över Saanafjället bortom snötäckt fjällhed',
-  },
-};
-
 export default function Photographers() {
-  const hero = seasonal(HERO_WINTER, HERO_SUMMER);
   const { lang } = useLang();
+  const o = useOtsikot('/photographers');
+  const hero = ylakuva('/photographers');
   const t = (k: keyof typeof P) => pickLocalized(P[k], lang);
-  const questions = [t('ask1'), t('ask2'), t('ask3'), t('ask4')];
   return (
-    <>
-      <SEO
-        title={STATIC_META['/photographers'][lang].title}
-        description={STATIC_META['/photographers'][lang].description}
-        path="/photographers"
-        image="/images/heroes/inari-midnight-sun-pier-teker.jpg"
-      />
-      <PageHero
-        compact
-        eyebrow={ui('eyebrowPhotographers', lang)}
-        title={t('title')}
-        subtitle={t('subtitle')}
-        image={hero.src}
-        avifSrcSet={hero.avifSrcSet}
-        webpSrcSet={hero.webpSrcSet}
-        sizes="100vw"
-        objectPosition="50% 55%"
-        credit={hero.credit}
-        lang={lang}
-        imageAlt={pickLocalized(hero.alt, lang)}
-      />
-
-      <Section title={t('costTitle')}>
-        <div className="max-w-3xl mx-auto">
-          <p className="text-gray-300 leading-relaxed text-base sm:text-lg">{t('costBody')}</p>
-          <p className="mt-6 text-center lg:text-left">
-            <L
-              to="/pricing"
-              className="inline-flex items-center px-6 py-3 border border-white/20 hover:bg-white/5 text-white rounded-full transition-colors"
-            >
-              {t('costLink')}
-            </L>
-          </p>
+    <div className="wd-sivu">
+      <SEO title={o.title} description={o.description} path="/photographers" />
+      <PageHero title={o.h1} lead={t('subtitle')} photo={hero.src} photoAlt={pickLocalized(hero.alt, lang)} position={hero.position}>
+        <div className="wd-teko">
+          <a href="#quote" className="ev-nappi ev-nappi--teko">{t('formTitle')}<Nuoli suunta="alas" /></a>
+          <L to="/pricing" className="ev-nappi wd-nappi-reuna">{t('costLink')}<Nuoli /></L>
         </div>
-      </Section>
+      </PageHero>
 
-      <Section title={t('askTitle')} className="bg-night-light/30">
-        <ol className="max-w-3xl mx-auto grid gap-4 list-none p-0">
-          {questions.map((q, i) => (
-            <li key={i} className="flex gap-4 bg-night-light border border-white/5 rounded-2xl p-5 sm:p-6">
-              <span className="font-heading text-3xl text-rose tracking-wide leading-none shrink-0" aria-hidden="true">
-                {i + 1}
-              </span>
-              <p className="text-gray-300 leading-relaxed text-sm sm:text-base">{q}</p>
-            </li>
-          ))}
+      <Osio>
+        <div className="wd-kaksi">
+          <section className="wd-paneeli">
+            <h2>{t('costTitle')}</h2>
+            <p>{t('costBody')}</p>
+            <L to="/pricing" className="ev-linkki wd-osan-nappi">{t('costLink')}<Nuoli /></L>
+          </section>
+          <section className="wd-paneeli">
+            <h2>{t('whenTitle')}</h2>
+            <p>{t('whenBody')}</p>
+            <div className="wd-kaavio">
+              <SeasonBand
+                lang={lang}
+                segments={[
+                  { months: [11, 0, 1, 2], color: '#002F6C', label: t('whenPeak') },
+                  { months: [3, 4, 5, 6, 7, 8, 9, 10], color: '#B9CEE6', label: t('whenOff') },
+                ]}
+              />
+            </div>
+          </section>
+        </div>
+      </Osio>
+
+      <Osio otsikko={t('askTitle')}>
+        <ol className="wd-vaiheet">
+          {(['ask1', 'ask2', 'ask3', 'ask4'] as const).map((k) => <li key={k}><p>{t(k)}</p></li>)}
         </ol>
-      </Section>
+      </Osio>
 
-      <Section title={t('whenTitle')}>
-        <div className="max-w-3xl mx-auto">
-          <p className="text-gray-300 leading-relaxed text-base sm:text-lg">{t('whenBody')}</p>
-          {/* Vesa 19.9. (ilta): "milloin varata -osio vaatii myös jotain extraa" — the paragraph's
-              own claim (December–March weekends go first) as a twelve-month strip. */}
-          <SeasonBand
-            lang={lang}
-            className="mt-8"
-            segments={[
-              { months: [11, 0, 1, 2], color: '#DD6E86', label: t('whenPeak') },
-              { months: [3, 4, 5, 6, 7, 8, 9, 10], color: 'rgba(245,235,224,0.28)', label: t('whenOff') },
-            ]}
-          />
-        </div>
-      </Section>
-
-      {/* Vesa 19.9. (ilta): a generic "request 1–3 quotes" block made no sense on a photography
-          page. Same form, but framed and pre-filled as a photography request. */}
-      <Section className="bg-night-light/30" title={t('formTitle')} subtitle={t('formSub')}>
+      <Osio id="quote" otsikko={t('formTitle')} johdanto={t('formSub')}>
         <LeadForm presetMessage={t('formPreset')} />
-        <p className="text-center text-xs text-gray-500 mt-8 max-w-2xl mx-auto">{t('note')}</p>
-      </Section>
-    </>
+        <p className="wd-pieni wd-huomautus">{t('note')}</p>
+      </Osio>
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: pickLocalized(hero.alt, lang), credit: hero.credit }]} />
+    </div>
   );
 }

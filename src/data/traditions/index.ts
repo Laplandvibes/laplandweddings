@@ -208,8 +208,8 @@ export const TRADITION_IMAGES: Partial<Record<TraditionSlug, TraditionImage>> = 
   },
 };
 
-export const HERO_IMAGE: TraditionImage | undefined = {
-  src: '/images/traditions/rovaniemi-wedding-1930.webp',
+export const HERO_IMAGE: TraditionImage = {
+  src: '/images/k/rovaniemi-wedding-1930.webp',
   position: 'center 30%',
   credit: {
     name: 'Museovirasto',

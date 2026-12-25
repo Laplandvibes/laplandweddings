@@ -1,28 +1,26 @@
-import { useEffect } from 'react';
-import { Printer } from 'lucide-react';
+import PageHero from '../components/PageHero';
 import SEO from '../components/SEO';
-import { STATIC_META } from '../lib/staticMeta.mjs';
 import ChecklistGate from '../components/ChecklistGate';
+import KuvienTekijat from '../components/KuvienTekijat';
+import { Nuoli, Osio, TekstiJaNuoli } from '../components/evOsat';
 import { useLang } from '../i18n/LangContext';
+import { useOtsikot } from '../lib/otsikot';
+import { ylakuva } from '../data/ylakuvat';
+import { DIAG } from '../data/diagramText';
 import { pickLocalized, type Localized } from '../data/localized';
 
 /**
- * Printable DVV Marriage Licence Checklist for Foreign Couples Marrying in Lapland.
- *
- * Lead-magnet content: a one-page checklist couples can print or save as PDF
- * via browser print. Optimised print CSS injected via <style> below.
+ * DVV:n tarkistuslista ulkomaalaisille pareille: yksi sivu, jonka voi tulostaa tai tallentaa PDF:nä selaimen tulostuksesta.
+ * Tulostuksen tyylit ovat tiedostossa weddings.css (@media print), ja lista mahtuu yhdelle A4-paperille.
  */
-
 interface ChecklistItem {
   sec: 'A' | 'B' | 'C' | 'D';
   do: string;
   why: string;
-  link?: { url: string; label: string };
+  link?: string;
 }
 
 interface ChecklistContent {
-  eyebrow: string;
-  title: string;
   subtitle: string;
   printBtn: string;
   intro: string;
@@ -31,18 +29,14 @@ interface ChecklistContent {
   sectionC: string;
   sectionD: string;
   printNote: string;
-  footerNote: string;
   items: ChecklistItem[];
 }
 
-// The DVV link (URL + label) points to the official English DVV page and is kept
-// verbatim across locales — it is a proper-noun reference to a government resource.
-const DVV_LINK = { url: 'https://dvv.fi/en/examination-of-impediments-to-marriage', label: 'DVV: Examination of impediments' };
+/** DVV:n virallinen ohje. Sivu on englanniksi, koska lista on ulkomaalaisille pareille. */
+const DVV_LINK = 'https://dvv.fi/en/examination-of-impediments-to-marriage';
 
 const CONTENT: Localized<ChecklistContent> = {
   en: {
-    eyebrow: 'Free checklist',
-    title: 'DVV wedding checklist for foreign couples',
     subtitle: 'Here you see which papers you need and when. Print or save the list.',
     printBtn: 'Print or save as PDF',
     intro: 'Ask for the examination of impediments in good time. You can ask at most four months before the wedding. With foreign documents it now takes about five weeks.',
@@ -51,7 +45,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. The wedding week',
     sectionD: 'D. After the wedding',
     printNote: 'The page fits on one A4 sheet.',
-    footerNote: 'Part of the LaplandVibes network · info@laplandvibes.com · Updated 2026',
     items: [
       { sec: 'A', do: 'Ask the DVV for the examination of impediments', why: 'You cannot marry in Finland without it. It is free.', link: DVV_LINK },
       { sec: 'A', do: 'Get a certificate of marital status from home', why: 'The DVV needs the original. Ask if it has to be legalised and translated, because it depends on the country.' },
@@ -61,14 +54,12 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Arrange two witnesses', why: 'They must be 15 or over and understand the language of the ceremony. They do not have to be Finnish. Ask them to bring identification.' },
       { sec: 'C', do: 'Check rides and rooms for your guests', why: 'It can be very cold in winter, so nobody should be left waiting outside.' },
       { sec: 'C', do: 'Confirm the time and bring your passports', why: 'You need a valid passport or identity card at the ceremony. It is 0 to −5 °C in a snow chapel.' },
-      { sec: 'D', do: 'Order a marriage certificate in English', why: 'You need it to register the marriage at home. A paper certificate from the DVV costs €25 to €85.' },
+      { sec: 'D', do: 'Order a marriage certificate in English', why: 'You need it to register the marriage at home. A paper certificate from the DVV costs €25, or €85 if it is prepared by hand.' },
       { sec: 'D', do: 'Ask if you need an apostille', why: 'It is a stamp that proves a document is genuine. EU countries usually do not need it. An apostille from the DVV costs €38.' },
       { sec: 'D', do: 'Register the marriage at home', why: 'Ask the authorities in your country how and when to do it.' },
     ],
   },
   fi: {
-    eyebrow: 'Ilmainen lista',
-    title: 'DVV-tarkistuslista ulkomaalaisille pareille',
     subtitle: 'Tästä näette, mitä papereita tarvitsette ja milloin. Tulostakaa lista tai tallentakaa se.',
     printBtn: 'Tulosta tai tallenna PDF',
     intro: 'Pyytäkää avioliiton esteiden tutkintaa hyvissä ajoin. Sitä voi pyytää aikaisintaan neljä kuukautta ennen häitä. Kun mukana on ulkomaisia papereita, käsittely kestää nyt noin viisi viikkoa.',
@@ -77,7 +68,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. Hääviikko',
     sectionD: 'D. Häiden jälkeen',
     printNote: 'Sivu mahtuu yhdelle A4-paperille.',
-    footerNote: 'Osa LaplandVibes-verkostoa · info@laplandvibes.com · Päivitetty 2026',
     items: [
       { sec: 'A', do: 'Pyytäkää avioliiton esteiden tutkintaa DVV:ltä', why: 'Ilman sitä ette voi mennä naimisiin Suomessa. Se on maksuton.', link: DVV_LINK },
       { sec: 'A', do: 'Hankkikaa kotimaasta todistus siviilisäädystä', why: 'DVV tarvitsee alkuperäisen paperin. Kysykää, pitääkö se laillistaa ja kääntää, sillä se riippuu maasta.' },
@@ -87,14 +77,12 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Sopikaa kaksi todistajaa', why: 'Heidän pitää olla vähintään 15-vuotiaita ja ymmärtää vihkimisen kieltä. Heidän ei tarvitse olla suomalaisia. Pyytäkää heitä ottamaan henkilöllisyystodistus mukaan.' },
       { sec: 'C', do: 'Tarkistakaa vieraiden kyydit ja huoneet', why: 'Talvella voi olla kova pakkanen, joten kukaan ei saa jäädä odottamaan ulos.' },
       { sec: 'C', do: 'Varmistakaa kellonaika ja ottakaa passit mukaan', why: 'Tarvitsette vihkimisessä voimassa olevan passin tai henkilökortin. Lumikappelissa on 0–5 astetta pakkasta.' },
-      { sec: 'D', do: 'Tilatkaa vihkimistodistus englanniksi', why: 'Tarvitsette sen, kun ilmoitatte avioliitosta kotimaassa. DVV:n paperitodistus maksaa 25–85 €.' },
+      { sec: 'D', do: 'Tilatkaa vihkimistodistus englanniksi', why: 'Tarvitsette sen, kun ilmoitatte avioliitosta kotimaassa. DVV:n paperitodistus maksaa 25 €, käsin laadittuna 85 €.' },
       { sec: 'D', do: 'Kysykää, tarvitsetteko apostillen', why: 'Se on leima, joka todistaa paperin oikeaksi. EU-maissa sitä ei yleensä tarvita. DVV:n apostille maksaa 38 €.' },
       { sec: 'D', do: 'Ilmoittakaa avioliitosta kotimaassa', why: 'Kysykää oman maanne viranomaiselta, miten ja milloin se tehdään.' },
     ],
   },
   de: {
-    eyebrow: 'Kostenlose Checkliste',
-    title: 'DVV-Checkliste für ausländische Paare',
     subtitle: 'Hier sehen Sie, welche Papiere Sie brauchen und wann. Drucken Sie die Liste aus oder speichern Sie sie.',
     printBtn: 'Drucken oder als PDF speichern',
     intro: 'Beantragen Sie die Ehefähigkeitsprüfung rechtzeitig. Das geht frühestens vier Monate vor der Hochzeit. Mit ausländischen Papieren dauert die Bearbeitung derzeit etwa fünf Wochen.',
@@ -103,7 +91,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. Hochzeitswoche',
     sectionD: 'D. Nach der Hochzeit',
     printNote: 'Die Seite passt auf ein A4-Blatt.',
-    footerNote: 'Teil des LaplandVibes-Netzwerks · info@laplandvibes.com · Aktualisiert 2026',
     items: [
       { sec: 'A', do: 'Beantragen Sie die Ehefähigkeitsprüfung bei der DVV', why: 'Ohne sie können Sie in Finnland nicht heiraten. Sie ist kostenlos.', link: DVV_LINK },
       { sec: 'A', do: 'Besorgen Sie zu Hause eine Bescheinigung über Ihren Familienstand', why: 'Die DVV braucht das Original. Fragen Sie, ob es legalisiert und übersetzt werden muss, denn das hängt vom Land ab.' },
@@ -113,14 +100,12 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Vereinbaren Sie zwei Trauzeugen', why: 'Sie müssen mindestens 15 Jahre alt sein und die Sprache der Trauung verstehen. Sie müssen nicht aus Finnland kommen. Bitten Sie sie, einen Ausweis mitzubringen.' },
       { sec: 'C', do: 'Prüfen Sie Fahrten und Zimmer der Gäste', why: 'Im Winter kann es sehr kalt sein, deshalb darf niemand draußen warten müssen.' },
       { sec: 'C', do: 'Bestätigen Sie die Uhrzeit und nehmen Sie die Pässe mit', why: 'Bei der Trauung brauchen Sie einen gültigen Reisepass oder Personalausweis. In der Schneekapelle sind es 0 bis −5 °C.' },
-      { sec: 'D', do: 'Bestellen Sie eine Eheurkunde auf Englisch', why: 'Sie brauchen sie, wenn Sie die Ehe zu Hause melden. Eine Urkunde auf Papier kostet bei der DVV 25–85 €.' },
+      { sec: 'D', do: 'Bestellen Sie eine Eheurkunde auf Englisch', why: 'Sie brauchen sie, wenn Sie die Ehe zu Hause melden. Eine Urkunde auf Papier kostet bei der DVV 25 €, von Hand erstellt 85 €.' },
       { sec: 'D', do: 'Fragen Sie, ob Sie eine Apostille brauchen', why: 'Das ist ein Stempel, der das Dokument amtlich bestätigt. In EU-Ländern ist er meist nicht nötig. Eine Apostille der DVV kostet 38 €.' },
       { sec: 'D', do: 'Melden Sie die Ehe zu Hause', why: 'Fragen Sie die Behörde in Ihrem Land, wie und wann das geht.' },
     ],
   },
   ja: {
-    eyebrow: '無料リスト',
-    title: '外国人カップル向けDVV結婚式チェックリスト（印刷可PDF）',
     subtitle: 'どの書類がいつ必要か、ここでわかります。リストを印刷するか、保存してください。',
     printBtn: '印刷またはPDFで保存',
     intro: '婚姻障害の調査は、余裕をもって申請してください。申請できるのは、早くても結婚式の4か月前からです。外国の書類がある場合、手続きには現在およそ5週間かかります。',
@@ -129,7 +114,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. 結婚式の週',
     sectionD: 'D. 結婚式のあと',
     printNote: 'A4用紙1枚に収まります。',
-    footerNote: 'LaplandVibesネットワークの一部 · info@laplandvibes.com · 2026年更新',
     items: [
       { sec: 'A', do: 'DVVに婚姻障害の調査を申請する', why: 'これがないとフィンランドでは結婚できません。無料です。', link: DVV_LINK },
       { sec: 'A', do: '母国で婚姻状況の証明書を取る', why: 'DVVには原本が必要です。認証と翻訳が必要かどうかは国によって違うので、確認してください。' },
@@ -138,15 +122,13 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: '司式者と言語を確認する', why: 'DVVの挙式はフィンランド語、スウェーデン語、英語で行われます。ほかの言語の場合は通訳が必要です。' },
       { sec: 'B', do: '証人2名を決める', why: '15歳以上で、挙式の言語がわかる人でなければなりません。フィンランド人でなくてもかまいません。身分証明書を持ってきてもらってください。' },
       { sec: 'C', do: 'ゲストの送迎と部屋を確認する', why: '冬は厳しい寒さになることがあるので、誰も外で待たせないようにしてください。' },
-      { sec: 'C', do: '時間を確認し、パスポートを持っていく', why: '挙式には有効なパスポートか身分証明書が必要です。雪のチャペルの中は0〜−5℃です。' },
-      { sec: 'D', do: '英語の婚姻証明書を注文する', why: '母国で結婚を届け出るときに必要です。DVVの紙の証明書は25〜85ユーロです。' },
+      { sec: 'C', do: '時間を確認し、パスポートを持っていく', why: '挙式には有効なパスポートか身分証明書が必要です。雪の礼拝堂の中は0〜−5℃です。' },
+      { sec: 'D', do: '英語の婚姻証明書を注文する', why: '母国で結婚を届け出るときに必要です。DVVの紙の証明書は25ユーロ、手作業で作成する場合は85ユーロです。' },
       { sec: 'D', do: 'アポスティーユが必要か確認する', why: '書類が正式なものだと証明するスタンプです。EUの国ではたいてい必要ありません。DVVのアポスティーユは38ユーロです。' },
       { sec: 'D', do: '母国で結婚を届け出る', why: '届け出の方法と時期は、母国の役所に確認してください。' },
     ],
   },
   es: {
-    eyebrow: 'Lista gratuita',
-    title: 'Lista DVV para parejas extranjeras',
     subtitle: 'Aquí ven qué papeles necesitan y cuándo. Impriman la lista o guárdenla.',
     printBtn: 'Imprimir o guardar como PDF',
     intro: 'Soliciten el examen de impedimentos con tiempo. Se puede pedir como muy pronto cuatro meses antes de la boda. Con documentos extranjeros, la tramitación tarda ahora unas cinco semanas.',
@@ -155,7 +137,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. La semana de la boda',
     sectionD: 'D. Después de la boda',
     printNote: 'La página cabe en una hoja A4.',
-    footerNote: 'Parte de la red LaplandVibes · info@laplandvibes.com · Actualizado 2026',
     items: [
       { sec: 'A', do: 'Soliciten el examen de impedimentos al DVV', why: 'Sin él no pueden casarse en Finlandia. Es gratuito.', link: DVV_LINK },
       { sec: 'A', do: 'Consigan en su país un certificado de estado civil', why: 'El DVV necesita el original. Pregunten si hay que legalizarlo y traducirlo, porque depende del país.' },
@@ -165,14 +146,12 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Busquen dos testigos', why: 'Deben tener al menos 15 años y entender el idioma de la ceremonia. No hace falta que sean finlandeses. Pídanles que lleven un documento de identidad.' },
       { sec: 'C', do: 'Revisen el transporte y las habitaciones de los invitados', why: 'En invierno puede hacer mucho frío, así que nadie debe quedarse esperando fuera.' },
       { sec: 'C', do: 'Confirmen la hora y lleven los pasaportes', why: 'En la ceremonia necesitan un pasaporte o documento de identidad en vigor. En la capilla de nieve la temperatura es de 0 a −5 °C.' },
-      { sec: 'D', do: 'Pidan un certificado de matrimonio en inglés', why: 'Lo necesitan para registrar el matrimonio en su país. Un certificado en papel del DVV cuesta entre 25 y 85 €.' },
+      { sec: 'D', do: 'Pidan un certificado de matrimonio en inglés', why: 'Lo necesitan para registrar el matrimonio en su país. Un certificado en papel del DVV cuesta 25 €, u 85 € si se prepara a mano.' },
       { sec: 'D', do: 'Pregunten si necesitan una apostilla', why: 'Es un sello que certifica que el documento es válido. En los países de la UE no suele hacer falta. La apostilla del DVV cuesta 38 €.' },
       { sec: 'D', do: 'Registren el matrimonio en su país', why: 'Pregunten a las autoridades de su país cómo y cuándo se hace.' },
     ],
   },
   'pt-BR': {
-    eyebrow: 'Lista gratuita',
-    title: 'Checklist DVV para casais estrangeiros',
     subtitle: 'Aqui vocês veem de quais papéis precisam e quando. Imprimam ou salvem a lista.',
     printBtn: 'Imprimir ou salvar como PDF',
     intro: 'Peçam o exame de impedimentos com antecedência. O pedido pode ser feito no máximo quatro meses antes do casamento. Com documentos estrangeiros, o processo leva agora cerca de cinco semanas.',
@@ -181,7 +160,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. Semana do casamento',
     sectionD: 'D. Depois do casamento',
     printNote: 'A página cabe em uma folha A4.',
-    footerNote: 'Parte da rede LaplandVibes · info@laplandvibes.com · Atualizado 2026',
     items: [
       { sec: 'A', do: 'Peçam o exame de impedimentos ao DVV', why: 'Sem ele vocês não podem se casar na Finlândia. É gratuito.', link: DVV_LINK },
       { sec: 'A', do: 'Consigam no seu país uma certidão de estado civil', why: 'O DVV precisa do original. Perguntem se é preciso legalizar e traduzir, porque isso depende do país.' },
@@ -191,14 +169,12 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Combinem com duas testemunhas', why: 'Elas precisam ter pelo menos 15 anos e entender o idioma da cerimônia. Não precisam ser finlandesas. Peçam que levem um documento de identidade.' },
       { sec: 'C', do: 'Confiram o transporte e os quartos dos convidados', why: 'No inverno pode fazer muito frio, então ninguém deve ficar esperando do lado de fora.' },
       { sec: 'C', do: 'Confirmem o horário e levem os passaportes', why: 'Na cerimônia vocês precisam de passaporte ou documento de identidade válido. Na capela de neve faz de 0 a −5 °C.' },
-      { sec: 'D', do: 'Peçam uma certidão de casamento em inglês', why: 'Vocês precisam dela para registrar o casamento no seu país. Uma certidão em papel do DVV custa de € 25 a € 85.' },
+      { sec: 'D', do: 'Peçam uma certidão de casamento em inglês', why: 'Vocês precisam dela para registrar o casamento no seu país. Uma certidão em papel do DVV custa € 25, ou € 85 se for feita à mão.' },
       { sec: 'D', do: 'Perguntem se vocês precisam de apostila', why: 'É um carimbo que atesta a validade do documento. Nos países da UE geralmente não é necessário. A apostila do DVV custa € 38.' },
       { sec: 'D', do: 'Registrem o casamento no seu país', why: 'Perguntem às autoridades do seu país como e quando fazer isso.' },
     ],
   },
   'zh-CN': {
-    eyebrow: '免费清单',
-    title: '外国新人DVV结婚手续清单（可打印PDF）',
     subtitle: '在这里可以看到需要哪些文件、什么时候需要。请打印或保存清单。',
     printBtn: '打印或保存为 PDF',
     intro: '请尽早申请婚姻障碍审查。最早可在婚礼前四个月申请。如果有外国文件，目前办理大约需要五周。',
@@ -207,7 +183,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. 婚礼当周',
     sectionD: 'D. 婚礼之后',
     printNote: '整页内容正好放进一张A4纸。',
-    footerNote: 'LaplandVibes 网络的一部分 · info@laplandvibes.com · 2026 年更新',
     items: [
       { sec: 'A', do: '向DVV申请婚姻障碍审查', why: '没有它，你们不能在芬兰结婚。审查免费。', link: DVV_LINK },
       { sec: 'A', do: '在本国办理婚姻状况证明', why: 'DVV需要原件。是否需要认证和翻译因国家而异，请先询问。' },
@@ -217,23 +192,20 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: '约好两名见证人', why: '他们必须年满15岁，并且听得懂仪式使用的语言。不必是芬兰人。请他们带上身份证件。' },
       { sec: 'C', do: '确认宾客的交通和房间', why: '冬天可能非常寒冷，不要让任何人在室外等候。' },
       { sec: 'C', do: '确认时间，带上护照', why: '仪式上需要有效的护照或身份证。雪教堂里的温度是0至−5 °C。' },
-      { sec: 'D', do: '订一份英文结婚证明', why: '在本国登记婚姻时需要它。DVV的纸质证明价格为25–85欧元。' },
+      { sec: 'D', do: '订一份英文结婚证明', why: '在本国登记婚姻时需要它。DVV的纸质证明价格为25欧元，人工制作的为85欧元。' },
       { sec: 'D', do: '问清是否需要海牙认证', why: '这是证明文件有效的印章。在欧盟国家一般不需要。DVV的海牙认证价格为38欧元。' },
       { sec: 'D', do: '在本国登记婚姻', why: '请向本国主管部门询问怎样办理、何时办理。' },
     ],
   },
   ko: {
-    eyebrow: '무료 목록',
-    title: '외국인 커플을 위한 DVV 결혼식 체크리스트(인쇄용 PDF)',
     subtitle: '어떤 서류가 언제 필요한지 여기서 볼 수 있습니다. 목록을 인쇄하거나 저장하세요.',
-    printBtn: '인쇄 또는 PDF으로 저장',
+    printBtn: '인쇄 또는 PDF로 저장',
     intro: '혼인 장애 심사는 여유 있게 신청하세요. 빨라야 결혼식 4개월 전부터 신청할 수 있습니다. 외국 서류가 있으면 처리에 지금 약 5주가 걸립니다.',
     sectionA: 'A. 3~4개월 전',
     sectionB: 'B. 1~2개월 전',
     sectionC: 'C. 결혼식 주간',
     sectionD: 'D. 결혼식 후',
     printNote: 'A4 용지 한 장에 들어가는 페이지입니다.',
-    footerNote: 'LaplandVibes 네트워크의 일부 · info@laplandvibes.com · 2026년 업데이트',
     items: [
       { sec: 'A', do: 'DVV에 혼인 장애 심사를 신청하세요', why: '이것이 없으면 핀란드에서 결혼할 수 없습니다. 무료입니다.', link: DVV_LINK },
       { sec: 'A', do: '본국에서 혼인 상태 증명서를 받으세요', why: 'DVV에는 원본이 필요합니다. 인증과 번역이 필요한지는 나라마다 다르니 물어보세요.' },
@@ -242,15 +214,13 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: '주례와 언어를 확인하세요', why: 'DVV는 핀란드어, 스웨덴어, 영어로 결혼식을 진행합니다. 다른 언어로 하려면 통역사가 필요합니다.' },
       { sec: 'B', do: '증인 두 명을 정하세요', why: '15세 이상이고 결혼식 언어를 이해해야 합니다. 핀란드 사람이 아니어도 됩니다. 신분증을 가져오도록 부탁하세요.' },
       { sec: 'C', do: '하객의 교통편과 객실을 확인하세요', why: '겨울에는 매우 추울 수 있으니 아무도 밖에서 기다리게 해서는 안 됩니다.' },
-      { sec: 'C', do: '시간을 확인하고 여권을 챙기세요', why: '결혼식에는 유효한 여권이나 신분증이 필요합니다. 눈 예배당 안은 0~−5°C입니다.' },
-      { sec: 'D', do: '영문 혼인 증명서를 신청하세요', why: '본국에 혼인을 신고할 때 필요합니다. DVV의 종이 증명서는 25~85유로입니다.' },
+      { sec: 'C', do: '시간을 확인하고 여권을 챙기세요', why: '결혼식에는 유효한 여권이나 신분증이 필요합니다. 눈 채플 안은 0~−5°C입니다.' },
+      { sec: 'D', do: '영문 혼인 증명서를 신청하세요', why: '본국에 혼인을 신고할 때 필요합니다. DVV의 종이 증명서는 25유로이고, 수작업으로 작성하면 85유로입니다.' },
       { sec: 'D', do: '아포스티유가 필요한지 물어보세요', why: '서류가 공식 문서임을 증명하는 도장입니다. EU 국가에서는 대개 필요 없습니다. DVV의 아포스티유는 38유로입니다.' },
       { sec: 'D', do: '본국에 혼인을 신고하세요', why: '방법과 시기는 본국의 관청에 물어보세요.' },
     ],
   },
   fr: {
-    eyebrow: 'Liste gratuite',
-    title: 'Liste DVV pour couples étrangers',
     subtitle: 'Vous voyez ici quels papiers il vous faut, et quand. Imprimez la liste ou enregistrez-la.',
     printBtn: 'Imprimer ou enregistrer en PDF',
     intro: 'Demandez l’examen des empêchements bien à l’avance. La demande se fait au plus tôt quatre mois avant le mariage. Avec des documents étrangers, le traitement prend actuellement environ cinq semaines.',
@@ -259,7 +229,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. La semaine du mariage',
     sectionD: 'D. Après le mariage',
     printNote: 'La page tient sur une feuille A4.',
-    footerNote: 'Membre du réseau LaplandVibes · info@laplandvibes.com · Mis à jour en 2026',
     items: [
       { sec: 'A', do: 'Demandez l’examen des empêchements au DVV', why: 'Sans lui, vous ne pouvez pas vous marier en Finlande. Il est gratuit.', link: DVV_LINK },
       { sec: 'A', do: 'Procurez-vous un certificat d’état civil dans votre pays', why: 'Le DVV a besoin de l’original. Demandez s’il doit être légalisé et traduit, car cela dépend du pays.' },
@@ -269,23 +238,20 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Trouvez deux témoins', why: 'Ils doivent avoir au moins 15 ans et comprendre la langue de la cérémonie. Ils n’ont pas besoin d’être finlandais. Demandez-leur d’apporter une pièce d’identité.' },
       { sec: 'C', do: 'Vérifiez les trajets et les chambres des invités', why: 'Il peut faire très froid en hiver, personne ne doit donc attendre dehors.' },
       { sec: 'C', do: 'Confirmez l’heure et prenez vos passeports', why: 'Pour la cérémonie, il vous faut un passeport ou une carte d’identité en cours de validité. Dans la chapelle de neige, il fait entre 0 et −5 °C.' },
-      { sec: 'D', do: 'Commandez un certificat de mariage en anglais', why: 'Vous en aurez besoin pour déclarer le mariage dans votre pays. Un certificat papier du DVV coûte de 25 à 85 €.' },
+      { sec: 'D', do: 'Commandez un certificat de mariage en anglais', why: 'Vous en aurez besoin pour déclarer le mariage dans votre pays. Un certificat papier du DVV coûte 25 €, ou 85 € s’il est établi à la main.' },
       { sec: 'D', do: 'Demandez s’il vous faut une apostille', why: 'C’est un cachet qui certifie le document. Dans les pays de l’UE, il n’est en général pas nécessaire. L’apostille du DVV coûte 38 €.' },
       { sec: 'D', do: 'Déclarez le mariage dans votre pays', why: 'Demandez aux autorités de votre pays comment et quand le faire.' },
     ],
   },
   it: {
-    eyebrow: 'Lista gratuita',
-    title: 'Checklist DVV per coppie straniere',
     subtitle: 'Qui vedete quali documenti vi servono e quando. Stampate la lista o salvatela.',
-    printBtn: 'Stampi o salvi in PDF',
+    printBtn: 'Stampate o salvate in PDF',
     intro: 'Richiedete per tempo l’esame degli impedimenti. Si può chiedere al massimo quattro mesi prima delle nozze. Con documenti esteri la pratica richiede ora circa cinque settimane.',
     sectionA: 'A. 3–4 mesi prima',
     sectionB: 'B. 1–2 mesi prima',
     sectionC: 'C. La settimana delle nozze',
     sectionD: 'D. Dopo le nozze',
     printNote: 'La pagina sta in un solo foglio A4.',
-    footerNote: 'Parte della rete LaplandVibes · info@laplandvibes.com · Aggiornato 2026',
     items: [
       { sec: 'A', do: 'Richiedete al DVV l’esame degli impedimenti', why: 'Senza non potete sposarvi in Finlandia. È gratuito.', link: DVV_LINK },
       { sec: 'A', do: 'Procuratevi nel vostro Paese un certificato di stato civile', why: 'Al DVV serve l’originale. Chiedete se va legalizzato e tradotto, perché dipende dal Paese.' },
@@ -295,14 +261,12 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Trovate due testimoni', why: 'Devono avere almeno 15 anni e capire la lingua della cerimonia. Non devono essere finlandesi. Chiedete loro di portare un documento d’identità.' },
       { sec: 'C', do: 'Controllate i trasporti e le camere degli invitati', why: 'In inverno può fare molto freddo, quindi nessuno deve restare fuori ad aspettare.' },
       { sec: 'C', do: 'Confermate l’orario e portate i passaporti', why: 'Alla cerimonia vi serve un passaporto o una carta d’identità validi. Nella cappella di neve ci sono da 0 a −5 °C.' },
-      { sec: 'D', do: 'Ordinate un certificato di matrimonio in inglese', why: 'Vi serve per registrare il matrimonio nel vostro Paese. Un certificato cartaceo del DVV costa 25–85 €.' },
+      { sec: 'D', do: 'Ordinate un certificato di matrimonio in inglese', why: 'Vi serve per registrare il matrimonio nel vostro Paese. Un certificato cartaceo del DVV costa 25 €, oppure 85 € se preparato a mano.' },
       { sec: 'D', do: 'Chiedete se vi serve un’apostille', why: 'È un timbro che attesta la validità del documento. Nei Paesi dell’UE di solito non serve. L’apostille del DVV costa 38 €.' },
       { sec: 'D', do: 'Registrate il matrimonio nel vostro Paese', why: 'Chiedete alle autorità del vostro Paese come e quando farlo.' },
     ],
   },
   nl: {
-    eyebrow: 'Gratis checklist',
-    title: 'DVV-checklist voor buitenlandse paren',
     subtitle: 'Hier ziet u welke papieren u nodig hebt en wanneer. Print de lijst of sla hem op.',
     printBtn: 'Printen of opslaan als pdf',
     intro: 'Vraag het onderzoek naar huwelijksbeletselen op tijd aan. Dat kan op zijn vroegst vier maanden voor de bruiloft. Met buitenlandse papieren duurt de behandeling nu ongeveer vijf weken.',
@@ -311,7 +275,6 @@ const CONTENT: Localized<ChecklistContent> = {
     sectionC: 'C. De week van de bruiloft',
     sectionD: 'D. Na de bruiloft',
     printNote: 'De pagina past op één A4.',
-    footerNote: 'Onderdeel van het LaplandVibes-netwerk · info@laplandvibes.com · Bijgewerkt 2026',
     items: [
       { sec: 'A', do: 'Vraag het onderzoek naar huwelijksbeletselen aan bij het DVV', why: 'Zonder dat onderzoek kunt u niet trouwen in Finland. Het is gratis.', link: DVV_LINK },
       { sec: 'A', do: 'Regel in uw thuisland een verklaring van burgerlijke staat', why: 'Het DVV heeft het origineel nodig. Vraag of het gelegaliseerd en vertaald moet worden, want dat hangt van het land af.' },
@@ -321,22 +284,19 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Regel twee getuigen', why: 'Ze moeten minstens 15 jaar zijn en de taal van de plechtigheid begrijpen. Ze hoeven niet Fins te zijn. Vraag hun een identiteitsbewijs mee te nemen.' },
       { sec: 'C', do: 'Controleer het vervoer en de kamers van uw gasten', why: 'In de winter kan het heel koud zijn, dus niemand mag buiten hoeven wachten.' },
       { sec: 'C', do: 'Bevestig de tijd en neem uw paspoorten mee', why: 'Bij de plechtigheid hebt u een geldig paspoort of een geldige identiteitskaart nodig. In de sneeuwkapel is het 0 tot −5 °C.' },
-      { sec: 'D', do: 'Bestel een huwelijksakte in het Engels', why: 'U hebt die nodig om het huwelijk in uw thuisland te registreren. Een papieren akte van het DVV kost € 25–85.' },
+      { sec: 'D', do: 'Bestel een huwelijksakte in het Engels', why: 'U hebt die nodig om het huwelijk in uw thuisland te registreren. Een papieren akte van het DVV kost € 25, of € 85 als die met de hand wordt opgemaakt.' },
       { sec: 'D', do: 'Vraag of u een apostille nodig hebt', why: 'Dat is een stempel die aantoont dat het document geldig is. In EU-landen is die meestal niet nodig. Een apostille van het DVV kost € 38.' },
       { sec: 'D', do: 'Registreer het huwelijk in uw thuisland', why: 'Vraag de autoriteiten in uw land hoe en wanneer dat moet.' },
     ],
   }, sv: {
-    eyebrow: 'Gratis checklista',
-    title: 'DVV-checklista för utländska par',
     subtitle: 'Här ser ni vilka papper ni behöver och när. Skriv ut eller spara listan.',
-    printBtn: 'Print or save as PDF',
+    printBtn: 'Skriv ut eller spara som PDF',
     intro: 'Begär hindersprövning i god tid. Den kan begäras tidigast fyra månader före bröllopet. När det finns utländska papper tar handläggningen nu ungefär fem veckor.',
     sectionA: 'A. 3–4 månader före',
     sectionB: 'B. 1–2 månader före',
     sectionC: 'C. Bröllopsveckan',
     sectionD: 'D. Efter bröllopet',
     printNote: 'Sidan ryms på ett A4-papper.',
-    footerNote: 'Part of the LaplandVibes network · info@laplandvibes.com · Updated 2026',
     items: [
       { sec: 'A', do: 'Begär hindersprövning från DVV', why: 'Utan den kan ni inte gifta er i Finland. Den är gratis.', link: DVV_LINK },
       { sec: 'A', do: 'Skaffa ett intyg om civilstånd från hemlandet', why: 'DVV behöver originalet. Fråga om det måste legaliseras och översättas, för det beror på landet.' },
@@ -346,7 +306,7 @@ const CONTENT: Localized<ChecklistContent> = {
       { sec: 'B', do: 'Kom överens med två vittnen', why: 'De måste vara minst 15 år och förstå språket vid vigseln. De behöver inte vara finländare. Be dem ta med legitimation.' },
       { sec: 'C', do: 'Kontrollera gästernas resor och rum', why: 'På vintern kan det vara mycket kallt, så ingen får bli stående och vänta utomhus.' },
       { sec: 'C', do: 'Bekräfta tiden och ta med passen', why: 'Vid vigseln behöver ni ett giltigt pass eller identitetskort. I snökapellet är det mellan 0 och −5 °C.' },
-      { sec: 'D', do: 'Beställ ett vigselintyg på engelska', why: 'Ni behöver det när ni anmäler äktenskapet i hemlandet. Ett pappersintyg från DVV kostar 25–85 €.' },
+      { sec: 'D', do: 'Beställ ett vigselintyg på engelska', why: 'Ni behöver det när ni anmäler äktenskapet i hemlandet. Ett pappersintyg från DVV kostar 25 €, eller 85 € om det görs för hand.' },
       { sec: 'D', do: 'Fråga om ni behöver en apostille', why: 'Det är en stämpel som bekräftar handlingen. I EU-länder behövs den oftast inte. En apostille från DVV kostar 38 €.' },
       { sec: 'D', do: 'Anmäl äktenskapet i hemlandet', why: 'Fråga myndigheten i ert eget land hur och när det görs.' },
     ],
@@ -354,146 +314,50 @@ const CONTENT: Localized<ChecklistContent> = {
 };
 
 export default function Checklist() {
-  const { lang, localePath } = useLang();
-
-  // Inject print CSS once on mount
-  useEffect(() => {
-    const id = 'checklist-print-style';
-    if (!document.getElementById(id)) {
-      const style = document.createElement('style');
-      style.id = id;
-      style.textContent = `
-        @media print {
-          html, body { background: white !important; color: #0F172A !important; }
-          header, footer, nav, [data-print-hide] { display: none !important; }
-          main { padding: 0 !important; }
-          .checklist-print {
-            background: white !important;
-            color: #0F172A !important;
-            box-shadow: none !important;
-            border: none !important;
-            padding: 0 !important;
-            max-width: 100% !important;
-          }
-          .checklist-print h1, .checklist-print h2, .checklist-print h3 {
-            color: #0F172A !important;
-            page-break-after: avoid;
-          }
-          .checklist-print p, .checklist-print li, .checklist-print td {
-            color: #1F2937 !important;
-          }
-          .checklist-print .step {
-            page-break-inside: avoid;
-            border-top: 1px solid #E2E8F0 !important;
-            background: white !important;
-          }
-          .checklist-print a { color: #0F172A !important; text-decoration: underline; }
-          .checklist-print .step-num {
-            background: #FCE7F3 !important;
-            color: #BE185D !important;
-            border: 1px solid #F9A8D4 !important;
-          }
-          @page { margin: 18mm 14mm; }
-        }
-      `;
-      document.head.appendChild(style);
-    }
-  }, []);
-
-  const print = () => window.print();
-
+  const { lang } = useLang();
+  const o = useOtsikot('/checklist/dvv-foreign-couples');
+  const hero = ylakuva('/checklist/dvv-foreign-couples');
   const t = pickLocalized(CONTENT, lang);
-
-  const sections: Array<{ key: 'A' | 'B' | 'C' | 'D'; title: string }> = [
-    { key: 'A', title: t.sectionA },
-    { key: 'B', title: t.sectionB },
-    { key: 'C', title: t.sectionC },
-    { key: 'D', title: t.sectionD },
-  ];
+  const osat = [['A', t.sectionA], ['B', t.sectionB], ['C', t.sectionC], ['D', t.sectionD]] as const;
 
   return (
-    <>
-      <SEO title={STATIC_META['/checklist/dvv-foreign-couples'][lang].title} description={STATIC_META['/checklist/dvv-foreign-couples'][lang].description} path="/checklist/dvv-foreign-couples" />
+    <div className="wd-sivu">
+      <SEO title={o.title} description={o.description} path="/checklist/dvv-foreign-couples" />
+      <PageHero title={o.h1} lead={t.subtitle} photo={hero.src} photoAlt={pickLocalized(hero.alt, lang)} position={hero.position} />
 
       <ChecklistGate>
-      <div className="checklist-print bg-white text-night max-w-4xl mx-auto px-5 sm:px-10 py-12 sm:py-16">
-        {/* Print toolbar (hidden in print) */}
-        <div className="flex flex-wrap items-center gap-3 mb-8" data-print-hide>
-          <button
-            onClick={print}
-            className="inline-flex items-center gap-2 bg-rose hover:bg-pink text-white font-semibold px-5 py-2.5 rounded-full text-sm transition-colors"
-          >
-            <Printer className="w-4 h-4" />
-            {t.printBtn}
-          </button>
-          <p className="text-xs text-gray-500">{t.printNote}</p>
-        </div>
-
-        {/* Header */}
-        <p className="uppercase tracking-[0.3em] text-[11px] sm:text-xs text-aurora-pink font-semibold mb-2">
-          {t.eyebrow}
-        </p>
-        <h1 className="font-heading text-3xl sm:text-4xl text-night mb-3 leading-tight tracking-wide">
-          {t.title}
-        </h1>
-        <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-8">{t.subtitle}</p>
-
-        <div className="bg-pink/5 border-l-4 border-rose px-5 py-4 rounded-r-lg mb-10">
-          <p className="text-[15px] text-gray-800 leading-relaxed">{t.intro}</p>
-        </div>
-
-        {/* Sections */}
-        {sections.map((sec) => {
-          const items = t.items.filter((it) => it.sec === sec.key);
-          return (
-            <section key={sec.key} className="mb-10">
-              <h2 className="font-heading text-2xl text-night mb-4 tracking-wide border-b border-gray-200 pb-2">
-                {sec.title}
-              </h2>
-              <ul className="space-y-4">
-                {items.map((it, i) => (
-                  <li key={i} className="step flex gap-4 pt-2">
-                    <span className="step-num shrink-0 w-7 h-7 rounded-full bg-rose/15 text-rose font-bold text-sm flex items-center justify-center mt-0.5">
-                      ☐
-                    </span>
-                    <div className="flex-1">
-                      <p className="text-base sm:text-[17px] font-semibold text-night mb-1.5 leading-snug">{it.do}</p>
-                      <p className="text-sm text-gray-700 leading-relaxed">{it.why}</p>
-                      {it.link && (
-                        <a
-                          href={it.link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs text-aurora-pink hover:underline mt-1.5 inline-block"
-                        >
-                          {it.link.label} →
-                        </a>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-
-        {/* Footer */}
-        <div className="border-t border-gray-200 pt-6 mt-10 text-xs text-gray-500 leading-relaxed">
-          <p className="font-semibold text-night mb-1">LaplandWeddings.online</p>
-          <p>{t.footerNote}</p>
-        </div>
-
-        {/* Back-to-site CTA (hidden in print) */}
-        <div className="mt-10 pt-8 border-t border-gray-200 text-center" data-print-hide>
-          <a
-            href={localePath('/')}
-            className="inline-flex items-center px-6 py-3 bg-night text-white font-semibold rounded-full hover:bg-night-light transition-colors"
-          >
-            ← LaplandWeddings.online
-          </a>
-        </div>
-      </div>
+        <Osio>
+          <div className="wd-paneeli wd-tuloste">
+            <p className="wd-vain-tuloste wd-tuloste-otsikko">{o.h1}</p>
+            <div className="wd-tuloste-napit" data-print-hide>
+              <button type="button" onClick={() => window.print()} className="ev-nappi ev-nappi--teko">{t.printBtn}<Nuoli suunta="alas" /></button>
+              <p>{t.printNote}</p>
+            </div>
+            <p className="wd-tuloste-johdanto">{t.intro}</p>
+            <div className="wd-tuloste-osat">
+              {osat.map(([osa, otsikko]) => (
+                <section key={osa}>
+                  <h2>{otsikko.replace(/^[A-D]\.\s*/, '')}</h2>
+                  <ul className="wd-lista">
+                    {t.items.filter((it) => it.sec === osa).map((it) => (
+                      <li key={it.do}>
+                        <div>
+                          <b>{it.do}</b>
+                          <p>{it.why}</p>
+                          {it.link && <a href={it.link} target="_blank" rel="noopener" className="ev-linkki"><TekstiJaNuoli teksti={`${pickLocalized(DIAG.legExam, lang)}, dvv.fi`} suunta="ulos" /></a>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+            <p className="wd-vain-tuloste">laplandweddings.fi, info@laplandvibes.com</p>
+          </div>
+        </Osio>
       </ChecklistGate>
-    </>
+
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: pickLocalized(hero.alt, lang), credit: hero.credit }]} />
+    </div>
   );
 }

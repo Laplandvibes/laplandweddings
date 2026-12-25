@@ -1,24 +1,23 @@
 import PageHero from '../components/PageHero';
-import Section from '../components/Section';
 import SEO from '../components/SEO';
-import { STATIC_META } from '../lib/staticMeta.mjs';
-import { useLang } from '../i18n/LangContext';
-import type { Lang } from '../i18n/translations';
-import { tripToLapland, carRentalLink, AFFILIATE_REL } from '../lib/affiliate';
-import AffiliateDisclosure from '../components/AffiliateDisclosure';
 import RouteFork from '../components/RouteFork';
 import SeasonBand from '../components/SeasonBand';
 import L from '../components/L';
-import { Download, Package, Users, Palette } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import type { Localized } from '../data/localized';
-import { pickLocalized } from '../data/localized';
+import Kuva from '../components/Kuva';
+import KuvienTekijat from '../components/KuvienTekijat';
+import { Kysymykset, Nuoli, Osio, TekstiJaNuoli, taustat } from '../components/evOsat';
+import { useLang } from '../i18n/LangContext';
+import type { Lang } from '../i18n/translations';
+import { useOtsikot } from '../lib/otsikot';
+import { tripToLapland, carRentalLink, AFFILIATE_REL } from '../lib/affiliate';
+import { ylakuva } from '../data/ylakuvat';
+import { pickLocalized, type Localized } from '../data/localized';
 
 interface Step {
   n: number;
   t: Localized<string>;
   p: Localized<string>;
-  link?: { url: string; label: string };
+  link?: string;
 }
 
 /** Six-step marriage-licence process, fully localised across all 12 locales. */
@@ -51,7 +50,7 @@ const STEPS: Step[] = [
       it: "È gratuito e obbligatorio. Potete chiederlo al massimo quattro mesi prima delle nozze. Con documenti esteri la pratica richiede circa cinque settimane, altrimenti 1–2 settimane.",
       nl: "Het is gratis en verplicht. U kunt het op zijn vroegst vier maanden voor de bruiloft aanvragen. Met buitenlandse papieren duurt de behandeling ongeveer vijf weken, anders 1–2 weken.", sv: "Den är gratis och obligatorisk. Ni kan begära den tidigast fyra månader före bröllopet. Med utländska papper tar handläggningen ungefär fem veckor, annars 1–2 veckor.",
     },
-    link: { url: 'https://dvv.fi/en/examination-of-impediments-to-marriage', label: 'DVV: Examination of impediments' },
+    link: 'https://dvv.fi/en/examination-of-impediments-to-marriage',
   },
   {
     n: 2,
@@ -81,7 +80,7 @@ const STEPS: Step[] = [
       it: 'Richiedetelo alle autorità del vostro Paese. Al DVV serve l’originale. Può essere necessario legalizzarlo e tradurlo, quindi controllate le istruzioni per il vostro Paese sul sito del DVV.',
       nl: 'Vraag die aan bij de autoriteiten in uw thuisland. Het DVV heeft het origineel nodig. Misschien moet het gelegaliseerd en vertaald worden, dus kijk op de site van het DVV wat voor uw land geldt.', sv: 'Begär det från myndigheten i ert hemland. DVV behöver originalet. Det måste kanske legaliseras och översättas, så kontrollera anvisningen för ert land på DVV:s webbplats.',
     },
-    link: { url: 'https://dvv.fi/en/a-certificate-of-the-right-granted-by-the-finnish-legislation-to-enter-a-marriage-in-a-foreign-country', label: 'DVV: Certificate of right to marry' },
+    link: 'https://dvv.fi/en/a-certificate-of-the-right-granted-by-the-finnish-legislation-to-enter-a-marriage-in-a-foreign-country',
   },
   {
     n: 3,
@@ -157,19 +156,19 @@ const STEPS: Step[] = [
       nl: 'De plechtigheid en de akte', sv: 'Vigseln och intyget',
     },
     p: {
-      fi: 'Ottakaa passit mukaan. Tilatkaa DVV:ltä vihkimistodistus englanniksi, jos tarvitsette sen kotimaassa. Paperitodistus maksaa 25–85 €. Apostille maksaa 38 €, mutta EU-maissa sitä ei yleensä tarvita.',
-      en: 'Bring your passports. Order a marriage certificate in English from the DVV if you need it at home. A paper certificate costs €25 to €85. An apostille costs €38, but EU countries usually do not need one.',
-      de: 'Nehmen Sie die Pässe mit. Bestellen Sie bei der DVV eine Eheurkunde auf Englisch, wenn Sie sie zu Hause brauchen. Eine Urkunde auf Papier kostet 25–85 €. Eine Apostille kostet 38 €, in EU-Ländern ist sie aber meist nicht nötig.',
-      ja: 'パスポートをお持ちください。母国で必要なら、DVVに英語の婚姻証明書を注文してください。紙の証明書は25〜85ユーロです。アポスティーユは38ユーロですが、EUの国ではたいてい必要ありません。',
-      es: 'Lleven los pasaportes. Pidan al DVV un certificado de matrimonio en inglés si lo necesitan en su país. En papel cuesta entre 25 y 85 €. La apostilla cuesta 38 €, pero en los países de la UE no suele hacer falta.',
-      'pt-BR': 'Levem os passaportes. Peçam ao DVV uma certidão de casamento em inglês se precisarem dela no seu país. Em papel ela custa de € 25 a € 85. A apostila custa € 38, mas nos países da UE geralmente não é necessária.',
-      'zh-CN': '请带上护照。如果在本国需要，请向DVV订一份英文结婚证明。纸质证明价格为25–85欧元。海牙认证价格为38欧元，但在欧盟国家一般不需要。',
-      ko: '여권을 챙기세요. 본국에서 필요하면 DVV에 영문 혼인 증명서를 신청하세요. 종이 증명서는 25~85유로입니다. 아포스티유는 38유로지만 EU 국가에서는 대개 필요 없습니다.',
-      fr: 'Prenez vos passeports. Commandez au DVV un certificat de mariage en anglais si vous en avez besoin dans votre pays. Un certificat papier coûte de 25 à 85 €. Une apostille coûte 38 €, mais elle n’est en général pas nécessaire dans les pays de l’UE.',
-      it: 'Portate i passaporti. Ordinate al DVV un certificato di matrimonio in inglese se vi serve nel vostro Paese. Un certificato cartaceo costa 25–85 €. L’apostille costa 38 €, ma nei Paesi dell’UE di solito non serve.',
-      nl: 'Neem uw paspoorten mee. Bestel bij het DVV een huwelijksakte in het Engels als u die thuis nodig hebt. Een papieren akte kost € 25–85. Een apostille kost € 38, maar in EU-landen is die meestal niet nodig.', sv: 'Ta med passen. Beställ ett vigselintyg på engelska från DVV om ni behöver det i hemlandet. Ett pappersintyg kostar 25–85 €. En apostille kostar 38 €, men i EU-länder behövs den oftast inte.',
+      fi: 'Ottakaa passit mukaan. Tilatkaa DVV:ltä vihkimistodistus englanniksi, jos tarvitsette sen kotimaassa. Paperitodistus maksaa 25 €, käsin laadittuna 85 €. Apostille maksaa 38 €, mutta EU-maissa sitä ei yleensä tarvita.',
+      en: 'Bring your passports. Order a marriage certificate in English from the DVV if you need it at home. A paper certificate costs €25, or €85 if it is prepared by hand. An apostille costs €38, but EU countries usually do not need one.',
+      de: 'Nehmen Sie die Pässe mit. Bestellen Sie bei der DVV eine Eheurkunde auf Englisch, wenn Sie sie zu Hause brauchen. Eine Urkunde auf Papier kostet 25 €, von Hand erstellt 85 €. Eine Apostille kostet 38 €, in EU-Ländern ist sie aber meist nicht nötig.',
+      ja: 'パスポートをお持ちください。母国で必要なら、DVVに英語の婚姻証明書を注文してください。紙の証明書は25ユーロ、手作業で作成する場合は85ユーロです。アポスティーユは38ユーロですが、EUの国ではたいてい必要ありません。',
+      es: 'Lleven los pasaportes. Pidan al DVV un certificado de matrimonio en inglés si lo necesitan en su país. En papel cuesta 25 €, u 85 € si se prepara a mano. La apostilla cuesta 38 €, pero en los países de la UE no suele hacer falta.',
+      'pt-BR': 'Levem os passaportes. Peçam ao DVV uma certidão de casamento em inglês se precisarem dela no seu país. Em papel ela custa € 25, ou € 85 se for feita à mão. A apostila custa € 38, mas nos países da UE geralmente não é necessária.',
+      'zh-CN': '请带上护照。如果在本国需要，请向DVV订一份英文结婚证明。纸质证明价格为25欧元，人工制作的为85欧元。海牙认证价格为38欧元，但在欧盟国家一般不需要。',
+      ko: '여권을 챙기세요. 본국에서 필요하면 DVV에 영문 혼인 증명서를 신청하세요. 종이 증명서는 25유로이고, 수작업으로 작성하면 85유로입니다. 아포스티유는 38유로지만 EU 국가에서는 대개 필요 없습니다.',
+      fr: 'Prenez vos passeports. Commandez au DVV un certificat de mariage en anglais si vous en avez besoin dans votre pays. Un certificat papier coûte 25 €, ou 85 € s’il est établi à la main. Une apostille coûte 38 €, mais elle n’est en général pas nécessaire dans les pays de l’UE.',
+      it: 'Portate i passaporti. Ordinate al DVV un certificato di matrimonio in inglese se vi serve nel vostro Paese. Un certificato cartaceo costa 25 €, oppure 85 € se preparato a mano. L’apostille costa 38 €, ma nei Paesi dell’UE di solito non serve.',
+      nl: 'Neem uw paspoorten mee. Bestel bij het DVV een huwelijksakte in het Engels als u die thuis nodig hebt. Een papieren akte kost € 25, of € 85 als die met de hand wordt opgemaakt. Een apostille kost € 38, maar in EU-landen is die meestal niet nodig.', sv: 'Ta med passen. Beställ ett vigselintyg på engelska från DVV om ni behöver det i hemlandet. Ett pappersintyg kostar 25 €, eller 85 € om det görs för hand. En apostille kostar 38 €, men i EU-länder behövs den oftast inte.',
     },
-    link: { url: 'https://um.fi/registration-of-marriage-in-the-population-information-system', label: 'Finnish MFA: Marriage registration' },
+    link: 'https://um.fi/registration-of-marriage-in-the-population-information-system',
   },
   {
     n: 6,
@@ -304,33 +303,6 @@ const UI: Record<string, Localized<string>> = {
     fr: "Comment se marier en Laponie",
     it: "Come sposarsi in Lapponia",
     nl: "Zo trouwt u in Lapland", sv: "Så gifter ni er i Lappland",
-  },
-  eyebrow: {
-    fi: "Käytännön opas",
-    en: "Practical guide",
-    de: "Praktischer Ratgeber",
-    ja: '実用ガイド',
-    es: "Guía práctica",
-    'pt-BR': "Guia prático",
-    'zh-CN': '实用指南',
-    ko: "실용 가이드",
-    fr: "Guide pratique",
-    it: "Guida pratica",
-    nl: "Praktische gids", sv: "Praktisk guide",
-  },
-  heroImageAlt: {
-    en: 'A couple walking hand in hand along a snowy trail between snow-laden trees',
-    fi: 'Pari kävelee käsi kädessä lumisella polulla lumen painamien puiden välissä',
-    de: 'Ein Paar geht Hand in Hand auf einem verschneiten Pfad zwischen schneebeladenen Bäumen',
-    ja: '雪をかぶった木々の間の雪道を手をつないで歩くカップル',
-    es: 'Una pareja camina de la mano por un sendero nevado entre árboles cargados de nieve',
-    'pt-BR': 'Um casal caminha de mãos dadas por uma trilha de neve entre árvores cobertas de neve',
-    'zh-CN': '一对情侣手牵手走在积雪压枝的树林间的雪径上',
-    ko: '눈 덮인 나무 사이 눈길을 손잡고 걷는 커플',
-    fr: 'Un couple marche main dans la main sur un sentier enneigé entre des arbres chargés de neige',
-    it: 'Una coppia cammina mano nella mano lungo un sentiero innevato tra alberi carichi di neve',
-    nl: 'Een stel loopt hand in hand over een besneeuwd pad tussen met sneeuw beladen bomen',
-    sv: 'Ett par går hand i hand längs en snöig stig mellan snötyngda träd',
   },
   downloadEyebrow: {
     fi: 'Lataa tarkistuslista',
@@ -489,35 +461,34 @@ const UI: Record<string, Localized<string>> = {
     nl: 'U kunt een auto huren op de luchthaven van Rovaniemi, Kittilä of Ivalo. Vergelijk prijzen op laplandcarrental.com.', sv: 'Ni kan hyra bil på flygplatsen i Rovaniemi, Kittilä eller Ivalo. Jämför priser på laplandcarrental.com.',
   },
   flightsFromLondon: {
-    fi: 'Etsi lentoja Lontoosta (Trip.com)',
-    en: 'Find flights from London (Trip.com)',
-    de: 'Flüge ab London suchen (Trip.com)',
-    ja: 'ロンドン発の航空券を探す（Trip.com）',
-    es: 'Buscar vuelos desde Londres (Trip.com)',
-    'pt-BR': 'Buscar voos de Londres (Trip.com)',
-    'zh-CN': '查找从伦敦出发的航班（Trip.com）',
-    ko: '런던발 항공편 찾기(Trip.com)',
-    fr: 'Trouver des vols depuis Londres (Trip.com)',
-    it: 'Cerchi voli da Londra (Trip.com)',
-    nl: 'Zoek vluchten vanuit Londen (Trip.com)', sv: 'Hitta flyg från London (Trip.com)',
+    fi: 'Etsi lentoja Lontoosta',
+    en: 'Find flights from London',
+    de: 'Flüge ab London suchen',
+    ja: 'ロンドン発の航空券を探す',
+    es: 'Buscar vuelos desde Londres',
+    'pt-BR': 'Buscar voos de Londres',
+    'zh-CN': '查找从伦敦出发的航班',
+    ko: '런던발 항공편 찾기',
+    fr: 'Trouver des vols depuis Londres',
+    it: 'Cerchi voli da Londra',
+    nl: 'Zoek vluchten vanuit Londen', sv: 'Hitta flyg från London',
   },
   flightsFromHelsinki: {
-    fi: 'Etsi lentoja Helsingistä (Trip.com)',
-    en: 'Find flights from Helsinki (Trip.com)',
-    de: 'Flüge ab Helsinki suchen (Trip.com)',
-    ja: 'ヘルシンキ発の航空券を探す（Trip.com）',
-    es: 'Buscar vuelos desde Helsinki (Trip.com)',
-    'pt-BR': 'Buscar voos de Helsinque (Trip.com)',
-    'zh-CN': '查找从赫尔辛基出发的航班（Trip.com）',
-    ko: '헬싱키발 항공편 찾기(Trip.com)',
-    fr: 'Trouver des vols depuis Helsinki (Trip.com)',
-    it: 'Cerchi voli da Helsinki (Trip.com)',
-    nl: 'Zoek vluchten vanuit Helsinki (Trip.com)', sv: 'Hitta flyg från Helsingfors (Trip.com)',
+    fi: 'Etsi lentoja Helsingistä',
+    en: 'Find flights from Helsinki',
+    de: 'Flüge ab Helsinki suchen',
+    ja: 'ヘルシンキ発の航空券を探す',
+    es: 'Buscar vuelos desde Helsinki',
+    'pt-BR': 'Buscar voos de Helsinque',
+    'zh-CN': '查找从赫尔辛基出发的航班',
+    ko: '헬싱키발 항공편 찾기',
+    fr: 'Trouver des vols depuis Helsinki',
+    it: 'Cerchi voli da Helsinki',
+    nl: 'Zoek vluchten vanuit Helsinki', sv: 'Hitta flyg från Helsingfors',
   },
 };
 
 interface GuestCard {
-  icon: LucideIcon;
   t: Localized<string>;
   p: Localized<string>;
 }
@@ -527,7 +498,6 @@ interface GuestCard {
     flights), and couples decide early who pays for what. Localised ×11. */
 const GUEST_CARDS: GuestCard[] = [
   {
-    icon: Package,
     t: {
       fi: 'Lennot ja huoneet varataan erikseen',
       en: 'Flights and rooms are booked separately',
@@ -556,7 +526,6 @@ const GUEST_CARDS: GuestCard[] = [
     },
   },
   {
-    icon: Users,
     t: {
       fi: 'Vieraat maksavat yleensä omat matkansa',
       en: 'Guests usually pay their own way',
@@ -585,7 +554,6 @@ const GUEST_CARDS: GuestCard[] = [
     },
   },
   {
-    icon: Palette,
     t: {
       fi: 'Värit ja kukat',
       en: 'Colours and flowers',
@@ -616,17 +584,12 @@ const GUEST_CARDS: GuestCard[] = [
 ];
 
 interface SeasonCard {
-  colorClass: string;
   period: Localized<string>;
   body: Localized<string>;
 }
 
-/* colorClass is a bg-* class for the small season indicator dot. The old
-   text-aurora-* heading colours (gold/caramel on ivory cards) failed WCAG
-   contrast (2.2–2.7:1) — accent colour lives in the dot now, heading is ink. */
 const SEASONS: SeasonCard[] = [
   {
-    colorClass: 'bg-aurora-purple',
     period: {
       fi: 'Joulukuusta maaliskuuhun',
       en: "December to March",
@@ -655,7 +618,6 @@ const SEASONS: SeasonCard[] = [
     },
   },
   {
-    colorClass: 'bg-aurora-green',
     period: {
       fi: 'Kesä- ja heinäkuu',
       en: "June and July",
@@ -684,7 +646,6 @@ const SEASONS: SeasonCard[] = [
     },
   },
   {
-    colorClass: 'bg-aurora-pink',
     period: {
       fi: 'Syys- ja lokakuu',
       en: "September and October",
@@ -811,7 +772,7 @@ const FAQ: { q: Localized<string>; a: Localized<string> }[] = [
       ja: 'フィンランドの法律では証人は何名必要ですか？',
       es: '¿Cuántos testigos exige la ley finlandesa?',
       'pt-BR': 'Quantas testemunhas a lei finlandesa exige?',
-      'zh-CN': '芬兰法律要求多少名证婚人？',
+      'zh-CN': '芬兰法律要求几名见证人？',
       ko: '핀란드 법은 증인을 몇 명 요구하나요?',
       fr: 'Combien de témoins la loi finlandaise exige-t-elle ?',
       it: 'Quanti testimoni richiede la legge finlandese?',
@@ -846,17 +807,17 @@ const FAQ: { q: Localized<string>; a: Localized<string> }[] = [
       nl: 'Is een in Finland voltrokken huwelijk geldig in mijn thuisland?', sv: 'Är en vigsel i Finland giltig i mitt hemland?',
     },
     a: {
-      fi: 'Yleensä on, mutta ilmoittakaa siitä kotimaassa. Tilatkaa DVV:ltä todistus englanniksi. Paperitodistus maksaa 25–85 €. Kysykää oman maanne viranomaiselta, mitä muuta tarvitaan.',
-      en: 'Usually yes, but you must register it at home. Order a certificate in English from the DVV. A paper certificate costs €25 to €85. Ask the authorities in your country what else they need.',
-      de: 'Meist ja, aber melden Sie sie zu Hause. Bestellen Sie bei der DVV eine Urkunde auf Englisch. Auf Papier kostet sie 25–85 €. Fragen Sie die Behörde in Ihrem Land, was sonst noch nötig ist.',
-      ja: 'たいていは有効ですが、母国で届け出てください。DVVに英語の証明書を注文してください。紙の証明書は25〜85ユーロです。ほかに何が必要かは、母国の役所に確認してください。',
-      es: 'Normalmente sí, pero regístrenlo en su país. Pidan al DVV un certificado en inglés. En papel cuesta entre 25 y 85 €. Pregunten a las autoridades de su país qué más hace falta.',
-      'pt-BR': 'Geralmente sim, mas registrem no seu país. Peçam ao DVV uma certidão em inglês. Em papel ela custa de € 25 a € 85. Perguntem às autoridades do seu país o que mais é necessário.',
-      'zh-CN': '一般有效，但请在本国登记。请向DVV订一份英文证明。纸质证明价格为25–85欧元。还需要什么，请向本国主管部门询问。',
-      ko: '대개 그렇지만 본국에 신고하세요. DVV에 영문 증명서를 신청하세요. 종이 증명서는 25~85유로입니다. 그 밖에 무엇이 필요한지는 본국의 관청에 물어보세요.',
-      fr: 'En général oui, mais déclarez-le dans votre pays. Commandez au DVV un certificat en anglais. Le certificat papier coûte de 25 à 85 €. Demandez aux autorités de votre pays ce qu’il faut d’autre.',
-      it: 'Di solito sì, ma registratelo nel vostro Paese. Ordinate al DVV un certificato in inglese. Quello cartaceo costa 25–85 €. Chiedete alle autorità del vostro Paese che cos’altro serve.',
-      nl: 'Meestal wel, maar registreer het in uw thuisland. Bestel bij het DVV een akte in het Engels. Op papier kost die € 25–85. Vraag de autoriteiten in uw land wat er verder nodig is.', sv: 'Oftast ja, men anmäl det i hemlandet. Beställ ett intyg på engelska från DVV. Ett pappersintyg kostar 25–85 €. Fråga myndigheten i ert eget land vad som behövs i övrigt.',
+      fi: 'Yleensä on, mutta ilmoittakaa siitä kotimaassa. Tilatkaa DVV:ltä todistus englanniksi. Paperitodistus maksaa 25 €, käsin laadittuna 85 €. Kysykää oman maanne viranomaiselta, mitä muuta tarvitaan.',
+      en: 'Usually yes, but you must register it at home. Order a certificate in English from the DVV. A paper certificate costs €25, or €85 if it is prepared by hand. Ask the authorities in your country what else they need.',
+      de: 'Meist ja, aber melden Sie sie zu Hause. Bestellen Sie bei der DVV eine Urkunde auf Englisch. Auf Papier kostet sie 25 €, von Hand erstellt 85 €. Fragen Sie die Behörde in Ihrem Land, was sonst noch nötig ist.',
+      ja: 'たいていは有効ですが、母国で届け出てください。DVVに英語の証明書を注文してください。紙の証明書は25ユーロ、手作業で作成する場合は85ユーロです。ほかに何が必要かは、母国の役所に確認してください。',
+      es: 'Normalmente sí, pero regístrenlo en su país. Pidan al DVV un certificado en inglés. En papel cuesta 25 €, u 85 € si se prepara a mano. Pregunten a las autoridades de su país qué más hace falta.',
+      'pt-BR': 'Geralmente sim, mas registrem no seu país. Peçam ao DVV uma certidão em inglês. Em papel ela custa € 25, ou € 85 se for feita à mão. Perguntem às autoridades do seu país o que mais é necessário.',
+      'zh-CN': '一般有效，但请在本国登记。请向DVV订一份英文证明。纸质证明价格为25欧元，人工制作的为85欧元。还需要什么，请向本国主管部门询问。',
+      ko: '대개 그렇지만 본국에 신고하세요. DVV에 영문 증명서를 신청하세요. 종이 증명서는 25유로이고, 수작업으로 작성하면 85유로입니다. 그 밖에 무엇이 필요한지는 본국의 관청에 물어보세요.',
+      fr: 'En général oui, mais déclarez-le dans votre pays. Commandez au DVV un certificat en anglais. Le certificat papier coûte 25 €, ou 85 € s’il est établi à la main. Demandez aux autorités de votre pays ce qu’il faut d’autre.',
+      it: 'Di solito sì, ma registratelo nel vostro Paese. Ordinate al DVV un certificato in inglese. Quello cartaceo costa 25 €, oppure 85 € se preparato a mano. Chiedete alle autorità del vostro Paese che cos’altro serve.',
+      nl: 'Meestal wel, maar registreer het in uw thuisland. Bestel bij het DVV een akte in het Engels. Op papier kost die € 25, of € 85 als die met de hand wordt opgemaakt. Vraag de autoriteiten in uw land wat er verder nodig is.', sv: 'Oftast ja, men anmäl det i hemlandet. Beställ ett intyg på engelska från DVV. Ett pappersintyg kostar 25 €, eller 85 € om det görs för hand. Fråga myndigheten i ert eget land vad som behövs i övrigt.',
     },
   },
   {
@@ -874,17 +835,18 @@ const FAQ: { q: Localized<string>; a: Localized<string> }[] = [
       nl: 'Hoeveel kost een bruiloft in Lapland?', sv: 'Vad kostar ett bröllop i Lappland?',
     },
     a: {
-      fi: 'Se riippuu eniten vieraiden määrästä ja ajasta. Kahden hengen paketti maksoi lokakuussa 2026 alkaen 1 595 €. Muut hinnat näette hintasivulta.',
-      en: 'It depends most on the number of guests and the time of year. A package for two cost from €1,595 in October 2026. See other prices on the price page.',
-      de: 'Das hängt vor allem von der Zahl der Gäste und vom Zeitpunkt ab. Ein Paket für zwei kostete im Oktober 2026 ab 1.595 €. Andere Preise finden Sie auf der Preisseite.',
-      ja: '一番影響するのは、ゲストの人数と時期です。二人用のパッケージは、2026年10月の時点で1,595ユーロからでした。ほかの料金は、料金ページでご覧ください。',
-      es: 'Depende sobre todo del número de invitados y de la época. Un paquete para dos costaba desde 1.595 € en octubre de 2026. Los demás precios están en la página de precios.',
-      'pt-BR': 'Depende principalmente do número de convidados e da época. Um pacote para dois custava a partir de € 1.595 em outubro de 2026. Os outros preços estão na página de preços.',
-      'zh-CN': '主要取决于宾客人数和时间。2026年10月，两人套餐的价格为1,595欧元起。其他价格请看价格页面。',
-      ko: '하객 수와 시기에 가장 크게 좌우됩니다. 두 사람용 패키지는 2026년 10월 기준 1,595유로부터였습니다. 다른 가격은 가격 페이지에서 볼 수 있습니다.',
-      fr: 'Cela dépend surtout du nombre d’invités et de la période. Un forfait pour deux coûtait à partir de 1 595 € en octobre 2026. Les autres prix sont sur la page des prix.',
-      it: 'Dipende soprattutto dal numero di invitati e dal periodo. Un pacchetto per due costava da 1.595 € a ottobre 2026. Gli altri prezzi sono nella pagina dei prezzi.',
-      nl: 'Dat hangt vooral af van het aantal gasten en de periode. Een pakket voor twee kostte in oktober 2026 vanaf € 1.595. De andere prijzen ziet u op de prijspagina.', sv: 'Det beror mest på antalet gäster och tidpunkten. Ett paket för två kostade från 1 595 € i oktober 2026. Övriga priser ser ni på prissidan.',
+      fi: 'Se riippuu eniten vieraiden määrästä ja ajasta. Yritysten julkaisemat hinnat näette hintasivulta.',
+      en: 'It depends most on the number of guests and the time of year. See the prices companies publish on the price page.',
+      de: 'Das hängt vor allem von der Zahl der Gäste und vom Zeitpunkt ab. Die veröffentlichten Preise der Unternehmen finden Sie auf der Preisseite.',
+      ja: '一番影響するのは、ゲストの人数と時期です。各社が公開している料金は、料金ページでご覧ください。',
+      es: 'Depende sobre todo del número de invitados y de la época. Los precios que publican las empresas están en la página de precios.',
+      'pt-BR': 'Depende principalmente do número de convidados e da época. Os preços publicados pelas empresas estão na página de preços.',
+      'zh-CN': '主要取决于宾客人数和时间。各公司公布的价格请看价格页面。',
+      ko: '하객 수와 시기에 가장 크게 좌우됩니다. 업체가 공개한 가격은 가격 페이지에서 볼 수 있습니다.',
+      fr: 'Cela dépend surtout du nombre d’invités et de la période. Les prix publiés par les entreprises sont sur la page des prix.',
+      it: 'Dipende soprattutto dal numero di invitati e dal periodo. I prezzi pubblicati dalle aziende sono nella pagina dei prezzi.',
+      nl: 'Dat hangt vooral af van het aantal gasten en de periode. De prijzen die bedrijven publiceren, ziet u op de prijspagina.',
+      sv: 'Det beror mest på antalet gäster och tidpunkten. Företagens publicerade priser ser ni på prissidan.',
     },
   },
   {
@@ -917,15 +879,33 @@ const FAQ: { q: Localized<string>; a: Localized<string> }[] = [
   },
 ];
 
+const KYSYMYKSET: Localized<string> = {
+  fi: 'Usein kysyttyä', en: 'Frequently asked questions', de: 'Häufige Fragen', ja: 'よくある質問', es: 'Preguntas frecuentes', 'pt-BR': 'Perguntas frequentes',
+  'zh-CN': '常见问题', ko: '자주 묻는 질문', fr: 'Questions fréquentes', it: 'Domande frequenti', nl: 'Veelgestelde vragen', sv: 'Vanliga frågor',
+};
+
+/** Kentän kuvaus alkaa kentän nimellä ("Rovaniemi. Lentoja Helsingistä…"). Nimi on jo kortin otsikossa, joten se jätetään pois tekstistä. */
+const ilmanNimea = (s: string): string => s.replace(/^[^.。]{1,14}[.。]\s*/u, '');
+
+const VARIT = ['#002F6C', '#DB2777', '#D98324'] as const;
+
 export default function PracticalGuide() {
   const { lang, tr } = useLang();
-  const pl = (m: Localized<string>) => pickLocalized(m, lang as Lang);
+  const pl = (l: Localized<string>) => pickLocalized(l, lang);
+  const o = useOtsikot('/practical-guide');
+  const hero = ylakuva('/practical-guide');
+  const lista = ylakuva('/checklist/dvv-foreign-couples');
+  const lisaa: Record<number, [string, string]> = {
+    0: ['/checklist/dvv-foreign-couples', pl(UI.downloadTitle)],
+    3: ['/pricing', tr.nav.pricing],
+    4: ['/wedding-types', tr.nav.types],
+  };
 
   return (
-    <>
+    <div className="wd-sivu">
       <SEO
-        title={STATIC_META['/practical-guide'][lang as Lang].title}
-        description={STATIC_META['/practical-guide'][lang as Lang].description}
+        title={o.title}
+        description={o.description}
         path="/practical-guide"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -946,206 +926,118 @@ export default function PracticalGuide() {
           ],
         }}
       />
-      <PageHero
-        compact
-        eyebrow={pl(UI.eyebrow)}
-        title={tr.practical.title}
-        subtitle={tr.practical.subtitle}
-        image="/images/heroes/couple-snow-trail-px19478687.jpg"
-        avifSrcSet="/images/heroes/couple-snow-trail-px19478687-800.avif 800w, /images/heroes/couple-snow-trail-px19478687-1200.avif 1200w"
-        webpSrcSet="/images/heroes/couple-snow-trail-px19478687-800.webp 800w, /images/heroes/couple-snow-trail-px19478687-1200.webp 1200w"
-        sizes="100vw"
-        objectPosition="50% 45%"
-        credit={{ name: 'Elina Volkova', license: 'Pexels', url: 'https://www.pexels.com/photo/19478687/' }}
-        lang={lang}
-        imageAlt={pl(UI.heroImageAlt)}
-      />
-
-      {/* Symbolic vs legal, before anything else. Without this the page reads as
-          "marrying in Lapland means weeks of Finnish paperwork", which is only
-          true for the minority who want the marriage to be legally Finnish. */}
-      <Section title={pl(UI.routesTitle)} subtitle={pl(UI.routesIntro)}>
-        <RouteFork lang={lang} symbolicTitle={pl(UI.symbolicTitle)} legalTitle={pl(UI.legalTitle)} seeVenues={tr.cta.seeVenues} />
-        <div className="grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-          <div className="bg-night-light/60 border border-rose/30 rounded-2xl p-6 sm:p-7">
-            <p className="text-xs uppercase tracking-[0.25em] text-aurora-pink font-semibold mb-2">
-              {pl(UI.symbolicTitle)}
-            </p>
-            <p className="text-sm text-gray-300 leading-relaxed">{pl(UI.symbolicBody)}</p>
-          </div>
-          <div className="bg-night-light/60 border border-white/10 rounded-2xl p-6 sm:p-7">
-            <p className="text-xs uppercase tracking-[0.25em] text-gray-400 font-semibold mb-2">
-              {pl(UI.legalTitle)}
-            </p>
-            <p className="text-sm text-gray-300 leading-relaxed">{pl(UI.legalBody)}</p>
-          </div>
+      <PageHero title={o.h1} lead={tr.practical.subtitle} photo={hero.src} photoAlt={pl(hero.alt)} position={hero.position}>
+        <div className="wd-teko">
+          <L to="/checklist/dvv-foreign-couples" className="ev-nappi ev-nappi--teko">{pl(UI.downloadOpen)}<Nuoli /></L>
+          <a href="#steps" className="ev-nappi wd-nappi-reuna">{pl(UI.stepsTitle)}<Nuoli suunta="alas" /></a>
         </div>
-      </Section>
+      </PageHero>
 
-      <Section className="bg-gradient-to-br from-aurora-purple/10 via-rose/10 to-aurora-pink/10">
-        <div className="max-w-3xl mx-auto bg-night-light/60 border border-rose/30 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5">
-          <Download className="w-10 h-10 text-rose flex-shrink-0" />
-          <div className="flex-1 text-center sm:text-left">
-            <p className="text-xs uppercase tracking-[0.25em] text-aurora-pink font-semibold mb-1">{pl(UI.downloadEyebrow)}</p>
-            <p className="text-white font-semibold text-lg mb-1">{pl(UI.downloadTitle)}</p>
-            {/* gray-300 (stone #5A4F48) not gray-400 (#8B7E73, 3.7:1) on ivory — AA */}
-            <p className="text-sm text-gray-300 max-sm:mx-auto max-sm:w-fit max-sm:text-left">{pl(UI.downloadDesc)}</p>
-          </div>
-          <L
-            to="/checklist/dvv-foreign-couples"
-            className="inline-flex items-center gap-2 bg-rose hover:bg-pink text-white font-semibold px-5 py-3 rounded-full whitespace-nowrap shadow-lg shadow-rose/30"
-          >
-            {pl(UI.downloadOpen)} →
-          </L>
-        </div>
-      </Section>
+      {/* Symboliset vai viralliset häät ensin: useimmat parit eivät tarvitse papereita lainkaan. */}
+      <Osio otsikko={pl(UI.routesTitle)} johdanto={pl(UI.routesIntro)}>
+        <RouteFork
+          lang={lang}
+          symbolicTitle={pl(UI.symbolicTitle)} symbolicBody={pl(UI.symbolicBody)}
+          legalTitle={pl(UI.legalTitle)} legalBody={pl(UI.legalBody)}
+          seeVenues={tr.cta.seeVenues}
+        />
+      </Osio>
 
-      <Section id="steps" title={pl(UI.stepsTitle)} subtitle={pl(UI.stepsIntro)}>
-        <div className="space-y-4 max-w-4xl mx-auto">
+      <Osio id="steps" otsikko={pl(UI.stepsTitle)} johdanto={pl(UI.stepsIntro)}>
+        <ol className="wd-vaiheet">
           {STEPS.map((s) => (
-            <div key={s.n} className="bg-night-light/60 border border-white/5 rounded-2xl p-6 flex gap-5">
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-rose/20 border border-rose/40 text-rose font-heading tracking-wide text-xl flex items-center justify-center">{s.n}</div>
+            <li key={s.n}>
               <div>
-                <h3 className="font-heading text-xl text-white mb-2 tracking-wide">{pl(s.t)}</h3>
-                <p className="text-gray-300 leading-relaxed mb-2">{pl(s.p)}</p>
+                <h3>{pl(s.t)}</h3>
+                <p>{pl(s.p)}</p>
                 {s.link && (
-                  <a href={s.link.url} target="_blank" rel="noopener noreferrer" className="text-sm text-aurora-pink hover:underline">
-                    {s.link.label} →
+                  <a href={s.link} target="_blank" rel="noopener" className="ev-linkki">
+                    <TekstiJaNuoli teksti={`${tr.cta.learnMore}, ${new URL(s.link).hostname}`} suunta="ulos" />
                   </a>
                 )}
               </div>
+            </li>
+          ))}
+        </ol>
+      </Osio>
+
+      <section className="ev-osio wd-kutsu" style={taustat('lumi', 'lumi')}>
+        <div className="ev-sisus">
+          <div className="ev-paneeli ev-jako">
+            <div className="ev-jako-teksti ev-jako-teksti--vasen">
+              <h2 className="ev-h2">{pl(UI.downloadTitle)}</h2>
+              <p>{pl(UI.downloadDesc)}</p>
+              <L to="/checklist/dvv-foreign-couples" className="ev-nappi ev-nappi--teko">{pl(UI.downloadOpen)}<Nuoli /></L>
             </div>
+            <div className="ev-jako-kuva"><Kuva src={lista.src} alt={pl(lista.alt)} sizes="(min-width: 1536px) 690px, (min-width: 1024px) 47vw, 94vw" position={lista.position} /></div>
+          </div>
+        </div>
+      </section>
+
+      <Osio otsikko={pl(UI.guestsTitle)} johdanto={pl(UI.guestsIntro)}>
+        <div className="wd-kolme">
+          {GUEST_CARDS.map((c) => (
+            <article key={c.t.en} className="wd-paneeli"><h3>{pl(c.t)}</h3><p>{pl(c.p)}</p></article>
           ))}
         </div>
-      </Section>
+      </Osio>
 
-      {/* Guests, flights and who pays — the wedding is our package; flights
-          and hotels are booked separately (we don't sell flights). */}
-      <Section
-        className="bg-gradient-to-br from-aurora-purple/10 via-rose/10 to-aurora-pink/10"
-        title={pl(UI.guestsTitle)}
-        subtitle={pl(UI.guestsIntro)}
-      >
-        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-          {GUEST_CARDS.map((c, i) => {
-            const Icon = c.icon;
-            return (
-              <div key={i} className="bg-night-light/60 border border-white/5 rounded-2xl p-6">
-                <div className="w-11 h-11 rounded-full bg-rose/20 border border-rose/40 text-aurora-pink flex items-center justify-center mb-4" aria-hidden="true">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading text-xl text-white mb-2 tracking-wide">{pl(c.t)}</h3>
-                <p className="text-sm text-gray-300 leading-relaxed">{pl(c.p)}</p>
-              </div>
-            );
-          })}
+      <Osio otsikko={pl(UI.seasonsTitle)}>
+        <div className="wd-paneeli wd-kausinauha">
+          <SeasonBand
+            lang={lang}
+            segments={[
+              { months: [11, 0, 1, 2], color: VARIT[0], label: pl(SEASONS[0].period) },
+              { months: [5, 6], color: VARIT[1], label: pl(SEASONS[1].period) },
+              { months: [8, 9], color: VARIT[2], label: pl(SEASONS[2].period) },
+            ]}
+          />
         </div>
-      </Section>
-
-      <Section className="bg-night-light/20" title={pl(UI.seasonsTitle)}>
-        <SeasonBand
-          lang={lang}
-          className="max-w-3xl mx-auto mb-8"
-          segments={[
-            { months: [11, 0, 1, 2], color: '#B8915C', label: pl(SEASONS[0].period) },
-            { months: [4, 5, 6], color: '#D4A574', label: pl(SEASONS[1].period) },
-            { months: [8, 9], color: '#DD6E86', label: pl(SEASONS[2].period) },
-          ]}
-        />
-        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <div className="wd-kolme">
           {SEASONS.map((s) => (
-            <div key={s.colorClass} className="bg-night-light/60 border border-white/5 rounded-2xl p-6">
-              {/* Heading in dark ink for contrast; season accent lives in the dot. */}
-              <p className="font-heading tracking-wide text-xl mb-2 text-night flex items-center gap-2.5">
-                <span aria-hidden="true" className={`inline-block w-2.5 h-2.5 rounded-full flex-shrink-0 ${s.colorClass}`} />
-                {pl(s.period)}
-              </p>
-              <p className="text-sm text-gray-300 leading-relaxed">{pl(s.body)}</p>
-            </div>
+            <article key={s.period.en} className="wd-paneeli"><h3>{pl(s.period)}</h3><p>{pl(s.body)}</p></article>
           ))}
         </div>
-      </Section>
+      </Osio>
 
-      <Section title={pl(UI.flightsTitle)}>
-        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+      <Osio otsikko={pl(UI.flightsTitle)}>
+        <div className="wd-kolme">
           {AIRPORTS.map((ap) => (
-            <div key={ap.code} className="bg-night-light/60 border border-white/5 rounded-2xl p-6 flex flex-col">
-              <p className="font-heading tracking-wide text-xl text-white mb-2">{ap.name} ({ap.code})</p>
-              <p className="text-sm text-gray-300 leading-relaxed mb-4 flex-1">{pl(ap.body)}</p>
-              <div className="flex flex-col gap-2">
-                <a href={tripToLapland('LHR', ap.code)} target="_blank" rel={AFFILIATE_REL} className="text-xs text-aurora-pink hover:underline">
-                  {pl(UI.flightsFromLondon)} →
-                </a>
-                <a href={tripToLapland('HEL', ap.code)} target="_blank" rel={AFFILIATE_REL} className="text-xs text-aurora-pink hover:underline">
-                  {pl(UI.flightsFromHelsinki)} →
-                </a>
+            <article key={ap.code} className="wd-paneeli wd-paneeli--linkki">
+              <h3>{ap.name} ({ap.code})</h3>
+              <p>{ilmanNimea(pl(ap.body))}</p>
+              <div className="wd-linkkirivit">
+                <a href={tripToLapland('LHR', ap.code)} target="_blank" rel={AFFILIATE_REL} className="ev-linkki">{pl(UI.flightsFromLondon)}<Nuoli suunta="ulos" /></a>
+                <a href={tripToLapland('HEL', ap.code)} target="_blank" rel={AFFILIATE_REL} className="ev-linkki">{pl(UI.flightsFromHelsinki)}<Nuoli suunta="ulos" /></a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-      </Section>
+      </Osio>
 
-      {/* Visible FAQ — mirrors the FAQPage JSON-LD above (schema must not
-          exist without matching on-page content). Per-answer links point to
-          the pages that back each answer (Vesa 2026-07-07); labels reuse
-          existing translated copy. "FAQ" is used as a literal across the
-          network's locales. */}
-      <Section title="FAQ">
-        <div className="max-w-3xl mx-auto space-y-4">
-          {FAQ.map((f, faqIndex) => (
-            <details
-              key={faqIndex}
-              className="group bg-night-light/60 border border-white/5 rounded-2xl overflow-hidden"
-            >
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 text-white font-semibold text-base sm:text-lg [&::-webkit-details-marker]:hidden">
-                {pl(f.q)}
-                <span aria-hidden="true" className="shrink-0 text-rose transition-transform duration-200 group-open:rotate-45 text-2xl leading-none">+</span>
-              </summary>
-              <div className="px-5 sm:px-6 pb-6 -mt-1">
-                <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{pl(f.a)}</p>
-                {faqIndex === 0 && (
-                  <div className="flex flex-wrap gap-x-5 gap-y-2 mt-4">
-                    <L to="/checklist/dvv-foreign-couples" className="lv-tap inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-aurora-pink hover:text-white transition-colors">
-                      {pl(UI.downloadTitle)} →
-                    </L>
-                  </div>
-                )}
-                {faqIndex === 3 && (
-                  <div className="flex flex-wrap gap-x-5 gap-y-2 mt-4">
-                    <L to="/pricing" className="lv-tap inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-aurora-pink hover:text-white transition-colors">
-                      {tr.nav.pricing} →
-                    </L>
-                  </div>
-                )}
-                {faqIndex === 4 && (
-                  <div className="flex flex-wrap gap-x-5 gap-y-2 mt-4">
-                    <L to="/wedding-types" className="lv-tap inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-aurora-pink hover:text-white transition-colors">
-                      {tr.nav.types} →
-                    </L>
-                  </div>
-                )}
-              </div>
-            </details>
-          ))}
+      <Osio otsikko={pl(UI.carTitle)}>
+        <div className="wd-paneeli wd-huomio">
+          <p>{pl(UI.carBody)}</p>
+          <a href={carRentalLink(lang as Lang)} target="_blank" rel="noopener" className="ev-nappi" translate="no">laplandcarrental.com<Nuoli suunta="ulos" /></a>
         </div>
-      </Section>
+      </Osio>
 
-      <Section className="bg-night-light/20" title={pl(UI.carTitle)}>
-        <div className="max-w-3xl mx-auto bg-night-light/60 border border-white/5 rounded-2xl p-7 text-center">
-          <p className="text-gray-300 leading-relaxed mb-5 max-lg:mx-auto max-lg:w-fit max-lg:text-left">{pl(UI.carBody)}</p>
-          <a
-            href={carRentalLink(lang as Lang)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-rose hover:bg-pink text-white font-semibold rounded-full shadow-lg shadow-rose/30 transition-colors"
-          >
-            laplandcarrental.com →
-          </a>
-        </div>
-        <div className="mt-10">
-          <AffiliateDisclosure />
-        </div>
-      </Section>
-    </>
+      {/* Sama sisältö kuin yllä olevassa FAQPage-merkinnässä. */}
+      <Osio otsikko={pl(KYSYMYKSET)}>
+        <Kysymykset
+          items={FAQ.map((f, i) => ({
+            q: pl(f.q),
+            a: (
+              <>
+                <p>{pl(f.a)}</p>
+                {lisaa[i] && <L to={lisaa[i][0]} className="ev-linkki">{lisaa[i][1]}<Nuoli /></L>}
+              </>
+            ),
+          }))}
+        />
+      </Osio>
+
+      <KuvienTekijat pohja="#E4EDF8" kumppanit kuvat={[{ nimi: pl(hero.alt), credit: hero.credit }, { nimi: pl(lista.alt), credit: lista.credit }]} />
+    </div>
   );
 }

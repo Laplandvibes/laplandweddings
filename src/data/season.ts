@@ -35,6 +35,16 @@ export function isWinterSeason(now: Date = new Date()): boolean {
   return m >= 10 || m <= 4;
 }
 
+/** Yöttömän yön aika etusivun yläkuvaa varten: touko-elokuu. Sama katseluvipu ?kausi=kesa tai ?kausi=talvi toimii tässäkin. */
+export function isSummerNights(now: Date = new Date()): boolean {
+  if (typeof window !== 'undefined') {
+    const forced = new URLSearchParams(window.location.search).get('kausi');
+    if (forced) return !isWinterSeason(now);
+  }
+  const m = now.getMonth() + 1;
+  return m >= 5 && m <= 8;
+}
+
 /** Yhden pinnan kuva kausineen: lähde, tekijätiedot ja alt-teksti kulkevat yhdessä. */
 export interface SeasonalImage {
   src: string;

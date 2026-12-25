@@ -1,15 +1,17 @@
 import PageHero from '../components/PageHero';
-import Section from '../components/Section';
 import SEO from '../components/SEO';
-import { STATIC_META } from '../lib/staticMeta.mjs';
 import LeadForm from '../components/LeadForm';
-import { useLang } from '../i18n/LangContext';
 import L from '../components/L';
-import { pickLocalized, type Localized } from '../data/localized';
+import KuvienTekijat from '../components/KuvienTekijat';
 import CostRangeChart, { type CostRangeRow } from '../components/CostRangeChart';
 import { GuestScale, PriceSeasonBand, NightsSplit } from '../components/PriceDrivers';
+import { Nuoli, Osio } from '../components/evOsat';
+import { useLang } from '../i18n/LangContext';
+import { useOtsikot } from '../lib/otsikot';
 import { DIAG } from '../data/diagramText';
-import { seasonal, type SeasonalImage } from '../data/season';
+import { ylakuva } from '../data/ylakuvat';
+import { pickLocalized, type Localized } from '../data/localized';
+
 /**
  * What the parts cost, read 2026-07-29 and re-read 2026-10-19.
  *
@@ -44,8 +46,7 @@ const NBSP = String.fromCharCode(0xa0);
 const keep = (t: string): string =>
   t.replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NBSP}`).replace(/(\d) (?=€|km|m²)/g, `$1${NBSP}`).replace(/€ (?=\d)/g, `€${NBSP}`);
 const SOURCE_LABEL: Localized<string> = {
-  en: 'Source:', fi: 'Lähde:', de: 'Quelle:', ja: '出典：', es: 'Fuente:', 'pt-BR': 'Fonte:', 'zh-CN': '来源：',
-  ko: '출처:', fr: 'Source :', it: 'Fonte:', nl: 'Bron:', sv: 'Källa:',
+  en: 'Source', fi: 'Lähde', de: 'Quelle', ja: '出典', es: 'Fuente', 'pt-BR': 'Fonte', 'zh-CN': '来源', ko: '출처', fr: 'Source', it: 'Fonte', nl: 'Bron', sv: 'Källa',
 };
 
 type CostRow = {
@@ -356,97 +357,26 @@ const quotationOnly: Array<Localized<string>> = [
 ];
 
 type PKey =
-  | 'heroEyebrow' | 'heroTitle' | 'heroSubtitle' | 'heroImageAlt'
-  | 's1Eyebrow' | 's1Title' | 'exampleDisclaimer'
-  | 'elopementCrossRef' | 'elopementCrossRefLink'
-  | 'floorNote'
+  | 'heroSubtitle' | 's1Title' | 'exampleDisclaimer' | 'elopementCrossRefLink'
   | 'd1Title' | 'd1Body' | 'd2Title' | 'd2Body' | 'd3Title' | 'd3Body'
-  | 'pricesChecked' | 'quoteOnlyTitle' | 'quoteOnlyBody'
-  | 'whereMoneyGoes' | 'getQuoteLike'
-  | 's2Eyebrow' | 's2Title' | 's2Subtitle'
-  | 'changesLabel'
-  | 'ctaEyebrow' | 'ctaTitle' | 'ctaBody' | 'ctaButton'
-  | 's4Eyebrow' | 's4Title' | 's4Subtitle';
+  | 's2Title' | 's2Subtitle' | 'changesLabel' | 'pricesChecked' | 'quoteOnlyTitle' | 'quoteOnlyBody'
+  | 's4Title' | 's4Subtitle';
 
 const P: Record<PKey, Localized<string>> = {
-  pricesChecked: { en: "Prices were read on the companies' own websites on {d}. Check them from the link before you set your budget.", fi: 'Hinnat on luettu yritysten omilta sivuilta {d}. Tarkista hinta linkistä ennen kuin lasket budjetin.', de: 'Die Preise haben wir am {d} auf den Websites der Unternehmen abgelesen. Prüfen Sie den Preis über den Link, bevor Sie Ihr Budget berechnen.', ja: '料金は{d}に各社の公式サイトで確認しました。予算を立てる前に、リンク先で料金を確かめてください。', es: 'Los precios se consultaron en las webs de las propias empresas el {d}. Comprueben el precio en el enlace antes de calcular su presupuesto.', 'pt-BR': 'Os preços foram consultados nos sites das próprias empresas em {d}. Confiram o preço no link antes de calcular o orçamento.', 'zh-CN': '价格于{d}查自各公司官网。做预算之前，请通过链接核对价格。', ko: '{d}에 각 업체의 사이트에서 확인한 가격입니다. 예산을 계산하기 전에 링크에서 가격을 확인하세요.', fr: 'Les prix ont été relevés le {d} sur les sites des entreprises. Vérifiez le prix avec le lien avant de calculer votre budget.', it: 'Abbiamo letto i prezzi sui siti delle aziende il {d}. Controllate il prezzo dal link prima di calcolare il budget.', nl: 'De prijzen zijn op {d} overgenomen van de websites van de bedrijven zelf. Controleer de prijs via de link voordat u uw budget berekent.', sv: 'Priserna är hämtade från företagens egna webbplatser {d}. Kontrollera priset via länken innan ni räknar på budgeten.' },
+  pricesChecked: { en: "Prices were read on the companies' own websites on {d}. Check them from the link before you set your budget.", fi: 'Hinnat on luettu yritysten omilta sivuilta {d}. Tarkistakaa hinta linkistä ennen kuin laskette budjetin.', de: 'Die Preise haben wir am {d} auf den Websites der Unternehmen abgelesen. Prüfen Sie den Preis über den Link, bevor Sie Ihr Budget berechnen.', ja: '料金は{d}に各社の公式サイトで確認しました。予算を立てる前に、リンク先で料金を確かめてください。', es: 'Los precios se consultaron en las webs de las propias empresas el {d}. Comprueben el precio en el enlace antes de calcular su presupuesto.', 'pt-BR': 'Os preços foram consultados nos sites das próprias empresas em {d}. Confiram o preço no link antes de calcular o orçamento.', 'zh-CN': '价格于{d}查自各公司官网。做预算之前，请通过链接核对价格。', ko: '{d}에 각 업체의 사이트에서 확인한 가격입니다. 예산을 계산하기 전에 링크에서 가격을 확인하세요.', fr: 'Les prix ont été relevés le {d} sur les sites des entreprises. Vérifiez le prix avec le lien avant de calculer votre budget.', it: 'Abbiamo letto i prezzi sui siti delle aziende il {d}. Controllate il prezzo dal link prima di calcolare il budget.', nl: 'De prijzen zijn op {d} overgenomen van de websites van de bedrijven zelf. Controleer de prijs via de link voordat u uw budget berekent.', sv: 'Priserna är hämtade från företagens egna webbplatser {d}. Kontrollera priset via länken innan ni räknar på budgeten.' },
   quoteOnlyTitle: { en: 'You need a quote for these', fi: 'Näistä pitää pyytää tarjous', de: 'Dafür müssen Sie ein Angebot anfordern', ja: '見積もりが必要なもの', es: 'Para esto hay que pedir presupuesto', 'pt-BR': 'Para estes itens é preciso pedir orçamento', 'zh-CN': '这些需要询价', ko: '견적을 요청해야 하는 항목', fr: 'Pour cela, il faut demander un devis', it: 'Per questi va chiesto un preventivo', nl: 'Hiervoor moet u een offerte aanvragen', sv: 'För de här måste ni begära offert' },
   quoteOnlyBody: { en: 'We found no published price for these. Ask the venue or planner directly.', fi: 'Näille emme löytäneet hintaa netistä. Kysykää ne suoraan hääpaikasta tai suunnittelijalta.', de: 'Dafür haben wir im Internet keinen Preis gefunden. Fragen Sie direkt am Hochzeitsort oder bei der Hochzeitsplanung.', ja: 'インターネットでは料金が見つかりませんでした。会場かプランナーに直接聞いてください。', es: 'No encontramos estos precios en internet. Pregunten directamente al lugar de la boda o al organizador.', 'pt-BR': 'Não encontramos esses preços na internet. Perguntem direto ao local de casamento ou ao organizador.', 'zh-CN': '我们在网上没有找到这些项目的价格。请直接询问婚礼场地或策划师。', ko: '이 항목은 온라인에서 가격을 찾지 못했습니다. 결혼식 장소나 플래너에게 직접 물어보세요.', fr: 'Nous n’avons pas trouvé de prix en ligne pour ces points. Demandez-les directement au lieu de mariage ou à l’organisateur.', it: 'Per questi non abbiamo trovato un prezzo online. Chiedetelo direttamente alla location o all’organizzatore.', nl: 'Hiervoor vonden we geen prijs op internet. Vraag het rechtstreeks aan de trouwlocatie of de weddingplanner.', sv: 'För de här hittade vi inget pris på nätet. Fråga direkt hos bröllopsplatsen eller planeraren.' },
 
-  floorNote: { en: 'What raises the price', fi: 'Mikä nostaa hintaa', de: 'Was den Preis erhöht', ja: '料金が上がる理由', es: 'Qué sube el precio', 'pt-BR': 'O que aumenta o preço', 'zh-CN': '哪些因素会抬高价格', ko: '가격을 올리는 요인', fr: 'Ce qui fait monter le prix', it: 'Cosa fa salire il prezzo', nl: 'Wat de prijs verhoogt', sv: 'Vad som höjer priset' },
   d1Title: { en: 'Number of guests', fi: 'Vieraiden määrä', de: 'Zahl der Gäste', ja: 'ゲストの人数', es: 'Número de invitados', 'pt-BR': 'Número de convidados', 'zh-CN': '宾客人数', ko: '하객 수', fr: 'Nombre d’invités', it: 'Numero di ospiti', nl: 'Aantal gasten', sv: 'Antal gäster' },
   d1Body: { en: 'Every guest needs food, transport and a room. This affects the price most.', fi: 'Jokainen vieras tarvitsee ruoan, kyydin ja huoneen. Tämä vaikuttaa hintaan eniten.', de: 'Jeder Gast braucht Essen, Transport und ein Zimmer. Das beeinflusst den Preis am meisten.', ja: 'ゲスト全員に、食事、送迎、部屋が必要です。料金に一番影響するのはこれです。', es: 'Cada invitado necesita comida, transporte y habitación. Es lo que más influye en el precio.', 'pt-BR': 'Cada convidado precisa de comida, transporte e quarto. É o que mais influencia o preço.', 'zh-CN': '每位宾客都需要餐食、接送和房间。这对价格影响最大。', ko: '하객마다 식사, 교통편, 객실이 필요합니다. 가격에 가장 큰 영향을 줍니다.', fr: 'Chaque invité a besoin de repas, de transport et d’une chambre. C’est ce qui pèse le plus sur le prix.', it: 'Ogni invitato ha bisogno di cibo, trasporto e camera. È quello che incide di più sul prezzo.', nl: 'Elke gast heeft eten, vervoer en een kamer nodig. Dit heeft de meeste invloed op de prijs.', sv: 'Varje gäst behöver mat, transport och rum. Det här påverkar priset mest.' },
   d2Title: { en: 'Time of year', fi: 'Aika', de: 'Zeitpunkt', ja: '時期', es: 'Época', 'pt-BR': 'Época', 'zh-CN': '时间', ko: '시기', fr: 'La période', it: 'Periodo', nl: 'Periode', sv: 'Tidpunkten' },
   d2Body: { en: 'December to March is the most expensive. In spring and autumn rooms are often cheaper.', fi: 'Joulukuusta maaliskuuhun on kalleinta. Keväällä ja syksyllä majoitus on usein halvempaa.', de: 'Von Dezember bis März ist es am teuersten. Im Frühling und Herbst sind Unterkünfte oft günstiger.', ja: '12月から3月までが一番高い時期です。春と秋は、宿泊が安くなることが多いです。', es: 'De diciembre a marzo es la época más cara. En primavera y otoño el alojamiento suele ser más barato.', 'pt-BR': 'De dezembro a março é a época mais cara. Na primavera e no outono a hospedagem muitas vezes é mais barata.', 'zh-CN': '12月至3月最贵。春天和秋天的住宿往往更便宜。', ko: '12월부터 3월까지가 가장 비쌉니다. 봄과 가을에는 숙박비가 더 저렴한 경우가 많습니다.', fr: 'De décembre à mars, c’est le plus cher. Au printemps et en automne, l’hébergement est souvent moins cher.', it: 'Il periodo da dicembre a marzo è il più caro. In primavera e in autunno l’alloggio costa spesso meno.', nl: 'Van december tot en met maart is het duurst. In het voorjaar en het najaar is verblijf vaak goedkoper.', sv: 'December till mars är dyrast. På våren och hösten är boendet ofta billigare.' },
   d3Title: { en: 'Nights and programme', fi: 'Yöt ja ohjelma', de: 'Nächte und Programm', ja: '宿泊数とプログラム', es: 'Noches y programa', 'pt-BR': 'Noites e programação', 'zh-CN': '住宿天数与活动安排', ko: '숙박과 프로그램', fr: 'Nuits et programme', it: 'Notti e programma', nl: 'Nachten en programma', sv: 'Nätter och program' },
   d3Body: { en: 'One night in a glass igloo and the rest in a cabin costs less than every night in an igloo. Tours are priced per person.', fi: 'Yksi yö lasi-iglussa ja muut mökissä on halvempi kuin kaikki yöt iglussa. Retket maksetaan henkeä kohti.', de: 'Eine Nacht im Glasiglu und die übrigen in einer Hütte sind günstiger als alle Nächte im Iglu. Ausflüge werden pro Person bezahlt.', ja: 'ガラスイグルーに一泊し、残りをコテージにすると、全泊イグルーより安くなります。ツアーの料金は一人あたりです。', es: 'Una noche en un iglú de cristal y las demás en una cabaña sale más barato que todas las noches en un iglú. Las excursiones se pagan por persona.', 'pt-BR': 'Uma noite em um iglu de vidro e as outras em uma cabana sai mais barato do que todas as noites em um iglu. Os passeios são cobrados por pessoa.', 'zh-CN': '一晚住玻璃冰屋，其余住木屋，比每晚都住冰屋便宜。活动行程按人收费。', ko: '하룻밤만 글래스 이글루에서 묵고 나머지는 오두막에서 묵으면, 모든 밤을 이글루에서 보내는 것보다 저렴합니다. 투어 요금은 사람 수대로 냅니다.', fr: 'Une nuit en igloo de verre et les autres en chalet coûtent moins cher que toutes les nuits en igloo. Les excursions se paient par personne.', it: 'Una notte in igloo di vetro e le altre in baita costano meno di tutte le notti in igloo. Le escursioni si pagano a persona.', nl: 'Eén nacht in een glazen iglo en de rest in een huisje is goedkoper dan alle nachten in een iglo. Excursies betaalt u per persoon.', sv: 'En natt i glasigloo och resten i stuga är billigare än alla nätter i igloo. Utflykter betalas per person.' },
-  heroEyebrow: {
-    en: 'Pricing', fi: 'Hinta-arviot', de: 'Preise', ja: '費用',
-    es: 'Precios', 'pt-BR': 'Preços', 'zh-CN': '价格', ko: '가격',
-    fr: 'Tarifs', it: 'Prezzi', nl: 'Prijzen', sv: 'Priser',
-  },
-  heroTitle: {
-    en: 'What a Lapland wedding costs',
-    fi: 'Mitä häät Lapissa maksavat',
-    de: 'Was eine Hochzeit in Lappland kostet',
-    ja: 'ラップランドの結婚式の費用',
-    es: 'Cuánto cuesta una boda en Laponia',
-    'pt-BR': 'Quanto custa um casamento na Lapônia',
-    'zh-CN': '在拉普兰办婚礼要花多少钱',
-    ko: '라플란드 결혼식 비용',
-    fr: 'Ce que coûte un mariage en Laponie',
-    it: 'Quanto costa un matrimonio in Lapponia',
-    nl: 'Wat een bruiloft in Lapland kost', sv: 'Vad ett bröllop i Lappland kostar',
-  },
   heroSubtitle: { en: 'You see the prices companies publish and what raises the total.', fi: 'Näette yritysten julkaisemat hinnat ja sen, mikä nostaa summaa.', de: 'Sie sehen die Preise, die Unternehmen veröffentlichen, und was die Summe erhöht.', ja: '各社が公開している料金と、合計が上がる理由がわかります。', es: 'Ven los precios que publican las empresas y qué sube el total.', 'pt-BR': 'Vocês veem os preços publicados pelas empresas e o que aumenta o total.', 'zh-CN': '你们可以看到各公司公布的价格，以及哪些因素会抬高总价。', ko: '업체가 공개한 가격과 금액을 올리는 요인을 볼 수 있습니다.', fr: 'Vous voyez les prix publiés par les entreprises et ce qui fait monter le total.', it: 'Vedete i prezzi pubblicati dalle aziende e che cosa fa salire il totale.', nl: 'U ziet de prijzen die bedrijven publiceren en wat het bedrag verhoogt.', sv: 'Ni ser de priser som företagen har publicerat och vad som höjer summan.' },
-  heroImageAlt: {
-    en: 'The Luiro river at Savukoski on a summer night, from the air',
-    fi: 'Luirojoki Savukoskella kesäyönä ilmasta kuvattuna',
-    de: 'Der Fluss Luiro bei Savukoski in einer Sommernacht aus der Luft',
-    ja: '夏の夜、空から見たサヴコスキのルイロ川',
-    es: 'El río Luiro en Savukoski en una noche de verano, desde el aire',
-    'pt-BR': 'O rio Luiro em Savukoski numa noite de verão, visto do ar',
-    'zh-CN': '夏夜空中俯瞰萨武科斯基的卢伊罗河',
-    ko: '여름밤 하늘에서 본 사부코스키의 루이로강',
-    fr: 'La rivière Luiro à Savukoski par une nuit d’été, vue du ciel',
-    it: 'Il fiume Luiro a Savukoski in una notte d’estate, dall’alto',
-    nl: 'De rivier Luiro bij Savukoski op een zomernacht, vanuit de lucht',
-    sv: 'Älven Luiro vid Savukoski en sommarnatt, från luften',
-  },
-  s1Eyebrow: { en: 'What moves the total', fi: 'Mikä summaa liikuttaa', de: 'Wovon die Summe abhängt', ja: '総額を左右するもの', es: 'De qué depende el total', 'pt-BR': 'Do que depende o total', 'zh-CN': '影响总额的因素', ko: '총액을 좌우하는 요소', fr: 'Ce qui fait varier le total', it: 'Cosa fa variare il totale', nl: 'Waar het totaal van afhangt', sv: 'Vad summan beror på' },
   s1Title: { en: 'Three things matter most', fi: 'Kolme asiaa vaikuttaa eniten', de: 'Drei Dinge zählen am meisten', ja: '費用を左右する三つのこと', es: 'Tres cosas influyen más', 'pt-BR': 'Três coisas pesam mais', 'zh-CN': '影响价格的三件事', ko: '비용에 가장 크게 영향을 주는 세 가지', fr: 'Trois choses comptent le plus', it: 'Tre cose contano di più', nl: 'Drie dingen tellen het meest', sv: 'Tre saker påverkar mest' },
-  whereMoneyGoes: {
-    en: 'Where the money goes', fi: 'Mihin raha kuluu', de: 'Wohin das Geld fließt',
-    ja: 'お金の使い道', es: 'Adónde va el dinero', 'pt-BR': 'Para onde vai o dinheiro',
-    'zh-CN': '钱花在哪里', ko: '돈이 어디에 쓰이는가', fr: 'Où va l’argent',
-    it: 'Dove va il denaro', nl: 'Waar het geld naartoe gaat', sv: 'Vart pengarna går',
-  },
   exampleDisclaimer: { en: 'The number of guests, the time of year and the number of nights affect the price most.', fi: 'Vieraiden määrä, vuodenaika ja öiden määrä vaikuttavat hintaan eniten.', de: 'Die Zahl der Gäste, die Jahreszeit und die Zahl der Nächte beeinflussen den Preis am meisten.', ja: '料金に一番影響するのは、ゲストの人数、季節、宿泊数です。', es: 'El número de invitados, la época del año y el número de noches son lo que más influye en el precio.', 'pt-BR': 'O número de convidados, a época do ano e o número de noites são o que mais influencia o preço.', 'zh-CN': '宾客人数、季节和住宿晚数对价格影响最大。', ko: '하객 수, 계절, 숙박 일수가 가격에 가장 큰 영향을 줍니다.', fr: 'Le nombre d’invités, la saison et le nombre de nuits pèsent le plus sur le prix.', it: 'Il numero di invitati, il periodo dell’anno e il numero di notti sono ciò che incide di più sul prezzo.', nl: 'Het aantal gasten, het seizoen en het aantal nachten hebben de meeste invloed op de prijs.', sv: 'Antalet gäster, årstiden och antalet nätter påverkar priset mest.' },
-  /* The floor and the elopement price measure two different products. Until
-     2026-08-31 this page said "from EUR 5,000" while the elopement page said
-     "from EUR 1,600", and a reader met two contradictory promises with nothing
-     tying them together. Each page now names the other. */
-  elopementCrossRef: { en: 'If you marry without guests, a package cost from about €1,600 in October 2026.', fi: 'Jos menette naimisiin kahdestaan, paketti maksoi lokakuussa 2026 alkaen noin 1 600 €.', de: 'Für eine Hochzeit zu zweit kostete ein Paket im Oktober 2026 ab etwa 1.600 €.', ja: '二人だけで結婚する場合、パッケージは2026年10月の時点で約1,600ユーロからでした。', es: 'Para una boda a solas, un paquete costaba desde unos 1.600 € en octubre de 2026.', 'pt-BR': 'Para um casamento a dois, um pacote custava a partir de cerca de € 1.600 em outubro de 2026.', 'zh-CN': '如果只办二人婚礼，2026年10月的套餐价格约为1,600欧元起。', ko: '둘이서만 결혼하는 경우 패키지는 2026년 10월 기준 약 1,600유로부터였습니다.', fr: 'Pour un mariage à deux, un forfait coûtait à partir d’environ 1 600 € en octobre 2026.', it: 'Se vi sposate in due, un pacchetto costava da circa 1.600 € a ottobre 2026.', nl: 'Een pakket om met z’n tweeën te trouwen kostte in oktober 2026 vanaf ongeveer € 1.600.', sv: 'Ett paket för bröllop på tu man hand kostade i oktober 2026 från ungefär 1 600 €.' },
   elopementCrossRefLink: { en: 'Read about weddings for two', fi: 'Lue häistä kahdestaan', de: 'Mehr zur Hochzeit zu zweit', ja: '二人だけの結婚式について読む', es: 'Leer sobre bodas a solas', 'pt-BR': 'Ler sobre casamentos a dois', 'zh-CN': '了解二人婚礼', ko: '둘만의 결혼식 알아보기', fr: 'En savoir plus sur le mariage à deux', it: 'Leggi dei matrimoni in due', nl: 'Lees over trouwen met z’n tweeën', sv: 'Läs om bröllop på tu man hand' },
-  getQuoteLike: {
-    en: 'Get a quote for a wedding like this',
-    fi: 'Pyydä tarjous tällaisille häille',
-    de: 'Angebot für eine solche Hochzeit anfordern',
-    ja: 'このような結婚式の見積もりを依頼',
-    es: 'Solicite un presupuesto para una boda así',
-    'pt-BR': 'Peça um orçamento para um casamento como este',
-    'zh-CN': '获取类似婚礼的报价',
-    ko: '이런 결혼식 견적 받기',
-    fr: 'Demander un devis pour un mariage comme celui-ci',
-    it: 'Richieda un preventivo per un matrimonio come questo',
-    nl: 'Vraag een offerte aan voor zo’n bruiloft', sv: 'Begär offert för ett bröllop som detta',
-  },
-  s2Eyebrow: {
-    en: 'Individual costs', fi: 'Yksittäiset kustannukset', de: 'Einzelkosten',
-    ja: '個別の費用', es: 'Costos individuales', 'pt-BR': 'Custos individuais',
-    'zh-CN': '单项费用', ko: '개별 비용', fr: 'Coûts individuels',
-    it: 'Costi singoli', nl: 'Afzonderlijke kosten', sv: 'Enskilda kostnader',
-  },
   s2Title: {
     en: 'Prices from companies', fi: 'Hintoja yrityksiltä',
     de: 'Preise von Anbietern', ja: '各社の料金',
@@ -469,54 +399,6 @@ const P: Record<PKey, Localized<string>> = {
     it: 'Cosa fa variare il prezzo',
     nl: 'Wat de prijs verandert',
     sv: 'Vad som ändrar priset',
-  },
-  ctaEyebrow: {
-    en: 'When you know your budget', fi: 'Kun budjetti on selvillä',
-    de: 'Wenn Sie Ihr Budget kennen', ja: '予算が決まったら',
-    es: 'Cuando conoce su presupuesto', 'pt-BR': 'Quando você já sabe seu orçamento',
-    'zh-CN': '当你确定了预算', ko: '예산이 정해졌다면',
-    fr: 'Quand vous connaissez votre budget', it: 'Quando conosce il Suo budget',
-    nl: 'Als u uw budget kent', sv: 'När du vet din budget',
-  },
-  ctaTitle: {
-    en: 'Tell us your plans',
-    fi: 'Kertokaa toiveenne',
-    de: 'Nennen Sie uns Ihre Wünsche',
-    ja: 'ご希望をお聞かせください',
-    es: 'Cuéntennos sus deseos',
-    'pt-BR': 'Contem o que vocês desejam',
-    'zh-CN': '说说你们的想法',
-    ko: '원하는 것을 알려 주세요',
-    fr: 'Dites-nous vos souhaits',
-    it: 'Raccontateci i vostri desideri',
-    nl: 'Vertel ons uw wensen', sv: 'Berätta om era önskemål',
-  },
-  ctaBody: {
-    en: 'We tell you which venues fit your budget and where to ask for a quote. It is free.',
-    fi: 'Kerromme, mitkä paikat sopivat budjettiinne ja mistä kannattaa pyytää tarjous. Se on ilmaista.',
-    de: 'Wir sagen Ihnen, welche Orte zu Ihrem Budget passen und wo es sich lohnt, ein Angebot anzufordern. Das ist kostenlos.',
-    ja: '予算に合う会場と、見積もりを頼むとよいところをお伝えします。無料です。',
-    es: 'Les decimos qué lugares encajan en su presupuesto y a quién conviene pedir una oferta. Es gratis.',
-    'pt-BR': 'Dizemos quais locais cabem no seu orçamento e onde vale a pena pedir uma proposta. É grátis.',
-    'zh-CN': '我们会告诉你们哪些场地符合预算，以及适合向谁询价。这是免费的。',
-    ko: '예산에 맞는 장소와 견적을 요청해 볼 만한 곳을 알려 드립니다. 무료입니다.',
-    fr: 'Nous vous disons quels lieux conviennent à votre budget et où demander un devis. C’est gratuit.',
-    it: 'Vi diciamo quali luoghi sono adatti al vostro budget e a chi conviene chiedere un preventivo. È gratuito.',
-    nl: 'We vertellen welke locaties bij uw budget passen en waar u het best een offerte kunt aanvragen. Het is gratis.', sv: 'Vi berättar vilka platser som passar er budget och var det är bra att begära offert. Det är gratis.',
-  },
-  ctaButton: {
-    en: 'Fill in the form', fi: 'Täyttäkää lomake',
-    de: 'Formular ausfüllen', ja: 'フォームに記入',
-    es: 'Rellenar el formulario', 'pt-BR': 'Preencher o formulário',
-    'zh-CN': '填写表单', ko: '양식 작성하기',
-    fr: 'Remplir le formulaire', it: 'Compila il modulo',
-    nl: 'Formulier invullen', sv: 'Fyll i formuläret',
-  },
-  s4Eyebrow: {
-    en: 'Direct contact', fi: 'Suora kontakti', de: 'Direkter Kontakt',
-    ja: '直接のお問い合わせ', es: 'Contacto directo', 'pt-BR': 'Contato direto',
-    'zh-CN': '直接联系', ko: '직접 문의', fr: 'Contact direct',
-    it: 'Contatto diretto', nl: 'Direct contact', sv: 'Direktkontakt',
   },
   s4Title: {
     en: 'Send an enquiry', fi: 'Lähettäkää kysely',
@@ -541,202 +423,70 @@ const P: Record<PKey, Localized<string>> = {
   },
 };
 
-const HERO_SUMMER: SeasonalImage = {
-  src: '/images/heroes/savukoski-luirojoki-rasanen.jpg',
-  avifSrcSet: '/images/heroes/savukoski-luirojoki-rasanen-800.avif 800w, /images/heroes/savukoski-luirojoki-rasanen-1200.avif 1200w',
-  webpSrcSet: '/images/heroes/savukoski-luirojoki-rasanen-800.webp 800w, /images/heroes/savukoski-luirojoki-rasanen-1200.webp 1200w',
-  credit: { name: 'Simo Räsänen', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Luiro_river_at_Tanhua_in_Savukoski,_Lapland,_Finland,_2021_June.jpg' },
-  alt: P.heroImageAlt,
-};
-const HERO_WINTER: SeasonalImage = {
-  src: '/images/heroes/pallastunturi-panorama-winter.jpg',
-  /* Panoraama rajaamatta (CC BY-SA: vain pienennys, 25.9.2026). object-cover skaalaa korkeuden
-     mukaan, joten piirretty leveys ≈ heron korkeus (compact: 68vh) × kuvasuhde. */
-  avifSrcSet: '/images/heroes/pallastunturi-panorama-winter-1200.avif 1200w, /images/heroes/pallastunturi-panorama-winter-2400.avif 2400w, /images/heroes/pallastunturi-panorama-winter.avif 4832w',
-  webpSrcSet: '/images/heroes/pallastunturi-panorama-winter-1200.webp 1200w, /images/heroes/pallastunturi-panorama-winter-2400.webp 2400w, /images/heroes/pallastunturi-panorama-winter.webp 4832w',
-  sizes: '(min-aspect-ratio: 254/100) 100vw, 254vh',
-  credit: { name: 'RicHard-59', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Pallas_from_north_30032017.jpg' },
-  alt: {
-    en: 'The snow-covered summits of the Pallastunturi fells beyond a boreal forest in winter',
-    fi: 'Pallastunturin lumiset laet havumetsän takana talvella',
-    de: 'Die verschneiten Gipfel der Pallastunturi-Fjälls hinter einem Nadelwald im Winter',
-    ja: '冬、針葉樹林の向こうに連なるパッラストゥントゥリの雪の峰々',
-    es: 'Las cumbres nevadas de los fells Pallastunturi tras un bosque boreal en invierno',
-    'pt-BR': 'Os cumes nevados dos montes de Pallastunturi além da floresta boreal no inverno',
-    'zh-CN': '冬季，针叶林之外白雪覆盖的帕拉斯山群峰',
-    ko: '겨울, 침엽수림 너머 눈 덮인 팔라스툰투리 산마루',
-    fr: 'Les sommets enneigés des fjälls de Pallastunturi derrière une forêt boréale en hiver',
-    it: 'Le cime innevate dei fjäll di Pallastunturi oltre la foresta boreale d’inverno',
-    nl: 'De besneeuwde toppen van de Pallastunturi-fjälls achter een naaldbos in de winter',
-    sv: 'Pallastunturis snötäckta toppar bortom barrskogen på vintern',
-  },
-};
-
 export default function Pricing() {
-  const hero = seasonal(HERO_WINTER, HERO_SUMMER);
   const { lang } = useLang();
+  const o = useOtsikot('/pricing');
+  const hero = ylakuva('/pricing');
   const p = (k: PKey) => pickLocalized(P[k], lang);
 
   return (
-    <>
-      <SEO
-        title={STATIC_META['/pricing'][lang].title}
-        description={STATIC_META['/pricing'][lang].description}
-        path="/pricing"
-      />
-      <PageHero
-        compact
-        eyebrow={p('heroEyebrow')}
-        title={p('heroTitle')}
-        subtitle={p('heroSubtitle')}
-        image={hero.src}
-        avifSrcSet={hero.avifSrcSet}
-        webpSrcSet={hero.webpSrcSet}
-        sizes={hero.sizes ?? '100vw'}
-        objectPosition={hero.objectPosition}
-        credit={hero.credit}
-        lang={lang}
-        imageAlt={pickLocalized(hero.alt, lang)}
-      />
-
-      <Section
-        eyebrow={p('s1Eyebrow')}
-        title={p('s1Title')}
-        subtitle={p('exampleDisclaimer')}
-      >
-        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-          {/* Vesa 19.9.2026: "eikö tähän voisi tehdä ihan havainnekuvia, jotain mikä selkeyttäisi?"
-              — and, an hour later, that the separate dark boxes were hard to read. Each card now
-              ends with a diagram drawn from its own sentence, on the same ivory, so text and
-              picture read as one unit. */}
-          {([['d1Title', 'd1Body', GuestScale], ['d2Title', 'd2Body', PriceSeasonBand], ['d3Title', 'd3Body', NightsSplit]] as const).map(
-            ([tk, bk, Diagram]) => (
-              <div key={tk} className="bg-night-light/60 border border-white/5 rounded-2xl p-6 sm:p-7 flex flex-col">
-                <p className="text-xs uppercase tracking-[0.2em] text-aurora-pink font-semibold mb-2.5">
-                  {p(tk)}
-                </p>
-                <p className="text-sm text-gray-300 leading-[1.7]">{p(bk)}</p>
-                <div className="mt-5 pt-5 border-t" style={{ borderColor: 'rgba(31,22,18,0.12)' }}>
-                  <Diagram lang={lang} />
-                </div>
-              </div>
-            ),
-          )}
+    <div className="wd-sivu">
+      <SEO title={o.title} description={o.description} path="/pricing" />
+      <PageHero title={o.h1} lead={p('heroSubtitle')} photo={hero.src} photoAlt={pickLocalized(hero.alt, lang)} position={hero.position}>
+        <div className="wd-teko">
+          <a href="#quote" className="ev-nappi ev-nappi--teko" data-umami-event="cta_quote_pricing">{p('s4Title')}<Nuoli suunta="alas" /></a>
+          <a href="#hinnat" className="ev-nappi wd-nappi-reuna">{p('s2Title')}<Nuoli suunta="alas" /></a>
         </div>
-        <p className="text-sm text-gray-400 leading-[1.7] max-w-3xl mx-auto mt-8 text-center max-lg:w-fit max-lg:text-left">
-          {p('elopementCrossRef')}{' '}
-          <L to="/wedding-types/elopement" className="text-rose underline underline-offset-4">
-            {p('elopementCrossRefLink')}
-          </L>
-        </p>
-      </Section>
+      </PageHero>
 
-      <Section
-        className="bg-night-light/30"
-        eyebrow={p('s2Eyebrow')}
-        title={p('s2Title')}
-        subtitle={p('s2Subtitle')}
-      >
-        {/* Vesa 19.10.2026: "todella alaarvoinen eikä millään tavalla tyylikäs osio". The rows were
-            one long ivory box of 13 px text with pink inline labels. Now one card per cost: the price
-            and its unit large, then what it includes, what moves it and where the figure was read.
-            Flex-wrap so the last row's cards are centred, not stretched (5 cards = 3 + 2). */}
-        <div className="flex flex-wrap justify-center gap-5 max-w-6xl mx-auto">
-          {breakdown.map((b) => (
-            <article
-              key={b.title.en}
-              className="flex flex-col w-full md:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] bg-night-light border border-line-light rounded-2xl p-6 sm:p-7"
-            >
-              <h3 className="font-heading text-2xl tracking-wide leading-tight [text-wrap:balance]" style={{ color: '#1F1612' }}>
-                {pickLocalized(b.title, lang)}
-              </h3>
-              <p className="mt-4 font-heading text-[40px] leading-none tracking-wide whitespace-nowrap" style={{ color: 'var(--color-rose-ink)' }}>
-                {pickLocalized(b.range, lang)}
-              </p>
-              <p className="mt-1.5 text-sm" style={{ color: '#5A4F48' }}>{pickLocalized(b.unit, lang)}</p>
-              {b.note && (
-                <p className="mt-5 text-base leading-[1.65]" style={{ color: '#1F1612' }}>{keep(pickLocalized(b.note, lang))}</p>
-              )}
-              {b.changes && (
-                <div className="mt-5 pt-4 border-t" style={{ borderColor: 'rgba(31,22,18,0.12)' }}>
-                  <p className="text-xs uppercase tracking-[0.16em] font-semibold mb-1.5" style={{ color: 'var(--color-rose-ink)' }}>
-                    {p('changesLabel')}
-                  </p>
-                  <p className="text-base leading-[1.65]" style={{ color: '#5A4F48' }}>{keep(pickLocalized(b.changes, lang))}</p>
-                </div>
-              )}
-              {/* The source is the point: a price with no way back to where it was read is
-                  indistinguishable from one we made up. A citation, not a call to action. */}
-              <p className="mt-auto pt-5 text-sm" style={{ color: '#5A4F48' }}>
-                {pickLocalized(SOURCE_LABEL, lang)}{' '}
-                <a href={b.source.url} target="_blank" rel="nofollow noopener" className="underline underline-offset-2" style={{ color: 'var(--color-rose-ink)' }}>
-                  {b.source.name}
-                </a>
-              </p>
+      <Osio otsikko={p('s1Title')} johdanto={p('exampleDisclaimer')}>
+        <div className="wd-kolme">
+          {([['d1Title', 'd1Body', GuestScale], ['d2Title', 'd2Body', PriceSeasonBand], ['d3Title', 'd3Body', NightsSplit]] as const).map(([otsikko, teksti, Kaavio]) => (
+            <article key={otsikko} className="wd-paneeli wd-paneeli--kaavio">
+              <h3>{p(otsikko)}</h3>
+              <p>{p(teksti)}</p>
+              <Kaavio lang={lang} />
             </article>
           ))}
         </div>
+        <L to="/wedding-types/elopement" className="ev-linkki wd-osan-nappi">{p('elopementCrossRefLink')}<Nuoli /></L>
+      </Osio>
 
-        <p className="max-w-3xl mx-auto text-center max-lg:w-fit max-lg:text-left text-base leading-relaxed text-gray-400 mt-6 [text-wrap:pretty]">
-          {p('pricesChecked').replace('{d}', PRICE_VERIFIED_DISPLAY[lang])}
-        </p>
-
+      <Osio id="hinnat" otsikko={p('s2Title')} johdanto={`${p('s2Subtitle')}${lang === 'ja' || lang === 'zh-CN' ? '' : ' '}${p('pricesChecked').replace('{d}', PRICE_VERIFIED_DISPLAY[lang])}`}>
+        <div className="wd-hinnat">
+          {breakdown.map((b) => (
+            <article key={b.title.en} className="wd-hinta">
+              <h3>{pickLocalized(b.title, lang)}</h3>
+              <p className="wd-hinta-luku">{keep(pickLocalized(b.range, lang))}<small>{pickLocalized(b.unit, lang)}</small></p>
+              <div>
+                {b.note && <p>{keep(pickLocalized(b.note, lang))}</p>}
+                {b.changes && <p><b>{p('changesLabel')}</b><br />{keep(pickLocalized(b.changes, lang))}</p>}
+                {/* Hinta ilman tietä takaisin lähteeseen näyttää keksityltä, joten jokaisella rivillä on linkki. */}
+                <p className="wd-pieni">{pickLocalized(SOURCE_LABEL, lang)} <a href={b.source.url} target="_blank" rel="nofollow noopener" className="wd-linkki">{b.source.name}</a></p>
+              </div>
+            </article>
+          ))}
+        </div>
         <CostRangeChart
           title={pickLocalized(DIAG.rangeTitle, lang)}
           rows={breakdown.flatMap((b): CostRangeRow[] => {
             const r = parseRange(b.range.en);
-            return r ? [{ label: pickLocalized(b.title, lang), min: r.min, max: r.max, rangeText: pickLocalized(b.range, lang) }] : [];
+            return r ? [{ label: pickLocalized(b.title, lang), min: r.min, max: r.max, rangeText: keep(pickLocalized(b.range, lang)) }] : [];
           })}
         />
-
-        {/* Deliberately visible: which lines a couple cannot look up anywhere. */}
-        <div className="max-w-3xl mx-auto mt-10">
-          <p className="text-xs uppercase tracking-[0.2em] text-aurora-pink font-semibold mb-3 text-center">
-            {p('quoteOnlyTitle')}
-          </p>
-          <p className="text-sm text-gray-300 leading-[1.7] text-center max-lg:mx-auto max-lg:w-fit max-lg:text-left mb-5">{p('quoteOnlyBody')}</p>
-          <ul className="flex flex-wrap justify-center gap-2">
-            {quotationOnly.map((q) => (
-              <li
-                key={q.en}
-                className="text-[13px] font-medium px-3.5 py-1.5 rounded-full bg-night-light border border-rose/30 text-night"
-              >
-                {pickLocalized(q, lang)}
-              </li>
-            ))}
+        <section className="wd-paneeli wd-vertailu">
+          <h3>{p('quoteOnlyTitle')}</h3>
+          <p>{p('quoteOnlyBody')}</p>
+          <ul className="wd-merkit wd-merkit--teksti">
+            {quotationOnly.map((x) => <li key={x.en}><span>{pickLocalized(x, lang)}</span></li>)}
           </ul>
-        </div>
-      </Section>
+        </section>
+      </Osio>
 
-      <Section className="bg-gradient-to-br from-aurora-purple/15 via-rose/15 to-aurora-pink/15">
-        <div className="max-w-3xl mx-auto bg-night-light/70 border border-rose/30 rounded-3xl p-8 sm:p-10 text-center">
-          <p className="uppercase tracking-[0.25em] text-[11px] sm:text-xs text-aurora-pink font-semibold mb-3">
-            {p('ctaEyebrow')}
-          </p>
-          <h3 className="font-heading text-2xl sm:text-3xl text-white tracking-wide mb-3 leading-tight">
-            {p('ctaTitle')}
-          </h3>
-          <p className="text-base text-gray-300 leading-relaxed mb-6 max-w-xl mx-auto max-lg:w-fit max-lg:text-left">
-            {p('ctaBody')}
-          </p>
-          <a
-            href="#quote"
-            data-umami-event="cta_quote_pricing"
-            className="inline-flex items-center px-7 py-3.5 bg-rose hover:bg-pink text-white font-semibold rounded-full shadow-lg shadow-rose/30 transition-colors"
-          >
-            {p('ctaButton')} ↓
-          </a>
-        </div>
-      </Section>
-
-      <Section
-        id="quote"
-        eyebrow={p('s4Eyebrow')}
-        title={p('s4Title')}
-        subtitle={p('s4Subtitle')}
-      >
+      <Osio id="quote" otsikko={p('s4Title')} johdanto={p('s4Subtitle')}>
         <LeadForm />
-      </Section>
-    </>
+      </Osio>
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: pickLocalized(hero.alt, lang), credit: hero.credit }]} />
+    </div>
   );
 }

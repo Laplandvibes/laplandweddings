@@ -51,7 +51,7 @@ const t_sv = {
     season: 'Säsong',
     capacity: 'Kapacitet',
     priceFrom: 'Från',
-    priceRange: 'Prisintervall',
+    priceRange: 'Prisnivå',
     languages: 'Språk',
     strengths: 'Styrkor',
     features: 'Höjdpunkter',

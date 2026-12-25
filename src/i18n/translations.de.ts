@@ -51,7 +51,7 @@ const t_de = {
     season: 'Saison',
     capacity: 'Kapazität',
     priceFrom: 'Ab',
-    priceRange: 'Preisspanne',
+    priceRange: 'Preisniveau',
     languages: 'Sprachen',
     strengths: 'Stärken',
     features: 'Besonderheiten',

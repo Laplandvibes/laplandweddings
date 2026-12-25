@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLang } from '../i18n/LangContext';
 import { pickLocalized, type Localized } from '../data/localized';
+import { lomakeTeksti, onSahkoposti } from '../data/lomakeTekstit';
+import { Kentta, kuvaus } from './Kentta';
+import { Nuoli } from './evOsat';
 
 /**
- * [LV-FUNNEL 2026-08-21] Lomakesuppilon eventit Umamiin — paikallinen apuri,
- * ei jaettua importtia (vendoroitu sync on refresh-only). Ei saa koskaan
- * rikkoa lomaketta. Standardi: memory _procedural/lv_form_funnel_events.md.
+ * [LV-FUNNEL 2026-08-21] Lomakesuppilon eventit Umamiin, paikallinen apuri. Ei saa koskaan rikkoa lomaketta.
  */
 function track(event: string, data?: Record<string, unknown>) {
   try {
@@ -14,9 +15,8 @@ function track(event: string, data?: Record<string, unknown>) {
 }
 
 /**
- * Partner-network application form. Localized across all 11 site locales (B2B).
- * POSTs JSON to /api/partner, which emails the application to info@laplandvibes.com.
- * Honeypot field "lp_hpot" stays hidden — bots fill it, the server drops those.
+ * Yrityksen hakemus verkostoon 12 kielellä. Lähtee osoitteeseen /api/partner, josta se tulee osoitteeseen info@laplandvibes.com.
+ * Ansa "lp_hpot" pysyy piilossa: robotti täyttää sen, ja palvelin hylkää viestin.
  */
 
 const SERVICE_KEYS = [
@@ -27,17 +27,17 @@ type ServiceKey = (typeof SERVICE_KEYS)[number];
 
 const SERVICE_LABELS: Record<ServiceKey, Localized<string>> = {
   fullPlanning: {
-    en: 'Full planning / coordination',
-    fi: 'Kokonaissuunnittelu / koordinointi',
-    de: 'Komplettplanung / Koordination',
-    ja: 'トータルプランニング／コーディネート',
-    es: 'Planificación / coordinación integral',
-    'pt-BR': 'Planejamento / coordenação completa',
-    'zh-CN': '全程策划 / 协调',
-    ko: '종합 기획 / 코디네이션',
-    fr: 'Organisation / coordination complète',
-    it: 'Pianificazione / coordinamento completo',
-    nl: 'Volledige planning / coördinatie', sv: 'Helhetsplanering / koordinering',
+    en: 'Full planning',
+    fi: 'Häiden koko suunnittelu',
+    de: 'Komplette Planung',
+    ja: '結婚式全体の計画',
+    es: 'Planificación completa',
+    'pt-BR': 'Planejamento completo',
+    'zh-CN': '全程策划',
+    ko: '결혼식 전체 기획',
+    fr: 'Organisation complète',
+    it: 'Organizzazione completa',
+    nl: 'Volledige planning', sv: 'Hela planeringen',
   },
   venue: {
     en: 'Venues',
@@ -53,43 +53,43 @@ const SERVICE_LABELS: Record<ServiceKey, Localized<string>> = {
     nl: 'Locaties', sv: 'Bröllopsplatser',
   },
   ceremony: {
-    en: 'Ceremony / officiant',
-    fi: 'Vihkiminen / vihkijä',
-    de: 'Trauung / Trauredner',
-    ja: '挙式／司式者',
-    es: 'Ceremonia / oficiante',
-    'pt-BR': 'Cerimônia / celebrante',
-    'zh-CN': '仪式 / 主婚人',
-    ko: '예식 / 주례',
-    fr: 'Cérémonie / officiant',
-    it: 'Cerimonia / celebrante',
-    nl: 'Ceremonie / voltrekker', sv: 'Vigsel / vigselförrättare',
+    en: 'Ceremony and officiant',
+    fi: 'Vihkiminen ja vihkijä',
+    de: 'Trauung und Standesbeamte',
+    ja: '挙式と司式者',
+    es: 'Ceremonia y oficiante',
+    'pt-BR': 'Cerimônia e celebrante',
+    'zh-CN': '仪式与证婚人',
+    ko: '예식과 주례',
+    fr: 'Cérémonie et officiant',
+    it: 'Cerimonia e celebrante',
+    nl: 'Plechtigheid en ambtenaar', sv: 'Vigsel och vigselförrättare',
   },
   catering: {
-    en: 'Catering & drinks',
-    fi: 'Ruoka & juoma',
-    de: 'Catering & Getränke',
-    ja: 'ケータリング＆ドリンク',
+    en: 'Catering and drinks',
+    fi: 'Ruoka ja juoma',
+    de: 'Catering und Getränke',
+    ja: 'ケータリングとドリンク',
     es: 'Catering y bebidas',
     'pt-BR': 'Buffet e bebidas',
     'zh-CN': '餐饮与饮品',
-    ko: '케이터링 & 음료',
+    ko: '케이터링과 음료',
     fr: 'Traiteur et boissons',
     it: 'Catering e bevande',
-    nl: 'Catering & drankjes', sv: 'Catering & dryck',
+    nl: 'Catering en drankjes', sv: 'Catering och dryck',
   },
   photography: {
-    en: 'Photography / video',
-    fi: 'Valokuvaus / video',
-    de: 'Fotografie / Video',
-    ja: '写真／動画',
-    es: 'Fotografía / vídeo',
-    'pt-BR': 'Fotografia / vídeo',
-    'zh-CN': '摄影 / 摄像',
-    ko: '사진 / 영상',
-    fr: 'Photo / vidéo',
-    it: 'Fotografia / video',
-    nl: 'Fotografie / video', sv: 'Foto / video',
+    en: 'Photography and video',
+    fi: 'Valokuvaus ja video',
+    de: 'Fotografie und Video',
+    ja: '写真と動画',
+    es: 'Fotografía y vídeo',
+    'pt-BR': 'Fotografia e vídeo',
+    'zh-CN': '摄影与摄像',
+    ko: '사진과 영상',
+    fr: 'Photo et vidéo',
+    it: 'Fotografia e video',
+    nl: 'Fotografie en video', sv: 'Foto och video',
   },
   accommodation: {
     en: 'Accommodation',
@@ -105,30 +105,30 @@ const SERVICE_LABELS: Record<ServiceKey, Localized<string>> = {
     nl: 'Accommodatie', sv: 'Boende',
   },
   transfers: {
-    en: 'Transfers / logistics',
-    fi: 'Kuljetukset / logistiikka',
-    de: 'Transfers / Logistik',
-    ja: '送迎／ロジスティクス',
-    es: 'Traslados / logística',
-    'pt-BR': 'Transfers / logística',
-    'zh-CN': '接送 / 物流',
-    ko: '이동 / 물류',
-    fr: 'Transferts / logistique',
-    it: 'Transfer / logistica',
-    nl: 'Transfers / logistiek', sv: 'Transporter / logistik',
+    en: 'Transfers',
+    fi: 'Kuljetukset',
+    de: 'Transfers',
+    ja: '送迎',
+    es: 'Traslados',
+    'pt-BR': 'Traslados',
+    'zh-CN': '接送',
+    ko: '이동',
+    fr: 'Transferts',
+    it: 'Trasferimenti',
+    nl: 'Vervoer', sv: 'Transporter',
   },
   decor: {
-    en: 'Décor / florals',
-    fi: 'Somistus / kukat',
-    de: 'Dekoration / Blumen',
-    ja: '装飾／フラワー',
-    es: 'Decoración / flores',
-    'pt-BR': 'Decoração / flores',
-    'zh-CN': '布置 / 花艺',
-    ko: '장식 / 플라워',
-    fr: 'Décoration / fleurs',
-    it: 'Allestimenti / fiori',
-    nl: 'Decoratie / bloemen', sv: 'Dekor / blommor',
+    en: 'Decorations and flowers',
+    fi: 'Koristelu ja kukat',
+    de: 'Dekoration und Blumen',
+    ja: '装飾と花',
+    es: 'Decoración y flores',
+    'pt-BR': 'Decoração e flores',
+    'zh-CN': '布置与花艺',
+    ko: '장식과 꽃',
+    fr: 'Décoration et fleurs',
+    it: 'Allestimenti e fiori',
+    nl: 'Decoratie en bloemen', sv: 'Dekor och blommor',
   },
 };
 
@@ -180,13 +180,13 @@ const T: Record<FormKey, Localized<string>> = {
     fi: 'Toiminta-alueet Lapissa',
     de: 'Regionen, die Sie in Lappland bedienen',
     ja: 'ラップランドでの対応エリア',
-    es: 'Regiones que cubre en Laponia',
-    'pt-BR': 'Regiões que você atende na Lapônia',
+    es: 'Zonas de Laponia donde trabajan',
+    'pt-BR': 'Regiões da Lapônia onde vocês atuam',
     'zh-CN': '您在拉普兰服务的地区',
     ko: '라플란드 내 서비스 지역',
     fr: 'Régions desservies en Laponie',
-    it: 'Aree in cui opera in Lapponia',
-    nl: 'Regio’s die u bedient in Lapland', sv: 'Regioner du verkar i inom Lappland',
+    it: 'Zone in cui lavorate in Lapponia',
+    nl: 'Regio’s die u bedient in Lapland', sv: 'Regioner i Lappland där ni är verksamma',
   },
   regionsPlaceholder: {
     en: 'e.g. Rovaniemi, Levi, Saariselkä',
@@ -202,23 +202,23 @@ const T: Record<FormKey, Localized<string>> = {
     nl: 'bijv. Rovaniemi, Levi, Saariselkä', sv: 't.ex. Rovaniemi, Levi, Saariselkä',
   },
   website: {
-    en: 'Website / Instagram', fi: 'Verkkosivu / Instagram', de: 'Website / Instagram',
-    ja: 'ウェブサイト／Instagram', es: 'Sitio web / Instagram', 'pt-BR': 'Site / Instagram',
-    'zh-CN': '网站 / Instagram', ko: '웹사이트 / 인스타그램', fr: 'Site web / Instagram',
-    it: 'Sito web / Instagram', nl: 'Website / Instagram', sv: 'Webbplats / Instagram',
+    en: 'Website or Instagram', fi: 'Verkkosivu tai Instagram', de: 'Website oder Instagram',
+    ja: 'ウェブサイトまたはInstagram', es: 'Sitio web o Instagram', 'pt-BR': 'Site ou Instagram',
+    'zh-CN': '网站或Instagram', ko: '웹사이트 또는 인스타그램', fr: 'Site web ou Instagram',
+    it: 'Sito web o Instagram', nl: 'Website of Instagram', sv: 'Webbplats eller Instagram',
   },
   years: {
     en: 'How long have you run Lapland weddings?',
     fi: 'Kuinka kauan olette järjestäneet häitä Lapissa?',
     de: 'Wie lange organisieren Sie schon Hochzeiten in Lappland?',
     ja: 'ラップランドでのウェディングは何年されていますか？',
-    es: '¿Cuánto tiempo lleva organizando bodas en Laponia?',
-    'pt-BR': 'Há quanto tempo você realiza casamentos na Lapônia?',
+    es: '¿Cuánto tiempo llevan organizando bodas en Laponia?',
+    'pt-BR': 'Há quanto tempo vocês realizam casamentos na Lapônia?',
     'zh-CN': '您在拉普兰举办婚礼多久了？',
     ko: '라플란드 웨딩을 운영하신 지 얼마나 되셨나요?',
     fr: 'Depuis combien de temps organisez-vous des mariages en Laponie ?',
-    it: 'Da quanto tempo organizza matrimoni in Lapponia?',
-    nl: 'Hoe lang organiseert u al bruiloften in Lapland?', sv: 'Hur länge har du arrangerat bröllop i Lappland?',
+    it: 'Da quanto tempo organizzate matrimoni in Lapponia?',
+    nl: 'Hoe lang organiseert u al bruiloften in Lapland?', sv: 'Hur länge har ni ordnat bröllop i Lappland?',
   },
   yearsPlaceholder: {
     en: 'e.g. 6 years, 40+ weddings',
@@ -238,13 +238,13 @@ const T: Record<FormKey, Localized<string>> = {
     fi: 'Mitä katatte itse tai luotettujen kumppaneiden kautta?',
     de: 'Was bieten Sie selbst oder über vertrauenswürdige Partner an?',
     ja: '自社または信頼できるパートナーを通じて提供できるものは？',
-    es: '¿Qué ofrece usted mismo o a través de socios de confianza?',
-    'pt-BR': 'O que você oferece por conta própria ou por meio de parceiros de confiança?',
+    es: '¿Qué ofrecen ustedes mismos o a través de socios de confianza?',
+    'pt-BR': 'O que vocês oferecem por conta própria ou por meio de parceiros de confiança?',
     'zh-CN': '您自身或通过可信合作伙伴能提供哪些服务？',
     ko: '직접 또는 신뢰할 수 있는 파트너를 통해 제공하는 항목은?',
     fr: 'Que proposez-vous vous-même ou via des partenaires de confiance ?',
-    it: 'Che cosa offre direttamente o tramite partner fidati?',
-    nl: 'Wat levert u zelf of via vertrouwde partners?', sv: 'Vad levererar du själv eller via betrodda partner?',
+    it: 'Che cosa offrite direttamente o tramite partner fidati?',
+    nl: 'Wat levert u zelf of via vertrouwde partners?', sv: 'Vad erbjuder ni själva eller via betrodda partner?',
   },
   servicesHelp: {
     en: 'We look for companies that can run the whole wedding, alone or with partners.',
@@ -264,13 +264,13 @@ const T: Record<FormKey, Localized<string>> = {
     fi: 'Kertokaa lyhyesti itsestänne',
     de: 'Erzählen Sie kurz von sich',
     ja: '貴社について簡単にご紹介ください',
-    es: 'Cuéntenos brevemente sobre ustedes',
-    'pt-BR': 'Conte-nos brevemente sobre vocês',
+    es: 'Cuéntennos brevemente quiénes son',
+    'pt-BR': 'Contem brevemente quem são vocês',
     'zh-CN': '请简要介绍一下你们',
     ko: '간단히 소개해 주세요',
     fr: 'Présentez-vous brièvement',
-    it: 'Ci parli brevemente della Sua attività',
-    nl: 'Vertel ons kort over jezelf', sv: 'Berätta kort om er',
+    it: 'Parlateci brevemente della vostra attività',
+    nl: 'Vertel ons kort over uw bedrijf', sv: 'Berätta kort om er',
   },
   messagePlaceholder: {
     en: 'What kind of weddings you arrange and where',
@@ -301,7 +301,7 @@ const T: Record<FormKey, Localized<string>> = {
   submit: {
     en: 'Send application', fi: 'Lähetä hakemus', de: 'Bewerbung senden', ja: '申し込みを送信',
     es: 'Enviar solicitud', 'pt-BR': 'Enviar candidatura', 'zh-CN': '提交申请',
-    ko: '신청서 보내기', fr: 'Envoyer la candidature', it: 'Invii la candidatura', nl: 'Aanmelding versturen', sv: 'Skicka ansökan',
+    ko: '신청서 보내기', fr: 'Envoyer la candidature', it: 'Inviate la candidatura', nl: 'Aanmelding versturen', sv: 'Skicka ansökan',
   },
   submitting: {
     en: 'Sending…', fi: 'Lähetetään…', de: 'Wird gesendet…', ja: '送信中…',
@@ -310,15 +310,15 @@ const T: Record<FormKey, Localized<string>> = {
   },
   error: {
     en: 'Submission failed. Try again or email info@laplandvibes.com directly.',
-    fi: 'Lähetys epäonnistui. Yritä uudelleen tai kirjoita suoraan info@laplandvibes.com.',
+    fi: 'Lähetys ei onnistunut. Yrittäkää uudelleen tai kirjoittakaa osoitteeseen info@laplandvibes.com.',
     de: 'Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie direkt an info@laplandvibes.com.',
     ja: '送信に失敗しました。もう一度お試しいただくか、info@laplandvibes.com まで直接メールしてください。',
-    es: 'El envío falló. Inténtelo de nuevo o escriba directamente a info@laplandvibes.com.',
-    'pt-BR': 'Falha no envio. Tente novamente ou escreva diretamente para info@laplandvibes.com.',
+    es: 'No se ha podido enviar. Inténtenlo de nuevo o escriban a info@laplandvibes.com.',
+    'pt-BR': 'Não foi possível enviar. Tentem de novo ou escrevam para info@laplandvibes.com.',
     'zh-CN': '提交失败。请重试，或直接发送邮件至 info@laplandvibes.com。',
     ko: '전송에 실패했습니다. 다시 시도하거나 info@laplandvibes.com으로 직접 메일을 보내주세요.',
     fr: 'L’envoi a échoué. Réessayez ou écrivez directement à info@laplandvibes.com.',
-    it: 'Invio non riuscito. Riprovi o scriva direttamente a info@laplandvibes.com.',
+    it: 'Invio non riuscito. Riprovate o scrivete direttamente a info@laplandvibes.com.',
     nl: 'Verzenden mislukt. Probeer het opnieuw of mail direct naar info@laplandvibes.com.', sv: 'Det gick inte att skicka. Försök igen eller mejla info@laplandvibes.com direkt.',
   },
   successTitle: {
@@ -326,13 +326,13 @@ const T: Record<FormKey, Localized<string>> = {
     fi: 'Kiitos. Hakemuksenne on perillä.',
     de: 'Danke. Ihre Bewerbung ist eingegangen.',
     ja: 'ありがとうございます。お申し込みを受け付けました。',
-    es: 'Gracias: hemos recibido su solicitud.',
+    es: 'Gracias. Hemos recibido su solicitud.',
     'pt-BR': 'Obrigado. Recebemos a sua candidatura.',
     'zh-CN': '谢谢，我们已收到您的申请。',
     ko: '감사합니다. 신청서가 접수되었습니다.',
     fr: 'Merci. Votre candidature est bien arrivée.',
-    it: 'Grazie. Abbiamo ricevuto la Sua candidatura.',
-    nl: 'Bedankt. Uw aanmelding is binnen.', sv: 'Tack! Din ansökan är registrerad.',
+    it: 'Grazie. Abbiamo ricevuto la vostra candidatura.',
+    nl: 'Bedankt. Uw aanmelding is binnen.', sv: 'Tack. Vi har fått er ansökan.',
   },
   successBody: {
     en: 'We read your application and reply within a few days. Your first enquiry is free.',
@@ -349,18 +349,19 @@ const T: Record<FormKey, Localized<string>> = {
   },
 };
 
+type Virheet = Partial<Record<'businessName' | 'contactName' | 'email' | 'consent', string>>;
+
 export default function PartnerForm() {
   const { lang } = useLang();
   const tr = (k: FormKey) => pickLocalized(T[k], lang);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // [LV-FUNNEL] view = lomake vieritetty näkyviin (kerran), start = 1. fokus,
-  // blocked kerran per submit-yritys (natiivi invalid laukeaa per kenttä).
+  const [virheet, setVirheet] = useState<Virheet>({});
   const funnelData = { lang };
   const formRef = useRef<HTMLFormElement | null>(null);
+  const kiitosRef = useRef<HTMLDivElement | null>(null);
   const startTracked = useRef(false);
-  const blockedTracked = useRef(false);
   useEffect(() => {
     const el = formRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -369,40 +370,55 @@ export default function PartnerForm() {
         track('partner_view', funnelData);
         io.disconnect();
       }
-    }, { threshold: 0.4 });
+    }, { threshold: 0.2 });
     io.observe(el);
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Lomake lyhenee kiitokseksi: tuodaan se näkyviin, jotta lukija ei jää sivun loppuun.
+  useEffect(() => {
+    if (submitted) { kiitosRef.current?.scrollIntoView({ block: 'center' }); kiitosRef.current?.focus({ preventScroll: true }); }
+  }, [submitted]);
   const trackStart = () => {
     if (startTracked.current) return;
     startTracked.current = true;
     track('partner_start', funnelData);
   };
+  const korjattu = (k: keyof Virheet) => { if (virheet[k]) setVirheet((v) => ({ ...v, [k]: undefined })); };
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitting(true);
-    setError(null);
-
     const form = e.currentTarget;
     const data = new FormData(form);
-    const services = data.getAll('services').map(String);
+    const teksti = (k: string) => String(data.get(k) ?? '').trim();
+    const v: Virheet = {};
+    for (const k of ['businessName', 'contactName', 'email'] as const) if (!teksti(k)) v[k] = lomakeTeksti('pakollinen', lang);
+    if (!v.email && !onSahkoposti(teksti('email'))) v.email = lomakeTeksti('sahkoposti', lang);
+    if (!data.get('consent')) v.consent = lomakeTeksti('suostumus', lang);
+    setVirheet(v);
+    const eka = (['businessName', 'contactName', 'email', 'consent'] as const).find((k) => v[k]);
+    if (eka) {
+      track('partner_blocked', { ...funnelData, reason: eka });
+      form.querySelector<HTMLElement>(`[name="${eka}"]`)?.focus();
+      return;
+    }
+
+    setSubmitting(true);
+    setError(null);
     const payload = {
-      lp_hpot: String(data.get('lp_hpot') || ''), // honeypot — non-autofill name
-      businessName: String(data.get('businessName') || ''),
-      contactName: String(data.get('contactName') || ''),
-      email: String(data.get('email') || ''),
-      phone: String(data.get('phone') || ''),
-      website: String(data.get('website') || ''),
-      regions: String(data.get('regions') || ''),
-      years: String(data.get('years') || ''),
-      services,
-      message: String(data.get('message') || ''),
+      lp_hpot: String(data.get('lp_hpot') || ''),
+      businessName: teksti('businessName'),
+      contactName: teksti('contactName'),
+      email: teksti('email'),
+      phone: teksti('phone'),
+      website: teksti('website'),
+      regions: teksti('regions'),
+      years: teksti('years'),
+      services: data.getAll('services').map(String),
+      message: teksti('message'),
       consent: data.get('consent') === 'on',
       lang,
     };
-
     track('partner_submit', funnelData);
     try {
       const res = await fetch('/api/partner', {
@@ -410,15 +426,10 @@ export default function PartnerForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string };
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error || 'failed');
       setSubmitted(true);
       track('partner_success', funnelData);
-      // The form shrinks to the thank-you message; bring it into view so the
-      // page doesn't stay scrolled past it (was landing on the footer).
-      requestAnimationFrame(() => {
-        document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
     } catch {
       setError(tr('error'));
       track('partner_error', funnelData);
@@ -429,113 +440,70 @@ export default function PartnerForm() {
 
   if (submitted) {
     return (
-      <div className="bg-night-light border border-aurora-green/40 rounded-2xl p-8 text-center">
-        <p className="font-heading tracking-wide text-2xl text-white mb-2">
-          {tr('successTitle')}
-        </p>
-        <p className="text-gray-300 text-sm leading-relaxed">
-          {tr('successBody')}
-        </p>
+      <div ref={kiitosRef} tabIndex={-1} className="wd-paneeli wd-kiitos" role="status">
+        <h3>{tr('successTitle')}</h3>
+        <p>{tr('successBody')}</p>
       </div>
     );
   }
 
-  const lbl = 'block text-sm font-medium text-gray-200 mb-1.5';
-  const inp = 'w-full min-h-[48px] rounded-lg bg-night border border-white/10 focus:border-rose focus:ring-1 focus:ring-rose px-3.5 py-2.5 text-base text-white placeholder-gray-500 outline-none transition-colors';
-
   return (
-    <form
-      ref={formRef}
-      onSubmit={handleSubmit}
-      // [LV-FUNNEL] required-kentät estävät submitin natiivisti ennen
-      // handleSubmitia — invalid-capture kertoo MIKÄ kenttä pysäytti.
-      onInvalidCapture={(e) => {
-        if (blockedTracked.current) return;
-        blockedTracked.current = true;
-        window.setTimeout(() => { blockedTracked.current = false; }, 400);
-        const t = e.target as HTMLInputElement;
-        track('partner_blocked', { ...funnelData, reason: t.name || t.id || 'field' });
-      }}
-      className="partner-form bg-night-light border border-white/10 rounded-2xl p-5 sm:p-8 space-y-4 sm:space-y-5"
-    >
-      {/* Honeypot — must stay empty. Renamed from "company" because browser /
-          password-manager autofill fills "company" even when hidden, which
-          silently dropped real human submissions. Non-standard name + ignore
-          hints keep autofill away while still catching fill-everything bots. */}
-      <input type="text" name="lp_hpot" tabIndex={-1} autoComplete="off" aria-hidden="true"
-        data-1p-ignore="true" data-lpignore="true" data-form-type="other"
-        style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+    <form ref={formRef} onSubmit={handleSubmit} noValidate className="wd-paneeli wd-lomake">
+      <input type="text" name="lp_hpot" tabIndex={-1} autoComplete="off" aria-hidden="true" data-1p-ignore="true" data-lpignore="true" data-form-type="other" className="wd-ansa" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="businessName" className={lbl}>{tr('businessName')} *</label>
-          <input id="businessName" name="businessName" required onFocus={trackStart} className={inp} />
-        </div>
-        <div>
-          <label htmlFor="contactName" className={lbl}>{tr('contactName')} *</label>
-          <input id="contactName" name="contactName" required onFocus={trackStart} className={inp} />
-        </div>
+      <div className="wd-lomake-rivi wd-lomake-rivi--3">
+        <Kentta id="businessName" nimi={tr('businessName')} pakollinen virhe={virheet.businessName}>
+          <input id="businessName" name="businessName" autoComplete="organization" required onFocus={trackStart} onInput={() => korjattu('businessName')} {...kuvaus('businessName', virheet.businessName)} />
+        </Kentta>
+        <Kentta id="contactName" nimi={tr('contactName')} pakollinen virhe={virheet.contactName}>
+          <input id="contactName" name="contactName" autoComplete="name" required onFocus={trackStart} onInput={() => korjattu('contactName')} {...kuvaus('contactName', virheet.contactName)} />
+        </Kentta>
+        <Kentta id="email" nimi={tr('email')} pakollinen virhe={virheet.email}>
+          <input id="email" name="email" type="email" autoComplete="email" required onFocus={trackStart} onInput={() => korjattu('email')} {...kuvaus('email', virheet.email)} />
+        </Kentta>
+        <Kentta id="phone" nimi={tr('phone')} ohje={tr('phoneHelp')}>
+          <input id="phone" name="phone" type="tel" autoComplete="tel" onFocus={trackStart} {...kuvaus('phone', undefined, 'ohje')} />
+        </Kentta>
+        <Kentta id="regions" nimi={tr('regions')}>
+          <input id="regions" name="regions" onFocus={trackStart} placeholder={tr('regionsPlaceholder')} />
+        </Kentta>
+        <Kentta id="website" nimi={tr('website')}>
+          <input id="website" name="website" autoComplete="url" onFocus={trackStart} placeholder="www.example.fi" />
+        </Kentta>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="email" className={lbl}>{tr('email')} *</label>
-          <input id="email" name="email" type="email" required onFocus={trackStart} className={inp} />
-        </div>
-        <div>
-          <label htmlFor="phone" className={lbl}>{tr('phone')}</label>
-          <input id="phone" name="phone" type="tel" onFocus={trackStart} className={inp} />
-          <p className="text-xs text-gray-500 mt-1">{tr('phoneHelp')}</p>
-        </div>
-      </div>
+      <Kentta id="years" nimi={tr('years')}>
+        <input id="years" name="years" onFocus={trackStart} placeholder={tr('yearsPlaceholder')} />
+      </Kentta>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="regions" className={lbl}>{tr('regions')}</label>
-          <input id="regions" name="regions" onFocus={trackStart} className={inp} placeholder={tr('regionsPlaceholder')} />
-        </div>
-        <div>
-          <label htmlFor="website" className={lbl}>{tr('website')}</label>
-          <input id="website" name="website" onFocus={trackStart} className={inp} placeholder="laplandromance.fi · @handle" />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="years" className={lbl}>{tr('years')}</label>
-        <input id="years" name="years" onFocus={trackStart} className={inp} placeholder={tr('yearsPlaceholder')} />
-      </div>
-
-      <div>
-        <label className={lbl}>{tr('servicesLabel')}</label>
-        <p className="text-xs text-gray-400 mb-3">{tr('servicesHelp')}</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <fieldset className="wd-kentta">
+        <legend className="wd-kentta-nimi">{tr('servicesLabel')}</legend>
+        <p className="wd-kentta-ohje">{tr('servicesHelp')}</p>
+        <div className="wd-ruudut">
           {SERVICE_KEYS.map((key) => (
-            <label key={key} className="flex items-center gap-2.5 text-sm rounded-lg px-3 py-2.5 cursor-pointer transition-colors"
-              style={{ background: '#FFFFFF', border: '1px solid #B0997F', color: '#1F1612' }}>
-              <input type="checkbox" name="services" value={key} onFocus={trackStart} className="w-4 h-4 rounded shrink-0" style={{ accentColor: '#C9466A' }} />
+            <label key={key} className="wd-ruutu">
+              <input type="checkbox" name="services" value={key} onFocus={trackStart} />
               <span>{pickLocalized(SERVICE_LABELS[key], lang)}</span>
             </label>
           ))}
         </div>
+      </fieldset>
+
+      <Kentta id="message" nimi={tr('message')}>
+        <textarea id="message" name="message" rows={4} onFocus={trackStart} placeholder={tr('messagePlaceholder')} />
+      </Kentta>
+
+      <div className="wd-kentta">
+        <label className="wd-ruutu">
+          <input type="checkbox" name="consent" required onFocus={trackStart} onChange={() => korjattu('consent')} {...kuvaus('consent', virheet.consent)} />
+          <span>{tr('consent')}</span>
+        </label>
+        {virheet.consent && <p id="consent-virhe" className="wd-virhe" role="alert">{virheet.consent}</p>}
       </div>
 
-      <div>
-        <label htmlFor="message" className={lbl}>{tr('message')}</label>
-        <textarea id="message" name="message" rows={4} onFocus={trackStart} className={inp}
-          placeholder={tr('messagePlaceholder')} />
-      </div>
+      {error && <p className="wd-virhe" role="alert">{error}</p>}
 
-      <label className="flex items-start gap-3 text-sm text-gray-300">
-        <input type="checkbox" name="consent" required onFocus={trackStart} className="mt-1 w-4 h-4 rounded shrink-0" style={{ accentColor: '#C9466A' }} />
-        <span>{tr('consent')}</span>
-      </label>
-
-      {error && <p className="text-rose text-sm">{error}</p>}
-
-      <button type="submit" disabled={submitting}
-        className="w-full inline-flex items-center justify-center px-6 py-3.5 bg-rose hover:bg-pink disabled:opacity-60 text-white font-semibold rounded-full transition-colors shadow-lg shadow-rose/30">
-        {submitting ? tr('submitting') : tr('submit')}
-      </button>
+      <button type="submit" disabled={submitting} className="ev-nappi ev-nappi--teko">{submitting ? tr('submitting') : <>{tr('submit')}<Nuoli /></>}</button>
     </form>
   );
 }

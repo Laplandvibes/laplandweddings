@@ -51,7 +51,7 @@ const t_zhCN = {
     season: '季节',
     capacity: '容量',
     priceFrom: '起价',
-    priceRange: '价格范围',
+    priceRange: '价格档次',
     languages: '语言',
     strengths: '优势',
     features: '亮点',

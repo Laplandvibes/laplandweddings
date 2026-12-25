@@ -1,22 +1,20 @@
-import Section from '../../components/Section';
 import SEO from '../../components/SEO';
-import { LEGAL_META } from '../../lib/legalMeta.mjs';
-import { useTr, useLang } from '../../i18n/LangContext';
+import { useTr } from '../../i18n/LangContext';
+import { useOtsikot } from '../../lib/otsikot';
 
 export default function Terms() {
   const tr = useTr();
-  const { dataLang } = useLang();
-  const { title, paragraphs } = tr.legal.terms;
+  const o = useOtsikot('/terms');
+  const { paragraphs } = tr.legal.terms;
   return (
-    <>
-      <SEO title={LEGAL_META['/terms'][dataLang].title} description={LEGAL_META['/terms'][dataLang].description} path="/terms" />
-      <Section title={title} titleAs="h1">
-        <div className="prose prose-invert max-w-3xl mx-auto text-gray-300 space-y-4">
-          {paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+    <section className="wd-ehdot">
+      <SEO title={o.title} description={o.description} path="/terms" />
+      <div className="ev-sisus">
+        <div className="wd-ehdot-kortti">
+          <h1>{o.h1}</h1>
+          {paragraphs.map((p) => <p key={p}>{p}</p>)}
         </div>
-      </Section>
-    </>
+      </div>
+    </section>
   );
 }

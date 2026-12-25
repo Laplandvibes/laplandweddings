@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Lock, Mail, CheckCircle2 } from 'lucide-react';
 import { useLang } from '../i18n/LangContext';
 import { pickLocalized, type Localized } from '../data/localized';
+import { lomakeTeksti, onSahkoposti } from '../data/lomakeTekstit';
+import { Kentta, kuvaus } from './Kentta';
+import { Nuoli, Osio, Pallot } from './evOsat';
 
 /**
- * [LV-FUNNEL 2026-08-21] Lomakesuppilon eventit Umamiin — paikallinen apuri,
- * ei jaettua importtia (vendoroitu sync on refresh-only). Ei saa koskaan
- * rikkoa lomaketta. Standardi: memory _procedural/lv_form_funnel_events.md.
+ * [LV-FUNNEL 2026-08-21] Lomakesuppilon eventit Umamiin, paikallinen apuri. Ei saa koskaan rikkoa lomaketta.
  */
 function track(event: string, data?: Record<string, unknown>) {
   try {
@@ -17,7 +17,7 @@ function track(event: string, data?: Record<string, unknown>) {
 const STORAGE_KEY = 'laplandweddings_checklist_unlocked';
 
 type GateKey =
-  | 'eyebrow' | 'title' | 'sub'
+  | 'eyebrow' | 'sub'
   | 'bulletA' | 'bulletB' | 'bulletC' | 'bulletD'
   | 'firstNameLabel' | 'emailLabel' | 'emailPlaceholder'
   | 'consent' | 'submit' | 'submitting' | 'privacy';
@@ -36,31 +36,18 @@ const GATE: Record<GateKey, Localized<string>> = {
     it: 'Lista gratuita',
     nl: 'Gratis checklist', sv: 'Gratis checklista',
   },
-  title: {
-    en: 'DVV wedding checklist for foreign couples',
-    fi: 'DVV-tarkistuslista ulkomaalaisille pareille',
-    de: 'DVV-Checkliste für ausländische Paare',
-    ja: '外国人カップル向けDVV結婚式チェックリスト（印刷可PDF）',
-    es: 'Lista DVV para parejas extranjeras',
-    'pt-BR': 'Checklist DVV para casais estrangeiros',
-    'zh-CN': '外国新人DVV结婚手续清单（可打印PDF）',
-    ko: '외국인 커플을 위한 DVV 결혼식 체크리스트(인쇄용 PDF)',
-    fr: 'Liste DVV pour couples étrangers',
-    it: 'Checklist DVV per coppie straniere',
-    nl: 'DVV-checklist voor buitenlandse paren', sv: 'DVV-checklista för utländska par',
-  },
   sub: {
     en: 'Give your email address and you see the list right away. You also get our newsletter about Lapland weddings. You can unsubscribe at any time.',
-    fi: 'Anna sähköpostiosoitteesi, niin näet listan heti. Saat myös uutiskirjeen Lapin häistä. Voit perua sen milloin vain.',
+    fi: 'Antakaa sähköpostiosoitteenne, niin näette listan heti. Saatte myös uutiskirjeen Lapin häistä. Voitte perua sen milloin vain.',
     de: 'Geben Sie Ihre E-Mail-Adresse ein, dann sehen Sie die Liste sofort. Sie bekommen auch unseren Newsletter zu Hochzeiten in Lappland. Sie können ihn jederzeit abbestellen.',
     ja: 'メールアドレスを入力すると、すぐにリストをご覧いただけます。ラップランドの結婚式についてのニュースレターもお届けします。配信はいつでも停止できます。',
-    es: 'Deje su correo electrónico y verá la lista al momento. También recibirá el boletín sobre bodas en Laponia. Puede darse de baja cuando quiera.',
-    'pt-BR': 'Informe seu e-mail e veja a lista na hora. Você também recebe a newsletter sobre casamentos na Lapônia. Pode cancelar quando quiser.',
+    es: 'Dejen su correo electrónico y verán la lista al momento. También recibirán el boletín sobre bodas en Laponia. Pueden darse de baja cuando quieran.',
+    'pt-BR': 'Informem seu e-mail e vejam a lista na hora. Vocês também recebem a newsletter sobre casamentos na Lapônia. Podem cancelar quando quiserem.',
     'zh-CN': '留下您的邮箱地址，马上就能看到清单。您还会收到关于拉普兰婚礼的电子简报。您可以随时退订。',
     ko: '이메일 주소를 입력하시면 바로 목록을 볼 수 있습니다. 라플란드 결혼식 뉴스레터도 함께 받게 됩니다. 구독은 언제든 취소할 수 있습니다.',
     fr: 'Indiquez votre adresse e-mail et vous verrez la liste tout de suite. Vous recevrez aussi notre newsletter sur les mariages en Laponie. Vous pouvez vous désinscrire à tout moment.',
-    it: 'Inserisca il Suo indirizzo email e vedrà subito la lista. Riceverà anche la newsletter sui matrimoni in Lapponia. Può annullare l’iscrizione in qualsiasi momento.',
-    nl: 'Vul uw e-mailadres in, dan ziet u de lijst meteen. U krijgt ook onze nieuwsbrief over bruiloften in Lapland. U kunt zich op elk moment afmelden.', sv: 'Ange din e-postadress så ser du listan direkt. Du får också vårt nyhetsbrev om bröllop i Lappland. Du kan avsluta det när som helst.',
+    it: 'Inserite il vostro indirizzo email e vedrete subito la lista. Riceverete anche la newsletter sui matrimoni in Lapponia. Potete annullare l’iscrizione in qualsiasi momento.',
+    nl: 'Vul uw e-mailadres in, dan ziet u de lijst meteen. U krijgt ook onze nieuwsbrief over bruiloften in Lapland. U kunt zich op elk moment afmelden.', sv: 'Ange er e-postadress så ser ni listan direkt. Ni får också vårt nyhetsbrev om bröllop i Lappland. Ni kan avsluta det när som helst.',
   },
   bulletA: {
     en: 'All the paperwork on one page',
@@ -103,16 +90,16 @@ const GATE: Record<GateKey, Localized<string>> = {
   },
   bulletD: {
     en: 'You can print or save the list',
-    fi: 'Voit tulostaa listan tai tallentaa sen',
+    fi: 'Voitte tulostaa listan tai tallentaa sen',
     de: 'Sie können die Liste ausdrucken oder speichern',
     ja: 'リストは印刷も保存もできる',
-    es: 'Puede imprimir la lista o guardarla',
-    'pt-BR': 'Você pode imprimir ou salvar a lista',
+    es: 'Pueden imprimir la lista o guardarla',
+    'pt-BR': 'Vocês podem imprimir ou salvar a lista',
     'zh-CN': '清单可以打印或保存',
     ko: '목록을 인쇄하거나 저장할 수 있습니다',
     fr: 'Vous pouvez imprimer ou enregistrer la liste',
-    it: 'Può stampare la lista o salvarla',
-    nl: 'U kunt de lijst printen of opslaan', sv: 'Du kan skriva ut eller spara listan',
+    it: 'Potete stampare la lista o salvarla',
+    nl: 'U kunt de lijst printen of opslaan', sv: 'Ni kan skriva ut eller spara listan',
   },
   firstNameLabel: {
     en: 'First name (optional)',
@@ -128,17 +115,17 @@ const GATE: Record<GateKey, Localized<string>> = {
     nl: 'Voornaam (optioneel)', sv: 'Förnamn (valfritt)',
   },
   emailLabel: {
-    en: 'Email address *',
-    fi: 'Sähköpostiosoite *',
-    de: 'E-Mail-Adresse *',
-    ja: 'メールアドレス *',
-    es: 'Correo electrónico *',
-    'pt-BR': 'Endereço de e-mail *',
-    'zh-CN': '电子邮箱 *',
-    ko: '이메일 주소 *',
-    fr: 'Adresse e-mail *',
-    it: 'Indirizzo email *',
-    nl: 'E-mailadres *', sv: 'E-postadress *',
+    en: 'Email address',
+    fi: 'Sähköpostiosoite',
+    de: 'E-Mail-Adresse',
+    ja: 'メールアドレス',
+    es: 'Correo electrónico',
+    'pt-BR': 'Endereço de e-mail',
+    'zh-CN': '电子邮箱',
+    ko: '이메일 주소',
+    fr: 'Adresse e-mail',
+    it: 'Indirizzo email',
+    nl: 'E-mailadres', sv: 'E-postadress',
   },
   emailPlaceholder: {
     en: 'you@email.com',
@@ -167,17 +154,17 @@ const GATE: Record<GateKey, Localized<string>> = {
     nl: 'U mag mij e-mails sturen over bruiloften in Lapland. Ik kan mijn toestemming op elk moment intrekken.', sv: 'Ni får skicka e-post till mig om bröllop i Lappland. Jag kan ta tillbaka mitt samtycke när som helst.',
   },
   submit: {
-    en: 'Open the checklist →',
-    fi: 'Avaa tarkistuslista →',
-    de: 'Checkliste öffnen →',
-    ja: 'チェックリストを開く →',
-    es: 'Abrir la lista →',
-    'pt-BR': 'Abrir a checklist →',
-    'zh-CN': '打开清单 →',
-    ko: '체크리스트 열기 →',
-    fr: 'Ouvrir la checklist →',
-    it: 'Apra la checklist →',
-    nl: 'Open de checklist →', sv: 'Öppna checklistan →',
+    en: 'Open the checklist',
+    fi: 'Avaa tarkistuslista',
+    de: 'Checkliste öffnen',
+    ja: 'チェックリストを開く',
+    es: 'Abrir la lista',
+    'pt-BR': 'Abrir a checklist',
+    'zh-CN': '打开清单',
+    ko: '체크리스트 열기',
+    fr: 'Ouvrir la checklist',
+    it: 'Aprite la checklist',
+    nl: 'Open de checklist', sv: 'Öppna checklistan',
   },
   submitting: {
     en: 'Sending…',
@@ -193,45 +180,40 @@ const GATE: Record<GateKey, Localized<string>> = {
     nl: 'Verzenden…', sv: 'Skickar…',
   },
   privacy: {
-    en: 'Your details are safe with the LaplandVibes network. We never share your email with third parties.',
-    fi: 'Tietosi ovat turvassa LaplandVibes-verkostossa. Emme jaa sähköpostiasi kolmansille osapuolille.',
-    de: 'Ihre Daten sind im LaplandVibes-Netzwerk sicher. Wir geben Ihre E-Mail niemals an Dritte weiter.',
-    ja: 'お客様の情報はLaplandVibesネットワークで安全に保護されます。メールアドレスを第三者と共有することはありません。',
-    es: 'Sus datos están seguros en la red LaplandVibes. Nunca compartimos su correo con terceros.',
-    'pt-BR': 'Seus dados estão seguros na rede LaplandVibes. Nunca compartilhamos seu e-mail com terceiros.',
-    'zh-CN': '您的信息在 LaplandVibes 网络中是安全的。我们绝不会与第三方分享您的邮箱。',
-    ko: '귀하의 정보는 LaplandVibes 네트워크에서 안전하게 보호됩니다. 이메일을 제3자와 공유하지 않습니다.',
-    fr: 'Vos données sont en sécurité au sein du réseau LaplandVibes. Nous ne partageons jamais votre e-mail avec des tiers.',
-    it: 'I Suoi dati sono al sicuro nella rete LaplandVibes. Non condividiamo mai la Sua email con terze parti.',
-    nl: 'Uw gegevens zijn veilig binnen het LaplandVibes-netwerk. We delen uw e-mail nooit met derden.', sv: 'Dina uppgifter är trygga hos LaplandVibes-nätverket. Vi delar aldrig din e-postadress med tredje part.',
+    en: 'We do not give your details to anyone else without your permission.',
+    fi: 'Emme anna tietojanne muille ilman lupaanne.',
+    de: 'Wir geben Ihre Daten ohne Ihre Erlaubnis nicht an andere weiter.',
+    ja: 'おふたりの情報を、許可なくほかの人に渡すことはありません。',
+    es: 'No damos sus datos a nadie más sin su permiso.',
+    'pt-BR': 'Não passamos os dados de vocês a ninguém sem a sua permissão.',
+    'zh-CN': '未经你们同意，我们不会把你们的信息交给他人。',
+    ko: '허락 없이 두 분의 정보를 다른 사람에게 넘기지 않습니다.',
+    fr: 'Nous ne transmettons vos données à personne sans votre accord.',
+    it: 'Non diamo i vostri dati a nessun altro senza il vostro permesso.',
+    nl: 'We geven uw gegevens niet aan anderen zonder uw toestemming.',
+    sv: 'Vi lämnar inte ut era uppgifter till någon annan utan ert tillstånd.',
   },
 };
 
 const GATE_ERROR: Localized<string> = {
   en: 'We could not send it. Please try again.',
-  fi: 'Lähetys ei onnistunut. Yritä uudelleen.',
+  fi: 'Lähetys ei onnistunut. Yrittäkää uudelleen.',
   de: 'Das Senden hat nicht geklappt. Bitte versuchen Sie es noch einmal.',
   ja: '送信できませんでした。もう一度お試しください。',
-  es: 'No se ha podido enviar. Inténtelo de nuevo.',
-  'pt-BR': 'Não foi possível enviar. Tente de novo.',
+  es: 'No se ha podido enviar. Inténtenlo de nuevo.',
+  'pt-BR': 'Não foi possível enviar. Tentem de novo.',
   'zh-CN': '发送失败。请重试。',
   ko: '전송하지 못했습니다. 다시 시도하세요.',
   fr: 'L’envoi a échoué. Veuillez réessayer.',
-  it: 'Invio non riuscito. Riprovi.',
+  it: 'Invio non riuscito. Riprovate.',
   nl: 'Verzenden is niet gelukt. Probeer het opnieuw.', sv: 'Det gick inte att skicka. Försök igen.',
 };
 
-interface Props {
-  children: ReactNode;
-}
-
 /**
- * Gates the DVV checklist behind a one-time email signup. Once submitted,
- * sets a localStorage flag and reveals the children. The signup hits
- * `/api/newsletter` which subscribes to the LV Resend audience and sends
- * a welcome email with the same checklist URL.
+ * Tarkistuslista avautuu, kun lukija tilaa uutiskirjeen. Tilaus lähtee osoitteeseen /api/newsletter, ja lista näkyy samalla sivulla heti.
+ * Jos lähetys epäonnistuu, nimi ja osoite jäävät kenttiin ja ilmoitus näkyy napin yläpuolella.
  */
-export default function ChecklistGate({ children }: Props) {
+export default function ChecklistGate({ children }: { children: ReactNode }) {
   const { lang } = useLang();
   const [unlocked, setUnlocked] = useState(false);
   const [email, setEmail] = useState('');
@@ -239,20 +221,15 @@ export default function ChecklistGate({ children }: Props) {
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [virheet, setVirheet] = useState<{ email?: string; consent?: string }>({});
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.localStorage.getItem(STORAGE_KEY) === 'true') {
-      setUnlocked(true);
-    }
+    try { if (window.localStorage.getItem(STORAGE_KEY) === 'true') setUnlocked(true); } catch { /* selain estää muistin */ }
   }, []);
 
-  // [LV-FUNNEL] view = portti vieritetty näkyviin (kerran; IO ei ehdi laueta
-  // jos localStorage avaa portin heti mountissa), start = 1. fokus, blocked
-  // kerran per submit-yritys (natiivi invalid laukeaa per kenttä).
   const funnelData = { lang };
-  const gateRef = useRef<HTMLDivElement | null>(null);
+  const gateRef = useRef<HTMLFormElement | null>(null);
   const startTracked = useRef(false);
-  const blockedTracked = useRef(false);
   useEffect(() => {
     const el = gateRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -272,8 +249,20 @@ export default function ChecklistGate({ children }: Props) {
     track('checklist_start', funnelData);
   };
 
-  async function submit(e: FormEvent) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    const v: { email?: string; consent?: string } = {};
+    if (!email.trim()) v.email = lomakeTeksti('pakollinen', lang);
+    else if (!onSahkoposti(email)) v.email = lomakeTeksti('sahkoposti', lang);
+    if (!consent) v.consent = lomakeTeksti('suostumus', lang);
+    setVirheet(v);
+    const eka = v.email ? 'email' : v.consent ? 'consent' : null;
+    if (eka) {
+      track('checklist_blocked', { ...funnelData, reason: eka });
+      form.querySelector<HTMLElement>(`[name="${eka}"]`)?.focus();
+      return;
+    }
     setSubmitting(true);
     setError(null);
     track('checklist_submit', funnelData);
@@ -281,13 +270,10 @@ export default function ChecklistGate({ children }: Props) {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, firstName, lang, consent }),
+        body: JSON.stringify({ email: email.trim(), firstName: firstName.trim(), lang, consent }),
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || 'failed');
-      }
-      window.localStorage.setItem(STORAGE_KEY, 'true');
+      if (!res.ok) throw new Error('failed');
+      try { window.localStorage.setItem(STORAGE_KEY, 'true'); } catch { /* selain estää muistin */ }
       setUnlocked(true);
       track('checklist_success', funnelData);
     } catch {
@@ -299,95 +285,37 @@ export default function ChecklistGate({ children }: Props) {
   }
 
   if (unlocked) return <>{children}</>;
-
-  const t = Object.fromEntries(
-    (Object.keys(GATE) as GateKey[]).map((k) => [k, pickLocalized(GATE[k], lang)]),
-  ) as Record<GateKey, string>;
+  const t = (k: GateKey) => pickLocalized(GATE[k], lang);
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 py-12">
-      <div ref={gateRef} className="max-w-xl w-full bg-night-light/70 border border-white/10 rounded-3xl p-7 sm:p-10 shadow-2xl">
-        <div className="flex items-center gap-3 text-rose mb-5">
-          <Lock className="w-5 h-5" />
-          <p className="uppercase tracking-[0.25em] text-[11px] font-semibold">{t.eyebrow}</p>
-        </div>
-        <h1 className="font-heading text-2xl sm:text-3xl text-white tracking-wide leading-tight mb-3">{t.title}</h1>
-        <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">{t.sub}</p>
-
-        <ul className="space-y-2 mb-7">
-          {[t.bulletA, t.bulletB, t.bulletC, t.bulletD].map((b) => (
-            <li key={b} className="flex items-start gap-3 text-sm text-gray-200">
-              <CheckCircle2 className="w-5 h-5 text-aurora-green flex-shrink-0 mt-0.5" />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-
-        <form
-          onSubmit={submit}
-          // [LV-FUNNEL] required-kentät estävät submitin natiivisti ennen
-          // submit-handleria — invalid-capture kertoo MIKÄ kenttä pysäytti.
-          onInvalidCapture={(e) => {
-            if (blockedTracked.current) return;
-            blockedTracked.current = true;
-            window.setTimeout(() => { blockedTracked.current = false; }, 400);
-            const t = e.target as HTMLInputElement;
-            track('checklist_blocked', { ...funnelData, reason: t.type === 'checkbox' ? 'consent' : 'email' });
-          }}
-          className="space-y-4"
-        >
-          <div>
-            <label htmlFor="firstName" className="block text-xs font-medium text-gray-300 mb-1.5">{t.firstNameLabel}</label>
-            <input
-              id="firstName"
-              type="text"
-              value={firstName}
-              onFocus={trackStart}
-              onChange={(e) => setFirstName(e.target.value)}
-              className="w-full min-h-[48px] rounded-lg bg-night border border-white/10 focus:border-rose focus:ring-1 focus:ring-rose px-3.5 py-2.5 text-base text-white placeholder-gray-500 outline-none transition-colors"
-            />
+    <Osio>
+      <div className="wd-kaksi">
+        <section className="wd-paneeli">
+          <h2>{t('eyebrow')}</h2>
+          <Pallot rivit={[t('bulletA'), t('bulletB'), t('bulletC'), t('bulletD')]} />
+        </section>
+        <form ref={gateRef} onSubmit={submit} noValidate className="wd-paneeli wd-lomake">
+          <p>{t('sub')}</p>
+          <div className="wd-lomake-rivi">
+            <Kentta id="email" nimi={t('emailLabel')} pakollinen virhe={virheet.email}>
+              <input id="email" name="email" type="email" autoComplete="email" required value={email} placeholder={t('emailPlaceholder')} onFocus={trackStart} onChange={(e) => { setEmail(e.target.value); setVirheet((v) => ({ ...v, email: undefined })); }} {...kuvaus('email', virheet.email)} />
+            </Kentta>
+            <Kentta id="firstName" nimi={t('firstNameLabel')}>
+              <input id="firstName" name="firstName" autoComplete="given-name" value={firstName} onFocus={trackStart} onChange={(e) => setFirstName(e.target.value)} />
+            </Kentta>
           </div>
-          <div>
-            <label htmlFor="email" className="block text-xs font-medium text-gray-300 mb-1.5">{t.emailLabel}</label>
-            <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-              <input
-                id="email"
-                type="email"
-                required
-                value={email}
-                onFocus={trackStart}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t.emailPlaceholder}
-                className="w-full min-h-[48px] rounded-lg bg-night border border-white/10 focus:border-rose focus:ring-1 focus:ring-rose pl-10 pr-3.5 py-2.5 text-base text-white placeholder-gray-500 outline-none transition-colors"
-              />
-            </div>
+          <div className="wd-kentta">
+            <label className="wd-ruutu">
+              <input type="checkbox" name="consent" required checked={consent} onFocus={trackStart} onChange={(e) => { setConsent(e.target.checked); setVirheet((v) => ({ ...v, consent: undefined })); }} {...kuvaus('consent', virheet.consent)} />
+              <span>{t('consent')}</span>
+            </label>
+            {virheet.consent && <p id="consent-virhe" className="wd-virhe" role="alert">{virheet.consent}</p>}
           </div>
-          <label className="flex items-start gap-3 text-xs text-gray-400 leading-relaxed">
-            <input
-              type="checkbox"
-              required
-              checked={consent}
-              onFocus={trackStart}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded border-white/20 bg-night-light text-rose focus:ring-rose"
-            />
-            <span>{t.consent}</span>
-          </label>
-
-          {error && <p className="text-rose text-sm">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 bg-rose hover:bg-pink disabled:opacity-60 text-white font-semibold rounded-full transition-colors shadow-lg shadow-rose/30"
-          >
-            {submitting ? t.submitting : t.submit}
-          </button>
-
-          <p className="text-[11px] text-gray-500 leading-relaxed text-center">{t.privacy}</p>
+          {error && <p className="wd-virhe" role="alert">{error}</p>}
+          <button type="submit" disabled={submitting} className="ev-nappi ev-nappi--teko">{submitting ? t('submitting') : <>{t('submit')}<Nuoli /></>}</button>
+          <p className="wd-kentta-ohje">{t('privacy')}</p>
         </form>
       </div>
-    </div>
+    </Osio>
   );
 }

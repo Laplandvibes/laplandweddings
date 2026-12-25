@@ -1,74 +1,42 @@
-import Section from '../../components/Section';
 import SEO from '../../components/SEO';
-import { LEGAL_META } from '../../lib/legalMeta.mjs';
 import { useTr, useLang } from '../../i18n/LangContext';
+import { useOtsikot } from '../../lib/otsikot';
+
+/** Peruutussivu on koko verkostossa vain hubilla, koska uutiskirjelista on yksi. Loppukauttaviiva säästää lukijalta turhan uudelleenohjauksen. */
+const HUBIN_KIELI: Record<string, string> = {
+  en: '', fi: 'fi/', de: 'de/', ja: 'ja/', es: 'es/', 'pt-BR': 'br/', 'zh-CN': 'cn/', ko: 'kr/', fr: 'fr/', it: 'it/', nl: 'nl/', sv: 'sv/',
+};
 
 export default function Privacy() {
   const tr = useTr();
-  // useLang palauttaa koko kontekstin, ei kielikoodia — vrt. LangContextValue.
-  const { dataLang } = useLang();
+  const { lang } = useLang();
+  const o = useOtsikot('/privacy');
   const {
-    title, updated, controllerLabel, paragraphs, newsletterBefore, unsubLabel, newsletterAfter,
-    turnstileBefore, turnstileLabel, turnstileAfter,
+    updated, controllerLabel, paragraphs, newsletterBefore, unsubLabel, newsletterAfter, turnstileBefore, turnstileLabel, turnstileAfter,
   } = tr.legal.privacy;
-
-  /**
-   * Peruutussivu on koko verkostossa vain hubilla, koska uutiskirjelista on
-   * yksi. Osoite rakennetaan tässä samasta lokaalikartasta kuin hubin omat
-   * polut (pt-BR -> br, zh-CN -> cn, ko -> kr) ja loppukauttaviivan kanssa:
-   * ilman sitä Cloudflare vastaa 308:lla ja linkki kulkee turhan hypyn kautta.
-   */
-  const HUB_SEGMENTTI: Record<string, string> = {
-    en: '', fi: 'fi', de: 'de', ja: 'ja', es: 'es', 'pt-BR': 'br',
-    'zh-CN': 'cn', ko: 'kr', fr: 'fr', it: 'it', nl: 'nl', sv: 'sv',
-  };
-  const seg = HUB_SEGMENTTI[dataLang] ?? '';
-  const unsubHref = `https://laplandvibes.com/${seg ? `${seg}/` : ''}unsubscribe/`;
   return (
-    <>
-      <SEO title={LEGAL_META['/privacy'][dataLang].title} description={LEGAL_META['/privacy'][dataLang].description} path="/privacy" />
-      <Section title={title} titleAs="h1">
-        <div className="prose prose-invert max-w-3xl mx-auto text-gray-300 space-y-4">
-          <p className="text-sm text-gray-400">{updated}</p>
-          <p>
-            {controllerLabel}: <strong>LaPeso Oy</strong>, info@laplandvibes.com.
-          </p>
-          {paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-          {/* Cloudflare Turnstile (yhteydenottolomakkeen ihmistarkistus, näkymätön tila):
-              Cloudflaren ehto on, että seloste viittaa Turnstile Privacy Addendum -asiakirjaan. */}
+    <section className="wd-ehdot">
+      <SEO title={o.title} description={o.description} path="/privacy" />
+      <div className="ev-sisus">
+        <div className="wd-ehdot-kortti">
+          <h1>{o.h1}</h1>
+          <p className="wd-pieni">{updated}</p>
+          <p><strong>{controllerLabel}</strong><br />LaPeso Oy, <a href="mailto:info@laplandvibes.com">info@laplandvibes.com</a></p>
+          {paragraphs.map((p) => <p key={p}>{p}</p>)}
+          {/* Cloudflare Turnstile (yhteydenottolomakkeen ihmistarkistus): Cloudflaren ehto on, että seloste viittaa tähän asiakirjaan. */}
           <p>
             {turnstileBefore}
-            <a
-              href="https://www.cloudflare.com/turnstile-privacy-policy/"
-              target="_blank"
-              rel="noopener"
-              className="text-vibe-pink underline hover:text-pink-300"
-            >
-              {turnstileLabel}
-            </a>
+            <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">{turnstileLabel}</a>
             {turnstileAfter}
           </p>
-          {/* 🔴 Uutiskirje. Sivustolla on NewsletterPopup, joka kerää osoitteita
-              verkoston yhteiselle listalle — tämä seloste kuvasi 22.8.2026 asti
-              vain yhteydenottolomakkeen, eikä peruutustapaa mainittu missään.
-              Linkki on aito <a>, ei pelkkä osoite tekstissä: linkkivahti näkee
-              vain linkkejä, ja lukija tarvitsee klikattavan. */}
+          {/* Uutiskirje: käsittely ja peruutustapa (tietosuoja-asetuksen 13 artikla). Linkki on oikea linkki, jotta peruutus onnistuu heti. */}
           <p>
             {newsletterBefore}
-            <a
-              href={unsubHref}
-              target="_blank"
-              rel="noopener"
-              className="text-vibe-pink underline hover:text-pink-300"
-            >
-              {unsubLabel}
-            </a>
+            <a href={`https://laplandvibes.com/${HUBIN_KIELI[lang] ?? ''}unsubscribe/`} target="_blank" rel="noopener">{unsubLabel}</a>
             {newsletterAfter}
           </p>
         </div>
-      </Section>
-    </>
+      </div>
+    </section>
   );
 }

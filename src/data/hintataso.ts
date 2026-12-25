@@ -1,8 +1,8 @@
-import type { PriceTier } from '../data/venues';
+import type { PriceTier } from './venues';
 import type { Lang } from '../i18n/translations';
-import { pickLocalized, type Localized } from '../data/localized';
+import { pickLocalized, type Localized } from './localized';
 
-const labels: Record<PriceTier, Localized<string>> = {
+const TASOT: Record<PriceTier, Localized<string>> = {
   '€€': {
     en: 'Affordable',
     fi: 'Edullinen',
@@ -47,16 +47,5 @@ const labels: Record<PriceTier, Localized<string>> = {
   },
 };
 
-/** The price level as a word. The €€ / €€€ / €€€€ marks are not shown anywhere
-    (Vesa 2026-09-28: "näyttää tyhmältä"); the tier stays only as data and filter value. */
-export function priceTierLabel(tier: PriceTier, lang: Lang): string {
-  return pickLocalized(labels[tier], lang);
-}
-
-export default function PriceTierBadge({ tier, lang }: { tier: PriceTier; lang: Lang }) {
-  return (
-    <span className="inline-flex items-center rounded-full bg-gold/10 border border-gold/30 px-2.5 py-1 text-xs font-semibold text-gold">
-      {priceTierLabel(tier, lang)}
-    </span>
-  );
-}
+/** Hintataso sanana. Merkkejä €€ tai €€€ ei näytetä missään (Vesa 28.9.2026), ne ovat vain datassa ja rajauksen arvona. */
+export const priceTierLabel = (tier: PriceTier, lang: Lang): string => pickLocalized(TASOT[tier], lang);

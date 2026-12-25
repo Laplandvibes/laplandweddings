@@ -51,7 +51,7 @@ const t_nl = {
     season: 'Seizoen',
     capacity: 'Capaciteit',
     priceFrom: 'Vanaf',
-    priceRange: 'Prijsklasse',
+    priceRange: 'Prijsniveau',
     languages: 'Talen',
     strengths: 'Sterke punten',
     features: 'Hoogtepunten',

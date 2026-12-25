@@ -1,30 +1,18 @@
-import { ArrowUpRight } from 'lucide-react';
 import { useLang } from '../i18n/LangContext';
 import type { Lang } from '../i18n/translations';
-import Section from './Section';
-import ImgCredit, { type ImageCredit } from './ImgCredit';
+import type { ImageCredit } from './ImgCredit';
+import Kuva, { RIVI_3 } from './Kuva';
+import { Nuoli, Osio } from './evOsat';
 import { isWinterSeason } from '../data/season';
 import { sisterHref } from '../lib/sisterHref';
 
 /**
- * Contextual sibling links into the LaplandVibes network for couples planning a
- * Lapland wedding. These are editorial cross-links (NOT monetised affiliate
- * CTAs), so they use rel="noopener" only — never the affiliate `sponsored
- * nofollow` rel. Canonical sibling URLs come from the shared Footer / SITE-MAP.md.
- * Anchors use descriptive KEYWORD text, not bare brand names.
- *
- * Each href is a DEEP page that delivers the card's promise, NOT the sibling
- * homepage (Vesa 2026-07-08). Verified live 200 + matching title:
- *  → laplandstays.com/property-types/ — where the couple + guests will stay
- *  → laplandvisit.com/itineraries/    — planning the wider Lapland trip
- *  → laplandtransport.com/lapland-guide/ — getting everyone to Lapland (flights, transfers)
- *
- * All 12 locales carry native copy (matches the project's i18n bar).
+ * Kolme verkoston omaa opasta vieraille: majoitus, tekeminen ja matka. Ne ovat toimituksellisia linkkejä, eivät kumppanilinkkejä, joten
+ * rel on pelkkä noopener. Linkki vie aina lukijan omalle kielelle (sisterHref) ja sivulle, joka lunastaa kortin lupauksen.
  */
 type Card = { href: string; label: string; body: string };
 
-/** One own photograph per card (Vesa 19.9.: "jättää tosi kylmäksi … kuvat voisivat nostaa tämän arvoa").
-    July 2026 road trip, masters in D:\_puhelin_staging\kuvat; receipts in public/images/KUVALAHTEET.json. */
+/** Oma valokuva heinäkuulta 2026 tai lisensoitu talvikuva. Kuitit: public/images/KUVALAHTEET.json. */
 const IMAGES: Array<{ src: string; alt: Record<Lang, string>; winter: { src: string; alt: Record<Lang, string>; credit: ImageCredit } }> = [
   { src: '/images/own/kemijarvi-lake-terrace-summer.webp', winter: {
     src: '/images/winter/cabin-lakeside-winter.webp',
@@ -123,11 +111,10 @@ const IMAGES: Array<{ src: string; alt: Record<Lang, string>; winter: { src: str
     sv: 'Terminalbyggnaden och parkeringen vid Kittilä flygplats en sommardag',
   } },
 ];
-type Block = { eyebrow: string; title: string; subtitle: string; cards: Card[] };
+type Block = { title: string; subtitle: string; cards: Card[] };
 
 const COPY: Record<Lang, Block> = {
   en: {
-    eyebrow: 'Planning your Lapland wedding',
     title: 'Travel and accommodation for your guests',
     subtitle: 'These guides help when your guests book their trip.',
     cards: [
@@ -137,7 +124,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   fi: {
-    eyebrow: 'Lapin-häidesi suunnittelu',
     title: 'Matka ja majoitus vieraille',
     subtitle: 'Näistä oppaista on apua, kun vieraat varaavat matkaa.',
     cards: [
@@ -147,7 +133,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   de: {
-    eyebrow: 'Ihre Hochzeit in Lappland planen',
     title: 'Anreise und Unterkunft für Ihre Gäste',
     subtitle: 'Diese Ratgeber helfen, wenn Ihre Gäste die Reise buchen.',
     cards: [
@@ -157,7 +142,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   ja: {
-    eyebrow: 'ラップランドの結婚式を計画する',
     title: 'ゲストの交通と宿泊',
     subtitle: 'ゲストが旅行を予約するときに役立つガイドです。',
     cards: [
@@ -167,7 +151,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   es: {
-    eyebrow: 'Cómo planear su boda en Laponia',
     title: 'Viaje y alojamiento para los invitados',
     subtitle: 'Estas guías ayudan cuando los invitados reservan el viaje.',
     cards: [
@@ -177,7 +160,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   'pt-BR': {
-    eyebrow: 'Planejando seu casamento na Lapônia',
     title: 'Viagem e hospedagem para os convidados',
     subtitle: 'Estes guias ajudam quando os convidados reservam a viagem.',
     cards: [
@@ -187,7 +169,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   'zh-CN': {
-    eyebrow: '筹备你的拉普兰婚礼',
     title: '宾客的交通与住宿',
     subtitle: '宾客预订行程时，这些指南能帮上忙。',
     cards: [
@@ -197,7 +178,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   ko: {
-    eyebrow: '라플란드 결혼식 준비하기',
     title: '하객을 위한 교통과 숙소',
     subtitle: '하객이 여행을 예약할 때 도움이 되는 가이드입니다.',
     cards: [
@@ -207,7 +187,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   fr: {
-    eyebrow: 'Organiser votre mariage en Laponie',
     title: 'Voyage et hébergement pour vos invités',
     subtitle: 'Ces guides sont utiles quand vos invités réservent leur voyage.',
     cards: [
@@ -217,7 +196,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   it: {
-    eyebrow: 'Organizzare il Suo matrimonio in Lapponia',
     title: 'Viaggio e alloggio per gli invitati',
     subtitle: 'Queste guide sono utili quando gli invitati prenotano il viaggio.',
     cards: [
@@ -227,7 +205,6 @@ const COPY: Record<Lang, Block> = {
     ],
   },
   nl: {
-    eyebrow: 'Uw bruiloft in Lapland plannen',
     title: 'Reis en verblijf voor uw gasten',
     subtitle: 'Deze gidsen helpen als uw gasten hun reis boeken.',
     cards: [
@@ -239,7 +216,6 @@ const COPY: Record<Lang, Block> = {
   /* sv was a verbatim copy of the English block until 19.9.2026 — found by the reviewer of
      the new alt texts, not by any gate (a Swedish reader saw English here on every visit). */
   sv: {
-    eyebrow: 'Planera ert Lapplandsbröllop',
     title: 'Resa och boende för gästerna',
     subtitle: 'De här guiderna är till hjälp när gästerna bokar sin resa.',
     cards: [
@@ -250,50 +226,30 @@ const COPY: Record<Lang, Block> = {
   },
 };
 
+type Matkakuva = { src: string; alt: Record<Lang, string>; credit?: ImageCredit };
+
+/** Korttien kuvat vuodenajan mukaan: talvikuva lokakuun alusta huhtikuun loppuun (Vesa 20.9.2026). */
+export const matkakuvat = (): Matkakuva[] => IMAGES.map((k) => (isWinterSeason() ? k.winter : k));
+
 export default function RelatedSites() {
   const { lang } = useLang();
-  /* Talvikuva 1.10.–30.4. (Vesa 20.9.2026). Omat heinäkuun kuvat eivät kelpaa talveen. */
-  const pic = (i: number): { src: string; alt: Record<Lang, string>; credit?: ImageCredit } =>
-    isWinterSeason() ? IMAGES[i].winter : IMAGES[i];
+  const kuvat = matkakuvat();
   const t = COPY[lang] ?? COPY.en;
 
   return (
-    <Section eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} className="bg-night-light/30">
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto sm:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 sm:max-lg:[&>*:last-child:nth-child(odd)]:justify-self-center sm:max-lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%_-_0.625rem)]">
+    <Osio yla="lumi" ala="jaa" otsikko={t.title} johdanto={t.subtitle}>
+      <div className="ev-kortit ev-kortit--3 ev-kortit--rivit">
         {t.cards.map((card, i) => (
-          <a
-            key={card.href}
-            href={sisterHref(card.href, lang)}
-            target="_blank"
-            rel="noopener"
-            className="on-card group bg-night-light border border-white/5 hover:border-rose/40 rounded-2xl overflow-hidden flex flex-col transition-all"
-          >
-            {IMAGES[i] && (
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img
-                  src={pic(i).src}
-                  srcSet={`${pic(i).src.replace('.webp', '-600.webp')} 600w, ${pic(i).src} 1200w`}
-                  sizes="(min-width: 640px) 33vw, 100vw"
-                  alt={pic(i).alt[lang] ?? pic(i).alt.en}
-                  loading="lazy"
-                  decoding="async"
-                  width="1200"
-                  height="750"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <ImgCredit credit={pic(i).credit} lang={lang} plain />
-              </div>
-            )}
-            <div className="p-6 flex flex-col flex-1">
-            <h3 className="font-heading text-xl text-charcoal tracking-wide leading-snug mb-2 flex items-start gap-1.5 group-hover:text-rose-deep transition-colors">
-              {card.label}
-              <ArrowUpRight className="w-4 h-4 mt-1 shrink-0 text-rose-deep transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </h3>
-            <p className="text-sm text-stone leading-relaxed">{card.body}</p>
+          <a key={card.href} href={sisterHref(card.href, lang)} target="_blank" rel="noopener" className="ev-kortti">
+            <div className="ev-kortti-kuva"><Kuva src={kuvat[i].src} alt={kuvat[i].alt[lang]} sizes={RIVI_3} /></div>
+            <div className="ev-kortti-sisus">
+              <h3>{card.label}</h3>
+              <p className="ev-kortti-teksti">{card.body}</p>
+              <span className="ev-linkki" translate="no">{new URL(card.href).hostname}<Nuoli suunta="ulos" /></span>
             </div>
           </a>
         ))}
       </div>
-    </Section>
+    </Osio>
   );
 }

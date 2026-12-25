@@ -1,22 +1,23 @@
-import { useMemo, useState } from 'react';
-import { priceTierLabel } from '../components/PriceTierBadge';
-import { ChevronDown } from 'lucide-react';
-
+import { useSearchParams } from 'react-router-dom';
 import PageHero from '../components/PageHero';
-import Section from '../components/Section';
 import SEO from '../components/SEO';
-import { STATIC_META } from '../lib/staticMeta.mjs';
+import L from '../components/L';
+import VenueCard from '../components/VenueCard';
+import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
+import KuvienTekijat from '../components/KuvienTekijat';
+import { Kentta, Valinta } from '../components/Kentta';
+import { Nuoli, Osio } from '../components/evOsat';
 import { useLang } from '../i18n/LangContext';
+import { useOtsikot } from '../lib/otsikot';
 import { venues, type PriceTier } from '../data/venues';
 import { locations } from '../data/locations';
 import { weddingTypes } from '../data/weddingTypes';
-import AffiliateDisclosure from '../components/AffiliateDisclosure';
-import { pickLocalized, type Localized } from '../data/localized';
+import { priceTierLabel } from '../data/hintataso';
+import { ylakuva } from '../data/ylakuvat';
 import { ui } from '../data/uiStrings';
-import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
-import VenueCard from '../components/VenueCard';
+import { pickLocalized, type Localized } from '../data/localized';
 
-const P: Record<'imageAlt' | 'independence', Localized<string>> = {
+const P = {
   independence: {
     fi: 'Näissä paikoissa Lapissa pidetään häitä. Emme edusta niitä emmekä järjestä häitä. Jos teillä on jo paikka mielessä, kertokaa se lomakkeella.',
     en: 'Weddings are held at these places in Lapland. We do not represent them and we do not organise weddings. If you already have a place in mind, tell us in the form.',
@@ -31,44 +32,54 @@ const P: Record<'imageAlt' | 'independence', Localized<string>> = {
     nl: 'Op deze plekken in Lapland worden bruiloften gehouden. We vertegenwoordigen ze niet en organiseren geen bruiloften. Hebt u al een locatie in gedachten, vertel het ons dan in het formulier.',
     sv: 'På de här platserna i Lappland hålls det bröllop. Vi representerar dem inte och ordnar inte bröllop. Om ni redan har en plats i tankarna, berätta det i formuläret.',
   },
-  // The photo is levi.fi's own picture of the Luvattumaa ice castle near Levi (2018). Until
-  // 19.10.2026 it was captioned as a venue called "Levi Ice Castle", which no longer exists as
-  // a wedding venue; the venue was removed and the caption now says what the picture shows.
-  imageAlt: {
-    en: 'The purple-lit snow corridor and ice stairs of the Luvattumaa ice castle near Levi, 2018',
-    fi: 'Luvattumaan jäälinnan violetiksi valaistu lumikäytävä ja jääportaat Levin lähellä, 2018',
-    de: 'Der violett beleuchtete Schneegang und die Eistreppe im Eisschloss Luvattumaa bei Levi, 2018',
-    ja: 'レヴィ近郊、ルヴァットゥマーの氷の城の紫色にライトアップされた雪の回廊と氷の階段（2018年）',
-    es: 'El pasillo de nieve iluminado en violeta y la escalera de hielo del castillo de hielo de Luvattumaa, cerca de Levi, 2018',
-    'pt-BR': 'O corredor de neve iluminado em violeta e a escada de gelo do castelo de gelo de Luvattumaa, perto de Levi, 2018',
-    'zh-CN': '莱维附近 Luvattumaa 冰堡内紫色灯光下的雪廊与冰阶，2018 年',
-    ko: '레비 근처 루밧투마 얼음성의 보랏빛 조명 눈 복도와 얼음 계단, 2018년',
-    fr: 'Le couloir de neige éclairé en violet et l’escalier de glace du château de glace de Luvattumaa, près de Levi, 2018',
-    it: 'Il corridoio di neve illuminato di viola e la scala di ghiaccio del castello di ghiaccio di Luvattumaa, vicino a Levi, 2018',
-    nl: 'De paars verlichte sneeuwgang en ijstrap van het ijskasteel Luvattumaa bij Levi, 2018',
-    sv: 'Den violettbelysta snögången och istrappan i isslottet Luvattumaa nära Levi, 2018',
+  tyhjenna: {
+    fi: 'Tyhjennä valinnat', en: 'Clear the filters', de: 'Auswahl löschen', ja: '選択を解除', es: 'Borrar la selección', 'pt-BR': 'Limpar a seleção',
+    'zh-CN': '清除筛选', ko: '선택 지우기', fr: 'Effacer la sélection', it: 'Cancellate la selezione', nl: 'Keuze wissen', sv: 'Rensa valen',
   },
-};
+  yksi: {
+    fi: 'hääpaikka', en: 'venue', de: 'Location', ja: '会場', es: 'lugar', 'pt-BR': 'local', 'zh-CN': '个场地', ko: '곳', fr: 'lieu', it: 'location', nl: 'locatie', sv: 'plats',
+  },
+} satisfies Record<string, Localized<string>>;
 
+/** Hintatasot osoitteessa numeroina (?price=3), jotta linkki toimii eikä siinä ole erikoismerkkejä. */
+const TASOT: Record<string, PriceTier> = { 2: '€€', 3: '€€€', 4: '€€€€' };
+
+/**
+ * Hääpaikkojen luettelo. Rajaukset ovat osoitteessa (?place=levi&type=snow-chapel&price=3), joten ne säilyvät, kun lukija palaa
+ * hääpaikan sivulta takaisin-napilla, ja rajatun listan voi lähettää linkkinä.
+ */
 export default function Venues() {
   const { lang, dataLang, tr } = useLang();
-  const [loc, setLoc] = useState('');
-  const [type, setType] = useState('');
-  const [tier, setTier] = useState<PriceTier | ''>('');
+  const o = useOtsikot('/venues');
+  const hero = ylakuva('/venues');
+  const [haku, setHaku] = useSearchParams();
+  const kelpaa = (k: string, sallitut: string[]) => { const a = haku.get(k) ?? ''; return sallitut.includes(a) ? a : ''; };
+  const place = kelpaa('place', locations.map((l) => l.slug));
+  const type = kelpaa('type', weddingTypes.map((w) => w.slug));
+  const price = kelpaa('price', Object.keys(TASOT));
+  const valittu = !!(place || type || price);
 
-  const filtered = useMemo(() => {
-    return venues.filter((v) =>
-      (!loc || v.locationSlug === loc) &&
-      (!type || v.weddingTypeSlugs.includes(type)) &&
-      (!tier || v.priceTier === tier),
-    );
-  }, [loc, type, tier]);
+  const rajaa = (k: string, arvo: string) => setHaku((vanha) => {
+    const uusi = new URLSearchParams(vanha);
+    if (arvo) uusi.set(k, arvo); else uusi.delete(k);
+    return uusi;
+  }, { replace: true, preventScrollReset: true });
+  const tyhjenna = () => setHaku((vanha) => {
+    const uusi = new URLSearchParams(vanha);
+    for (const k of ['place', 'type', 'price']) uusi.delete(k);
+    return uusi;
+  }, { replace: true, preventScrollReset: true });
+
+  const rajatut = venues.filter((v) =>
+    (!place || v.locationSlug === place) && (!type || v.weddingTypeSlugs.includes(type)) && (!price || v.priceTier === TASOT[price]));
+  const vali = lang === 'ja' || lang === 'ko' || lang === 'zh-CN' ? '' : ' ';
+  const sana = rajatut.length === 1 ? pickLocalized(P.yksi, lang) : ui('venuesLower', lang);
 
   return (
-    <>
+    <div className="wd-sivu">
       <SEO
-        title={STATIC_META['/venues'][lang].title}
-        description={STATIC_META['/venues'][lang].description}
+        title={o.title}
+        description={o.description}
         path="/venues"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -81,85 +92,46 @@ export default function Venues() {
           })),
         }}
       />
-      <PageHero
-        compact
-        eyebrow={ui('eyebrowVenues', lang)}
-        title={tr.venues.indexTitle}
-        subtitle={tr.venues.indexIntro}
-        image="/images/heroes/levi-ice-castle-corridor.jpg"
-        avifSrcSet="/images/heroes/levi-ice-castle-corridor-800.avif 800w, /images/heroes/levi-ice-castle-corridor-1200.avif 1200w"
-        webpSrcSet="/images/heroes/levi-ice-castle-corridor-800.webp 800w, /images/heroes/levi-ice-castle-corridor-1200.webp 1200w"
-        sizes="100vw"
-        credit={{ name: 'Levi', license: '', url: 'https://www.levi.fi/en/activities/places-to-visit/snow-castles/', caption: {
-        en: 'Pictured: the Luvattumaa ice castle near Levi, 2018',
-        fi: 'Kuvassa Luvattumaan jäälinna Levin lähellä, 2018',
-        de: 'Im Bild: das Eisschloss Luvattumaa bei Levi, 2018',
-        ja: '写真：レヴィ近郊のルヴァットゥマーの氷の城（2018年）',
-        es: 'En la imagen: el castillo de hielo de Luvattumaa, cerca de Levi, 2018',
-        'pt-BR': 'Na foto: o castelo de gelo de Luvattumaa, perto de Levi, 2018',
-        'zh-CN': '图为莱维附近的 Luvattumaa 冰堡，2018 年',
-        ko: '사진: 레비 근처 루밧투마 얼음성, 2018년',
-        fr: 'Sur la photo : le château de glace de Luvattumaa, près de Levi, 2018',
-        it: 'Nella foto: il castello di ghiaccio di Luvattumaa, vicino a Levi, 2018',
-        nl: 'Op de foto: het ijskasteel Luvattumaa bij Levi, 2018',
-        sv: 'På bilden: isslottet Luvattumaa nära Levi, 2018',
-      } }}
-        lang={lang}
-        imageAlt={pickLocalized(P.imageAlt, lang)}
-      />
-      <Section>
-        {/* Same statement as the home page carries, placed above the filters so
-            it is read before the grid rather than after it. */}
-        <p className="text-center max-lg:text-left text-gray-400 max-w-3xl mx-auto max-lg:w-fit leading-relaxed mb-8">
-          {pickLocalized(P.independence, lang)}
-        </p>
+      <PageHero title={o.h1} lead={tr.venues.indexIntro} photo={hero.src} photoAlt={pickLocalized(hero.alt, lang)} position={hero.position}>
+        <div className="wd-teko">
+          <L to="/contact" className="ev-nappi ev-nappi--teko">{tr.cta.getThreeQuotes}<Nuoli /></L>
+          <L to="/pricing" className="ev-nappi wd-nappi-reuna">{tr.nav.pricing}<Nuoli /></L>
+        </div>
+      </PageHero>
 
-        <div className="bg-night-light/60 border border-white/5 rounded-2xl p-5 mb-8 grid sm:grid-cols-3 gap-3">
-          <div className="relative">
-            <select aria-label="Filter by location" value={loc} onChange={(e) => setLoc(e.target.value)} className="w-full rounded-lg bg-night-light border border-white/10 focus:border-rose px-3 py-2.5 pr-9 text-white outline-none appearance-none">
-              <option value="">{tr.venues.allLocations}</option>
-              {locations.map((l) => <option key={l.slug} value={l.slug}>{l.name[dataLang]}</option>)}
-            </select>
-            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/60" aria-hidden="true" />
-          </div>
-          <div className="relative">
-            <select aria-label="Filter by type" value={type} onChange={(e) => setType(e.target.value)} className="w-full rounded-lg bg-night-light border border-white/10 focus:border-rose px-3 py-2.5 pr-9 text-white outline-none appearance-none">
-              <option value="">{tr.venues.allTypes}</option>
-              {weddingTypes.map((w) => <option key={w.slug} value={w.slug}>{w.name[dataLang]}</option>)}
-            </select>
-            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/60" aria-hidden="true" />
-          </div>
-          <div className="relative">
-            <select aria-label="Filter by price" value={tier} onChange={(e) => setTier(e.target.value as PriceTier | '')} className="w-full rounded-lg bg-night-light border border-white/10 focus:border-rose px-3 py-2.5 pr-9 text-white outline-none appearance-none">
-              <option value="">{tr.venues.allPrices}</option>
-              <option value="€€">{priceTierLabel('€€', lang)}</option>
-              <option value="€€€">{priceTierLabel('€€€', lang)}</option>
-              <option value="€€€€">{priceTierLabel('€€€€', lang)}</option>
-            </select>
-            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/60" aria-hidden="true" />
-          </div>
+      <Osio>
+        <div className="wd-rajaus">
+          <Kentta id="rajaa-paikka" nimi={ui('eyebrowRegions', lang)}>
+            <Valinta id="rajaa-paikka" arvo={place} onChange={(a) => rajaa('place', a)} rivit={[['', tr.venues.allLocations], ...locations.map((l) => [l.slug, l.name[dataLang]] as const)]} />
+          </Kentta>
+          <Kentta id="rajaa-tyyppi" nimi={ui('eyebrowTypes', lang)}>
+            <Valinta id="rajaa-tyyppi" arvo={type} onChange={(a) => rajaa('type', a)} rivit={[['', tr.venues.allTypes], ...weddingTypes.map((w) => [w.slug, w.name[dataLang]] as const)]} />
+          </Kentta>
+          <Kentta id="rajaa-hinta" nimi={tr.sections.priceRange}>
+            <Valinta id="rajaa-hinta" arvo={price} onChange={(a) => rajaa('price', a)} rivit={[['', tr.venues.allPrices], ...Object.entries(TASOT).map(([k, t]) => [k, priceTierLabel(t, lang)] as const)]} />
+          </Kentta>
         </div>
 
-        {/* Myytävä Esittelykumppani-paikka (KKV: merkitty mainokseksi).
-            Tyhjänä = kanoninen vaalea house-ad. Ei-mainoslokaaleilla ei
-            renderöidy mitään, ja venue-kortisto alla säilyy ennallaan. */}
-        <FeaturedPartnerSlot placement="venues_index" locale={lang} />
+        <div className="wd-tulos">
+          <p role="status">{rajatut.length ? `${rajatut.length}${vali}${sana}` : tr.venues.noResults}</p>
+          {valittu && <button type="button" onClick={tyhjenna}>{pickLocalized(P.tyhjenna, lang)}</button>}
+        </div>
 
-        {filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-12">{tr.venues.noResults}</p>
-        ) : (
-          /* Kahdessa sarakkeessa (640–1023 px) pariton viimeinen kortti keskelle muiden levyisenä (9.11.2026). */
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 sm:max-lg:[&>*:last-child:nth-child(odd)]:justify-self-center sm:max-lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%_-_10px)]">
-            {filtered.map((v) => (
-              <VenueCard key={v.slug} venue={v} sid="venues" />
-            ))}
+        <FeaturedPartnerSlot placement="venues_index" locale={lang} />
+        {rajatut.length > 0 && (
+          <div className="ev-kortit ev-kortit--3">
+            {rajatut.map((v) => <VenueCard key={v.slug} venue={v} sid="venues" taso="h2" />)}
           </div>
         )}
-        <p className="text-center text-xs text-gray-500 mt-6">{filtered.length} / {venues.length} {ui('venuesLower', lang)}</p>
-        <div className="mt-10">
-          <AffiliateDisclosure />
+      </Osio>
+
+      <Osio>
+        <div className="wd-paneeli wd-huomio">
+          <p>{pickLocalized(P.independence, lang)}</p>
+          <L to="/contact" className="ev-nappi">{tr.cta.getThreeQuotes}<Nuoli /></L>
         </div>
-      </Section>
-    </>
+      </Osio>
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: pickLocalized(hero.alt, lang), credit: hero.credit }]} />
+    </div>
   );
 }

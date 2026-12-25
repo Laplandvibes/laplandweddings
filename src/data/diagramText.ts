@@ -48,7 +48,7 @@ export const DIAG = {
   /* Nights split (/pricing) */
   glassNight: {
     fi: 'lasi-iglu', en: 'glass igloo', de: 'Glasiglu', ja: 'ガラスイグルー', es: 'iglú de cristal',
-    'pt-BR': 'iglu de vidro', 'zh-CN': '玻璃冰屋', ko: '유리 이글루', fr: 'igloo de verre',
+    'pt-BR': 'iglu de vidro', 'zh-CN': '玻璃冰屋', ko: '글래스 이글루', fr: 'igloo de verre',
     it: 'igloo di vetro', nl: 'glazen iglo', sv: 'glasigloo',
   },
   cabinNight: {
@@ -105,7 +105,7 @@ export const DIAG = {
     it: 'Vi sposate ufficialmente nel vostro Paese', nl: 'U trouwt officieel in uw thuisland', sv: 'Ni gifter er officiellt i hemlandet',
   },
   legExam: {
-    fi: 'Avioliiton esteiden tutkinta', en: 'Examination of impediments', de: 'Ehefähigkeitsprüfung', ja: '婚姻障害の審査',
+    fi: 'Avioliiton esteiden tutkinta', en: 'Examination of impediments', de: 'Ehefähigkeitsprüfung', ja: '婚姻障害の調査',
     es: 'Examen de impedimentos', 'pt-BR': 'Exame de impedimentos', 'zh-CN': '婚姻障碍审查', ko: '혼인 장애 심사',
     fr: 'Examen des empêchements', it: 'Esame degli impedimenti', nl: 'Onderzoek naar huwelijksbeletselen', sv: 'Hindersprövning',
   },

@@ -51,7 +51,7 @@ const t_fi = {
     season: 'Sesonki',
     capacity: 'Kapasiteetti',
     priceFrom: 'Hinta alkaen',
-    priceRange: 'Hintahaarukka',
+    priceRange: 'Hintataso',
     languages: 'Kielet',
     strengths: 'Vahvuudet',
     features: 'Erityispiirteet',
