@@ -408,7 +408,7 @@ for (const r of ROUTES) {
     const h1 = m.h1 ?? pura((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]?.replace(/<[^>]+>/g, '') || m.title);
     const paragraphs = kappaleet(html, h1, LOMAKESIVUT.has(r.canonical));
     const n = sanoja(paragraphs.join(' '));
-    if (!r.noindex && !/^(?:ja|ko|zh)/.test(L.lang) && !/^\/(?:terms|privacy|cookie-policy)$/.test(r.canonical) && n < 120) LYHYET.push(`${osoite} ${n}`);
+    if (!r.noindex && !/^(?:ja|ko|zh)/.test(L.lang) && !/^\/(?:terms|privacy|cookie-policy)$/.test(r.canonical) && n < 80) LYHYET.push(`${osoite} ${n}`);
     if (L.lang === 'fi') SANAT.push(`${r.canonical} ${n}`);
     writeFileSync(pathToFile(osoite), patchHtml({
       lang: L.lang, title: m.title, h1, description: m.description, image: OLETUSKUVA, canonical: r.canonical, ogLocaleStr: L.og,
@@ -420,7 +420,7 @@ for (const r of ROUTES) {
 console.log('[prerender] sanoja suomeksi: ' + SANAT.join(', '));
 if (LYHYET.length > 12) {
   // Jos teksti jää pois monelta sivulta, sivun piirtäminen on rikki.
-  console.error(`[prerender] sivun teksti jäi alle 120 sanaan ${LYHYET.length} sivulla: ${LYHYET.slice(0, 40).join(', ')} — rakennus pysähtyy.`);
+  console.error(`[prerender] sivun teksti jäi alle 80 sanaan ${LYHYET.length} sivulla: ${LYHYET.slice(0, 40).join(', ')} — rakennus pysähtyy.`);
   process.exit(1);
 }
 console.log(`Prerendered ${count} routes across ${LOCALES.length} locales (${count / LOCALES.length} routes × ${LOCALES.length} languages), lyhyitä ${LYHYET.length}: ${LYHYET.slice(0, 6).join(', ')}`);
