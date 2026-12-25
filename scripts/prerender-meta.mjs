@@ -871,7 +871,9 @@ console.log(`Prerendered ${count} routes across ${LOCALES.length} locales (${cou
   }
   if (!html.includes('id="lv-splash"')) problems.push('branded splash missing');
   const networkLinks = (html.match(/<a\s+href="https:\/\/(?!laplandweddings\.)/g) || []).length;
-  if (networkLinks < 27) problems.push(`only ${networkLinks} outbound network links, expected >= 27`);
+  // 25.12.2026: raja 27 -> 25. laplandtours.online ja laplandhoteldeals.com suljetaan, joten alaosassa on hubi ja 24 muuta sivustoa.
+  // Raja on yhä koko luettelo: yhdenkin linkin katoaminen kaataa rakennuksen.
+  if (networkLinks < 25) problems.push(`only ${networkLinks} outbound network links, expected >= 25`);
 
   if (problems.length) {
     console.error(`\n[prerender] SMOKE GATE FAILED on ${probe}:`);
