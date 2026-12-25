@@ -325,7 +325,7 @@ export default function Checklist() {
       <SEO title={o.title} description={o.description} path="/checklist/dvv-foreign-couples" />
       <PageHero title={o.h1} lead={t.subtitle} photo={hero.src} photoAlt={pickLocalized(hero.alt, lang)} position={hero.position} />
 
-      <ChecklistGate>
+      <ChecklistGate johdanto={t.intro}>
         <Osio>
           <div className="wd-paneeli wd-tuloste">
             <p className="wd-vain-tuloste wd-tuloste-otsikko">{o.h1}</p>

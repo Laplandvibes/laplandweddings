@@ -3,6 +3,7 @@ import { useLang } from '../i18n/LangContext';
 import { pickLocalized, type Localized } from '../data/localized';
 import { lomakeTeksti, onSahkoposti } from '../data/lomakeTekstit';
 import { Kentta, kuvaus } from './Kentta';
+import L from './L';
 import { Nuoli, Osio, Pallot } from './evOsat';
 
 /**
@@ -213,8 +214,8 @@ const GATE_ERROR: Localized<string> = {
  * Tarkistuslista avautuu, kun lukija tilaa uutiskirjeen. Tilaus lähtee osoitteeseen /api/newsletter, ja lista näkyy samalla sivulla heti.
  * Jos lähetys epäonnistuu, nimi ja osoite jäävät kenttiin ja ilmoitus näkyy napin yläpuolella.
  */
-export default function ChecklistGate({ children }: { children: ReactNode }) {
-  const { lang } = useLang();
+export default function ChecklistGate({ johdanto, children }: { /** Listan tärkein ohje, näkyy ennen tilausta. */ johdanto: string; children: ReactNode }) {
+  const { lang, tr } = useLang();
   const [unlocked, setUnlocked] = useState(false);
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -293,6 +294,8 @@ export default function ChecklistGate({ children }: { children: ReactNode }) {
         <section className="wd-paneeli">
           <h2>{t('eyebrow')}</h2>
           <Pallot rivit={[t('bulletA'), t('bulletB'), t('bulletC'), t('bulletD')]} />
+          <div className="wd-nosto"><p>{johdanto}</p></div>
+          <L to="/practical-guide" className="ev-linkki wd-osan-nappi">{tr.cta.readGuide}<Nuoli /></L>
         </section>
         <form ref={gateRef} onSubmit={submit} noValidate className="wd-paneeli wd-lomake">
           <p>{t('sub')}</p>

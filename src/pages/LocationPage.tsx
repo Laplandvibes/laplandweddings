@@ -3,6 +3,7 @@ import PageHero from '../components/PageHero';
 import SEO from '../components/SEO';
 import LeadForm from '../components/LeadForm';
 import L from '../components/L';
+import Kuva, { RIVI_4 } from '../components/Kuva';
 import VenueCard from '../components/VenueCard';
 import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
 import KuvienTekijat from '../components/KuvienTekijat';
@@ -12,11 +13,16 @@ import { getVenueBySlug } from '../data/venues';
 import { KUVAT } from '../data/kuvat';
 import { useLang } from '../i18n/LangContext';
 import { useOtsikot } from '../lib/otsikot';
+import { cardBlurb } from '../lib/cardBlurb';
 import { pickLocalized, type Localized } from '../data/localized';
 import { ui } from '../data/uiStrings';
 import NotFound from './NotFound';
 
-const P: Record<'venuesInRegion', Localized<string>> = {
+const P: Record<'venuesInRegion' | 'kaikki', Localized<string>> = {
+  kaikki: {
+    fi: 'Kaikki paikkakunnat', en: 'All regions', de: 'Alle Regionen', ja: 'すべての地域', es: 'Todas las regiones', 'pt-BR': 'Todas as regiões',
+    'zh-CN': '所有地区', ko: '모든 지역', fr: 'Toutes les régions', it: 'Tutte le regioni', nl: 'Alle regio’s', sv: 'Alla regioner',
+  },
   venuesInRegion: {
     en: 'Wedding venues in this region',
     fi: 'Hääpaikat tällä alueella',
@@ -41,6 +47,9 @@ export default function LocationPage() {
 
   const venues = loc.venueSlugs.map(getVenueBySlug).filter((v): v is NonNullable<ReturnType<typeof getVenueBySlug>> => !!v);
   const kuva = locationImage(loc);
+  // Neljä seuraavaa paikkakuntaa samassa järjestyksessä kuin luettelossa, jotta jokaiselta sivulta pääsee eri paikkoihin.
+  const i = locations.indexOf(loc);
+  const muut = [1, 2, 3, 4].map((n) => locations[(i + n) % locations.length]);
 
   return (
     <div className="wd-sivu">
@@ -96,11 +105,28 @@ export default function LocationPage() {
         </Osio>
       )}
 
+      <Osio otsikko={ui('eyebrowRegions', lang)} oikea={<L to="/locations" className="ev-nappi ev-nappi--toinen">{pickLocalized(P.kaikki, lang)}<Nuoli /></L>}>
+        <div className="ev-kortit ev-kortit--rivit">
+          {muut.map((m) => {
+            const k = locationImage(m);
+            return (
+              <L key={m.slug} to={`/locations/${m.slug}`} className="ev-kortti">
+                <div className="ev-kortti-kuva"><Kuva src={k.src} alt={k.alt[dataLang]} sizes={RIVI_4} /></div>
+                <div className="ev-kortti-sisus">
+                  <h3>{m.name[dataLang]}</h3>
+                  <p className="ev-kortti-teksti">{cardBlurb(m.intro[dataLang], 90)}</p>
+                </div>
+              </L>
+            );
+          })}
+        </div>
+      </Osio>
+
       <Osio id="quote" otsikko={tr.contact.formTitle} johdanto={tr.contact.formSub}>
         <LeadForm presetLocation={loc.slug} />
       </Osio>
 
-      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: kuva.alt[dataLang], credit: kuva.credit }]} />
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[loc, ...muut].map((l) => ({ nimi: locationImage(l).alt[dataLang], credit: locationImage(l).credit }))} />
     </div>
   );
 }

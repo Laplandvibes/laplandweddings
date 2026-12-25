@@ -26,6 +26,10 @@ import { ui } from '../data/uiStrings';
 import { pickLocalized, type Localized } from '../data/localized';
 
 const T = {
+  kaikkiPaikkakunnat: {
+    fi: 'Kaikki paikkakunnat', en: 'All regions', de: 'Alle Regionen', ja: 'すべての地域', es: 'Todas las regiones', 'pt-BR': 'Todas as regiões',
+    'zh-CN': '所有地区', ko: '모든 지역', fr: 'Toutes les régions', it: 'Tutte le regioni', nl: 'Alle regio’s', sv: 'Alla regioner',
+  },
   tyypitLinkki: {
     fi: 'Katso häätyypit ja kaudet',
     en: 'See wedding types and seasons',
@@ -256,7 +260,7 @@ export default function Home() {
         yla="jaa" ala="lumi"
         otsikko={tr.home.locationsTitle}
         johdanto={tr.locations.indexIntro}
-        oikea={<L to="/locations" className="ev-nappi ev-nappi--toinen">{ui('eyebrowRegions', lang)}<Nuoli /></L>}
+        oikea={<L to="/locations" className="ev-nappi ev-nappi--toinen">{p('kaikkiPaikkakunnat')}<Nuoli /></L>}
       >
         <div className="ev-kortit ev-kortit--rivit">
           {locations.map((loc) => {
