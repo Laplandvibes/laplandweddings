@@ -45,18 +45,18 @@ export const LOCATION_DESCRIPTION = {
     "sv": "Finlands högsta terräng, i landets nordvästligaste hörn: Tundreas glasigloor och vigsel vid treriksröset."
   },
   "levi": {
-    "en": "Finland’s largest fell resort: Lainio Snow Village, Northern Lights Ranch Snow Chapel, direct flights from London.",
-    "fi": "Suomen suurin tunturikeskus: Lainion lumikylä, Northern Lights Ranchin lumikappeli, suorat lennot Lontoosta.",
-    "de": "Finnlands größtes Fjellresort: Lainio Snow Village, die Snow Chapel der Northern Lights Ranch, Direktflüge aus London.",
-    "ja": "フィンランド最大のフェルリゾート：Lainio Snow Village、Northern Lights RanchのSnow Chapel、ロンドンからの直行便。",
-    "es": "El mayor centro turístico de montaña de Finlandia: Lainio Snow Village, la Snow Chapel de Northern Lights Ranch y vuelos directos desde Londres.",
-    "pt-BR": "O maior centro turístico de monte da Finlândia: Lainio Snow Village, a Snow Chapel do Northern Lights Ranch, voos diretos de Londres.",
-    "zh-CN": "芬兰最大的丘陵度假中心：Lainio Snow Village、Northern Lights Ranch 的 Snow Chapel，以及从伦敦出发的直飞航班。",
-    "ko": "핀란드 최대의 펠 리조트. Lainio Snow Village, Northern Lights Ranch의 Snow Chapel, 런던 직항편.",
-    "fr": "La plus grande station de fjäll de Finlande : Lainio Snow Village, la Snow Chapel du Northern Lights Ranch, vols directs depuis Londres.",
-    "it": "Il più grande centro turistico di fjäll della Finlandia: Lainio Snow Village, la Snow Chapel di Northern Lights Ranch, voli diretti da Londra.",
-    "nl": "Finlands grootste fjällresort: Lainio Snow Village, de Snow Chapel van Northern Lights Ranch, directe vluchten vanuit Londen.",
-    "sv": "Finlands största fjällort: Lainio Snow Village, Northern Lights Ranch Snow Chapel, direktflyg från London."
+    "en": "Weddings around Levi. The ice chapel at Lainio Snow Village and the snow chapel at Northern Lights Ranch. Kittilä Airport is 15 km from Levi.",
+    "fi": "Häät Levin seudulla. Lainion lumikylän jääkappeli ja Northern Lights Ranchin lumikappeli. Kittilän lentoasemalta on Leville 15 km.",
+    "de": "Heiraten rund um Levi. Die Eiskapelle im Lainio Snow Village und die Schneekapelle der Northern Lights Ranch. Der Flughafen Kittilä ist 15 km entfernt.",
+    "ja": "レヴィ周辺の結婚式。Lainio Snow Villageの氷の礼拝堂とNorthern Lights Ranchの雪の礼拝堂。キッティラ空港からレヴィまでは15kmです。",
+    "es": "Bodas en la zona de Levi. La capilla de hielo de Lainio Snow Village y la capilla de nieve de Northern Lights Ranch. El aeropuerto de Kittilä está a 15 km.",
+    "pt-BR": "Casamentos na região de Levi. A capela de gelo de Lainio Snow Village e a capela de neve do Northern Lights Ranch. O aeroporto de Kittilä fica a 15 km.",
+    "zh-CN": "莱维一带的婚礼。Lainio Snow Village的冰教堂和Northern Lights Ranch的雪教堂。基蒂莱机场距莱维15公里。",
+    "ko": "레비 일대의 결혼식. Lainio Snow Village의 얼음 채플과 Northern Lights Ranch의 눈 채플. 키틸래 공항에서 레비까지 15km입니다.",
+    "fr": "Mariages autour de Levi. La chapelle de glace de Lainio Snow Village et la chapelle de neige du Northern Lights Ranch. L’aéroport de Kittilä est à 15 km.",
+    "it": "Matrimoni nella zona di Levi. La cappella di ghiaccio di Lainio Snow Village e quella di neve del Northern Lights Ranch. Aeroporto di Kittilä a 15 km.",
+    "nl": "Trouwen rond Levi. De ijskapel van Lainio Snow Village en de sneeuwkapel van Northern Lights Ranch. Vliegveld Kittilä ligt op 15 km van Levi.",
+    "sv": "Bröllop runt Levi. Iskapellet i Lainio Snow Village och snökapellet på Northern Lights Ranch. Kittilä flygplats ligger 15 km från Levi."
   },
   "oulu": {
     "en": "The big-city option on the way to Lapland, Finland’s fifth-largest city on the Bothnian Bay coast.",
@@ -115,17 +115,17 @@ export const LOCATION_DESCRIPTION = {
     "sv": "Norra Lapplands hjärta: norrsken i genomsnitt varannan natt (FMI) och Kakslauttanens Glass Teepee-kapell."
   },
   "yllas": {
-    "en": "Quieter than Levi: Lapland’s cleanest air, Saaga’s wedding-friendly spa hotel, easy reach to Lainio Snow Village.",
-    "fi": "Levin hiljaisempi naapuri: Lapin puhtainta ilmaa, Saagan häihin sopiva spa-hotelli, lyhyt matka Lainion lumikylään.",
-    "de": "Ruhiger als Levi: die sauberste Luft Lapplands, das hochzeitstaugliche Spa-Hotel Saaga, kurzer Weg zum Lainio Snow Village.",
-    "ja": "Leviより静かなエリア：ラップランドでもっとも澄んだ空気、挙式に向くSaagaのスパホテル、Lainio Snow Villageまでも近い距離。",
-    "es": "Más tranquilo que Levi: el aire más limpio de Laponia, el hotel spa de Saaga apto para bodas y un trayecto corto hasta Lainio Snow Village.",
-    "pt-BR": "Mais tranquilo que Levi: o ar mais puro da Lapônia, o spa-hotel do Saaga preparado para casamentos, fácil acesso ao Lainio Snow Village.",
-    "zh-CN": "紧邻莱维的更宁静之选。Lapland Hotels Saaga设有三家餐厅和水疗中心，莱尼奥Snow Village则位于于拉斯与莱维之间。适合向往山间宁静、不愿置身滑雪场喧嚣的新人。",
-    "ko": "Levi보다 조용한 곳. 라플란드에서 가장 깨끗한 공기, 결혼식에 어울리는 Saaga의 스파 호텔, Lainio Snow Village까지 짧은 이동.",
-    "fr": "Plus calme que Levi : l’air le plus pur de Laponie, l’hôtel spa Saaga adapté aux mariages, Lainio Snow Village à courte distance.",
-    "it": "Più tranquilla di Levi: l’aria più pulita della Lapponia, lo spa hotel Saaga adatto ai matrimoni, Lainio Snow Village a breve distanza.",
-    "nl": "Rustiger dan Levi: de schoonste lucht van Lapland, het bruiloftsvriendelijke spahotel Saaga, Lainio Snow Village binnen handbereik.",
-    "sv": "Lugnare än Levi: Lapplands renaste luft, Saagas bröllopsvänliga spahotell, kort väg till Lainio Snow Village."
+    "en": "Ylläs is quieter than Levi. Lapland Hotels Saaga suits weddings and has a spa, and Lainio Snow Village is a short drive away.",
+    "fi": "Ylläs on Leviä hiljaisempi. Lapland Hotels Saaga sopii häihin, siellä on kylpylä, ja Lainion lumikylään on lyhyt matka.",
+    "de": "Ylläs ist ruhiger als Levi. Das Lapland Hotels Saaga eignet sich für Hochzeiten und hat ein Spa, zum Lainio Snow Village ist es nicht weit.",
+    "ja": "ユッラスはレヴィより静かなエリア。Lapland Hotels Saagaは結婚式に向き、スパもあります。Lainio Snow Villageもすぐ近くです。",
+    "es": "Ylläs es más tranquilo que Levi. El Lapland Hotels Saaga es apto para bodas y tiene spa, y Lainio Snow Village queda cerca.",
+    "pt-BR": "Ylläs é mais tranquilo que Levi. O Lapland Hotels Saaga é adequado para casamentos e tem spa, e o Lainio Snow Village fica perto.",
+    "zh-CN": "于拉斯比莱维更安静，山的两侧各有一个小村庄。Lapland Hotels Saaga适合举办婚礼并设有水疗，距Lainio Snow Village也不远。",
+    "ko": "윌래스는 레비보다 조용합니다. Lapland Hotels Saaga는 결혼식에 알맞고 스파가 있으며, Lainio Snow Village도 가깝습니다.",
+    "fr": "Ylläs est plus calme que Levi. Le Lapland Hotels Saaga se prête aux mariages et possède un spa, et Lainio Snow Village est tout près.",
+    "it": "Ylläs è più tranquilla di Levi. Il Lapland Hotels Saaga è adatto ai matrimoni e ha una spa, e il Lainio Snow Village è vicino.",
+    "nl": "Ylläs is rustiger dan Levi. Lapland Hotels Saaga is geschikt voor bruiloften en heeft een spa, en Lainio Snow Village ligt dichtbij.",
+    "sv": "Ylläs är lugnare än Levi. Lapland Hotels Saaga passar för bröllop och har spa, och till Lainio Snow Village är det nära."
   }
 };
