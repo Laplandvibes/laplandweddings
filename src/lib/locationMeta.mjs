@@ -121,7 +121,7 @@ export const LOCATION_DESCRIPTION = {
     "ja": "ユッラスはレヴィより静かなエリア。Lapland Hotels Saagaは結婚式に向き、スパもあります。Lainio Snow Villageもすぐ近くです。",
     "es": "Ylläs es más tranquilo que Levi. El Lapland Hotels Saaga es apto para bodas y tiene spa, y Lainio Snow Village queda cerca.",
     "pt-BR": "Ylläs é mais tranquilo que Levi. O Lapland Hotels Saaga é adequado para casamentos e tem spa, e o Lainio Snow Village fica perto.",
-    "zh-CN": "于拉斯比莱维更安静。Lapland Hotels Saaga适合举办婚礼并设有水疗，距Lainio Snow Village也不远。",
+    "zh-CN": "于拉斯比莱维更安静，山的两侧各有一个小村庄。Lapland Hotels Saaga适合举办婚礼并设有水疗，距Lainio Snow Village也不远。",
     "ko": "윌래스는 레비보다 조용합니다. Lapland Hotels Saaga는 결혼식에 알맞고 스파가 있으며, Lainio Snow Village도 가깝습니다.",
     "fr": "Ylläs est plus calme que Levi. Le Lapland Hotels Saaga se prête aux mariages et possède un spa, et Lainio Snow Village est tout près.",
     "it": "Ylläs è più tranquilla di Levi. Il Lapland Hotels Saaga è adatto ai matrimoni e ha una spa, e il Lainio Snow Village è vicino.",
