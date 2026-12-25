@@ -3,25 +3,25 @@ import type { TraditionsHome, TraditionsPage } from './types';
 export const home: TraditionsHome = {
   eyebrow: 'Finska bröllopstraditioner',
   title: 'Så gifter man sig i Finland',
-  intro: 'Brudbastun, de objudna ”hackgästerna” och bröllopsvalsen är finska seder vars historia finns dokumenterad i museer och ordböcker. Det Lappland tillför är platsen: fjällkapell där par vigs.',
+  intro: 'Här ser ni vad man gör på finska bröllop och var sederna kommer ifrån.',
   readMore: 'Läs mer',
   allTraditions: 'Alla bröllopstraditioner',
   items: {
     'bridal-sauna': {
       title: 'Brudbastu',
-      teaser: 'Före bröllopet badades bruden i en bastu som var smyckad med blommor och lövruskor. Hon hade en egen plats på lavarna och en egen bastukvast av björk. I dag lever seden vidare på möhippor.',
+      teaser: 'Före bröllopet gick bruden till en smyckad bastu med sina vänner. Numera gör man ofta samma sak på möhippan.',
     },
     'wedding-crashers': {
       title: 'Objudna gäster',
-      teaser: 'En kuokkavieras, ordagrant ”hackgäst”, kommer objuden till ett bröllop. Ordet går tillbaka på vandrande tiggare som bar en käpp med krok i änden, en så kallad kuokka.',
+      teaser: 'En kuokkavieras kommer objuden till bröllopet. Ordet kommer från kuokka, en käpp som tiggare hade med sig.',
     },
     'wedding-waltz': {
       title: 'Bröllopsvals',
-      teaser: 'Brudparet öppnar dansen med en vals, och många övar in den på en danskurs först. Den mest kända finska bröllopsvalsen är Akseli och Elinas bröllopsvals.',
+      teaser: 'Brudparet inleder dansen med en vals. Många går på danslektion före bröllopet.',
     },
     'fell-chapels': {
       title: 'Fjällkapell',
-      teaser: 'Vigselryan i Mariakapellet i Levi är gjord av benskinn från renkalvar. I Pielpajärvi ödemarkskyrka i Inari, från 1760, vigs par på sommaren.',
+      teaser: 'I Levi, Saariselkä och Pyhä finns kapell där ni kan gifta er. I Enare finns en gammal ödemarkskyrka.',
     },
   },
 };
@@ -29,10 +29,10 @@ export const home: TraditionsHome = {
 export const page: TraditionsPage = {
   heroEyebrow: 'Bröllop i Finland',
   heroTitle: 'Finska bröllopstraditioner',
-  heroSubtitle: 'Brudbastun, objudna gäster, bröllopsvalsen och Lapplands fjällkapell: varifrån sederna kommer och hur de syns på bröllop i dag.',
+  heroSubtitle: 'Brudbastu, objudna gäster, bröllopsvals och Lapplands kapell.',
   intro: [
-    'På den här sidan har vi samlat de finska bröllopstraditioner vars bakgrund går att kontrollera. Källorna är museer, Institutet för de inhemska språken, det finländska public service-bolaget Yle och den nationella förteckningen över levande kulturarv, som Museiverket upprätthåller. Varje avsnitt avslutas med en länk till källan.',
-    'De flesta av sederna kommer från västra och södra Finland. I Lappland är det platsen som gör bröllopet speciellt: fjällkapell och en gammal ödemarkskyrka. Enligt Yle vigdes 73 utländska par bosatta utomlands i Finland 2022, och ingen ort i landet har så många utländska bröllop som Kittilä.',
+    'Vi berättar bara om seder som det finns en källa för. Länkarna finns i slutet av varje avsnitt.',
+    'De flesta sederna kommer från västra och södra Finland. Det som är annorlunda i Lappland är platsen, för man kan gifta sig på fjället eller i en ödemarkskyrka. Ni kan också ta med seder från ert eget land.',
   ],
   tocLabel: 'På den här sidan',
   kind: {
@@ -47,83 +47,83 @@ export const page: TraditionsPage = {
       title: 'Brudbastu',
       teaser: home.items['bridal-sauna']!.teaser,
       body: [
-        'Brudbastun hör till den finsk-karelska traditionen med bröllopsbastu. Bastun smyckades med blommor och lövruskor, och bruden fick en egen plats på lavarna och en egen bastukvast av björk. I badet ingick reningsriter, sånger och besvärjelser, och bruden badades också för att bli fruktsam.',
-        'Traditionellt bastubad, där brudbastun är det mest kända exemplet, finns med i Finlands nationella förteckning över levande kulturarv. Den finska bastukulturen fördes 2020 in på Unescos representativa lista över mänsklighetens immateriella kulturarv.',
-        'I dag hålls brudbastun oftast på möhippan. I Sydösterbotten har seden väckts till liv igen vid ett evenemang med traditionellt kronbröllop i Nurmo.',
+        'Bastun smyckades med blommor och löv. Bruden fick en egen plats och en egen bastukvast, och man sjöng i bastun. Seden var känd framför allt i östra Finland och Karelen.',
+        'Det finska bastubadandet finns sedan 2020 på Unescos lista över immateriellt kulturarv.',
+        'Numera hör brudbastun ofta till möhippan.',
       ],
-      inLapland: 'Har er bröllopsplats en bastu, kan brudbastun hållas kvällen före bröllopet. Nämn det i er förfrågan, så tar vi hänsyn till det i vårt svar.',
+      inLapland: 'Många hotell och stugor har bastu. Ni kan boka den till kvällen före bröllopet.',
     },
     'wedding-crashers': {
       title: 'Objudna gäster',
       teaser: home.items['wedding-crashers']!.teaser,
       body: [
-        'En kuokkavieras är en gäst som kommer objuden till ett bröllop eller en annan fest. Enligt Institutet för de inhemska språken föreslog språkforskaren Valentin Kiparsky 1977 att dessa gäster ursprungligen var vandrande tiggare som bar en käpp med krok i änden, en kuokka.',
-        'Lettiskan och litauiskan har ett liknande sammansatt ord, och det finska ordet kan ha bildats efter deras mönster.',
+        'En kuokkavieras kommer till festen utan inbjudan. Enligt en förklaring var de första tiggare som hade med sig en käpp med krok i änden, en kuokka.',
+        'I lettiskan och litauiskan finns ett liknande ord.',
       ],
     },
     'wedding-waltz': {
       title: 'Bröllopsvals',
       teaser: home.items['wedding-waltz']!.teaser,
       body: [
-        'Brudparet dansar kvällens första dans, och i Finland är det traditionellt en vals. Många par övar in den på en danskurs, och allt fler väljer nu en egen låt.',
-        'Den mest kända finska bröllopsvalsen är Akseli och Elinas bröllopsvals av Heikki Aaltoila, ur filmen ”Här under polstjärnan” från 1968.',
-        'Den första dansen är inte bara en finsk sed: den hör till bröllop i hela västvärlden.',
+        'Brudparet dansar den första dansen. Traditionellt är det en vals, men många väljer nu en egen låt.',
+        'En känd finsk bröllopsvals är Akseli och Elinas bröllopsvals. Den kommer från filmen Här under polstjärnan (Täällä Pohjantähden alla) från 1968.',
+        'Den första dansen hör till bröllop i många andra länder också.',
       ],
-      inLapland: 'Om ni vill att valsen ska spelas live, skriv det i er förfrågan.',
+      inLapland: 'Fråga bröllopsplatsen om det ryms en musiker där.',
     },
     'bride-kidnapping': {
       title: 'Brudrov',
-      teaser: 'Mitt under festen rövar bestman och hans vänner bort bruden, och brudgummen vinner tillbaka henne genom att klara uppgifter.',
+      teaser: 'Vänner för bort bruden mitt under festen, och brudgummen får henne tillbaka genom att utföra uppdrag.',
       body: [
-        'Vid ett brudrov tar bestman och hans hjälpare, eller möhippegänget, med sig bruden under festen. Brudgummen får tillbaka henne genom att klara uppgifter som enligt Yle sätter hans manlighet på prov.',
-        'Sedens ursprung har inte spårats. Forskare som Yle har intervjuat har kallat den patriarkal, så det är brudparet som avgör om leken hör hemma på deras bröllop.',
+        'Brudrov är en lek. Bestmannen eller vänner för bort bruden, och brudgummen måste utföra uppdrag innan hon kommer tillbaka.',
+        'Alla tycker inte om det. Säg till bestmannen och kaason i god tid om ni inte vill ha det på ert bröllop.',
       ],
     },
     'maid-of-honour': {
       title: 'Kaaso och bestman',
-      teaser: 'Kaaso kallas brudens hjälpreda, och ordet är gammalt östersjöfinskt. Ordet bestman kom däremot till finskan från engelskan via svenskan.',
+      teaser: 'En kaaso hjälper bruden och en bestman hjälper brudgummen.',
       body: [
-        'Kaason var från början brudens hjälpreda och påkläderska. I västra Finland var hon ofta halvprofessionell, till exempel en änka, en prästfru eller senare en sömmerska, och oftast inte släkt med bruden. Ordet har motsvarigheter i votiskan och i estniska dialekter. I dag betyder kaaso brudtärna.',
-        'Ordet bestman för brudgummens hjälpreda kom till finskan från engelskan via svenskan. Samtidigt kom svensexor, möhippor och andra europeiska bröllopsseder till Finland.',
+        'Förr hjälpte kaason bruden att klä sig. Ofta var hon byns sömmerska eller en änka. Nu är kaason oftast en vän eller syster till bruden.',
+        'Bestmannen hjälper brudgummen och håller ofta tal.',
       ],
-      inLapland: 'Finsk lag kräver varken kaaso eller bestman, men vid vigseln måste två vittnen vara med. De behöver inte vara finländare.',
+      inLapland: 'Lagen kräver varken kaaso eller bestman. Det behövs två vittnen, och de kan vara samma personer.',
     },
     'bridal-crown': {
       title: 'Brudkrona',
-      teaser: 'Vid kronbröllopen i västra Finland bar bruden krona. Bara några få österbottniska släkter håller fortfarande traditionen vid liv.',
+      teaser: 'I västra Finland bar bruden förr krona på bröllopet.',
       body: [
-        'Stora kronbröllop, som kunde pågå i upp till tre dagar, hörde till den västfinska bröllopstraditionen. Bruden bar krona, och inuti den stora kronan kunde en mindre hederskrona vara gömd.',
-        'Finlands nationalmuseum har flera brudkronor i sina samlingar, bland dem en myrtenkrona från 1891. Bara några få österbottniska släkter håller fortfarande fast vid kronbröllopen.',
+        'Kronbröllop var stora fester som varade i upp till tre dagar. Bruden bar en krona på huvudet.',
+        'På Finlands nationalmuseum finns gamla brudkronor. Kronbröllop hålls numera sällan.',
       ],
     },
     sahti: {
       title: 'Sahti',
-      teaser: 'Sahti är ett gammalt finskt öl. Särskilt på landsbygden bryggs det fortfarande som festdryck till bröllop.',
+      teaser: 'Sahti är ett gammalt finskt öl som görs till fester.',
       body: [
-        'Sahti är ett finskt hembryggt öl. Enligt beskrivningen av den finska ölkulturen i den nationella förteckningen över levande kulturarv bryggs sahti fortfarande, särskilt på landsbygden, som festdryck till bröllop.',
+        'Sahti bryggs hemma, framför allt på landet. Det serveras fortfarande på en del bröllop.',
       ],
     },
     'fell-chapels': {
       title: 'Fjällkapell och en ödemarkskyrka',
       teaser: home.items['fell-chapels']!.teaser,
       body: [
-        'Mariakapellet (Marian kappeli) i Levi invigdes 1998, och Kittilä församling kallar det en populär vigselkyrka. Vigselryan har hantverkaren Alli Ohenoja från Muonio gjort av benskinn från kalvarna på sin egen rengård.',
-        'S:t Pauls kapell (Pyhän Paavalin kappeli) i Saariselkä invigdes 1996. Det har 125 sittplatser och ungefär 20 till på läktaren, och enligt Inari församling har kapellet framför allt använts för vigslar. Norrskenskapellet (Revontulikappeli) på Pyhätunturi blev färdigt 1986 och hyrs ut för privata tillställningar, också vigslar.',
-        'Pielpajärvi ödemarkskyrka i Inari blev färdig 1760. Platsen var vinterby för folket i Inari, som samlades där tre gånger varje vinter och en gång på sommaren för marknader och kyrkliga förrättningar, bland dem vigslar. I dag vigs par där på sommaren.',
+        'I Levi finns Mariakapellet, som blev klart 1998. Där vigs många par. Fråga Kittilä församling om lediga tider.',
+        'I Saariselkä finns Sankt Paulus kapell, som rymmer 125 gäster. På Pyhätunturi finns Norrskenskapellet, som går att hyra.',
+        'I Enare finns Pielpajärvi ödemarkskyrka från 1760. Dit går man genom skogen, och på sommaren vigs par där.',
       ],
-      inLapland: 'För en kyrklig vigsel krävs att en av er är konfirmerad medlem i evangelisk-lutherska kyrkan och att den andra hör till en kristen kyrka. Annars vigs paret borgerligt, och äktenskapet kan sedan välsignas i kyrkan. Hindersprövning krävs alltid.',
+      inLapland: 'Ni kan gifta er i kyrkan om en av er är medlem i den lutherska kyrkan och konfirmerad, och den andra tillhör en kristen kyrka. Annars kan ni be om en kyrklig välsignelse. Hindersprövning behövs alltid.',
     },
   },
   sami: {
     title: 'Ett samiskt bröllop är inget tema',
     body: [
-      'Samiska bröllop är den samiska gemenskapens egna fester. Enligt de principer för etiskt hållbar samisk turism som Sametinget i Finland antog 2018 fotograferas samiska bröllop inte utan gemenskapens tillstånd, och samedräkten bärs inte för turisternas skull.',
-      'Därför föreslår vi inga samiska temabröllop, inga samedräkter och inget ”Lapplandsdop”, som enligt principerna är en sed som har hittats på för turismen. Vill ni lära känna samisk kultur, börja med tjänster som samer själva driver och med Siida, samemuseet i Inari.',
+      'Samernas bröllop är deras egna fester. Man fotograferar dem inte utan lov, och man klär inte turister i samedräkt. Så säger Sametingets riktlinjer från 2018.',
+      'Därför rekommenderar vi inte bröllop med samiskt tema. Om ni vill lära er mer om samerna kan ni besöka museet Siida i Enare eller boka en utflykt hos ett samiskt företag.',
     ],
   },
   cta: {
     title: 'Bröllop i Lappland med era egna traditioner',
-    body: 'Berätta i er förfrågan vilka traditioner ni vill ha med, så svarar vi er personligen.',
+    body: 'Berätta i formuläret vad ni vill ha på ert bröllop.',
     venues: 'Se vigselplatserna',
     enquiry: 'Skicka en bröllopsförfrågan',
   },

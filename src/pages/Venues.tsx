@@ -18,18 +18,18 @@ import VenueCard from '../components/VenueCard';
 
 const P: Record<'imageAlt' | 'independence', Localized<string>> = {
   independence: {
-    fi: 'Nämä ovat Lapin tunnetuimmat paikat, joissa häitä vietetään. Emme edusta niitä emmekä järjestä häitä. Jos jokin paikka on jo mielessänne, kirjoittakaa se lomakkeeseen, niin toive kulkee sellaisenaan eteenpäin.',
-    en: 'These are the best-known places in Lapland where weddings are held. We do not represent them and we do not organise weddings. If you already have a venue in mind, write it in the form and your wish is passed on exactly as you gave it.',
-    de: 'Das sind die bekanntesten Orte Lapplands, an denen Hochzeiten gefeiert werden. Wir vertreten sie nicht und richten keine Hochzeiten aus. Wenn Sie bereits einen Ort im Sinn haben, tragen Sie ihn ins Formular ein, Ihr Wunsch wird unverändert weitergegeben.',
-    ja: 'ラップランドで結婚式が行われている、よく知られた場所を集めました。当サイトはこれらの会場の代理店ではなく、結婚式の運営も行いません。すでに希望の会場がある場合はフォームにご記入ください。ご希望はそのままの形でお伝えします。',
-    es: 'Estos son los lugares más conocidos de Laponia donde se celebran bodas. No los representamos ni organizamos bodas. Si ya tiene un lugar en mente, escríbalo en el formulario y su deseo se transmite tal cual.',
-    'pt-BR': 'Estes são os lugares mais conhecidos da Lapônia onde se realizam casamentos. Não os representamos e não organizamos casamentos. Se vocês já têm um local em mente, escrevam no formulário e o pedido segue exatamente como foi informado.',
-    'zh-CN': '这些是拉普兰最为人熟知的婚礼举办地。我们不代理这些场地，也不承办婚礼。如果您心中已有中意的场地，请写在表单里，您的意愿会原样转达。',
-    ko: '라플란드에서 결혼식이 열리는 잘 알려진 장소들입니다. 저희는 이곳들을 대리하지 않으며 결혼식을 직접 주최하지도 않습니다. 이미 마음에 둔 장소가 있다면 양식에 적어 주세요. 그 희망은 그대로 전달됩니다.',
-    fr: 'Voici les lieux les plus connus de Laponie où l’on célèbre des mariages. Nous ne les représentons pas et nous n’organisons pas de mariages. Si un lieu vous tient déjà à cœur, indiquez-le dans le formulaire : votre souhait sera transmis tel quel.',
-    it: 'Questi sono i luoghi più noti della Lapponia in cui si celebrano matrimoni. Non li rappresentiamo e non organizziamo matrimoni. Se ha già una location in mente, la scriva nel modulo: il Suo desiderio viene trasmesso così com’è.',
-    nl: 'Dit zijn de bekendste plekken in Lapland waar bruiloften worden gevierd. Wij vertegenwoordigen ze niet en organiseren geen bruiloften. Heeft u al een locatie op het oog, zet die dan in het formulier: uw wens gaat ongewijzigd door.',
-    sv: 'Det här är de mest kända platserna i Lappland där bröllop hålls. Vi företräder dem inte och vi arrangerar inga bröllop. Har ni redan en plats i tankarna, skriv in den i formuläret så förs önskemålet vidare precis som ni angav det.',
+    fi: 'Näissä paikoissa Lapissa pidetään häitä. Emme edusta niitä emmekä järjestä häitä. Jos teillä on jo paikka mielessä, kertokaa se lomakkeella.',
+    en: 'Weddings are held at these places in Lapland. We do not represent them and we do not organise weddings. If you already have a place in mind, tell us in the form.',
+    de: 'An diesen Orten in Lappland werden Hochzeiten gefeiert. Wir vertreten sie nicht und organisieren keine Hochzeiten. Wenn Sie schon einen Ort im Sinn haben, schreiben Sie ihn ins Formular.',
+    ja: 'ラップランドで結婚式が行われている場所です。私たちは会場の代理ではなく、結婚式の手配も行いません。すでに考えている会場があれば、フォームで教えてください。',
+    es: 'En estos lugares de Laponia se celebran bodas. No los representamos ni organizamos bodas. Si ya tienen un lugar en mente, indíquenlo en el formulario.',
+    'pt-BR': 'Nestes lugares da Lapônia são realizados casamentos. Não os representamos e não organizamos casamentos. Se vocês já têm um lugar em mente, informem no formulário.',
+    'zh-CN': '人们在拉普兰的这些地方举行婚礼。我们不代表它们，也不承办婚礼。如果你们心里已经有场地，请在表单里告诉我们。',
+    ko: '라플란드에서 결혼식이 열리는 장소들입니다. 저희는 이 장소들을 대리하지 않으며 결혼식을 주관하지도 않습니다. 이미 생각해 둔 장소가 있으면 양식에 적어 주세요.',
+    fr: 'Des mariages ont lieu dans ces endroits en Laponie. Nous ne les représentons pas et nous n’organisons pas de mariages. Si vous avez déjà un lieu en tête, indiquez-le dans le formulaire.',
+    it: 'In questi luoghi della Lapponia si celebrano matrimoni. Non li rappresentiamo e non organizziamo matrimoni. Se avete già in mente un luogo, indicatelo nel modulo.',
+    nl: 'Op deze plekken in Lapland worden bruiloften gehouden. We vertegenwoordigen ze niet en organiseren geen bruiloften. Hebt u al een locatie in gedachten, vertel het ons dan in het formulier.',
+    sv: 'På de här platserna i Lappland hålls det bröllop. Vi representerar dem inte och ordnar inte bröllop. Om ni redan har en plats i tankarna, berätta det i formuläret.',
   },
   // The photo is levi.fi's own picture of the Luvattumaa ice castle near Levi (2018). Until
   // 19.10.2026 it was captioned as a venue called "Levi Ice Castle", which no longer exists as

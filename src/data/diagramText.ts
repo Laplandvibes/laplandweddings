@@ -13,10 +13,10 @@ import type { Localized } from './localized';
 export const DIAG = {
   /* Season band, price reading (/pricing) */
   peak: {
-    fi: 'Pääsesonki, kallein', en: 'Peak season, most expensive', de: 'Hauptsaison, am teuersten',
-    ja: 'ピークシーズン、最も高い', es: 'Temporada alta, la más cara', 'pt-BR': 'Alta temporada, a mais cara',
-    'zh-CN': '旺季，价格最高', ko: '성수기, 가장 비쌈', fr: 'Haute saison, la plus chère',
-    it: 'Alta stagione, la più cara', nl: 'Hoogseizoen, het duurst', sv: 'Högsäsong, dyrast',
+    fi: 'Kallein aika', en: 'Most expensive', de: 'Teuerste Zeit',
+    ja: '一番高い時期', es: 'Época más cara', 'pt-BR': 'Época mais cara',
+    'zh-CN': '最贵的时期', ko: '가장 비싼 시기', fr: 'Période la plus chère',
+    it: 'Il periodo più caro', nl: 'Duurste periode', sv: 'Dyraste tiden',
   },
   shoulder: {
     fi: 'Kevät ja syksy, edullisempi', en: 'Spring and autumn, cheaper', de: 'Frühling und Herbst, günstiger',
@@ -25,20 +25,20 @@ export const DIAG = {
     it: 'Primavera e autunno, più economica', nl: 'Lente en herfst, goedkoper', sv: 'Vår och höst, billigare',
   },
   summer: {
-    fi: 'Keskiyön aurinko 23.5.–24.7.', en: 'Midnight sun 23 May – 24 Jul', de: 'Mitternachtssonne 23.5.–24.7.',
-    ja: '白夜 5月23日〜7月24日', es: 'Sol de medianoche 23 may – 24 jul', 'pt-BR': 'Sol da meia-noite 23/5 – 24/7',
-    'zh-CN': '午夜阳光 5月23日–7月24日', ko: '백야 5월 23일–7월 24일', fr: 'Soleil de minuit 23 mai – 24 juil.',
-    it: 'Sole di mezzanotte 23 mag – 24 lug', nl: 'Middernachtzon 23 mei – 24 jul', sv: 'Midnattssol 23.5–24.7',
+    fi: 'Yötön yö Inarissa 22.5.–22.7.', en: 'Midnight sun in Inari 22 May – 22 Jul', de: 'Mitternachtssonne in Inari 22.5.–22.7.',
+    ja: 'イナリの白夜 5月22日〜7月22日', es: 'Sol de medianoche en Inari 22/5–22/7', 'pt-BR': 'Sol da meia-noite em Inari 22/5–22/7',
+    'zh-CN': '伊纳里午夜阳光 5月22日至7月22日', ko: '이나리의 백야 5월 22일~7월 22일', fr: 'Soleil de minuit à Inari, du 22/5 au 22/7',
+    it: 'Sole di mezzanotte a Inari, 22/5–22/7', nl: 'Middernachtzon in Inari 22 mei t/m 22 juli', sv: 'Midnattssol i Enare 22 maj till 22 juli',
   },
 
   /* Guests pictogram (/pricing) */
   perGuest: {
-    fi: 'Jokainen vieras: ruoka, kuljetus, vuode', en: 'Every guest: food, transport, a bed',
-    de: 'Jeder Gast: Essen, Transport, Bett', ja: 'ゲスト1人ごとに：食事、送迎、宿泊',
-    es: 'Cada invitado: comida, transporte, cama', 'pt-BR': 'Cada convidado: comida, transporte, cama',
-    'zh-CN': '每位宾客：餐饮、交通、住宿', ko: '하객 1명마다: 식사, 이동, 숙박',
-    fr: 'Chaque invité : repas, transport, lit', it: 'Ogni ospite: cibo, trasporto, letto',
-    nl: 'Elke gast: eten, vervoer, bed', sv: 'Varje gäst: mat, transport, säng',
+    fi: 'Jokainen vieras tarvitsee ruoan, kyydin ja huoneen', en: 'Every guest needs food, a ride and a room',
+    de: 'Jeder Gast braucht Essen, Transport und ein Zimmer', ja: 'ゲスト全員に食事、送迎、部屋が必要',
+    es: 'Cada invitado necesita comida, transporte y habitación', 'pt-BR': 'Cada convidado precisa de comida, transporte e quarto',
+    'zh-CN': '每位宾客都需要餐食、接送和房间', ko: '하객마다 식사, 교통편, 객실이 필요합니다',
+    fr: 'Chaque invité a besoin de repas, de transport et d’une chambre', it: 'Ogni invitato ha bisogno di cibo, trasporto e camera',
+    nl: 'Elke gast heeft eten, vervoer en een kamer nodig', sv: 'Varje gäst behöver mat, transport och rum',
   },
   guestsWord: {
     fi: 'vierasta', en: 'guests', de: 'Gäste', ja: '名', es: 'invitados', 'pt-BR': 'convidados',
@@ -66,20 +66,20 @@ export const DIAG = {
 
   /* Cost range chart (/pricing) */
   rangeTitle: {
-    fi: 'Hintahaarukat samalla asteikolla', en: 'Price ranges on one scale', de: 'Preisspannen auf einer Skala',
-    ja: '同じ目盛りで見る価格帯', es: 'Rangos de precio en una misma escala', 'pt-BR': 'Faixas de preço na mesma escala',
-    'zh-CN': '同一刻度下的价格区间', ko: '동일한 척도의 가격대', fr: 'Fourchettes de prix sur une même échelle',
-    it: 'Fasce di prezzo sulla stessa scala', nl: 'Prijsranges op één schaal', sv: 'Prisintervall på samma skala',
+    fi: 'Hinnat rinnakkain', en: 'Prices side by side', de: 'Preise im Vergleich',
+    ja: '料金を並べて比較', es: 'Comparación de precios', 'pt-BR': 'Preços lado a lado',
+    'zh-CN': '价格并排对比', ko: '가격 비교', fr: 'Les prix côte à côte',
+    it: 'Prezzi a confronto', nl: 'Prijzen naast elkaar', sv: 'Priserna sida vid sida',
   },
 
   /* Two-routes fork (/practical-guide) */
   forkQuestion: {
-    fi: 'Pitääkö avioliiton olla juridisesti pätevä Suomessa?', en: 'Does the marriage need to be legally valid in Finland?',
-    de: 'Muss die Ehe in Finnland rechtsgültig sein?', ja: 'フィンランドで法的に有効な婚姻にする必要がありますか？',
-    es: '¿Debe el matrimonio ser legalmente válido en Finlandia?', 'pt-BR': 'O casamento precisa ter validade legal na Finlândia?',
-    'zh-CN': '婚姻需要在芬兰具有法律效力吗？', ko: '핀란드에서 법적 효력이 있는 혼인이어야 하나요?',
-    fr: 'Le mariage doit-il être juridiquement valide en Finlande ?', it: 'Il matrimonio deve essere legalmente valido in Finlandia?',
-    nl: 'Moet het huwelijk in Finland rechtsgeldig zijn?', sv: 'Måste äktenskapet vara juridiskt giltigt i Finland?',
+    fi: 'Haluatteko avioliiton, joka on laillinen Suomessa?', en: 'Do you want a marriage that is legal in Finland?',
+    de: 'Möchten Sie eine Ehe, die in Finnland rechtsgültig ist?', ja: 'フィンランドで法的に有効な結婚を希望しますか？',
+    es: '¿Quieren un matrimonio que sea legal en Finlandia?', 'pt-BR': 'Vocês querem um casamento com validade legal na Finlândia?',
+    'zh-CN': '你们希望这段婚姻在芬兰具有法律效力吗？', ko: '핀란드에서 법적으로 유효한 결혼을 원하시나요?',
+    fr: 'Voulez-vous un mariage légalement valable en Finlande ?', it: 'Volete un matrimonio legalmente valido in Finlandia?',
+    nl: 'Wilt u een huwelijk dat wettig is in Finland?', sv: 'Vill ni ha ett äktenskap som är juridiskt giltigt i Finland?',
   },
   no: { fi: 'Ei', en: 'No', de: 'Nein', ja: 'いいえ', es: 'No', 'pt-BR': 'Não', 'zh-CN': '否', ko: '아니요', fr: 'Non', it: 'No', nl: 'Nee', sv: 'Nej' },
   yes: { fi: 'Kyllä', en: 'Yes', de: 'Ja', ja: 'はい', es: 'Sí', 'pt-BR': 'Sim', 'zh-CN': '是', ko: '예', fr: 'Oui', it: 'Sì', nl: 'Ja', sv: 'Ja' },
@@ -89,20 +89,20 @@ export const DIAG = {
     it: 'La maggior parte delle coppie', nl: 'De meeste stellen', sv: 'De flesta par',
   },
   symNoPapers: {
-    fi: 'Ei lupia, ei DVV:tä', en: 'No permits, no DVV', de: 'Keine Genehmigungen, kein DVV', ja: '許可もDVVも不要',
-    es: 'Sin permisos, sin DVV', 'pt-BR': 'Sem licenças, sem DVV', 'zh-CN': '无需许可，无需 DVV', ko: '허가도 DVV도 필요 없음',
-    fr: 'Ni permis ni DVV', it: 'Niente permessi, niente DVV', nl: 'Geen vergunningen, geen DVV', sv: 'Inga tillstånd, ingen DVV',
+    fi: 'Ette tarvitse papereita', en: 'You need no paperwork', de: 'Sie brauchen keine Papiere', ja: '書類は不要',
+    es: 'No necesitan papeles', 'pt-BR': 'Vocês não precisam de papéis', 'zh-CN': '不需要文件', ko: '서류가 필요 없음',
+    fr: 'Vous n’avez besoin d’aucun papier', it: 'Non vi servono documenti', nl: 'U hebt geen papieren nodig', sv: 'Ni behöver inga papper',
   },
   symDate: {
-    fi: 'Päivä vapaasti valittavissa', en: 'Any date you like', de: 'Datum frei wählbar', ja: '日付は自由に選べる',
-    es: 'Cualquier fecha', 'pt-BR': 'Qualquer data', 'zh-CN': '日期任选', ko: '원하는 날짜 자유롭게 선택',
-    fr: 'La date de votre choix', it: 'Data a piacere', nl: 'Elke datum die u wilt', sv: 'Valfritt datum',
+    fi: 'Voitte valita päivän vapaasti', en: 'You can choose any date', de: 'Sie können den Tag frei wählen', ja: '日にちを自由に選べる',
+    es: 'Pueden elegir el día libremente', 'pt-BR': 'Vocês podem escolher o dia livremente', 'zh-CN': '可以自由选择日期', ko: '날짜를 자유롭게 고를 수 있음',
+    fr: 'Vous pouvez choisir librement la date', it: 'Potete scegliere liberamente la data', nl: 'U kunt de dag vrij kiezen', sv: 'Ni kan välja dag fritt',
   },
   symHome: {
-    fi: 'Avioliitto rekisteröidään kotimaassa', en: 'Marriage registered at home', de: 'Ehe wird zu Hause registriert',
-    ja: '婚姻は母国で登録', es: 'El matrimonio se registra en su país', 'pt-BR': 'O casamento é registrado no país de origem',
-    'zh-CN': '在本国登记结婚', ko: '혼인은 본국에서 등록', fr: 'Mariage enregistré dans votre pays',
-    it: 'Matrimonio registrato nel vostro Paese', nl: 'Huwelijk thuis geregistreerd', sv: 'Äktenskapet registreras hemma',
+    fi: 'Menette virallisesti naimisiin kotimaassa', en: 'You marry officially at home', de: 'Sie heiraten offiziell zu Hause',
+    ja: '正式な結婚は母国で', es: 'Se casan oficialmente en su país', 'pt-BR': 'Vocês se casam oficialmente no seu país',
+    'zh-CN': '在本国正式结婚', ko: '공식 결혼은 본국에서 함', fr: 'Vous vous mariez officiellement dans votre pays',
+    it: 'Vi sposate ufficialmente nel vostro Paese', nl: 'U trouwt officieel in uw thuisland', sv: 'Ni gifter er officiellt i hemlandet',
   },
   legExam: {
     fi: 'Avioliiton esteiden tutkinta', en: 'Examination of impediments', de: 'Ehefähigkeitsprüfung', ja: '婚姻障害の審査',
@@ -110,10 +110,10 @@ export const DIAG = {
     fr: 'Examen des empêchements', it: 'Esame degli impedimenti', nl: 'Onderzoek naar huwelijksbeletselen', sv: 'Hindersprövning',
   },
   legCert: {
-    fi: 'Todistus kotimaasta + apostille', en: 'Certificate from home + apostille', de: 'Bescheinigung aus dem Heimatland + Apostille',
-    ja: '母国の証明書＋アポスティーユ', es: 'Certificado de su país + apostilla', 'pt-BR': 'Certidão do país de origem + apostila',
-    'zh-CN': '本国证明 + 海牙认证', ko: '본국 증명서 + 아포스티유', fr: 'Certificat du pays + apostille',
-    it: 'Certificato dal Paese d’origine + apostille', nl: 'Verklaring uit thuisland + apostille', sv: 'Intyg hemifrån + apostille',
+    fi: 'Todistus siviilisäädystä kotimaasta', en: 'Certificate of marital status from home', de: 'Bescheinigung über den Familienstand aus der Heimat',
+    ja: '母国の婚姻状況の証明書', es: 'Certificado de estado civil de su país', 'pt-BR': 'Certidão de estado civil do seu país',
+    'zh-CN': '本国的婚姻状况证明', ko: '본국의 혼인 상태 증명서', fr: 'Certificat d’état civil de votre pays',
+    it: 'Certificato di stato civile dal vostro Paese', nl: 'Verklaring van burgerlijke staat uit uw thuisland', sv: 'Intyg om civilstånd från hemlandet',
   },
   legWeeks: {
     fi: 'Varatkaa vähintään 5 viikkoa', en: 'Allow at least 5 weeks', de: 'Planen Sie mindestens 5 Wochen ein', ja: '5週間以上みておいてください',
@@ -121,9 +121,9 @@ export const DIAG = {
     fr: 'Prévoyez au moins 5 semaines', it: 'Calcolate almeno 5 settimane', nl: 'Reken op minstens 5 weken', sv: 'Räkna med minst 5 veckor',
   },
   legSteps: {
-    fi: '6 vaihetta alla', en: '6 steps below', de: '6 Schritte unten', ja: '以下の6ステップ', es: '6 pasos a continuación',
-    'pt-BR': '6 etapas abaixo', 'zh-CN': '下方 6 个步骤', ko: '아래 6단계', fr: '6 étapes ci-dessous',
-    it: '6 passaggi qui sotto', nl: '6 stappen hieronder', sv: '6 steg nedan',
+    fi: 'Kuusi vaihetta alla', en: 'Six steps below', de: 'Sechs Schritte, siehe unten', ja: '下の6つのステップ', es: 'Seis pasos a continuación',
+    'pt-BR': 'Seis etapas abaixo', 'zh-CN': '下面的六个步骤', ko: '아래 여섯 단계', fr: 'Six étapes ci-dessous',
+    it: 'Sei passaggi qui sotto', nl: 'Zes stappen hieronder', sv: 'Sex steg nedan',
   },
 } satisfies Record<string, Localized<string>>;
 

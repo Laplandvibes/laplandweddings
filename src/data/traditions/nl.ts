@@ -1,38 +1,38 @@
 import type { TraditionsHome, TraditionsPage } from './types';
 
 export const home: TraditionsHome = {
-  eyebrow: 'Finse huwelijkstradities',
+  eyebrow: 'Finse bruiloftstradities',
   title: 'Zo trouwen Finnen',
-  intro: 'De bruidssauna, de ongenode “schoffelgasten” en de bruiloftswals zijn Finse gebruiken waarvan de geschiedenis in musea en woordenboeken is vastgelegd. Lapland voegt daar de plek aan toe: fjällkapellen waar paren trouwen.',
+  intro: 'Hier ziet u wat er op Finse bruiloften gebeurt en waar de gebruiken vandaan komen.',
   readMore: 'Lees meer',
   allTraditions: 'Alle huwelijkstradities',
   items: {
     'bridal-sauna': {
       title: 'Bruidssauna',
-      teaser: 'Voor de bruiloft werd de bruid gebaad in een sauna die met bloemen en bladertakken was versierd. Ze had haar eigen plek op de saunabank en haar eigen bundel berkentwijgen. Tegenwoordig leeft het gebruik voort op vrijgezellenfeesten.',
+      teaser: 'Voor de bruiloft ging de bruid met haar vriendinnen naar een versierde sauna. Nu gebeurt dat vaak op het vrijgezellenfeest.',
     },
     'wedding-crashers': {
       title: 'Ongenode gasten',
-      teaser: 'Een kuokkavieras, letterlijk een “schoffelgast”, komt ongenood naar een bruiloft. Het woord gaat terug op rondtrekkende bedelaars die een stok met een haak aan het uiteinde droegen, een kuokka.',
+      teaser: 'Een kuokkavieras komt ongenood naar een bruiloft. Het woord komt van kuokka, een stok die bedelaars bij zich hadden.',
     },
     'wedding-waltz': {
       title: 'Bruiloftswals',
-      teaser: 'Het bruidspaar opent het dansen met een wals, en velen oefenen die eerst op dansles. De bekendste Finse bruiloftswals is de Bruiloftswals van Akseli en Elina.',
+      teaser: 'Het bruidspaar opent het dansen met een wals. Velen volgen voor de bruiloft een dansles.',
     },
     'fell-chapels': {
       title: 'Fjällkapellen',
-      teaser: 'Het trouwtapijt in de Mariakapel in Levi is gemaakt van de pootvellen van rendierkalveren. In de wilderniskerk van Pielpajärvi in Inari, uit 1760, trouwen in de zomer paren.',
+      teaser: 'In Levi, Saariselkä en Pyhä staan kapellen waar u kunt trouwen. In Inari staat een oude wilderniskerk.',
     },
   },
 };
 
 export const page: TraditionsPage = {
   heroEyebrow: 'Trouwen in Finland',
-  heroTitle: 'Finse huwelijkstradities',
-  heroSubtitle: 'De bruidssauna, ongenode gasten, de bruiloftswals en de fjällkapellen van Lapland: waar de gebruiken vandaan komen en hoe ze vandaag op bruiloften terugkomen.',
+  heroTitle: 'Finse bruiloftstradities',
+  heroSubtitle: 'Bruidssauna, ongenode gasten, bruiloftswals en de kapellen van Lapland.',
   intro: [
-    'Op deze pagina hebben we de Finse huwelijkstradities verzameld waarvan de achtergrond te controleren is. De bronnen zijn musea, het Instituut voor de Talen van Finland, de Finse publieke omroep Yle en de nationale inventaris van levend erfgoed die het Finse Erfgoedagentschap bijhoudt. Elk onderdeel eindigt met een link naar de bron.',
-    'De meeste van deze gebruiken komen uit West- en Zuid-Finland. In Lapland maakt de plek het verschil: fjällkapellen en een oude wilderniskerk. Volgens Yle trouwden in 2022 in Finland 73 buitenlandse paren die in het buitenland wonen, en nergens in het land trouwen zoveel buitenlanders als in Kittilä.',
+    'We vertellen alleen over gebruiken waarvoor een bron bestaat. De links staan aan het eind van elk onderdeel.',
+    'De meeste gebruiken komen uit West- en Zuid-Finland. In Lapland is vooral de plek anders, want u kunt er op de fjäll of in een wilderniskerk trouwen. U kunt ook gebruiken uit uw eigen land meenemen.',
   ],
   tocLabel: 'Op deze pagina',
   kind: {
@@ -47,83 +47,83 @@ export const page: TraditionsPage = {
       title: 'Bruidssauna',
       teaser: home.items['bridal-sauna']!.teaser,
       body: [
-        'De bruidssauna hoort bij de Fins-Karelische traditie van de huwelijkssauna. De sauna werd versierd met bloemen en bladertakken, en de bruid kreeg haar eigen plek op de saunabank en haar eigen bundel berkentwijgen. Bij het baden hoorden reinigingsrituelen, liederen en bezweringen, en de bruid werd ook gebaad om haar vruchtbaar te maken.',
-        'Traditioneel saunabaden, waarvan de bruidssauna het bekendste voorbeeld is, staat in de Finse nationale inventaris van levend erfgoed. De Finse saunacultuur werd in 2020 opgenomen in de Representatieve Lijst van het Immaterieel Cultureel Erfgoed van de Mensheid van UNESCO.',
-        'Tegenwoordig wordt de bruidssauna meestal tijdens het vrijgezellenfeest gehouden. In Zuid-Österbotten is het gebruik nieuw leven ingeblazen tijdens een evenement met een traditionele kroonbruiloft in Nurmo.',
+        'De sauna werd versierd met bloemen en bladeren. De bruid kreeg een eigen plek en een eigen bosje berkentakken, en in de sauna werd gezongen. Het gebruik was vooral bekend in Oost-Finland en Karelië.',
+        'De Finse saunacultuur staat sinds 2020 op de UNESCO-lijst van immaterieel cultureel erfgoed.',
+        'Nu hoort de bruidssauna vaak bij het vrijgezellenfeest.',
       ],
-      inLapland: 'Heeft uw locatie een sauna, dan kan de bruidssauna op de avond voor de bruiloft plaatsvinden. Vermeld het in uw aanvraag, dan houden wij er in ons antwoord rekening mee.',
+      inLapland: 'Veel hotels en huisjes hebben een sauna. U kunt die reserveren voor de avond vóór de bruiloft.',
     },
     'wedding-crashers': {
       title: 'Ongenode gasten',
       teaser: home.items['wedding-crashers']!.teaser,
       body: [
-        'Een kuokkavieras is een gast die zonder uitnodiging naar een bruiloft of een ander feest komt. Volgens het Instituut voor de Talen van Finland opperde de taalkundige Valentin Kiparsky in 1977 dat deze gasten oorspronkelijk rondtrekkende bedelaars waren die een stok met een haak aan het uiteinde bij zich droegen, een kuokka.',
-        'Het Lets en het Litouws hebben een vergelijkbaar samengesteld woord, en het Finse woord is mogelijk naar dat voorbeeld gevormd.',
+        'Een kuokkavieras komt zonder uitnodiging naar een feest. Volgens één verklaring waren de eersten bedelaars die een stok met een haak bij zich hadden, een kuokka.',
+        'Het Lets en het Litouws hebben een vergelijkbaar woord.',
       ],
     },
     'wedding-waltz': {
       title: 'Bruiloftswals',
       teaser: home.items['wedding-waltz']!.teaser,
       body: [
-        'Het bruidspaar danst de eerste dans van de avond, en in Finland is dat traditioneel een wals. Veel paren oefenen hem op dansles, en steeds meer kiezen tegenwoordig een eigen nummer.',
-        'De bekendste Finse bruiloftswals is de Bruiloftswals van Akseli en Elina. Hij is van Heikki Aaltoila en komt uit de film “Täällä Pohjantähden alla” uit 1968.',
-        'De openingsdans is niet alleen een Finse gewoonte: hij hoort bij bruiloften in de hele westerse wereld.',
+        'Het bruidspaar danst de eerste dans. Traditioneel is dat een wals, maar velen kiezen nu een eigen nummer.',
+        'Een bekende Finse bruiloftswals is de Bruiloftswals van Akseli en Elina. Die komt uit de film Täällä Pohjantähden alla (Hier onder de Poolster) uit 1968.',
+        'De eerste dans hoort ook in veel andere landen bij een bruiloft.',
       ],
-      inLapland: 'Wilt u de wals live laten spelen, vermeld dat dan in uw aanvraag.',
+      inLapland: 'Vraag de trouwlocatie of er plaats is voor een muzikant.',
     },
     'bride-kidnapping': {
       title: 'Bruidsontvoering',
-      teaser: 'Halverwege het feest ontvoeren de bestman en zijn vrienden de bruid, en de bruidegom wint haar terug door opdrachten te volbrengen.',
+      teaser: 'Vrienden nemen de bruid tijdens het feest mee, en de bruidegom krijgt haar terug door opdrachten uit te voeren.',
       body: [
-        'Bij een bruidsontvoering nemen de bestman en zijn helpers, of de vriendinnen van het vrijgezellenfeest, de bruid tijdens het feest mee. De bruidegom krijgt haar terug door opdrachten te volbrengen die, zoals Yle het zegt, zijn mannelijkheid op de proef stellen.',
-        'Waar het gebruik vandaan komt, is niet achterhaald. Onderzoekers die Yle heeft geïnterviewd, noemden het patriarchaal. Daarom beslist het bruidspaar zelf of het spel op hun bruiloft thuishoort.',
+        'De bruidsontvoering is een spel. De bestman of vrienden nemen de bruid mee, en de bruidegom moet opdrachten uitvoeren voordat ze terugkomt.',
+        'Niet iedereen houdt daarvan. Zeg het op tijd tegen de bestman en de kaaso als u het niet op uw bruiloft wilt.',
       ],
     },
     'maid-of-honour': {
       title: 'Kaaso en bestman',
-      teaser: 'De kaaso is de helpster van de bruid, en het woord is oud Baltisch-Fins. Het woord bestman kwam daarentegen via het Zweeds uit het Engels in het Fins terecht.',
+      teaser: 'De kaaso helpt de bruid en de bestman helpt de bruidegom.',
       body: [
-        'De kaaso was oorspronkelijk de helpster en aankleedster van de bruid. In West-Finland was zij vaak een semiprofessional, zoals een weduwe, een domineesvrouw of later een naaister, en meestal geen familie van de bruid. Het woord heeft tegenhangers in het Votisch en in Estische dialecten. Tegenwoordig betekent kaaso bruidsmeisje.',
-        'Het woord bestman, voor de helper van de bruidegom, is via het Zweeds uit het Engels geleend. In dezelfde tijd kwamen ook vrijgezellenfeesten en andere Europese huwelijksgebruiken naar Finland.',
+        'Vroeger hielp de kaaso de bruid met aankleden. Vaak was ze de naaister van het dorp of een weduwe. Nu is de kaaso meestal een vriendin of zus van de bruid.',
+        'De bestman helpt de bruidegom en houdt vaak een toespraak.',
       ],
-      inLapland: 'De Finse wet vereist geen kaaso of bestman, maar bij het huwelijk moeten twee getuigen zijn. Zij hoeven geen Finnen te zijn.',
+      inLapland: 'De wet eist geen kaaso en geen bestman. U hebt twee getuigen nodig, en dat mogen dezelfde mensen zijn.',
     },
     'bridal-crown': {
       title: 'Bruidskroon',
-      teaser: 'Op de kroonbruiloften in West-Finland droeg de bruid een kroon. Nog maar een paar families in Österbotten houden de traditie in stand.',
+      teaser: 'In West-Finland droeg de bruid vroeger een kroon op de bruiloft.',
       body: [
-        'Grote kroonbruiloften, die tot drie dagen konden duren, hoorden bij de West-Finse huwelijkstraditie. De bruid droeg een kroon, en in de grote kroon kon een kleinere erekroon verborgen zitten.',
-        'Het Nationaal Museum van Finland bezit meerdere bruidskronen, waaronder een kroon van mirte uit 1891. Nog maar een paar families in Österbotten houden kroonbruiloften in ere.',
+        'Kroonbruiloften waren grote feesten die wel drie dagen konden duren. De bruid droeg een kroon op haar hoofd.',
+        'Het Nationaal Museum van Finland heeft oude bruidskronen. Kroonbruiloften zijn nu zeldzaam.',
       ],
     },
     sahti: {
       title: 'Sahti',
-      teaser: 'Sahti is een oud Fins bier dat vooral op het platteland nog altijd als feestdrank voor bruiloften wordt gebrouwen.',
+      teaser: 'Sahti is een oud Fins bier dat voor feesten wordt gemaakt.',
       body: [
-        'Sahti is een Fins bier dat thuis wordt gebrouwen. In de beschrijving van de Finse biercultuur in de nationale inventaris van levend erfgoed staat dat sahti vooral op het platteland nog altijd als feestdrank voor bruiloften wordt gebrouwen.',
+        'Sahti wordt thuis gebrouwen, vooral op het platteland. Op sommige bruiloften wordt het nog steeds geschonken.',
       ],
     },
     'fell-chapels': {
       title: 'Fjällkapellen en een wilderniskerk',
       teaser: home.items['fell-chapels']!.teaser,
       body: [
-        'De Mariakapel (Marian kappeli) in Levi werd in 1998 ingewijd, en de kerkelijke gemeente van Kittilä noemt haar een populaire trouwkerk. Het trouwtapijt maakte Alli Ohenoja, een ambachtsvrouw uit Muonio, van de pootvellen van kalveren van haar eigen rendierboerderij.',
-        'De Sint-Pauluskapel (Pyhän Paavalin kappeli) in Saariselkä werd in 1996 ingewijd. Ze heeft 125 zitplaatsen en op de galerij nog zo’n 20, en volgens de kerkelijke gemeente van Inari is ze vooral voor huwelijken gebruikt. De Noorderlichtkapel (Revontulikappeli) op Pyhätunturi werd in 1986 voltooid en wordt verhuurd voor besloten evenementen, ook huwelijken.',
-        'De wilderniskerk van Pielpajärvi in Inari werd in 1760 voltooid. De plek was het winterdorp van de bewoners van Inari, die er elke winter drie keer en in de zomer één keer samenkwamen voor markten en kerkelijke plechtigheden, waaronder huwelijken. Tegenwoordig trouwen er in de zomer paren.',
+        'In Levi staat de Mariakapel, die in 1998 klaar was. Er trouwen veel paren. Vraag de kerkelijke gemeente van Kittilä welke tijden vrij zijn.',
+        'In Saariselkä staat de Sint-Pauluskapel, met plaats voor 125 gasten. Op Pyhätunturi staat de Noorderlichtkapel, die u kunt huren.',
+        'In Inari staat de wilderniskerk van Pielpajärvi uit 1760. U loopt erheen door het bos, en in de zomer trouwen er paren.',
       ],
-      inLapland: 'Voor een kerkelijk huwelijk moet een van u geconfirmeerd lid zijn van de Evangelisch-Lutherse Kerk en de ander tot een christelijke kerk behoren. Anders trouwt het paar via een burgerlijke ceremonie, en het huwelijk kan daarna in de kerk worden ingezegend. Een onderzoek naar huwelijksbeletselen is altijd nodig.',
+      inLapland: 'U kunt in de kerk trouwen als een van u lid is van de lutherse kerk en geconfirmeerd is, en de ander bij een christelijke kerk hoort. Anders kunt u om een kerkelijke zegen vragen. Het onderzoek naar huwelijksbeletselen is altijd nodig.',
     },
   },
   sami: {
     title: 'Een Sámi-bruiloft is geen thema',
     body: [
-      'Sámi-bruiloften zijn feesten van de Sámi-gemeenschap zelf. Volgens de principes voor ethisch duurzaam Sámi-toerisme die het Sámi-parlement in 2018 heeft aangenomen, worden Sámi-bruiloften niet gefotografeerd zonder toestemming van de gemeenschap en wordt de Sámi-klederdracht niet voor toeristen gedragen.',
-      'Daarom stellen wij geen bruiloften met een Sámi-thema voor, geen Sámi-klederdracht en geen “Laplanddoop”, die volgens de principes een voor het toerisme bedachte gewoonte is. Wilt u de Sámi-cultuur leren kennen, begin dan bij diensten die Samen zelf aanbieden en bij Siida, het Sámi-museum in Inari.',
+      'Bruiloften van de Sámi zijn hun eigen feesten. Ze worden niet zonder toestemming gefotografeerd, en toeristen krijgen geen Sámi-dracht aan. Zo staat het in de richtlijnen van het Sámi-parlement uit 2018.',
+      'Daarom raden we een bruiloft met een Sámi-thema niet aan. Wilt u meer leren over de Sámi, bezoek dan museum Siida in Inari of boek een excursie bij een Sámi-bedrijf.',
     ],
   },
   cta: {
     title: 'Trouwen in Lapland met uw eigen tradities',
-    body: 'Vertel ons in uw aanvraag welke tradities u erbij wilt hebben, dan krijgt u persoonlijk antwoord van ons.',
+    body: 'Vertel in het formulier wat u op uw bruiloft wilt.',
     venues: 'Bekijk de locaties',
     enquiry: 'Trouwaanvraag versturen',
   },

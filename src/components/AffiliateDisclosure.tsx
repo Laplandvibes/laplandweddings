@@ -6,18 +6,18 @@ import { useLang } from '../i18n/LangContext';
  * flights, etc.).
  */
 const TEXT: Record<string, string> = {
-  en: 'LaplandWeddings is part of the LaplandVibes network. This site contains partner links (e.g. Sembo, Trip.com): if you click and book, we earn a small commission at no extra cost to you. It funds the site. Thank you for using our links.',
-  fi: 'LaplandWeddings on osa LaplandVibes-verkostoa. Sivuilla on kumppanilinkkejä (mm. Sembo, Trip.com): kun klikkaat ja varaat, saamme pienen palkkion ilman lisäkustannusta sinulle. Tämä rahoittaa sivustomme. Kiitos kun käytät linkkejämme.',
-  de: 'LaplandWeddings ist Teil des LaplandVibes-Netzwerks. Diese Seite enthält Partnerlinks (z. B. Sembo, Trip.com): Wenn Sie klicken und buchen, erhalten wir eine kleine Provision ohne Mehrkosten für Sie. Damit finanzieren wir die Seite. Danke, dass Sie unsere Links verwenden.',
-  ja: 'LaplandWeddings は LaplandVibes ネットワークの一部です。このサイトにはパートナーリンク（Trip.com など）が含まれています。クリックしてご予約いただくと、お客様への追加費用なしで当社に少額の手数料が支払われます。サイトの運営費用となります。リンクのご利用ありがとうございます。',
-  es: 'LaplandWeddings forma parte de la red LaplandVibes. Este sitio contiene enlaces de socios (Trip.com, etc.): si hace clic y reserva, recibimos una pequeña comisión sin costo adicional para usted. Así financiamos el sitio. Gracias por usar nuestros enlaces.',
-  'pt-BR': 'LaplandWeddings faz parte da rede LaplandVibes. Este site contém links de parceiros (Trip.com, etc.): se você clicar e reservar, recebemos uma pequena comissão sem custo adicional para você. Isso financia o site. Obrigado por usar nossos links.',
-  'zh-CN': 'LaplandWeddings 是 LaplandVibes 网络的一部分。本站包含合作伙伴链接（如 Trip.com）：如果您点击并预订，我们将获得少量佣金，不会增加您的费用。这资助了本站。感谢您使用我们的链接。',
-  ko: 'LaplandWeddings는 LaplandVibes 네트워크의 일부입니다. 이 사이트에는 파트너 링크(Trip.com 등)가 포함되어 있습니다. 클릭하여 예약하시면 추가 비용 없이 저희가 약간의 수수료를 받습니다. 이는 사이트 운영에 사용됩니다. 링크를 이용해 주셔서 감사합니다.',
-  fr: "LaplandWeddings fait partie du réseau LaplandVibes. Ce site contient des liens partenaires (Trip.com, etc.) : si vous cliquez et réservez, nous touchons une petite commission sans frais supplémentaires pour vous. Cela finance le site. Merci d'utiliser nos liens.",
-  it: 'LaplandWeddings fa parte della rete LaplandVibes. Questo sito contiene link partner (Trip.com, ecc.): se clicca e prenota, riceviamo una piccola commissione senza costi aggiuntivi per Lei. In questo modo finanziamo il sito. Grazie per aver utilizzato i nostri link.',
-  nl: 'LaplandWeddings maakt deel uit van het LaplandVibes-netwerk. Deze site bevat partnerlinks (bijv. Trip.com): als u klikt en boekt, ontvangen wij een kleine commissie zonder extra kosten voor u. Dit financiert de site. Bedankt voor het gebruik van onze links.',
-  sv: 'LaplandWeddings är en del av LaplandVibes-nätverket. Sajten innehåller partnerlänkar (t.ex. Sembo, Trip.com): om du klickar och bokar får vi en liten provision utan extra kostnad för dig. Det finansierar sajten. Tack för att du använder våra länkar.',
+  en: 'This site has partner links. When you book through them, we earn a small commission and you pay the same price.',
+  fi: 'Sivulla on kumppanilinkkejä. Kun varaat niiden kautta, saamme pienen palkkion, ja sinä maksat saman hinnan.',
+  de: 'Diese Seite enthält Partnerlinks. Wenn Sie darüber buchen, erhalten wir eine kleine Provision, und Sie zahlen denselben Preis.',
+  ja: '当サイトには提携リンクがあります。リンクから予約されると、当サイトが少額の手数料を受け取りますが、お支払いいただく料金は変わりません。',
+  es: 'Esta página tiene enlaces de afiliados. Si reserva a través de ellos, recibimos una pequeña comisión y usted paga el mismo precio.',
+  'pt-BR': 'Esta página tem links de afiliados. Quando você reserva por eles, recebemos uma pequena comissão, e você paga o mesmo preço.',
+  'zh-CN': '本网站有合作伙伴链接。您通过这些链接预订时，我们会收取少量佣金，您支付的价格不变。',
+  ko: '이 페이지에는 제휴 링크가 있습니다. 이 링크로 예약하시면 저희가 소액의 수수료를 받으며, 내시는 가격은 같습니다.',
+  fr: "Ce site contient des liens partenaires. Quand vous réservez par ces liens, nous touchons une petite commission et vous payez le même prix.",
+  it: 'In questa pagina ci sono link di partner. Se prenota tramite questi link, riceviamo una piccola commissione e Lei paga lo stesso prezzo.',
+  nl: 'Op deze pagina staan partnerlinks. Als u via die links boekt, krijgen wij een kleine commissie en betaalt u dezelfde prijs.',
+  sv: 'Sidan innehåller partnerlänkar. När du bokar via dem får vi en liten provision, och du betalar samma pris.',
 };
 
 export default function AffiliateDisclosure() {

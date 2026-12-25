@@ -262,8 +262,8 @@ export default function Home() {
               stat: String(venues.length),
               label: ui('venuesSurveyed', lang),
               body: pick(lang, {
-                fi: 'Emme edusta yhtäkään niistä emmekä myy niitä. Järjestystä ei voi ostaa.',
-                en: 'We represent none of them and sell none of them. The order cannot be bought.',
+                fi: 'Emme edusta paikkoja, eivätkä ne maksa näkyvyydestä.',
+                en: 'We do not represent the venues, and they do not pay to be here.',
                 de: 'Wir vertreten keinen davon und verkaufen keinen. Die Reihenfolge ist nicht käuflich.',
                 ja: 'いずれの代理店でもなく、販売もしていません。掲載順は買えません。',
                 es: 'No representamos ni vendemos ninguno de ellos. El orden no se compra.',
@@ -279,8 +279,8 @@ export default function Home() {
             {
               to: '/practical-guide',
               cta: pick(lang, {
-                fi: 'Symbolinen vai juridinen: lue opas',
-                en: 'Symbolic or legal: read the guide',
+                fi: 'Lue, mitä papereita tarvitsette',
+                en: 'Read which papers you need',
                 de: 'Frei oder standesamtlich: zum Leitfaden',
                 ja: 'シンボリックか法的か：ガイドを読む',
                 es: 'Simbólica o legal: lea la guía',
@@ -308,8 +308,8 @@ export default function Home() {
                 sv: 'tillstånd eller papper',
               }),
               body: pick(lang, {
-                fi: 'Symbolinen seremonia ei vaadi viranomaisilta mitään. Juridisen avioliiton useimmat solmivat kotimaassaan.',
-                en: 'A symbolic ceremony needs nothing from the authorities. Most couples register the marriage legally at home.',
+                fi: 'Symboliset häät voi pitää ilman papereita. Silloin menette virallisesti naimisiin kotimaassa.',
+                en: 'A symbolic wedding needs no paperwork. You then marry officially at home.',
                 de: 'Eine freie Trauung braucht keinerlei Behördenpapiere. Die Ehe schließen die meisten rechtlich zu Hause.',
                 ja: 'シンボリック挙式に役所の手続きは不要。法的な婚姻は多くが母国で行います。',
                 es: 'Una ceremonia simbólica no exige nada a las autoridades. La mayoría de las parejas registra el matrimonio legalmente en su país.',
@@ -357,8 +357,8 @@ export default function Home() {
                 sv: 'Vintern',
               }),
               label: pick(lang, {
-                fi: 'sesonki jouluk.–maalisk.',
-                en: 'season runs Dec–Mar',
+                fi: 'joulukuusta maaliskuuhun',
+                en: 'from December to March',
                 de: 'Saison Dez.–März',
                 ja: 'シーズンは12〜3月',
                 es: 'temporada de dic. a mar.',
@@ -371,8 +371,8 @@ export default function Home() {
                 sv: 'säsong dec.–mars',
               }),
               body: pick(lang, {
-                fi: 'Lumi ja revontulet ovat silloin varmimmillaan. Juhannuksen tienoilla aurinko ei laske lainkaan.',
-                en: 'Snow and the aurora are at their most reliable then. Around midsummer the sun does not set at all.',
+                fi: 'Silloin on lunta ja pimeitä iltoja revontulille. Kesällä aurinko ei laske.',
+                en: 'There is snow then, and dark evenings for the northern lights. In summer the sun does not set.',
                 de: 'Schnee und Polarlichter sind dann am verlässlichsten. Um die Mittsommerzeit geht die Sonne gar nicht unter.',
                 ja: '雪とオーロラがもっとも確実な時期です。夏至の頃は太陽が沈みません。',
                 es: 'La nieve y la aurora son entonces las más fiables. Alrededor del solsticio de verano el sol no se pone en absoluto.',
