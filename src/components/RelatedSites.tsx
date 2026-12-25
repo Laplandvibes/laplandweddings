@@ -4,6 +4,7 @@ import type { Lang } from '../i18n/translations';
 import Section from './Section';
 import ImgCredit, { type ImageCredit } from './ImgCredit';
 import { isWinterSeason } from '../data/season';
+import { sisterHref } from '../lib/sisterHref';
 
 /**
  * Contextual sibling links into the LaplandVibes network for couples planning a
@@ -262,7 +263,7 @@ export default function RelatedSites() {
         {t.cards.map((card, i) => (
           <a
             key={card.href}
-            href={card.href}
+            href={sisterHref(card.href, lang)}
             target="_blank"
             rel="noopener"
             className="on-card group bg-night-light border border-white/5 hover:border-rose/40 rounded-2xl overflow-hidden flex flex-col transition-all"
