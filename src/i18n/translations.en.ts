@@ -37,7 +37,7 @@ const t_en = {
     whyTitle: 'Why Lapland for your wedding',
     whyP: 'Weddings in Lapland happen in glass igloos, snow chapels and on fell tops, and most of the time the ceremony is symbolic. This site gathers the places, the seasons and what things actually cost. We do not organise weddings and we represent no venue: you tell us what you want and we reply personally.',
     audienceTitle: 'In Finnish for Finns, in English for international couples',
-    audienceEn: 'International couple? Get Finnish wedding planners experienced with foreign legal paperwork, DVV done for you.',
+    audienceEn: 'Are you coming from abroad? Our guide shows which papers you need from the DVV.',
     typesTitle: 'What kind of wedding are you dreaming of',
     locationsTitle: 'Pick your part of Lapland',
     newsletterTitle: 'Get Lapland wedding guides in your inbox',

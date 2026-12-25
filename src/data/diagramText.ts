@@ -116,9 +116,9 @@ export const DIAG = {
     it: 'Certificato dal Paese d’origine + apostille', nl: 'Verklaring uit thuisland + apostille', sv: 'Intyg hemifrån + apostille',
   },
   legWeeks: {
-    fi: 'Varaa 4–8 viikkoa', en: 'Allow 4–8 weeks', de: '4–8 Wochen einplanen', ja: '4〜8週間を見込む',
-    es: 'Cuente con 4–8 semanas', 'pt-BR': 'Reserve 4–8 semanas', 'zh-CN': '预留 4–8 周', ko: '4~8주 여유 두기',
-    fr: 'Comptez 4 à 8 semaines', it: 'Calcolate 4–8 settimane', nl: 'Reken op 4–8 weken', sv: 'Räkna med 4–8 veckor',
+    fi: 'Varatkaa vähintään 5 viikkoa', en: 'Allow at least 5 weeks', de: 'Planen Sie mindestens 5 Wochen ein', ja: '5週間以上みておいてください',
+    es: 'Calculen al menos 5 semanas', 'pt-BR': 'Reservem pelo menos 5 semanas', 'zh-CN': '请至少预留5周', ko: '최소 5주를 잡으세요',
+    fr: 'Prévoyez au moins 5 semaines', it: 'Calcolate almeno 5 settimane', nl: 'Reken op minstens 5 weken', sv: 'Räkna med minst 5 veckor',
   },
   legSteps: {
     fi: '6 vaihetta alla', en: '6 steps below', de: '6 Schritte unten', ja: '以下の6ステップ', es: '6 pasos a continuación',

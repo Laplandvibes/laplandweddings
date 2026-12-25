@@ -24,17 +24,17 @@ type GateKey =
 
 const GATE: Record<GateKey, Localized<string>> = {
   eyebrow: {
-    en: 'Free download',
-    fi: 'Maksuton lead magnet',
-    de: 'Kostenloser Download',
-    ja: '無料の特典コンテンツ',
-    es: 'Recurso gratuito',
-    'pt-BR': 'Material gratuito',
-    'zh-CN': '免费资源',
-    ko: '무료 리드 마그넷',
-    fr: 'Ressource gratuite',
-    it: 'Risorsa gratuita',
-    nl: 'Gratis weggever', sv: 'Kostnadsfritt material',
+    en: 'Free checklist',
+    fi: 'Ilmainen lista',
+    de: 'Kostenlose Checkliste',
+    ja: '無料リスト',
+    es: 'Lista gratuita',
+    'pt-BR': 'Lista gratuita',
+    'zh-CN': '免费清单',
+    ko: '무료 목록',
+    fr: 'Liste gratuite',
+    it: 'Lista gratuita',
+    nl: 'Gratis checklist', sv: 'Gratis checklista',
   },
   title: {
     en: 'Unlock the DVV checklist: one email, that’s it',

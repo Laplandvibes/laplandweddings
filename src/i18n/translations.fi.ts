@@ -37,7 +37,7 @@ const t_fi = {
     whyTitle: 'Miksi Lappi häämatkakohteena',
     whyP: 'Lapissa vietetään häitä lasi-igluissa, lumikappeleissa ja tuntureiden laella, ja useimmiten seremonia on symbolinen. Tälle sivustolle on koottu paikat, ajankohdat ja todelliset kustannukset. Emme järjestä häitä emmekä edusta yhtäkään paikkaa: te kerrotte toiveenne, ja me vastaamme henkilökohtaisesti.',
     audienceTitle: 'Suomeksi suomalaisille pareille, englanniksi kansainvälisille',
-    audienceEn: 'International couple? Get Finnish wedding planners experienced with foreign legal paperwork, DVV done for you.',
+    audienceEn: 'Are you coming from abroad? Our guide shows which papers you need from the DVV.',
     typesTitle: 'Mistä häistä unelmoitte',
     locationsTitle: 'Mihin Lappiin',
     newsletterTitle: 'Saat sähköpostiisi Lapin hääaiheisia oppaita',
