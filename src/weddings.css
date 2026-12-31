@@ -240,6 +240,7 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
   /* Leveän kortin teksti on kuvan keskellä, ei yläreunassa tyhjän päällä (SAANNOT 85) */
   .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1), :nth-child(3n + 2)) .ev-kortti-sisus { justify-content: center; }
   .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1), :nth-child(3n + 2)) .wd-rivit { margin-top: 6px; }
+  .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1), :nth-child(3n + 2)) .ev-linkki { margin-top: 4px; }
   .ev-kortit--3 > .ev-kortti:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ev-kortit--3 > .ev-kortti:only-child .ev-kortti-kuva { aspect-ratio: auto !important; min-height: 300px; }
 }

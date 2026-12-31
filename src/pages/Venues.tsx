@@ -25,7 +25,7 @@ const P = {
     'zh-CN': '清除筛选', ko: '선택 지우기', fr: 'Effacer la sélection', it: 'Cancellate la selezione', nl: 'Keuze wissen', sv: 'Rensa valen',
   },
   yksi: {
-    fi: 'paikka', en: 'venue', de: 'Location', ja: '会場', es: 'lugar', 'pt-BR': 'local', 'zh-CN': '个场地', ko: '곳', fr: 'lieu', it: 'location', nl: 'locatie', sv: 'plats',
+    fi: 'paikka', en: 'place', de: 'Ort', ja: '会場', es: 'lugar', 'pt-BR': 'local', 'zh-CN': '个场地', ko: '곳', fr: 'lieu', it: 'luogo', nl: 'locatie', sv: 'plats',
   },
 } satisfies Record<string, Localized<string>>;
 

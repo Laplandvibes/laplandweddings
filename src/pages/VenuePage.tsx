@@ -12,7 +12,7 @@ import Kuva, { RIVI_3 } from '../components/Kuva';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
 import { getVenueBySlug, venues } from '../data/venues';
 import { PALKKIOLAUSE } from '../data/palkkio';
-import { HAAT, HAAT_ARVO, KYSYMME_LAUSE } from '../data/haatieto';
+import { HAAT, HAAT_ARVO, KYSYMME_LAUSE, perakkain } from '../data/haatieto';
 import { venueAuki, venueKuva, venueTekijat } from '../lib/venueKuva';
 import { weddingTypes } from '../data/weddingTypes';
 import { kentta, locations } from '../data/locations';
@@ -298,7 +298,7 @@ export default function VenuePage() {
         </Osio>
       )}
 
-      <Osio id="quote" otsikko={vt('getQuoteFor')} johdanto={vt('leadIntro')}>
+      <Osio id="quote" otsikko={vt('getQuoteFor')} johdanto={perakkain(lang, vt('leadIntro'), tr.contact.formSub)}>
         <LeadForm presetVenue={v.name} presetLocation={v.locationSlug} />
       </Osio>
 
