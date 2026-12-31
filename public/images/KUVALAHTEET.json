@@ -854,34 +854,6 @@
       "fetched": "2026-12-31"
     },
     {
-      "file": "k/rovaniemi-library-evening-*.webp",
-      "kind": "stock-commons",
-      "source": "https://commons.wikimedia.org/wiki/File:Rovaniemi_kirjasto.jpg",
-      "author": "Mikkoau",
-      "license": "CC BY-SA 4.0",
-      "published": "2013-11-29 16:21:35",
-      "location": "Rovaniemi",
-      "original": "4000x3000",
-      "crop": "ei rajausta, vain pienennys",
-      "ours": "480/800/1200 webp",
-      "used_on": "/venues/arctic-treehouse ja sen kortti",
-      "fetched": "2026-12-31"
-    },
-    {
-      "file": "k/ounasjoki-sunset-kittila-*.webp",
-      "kind": "stock-commons",
-      "source": "https://commons.wikimedia.org/wiki/File:Sikkola_sunset_20070208.jpg",
-      "author": "Alexius Manfelt",
-      "license": "CC BY-SA 3.0",
-      "published": "2007-02-08",
-      "location": "Ounasjoki",
-      "original": "2592x1944",
-      "crop": "ei rajausta, vain pienennys",
-      "ours": "480/800/1200 webp",
-      "used_on": "/venues/northern-lights-ranch ja sen kortti",
-      "fetched": "2026-12-31"
-    },
-    {
       "file": "k/levi-top-view-winter-*.webp",
       "kind": "stock-commons",
       "source": "https://commons.wikimedia.org/wiki/File:View_from_top_of_levi_fell-Lapland.jpg",
@@ -1019,6 +991,48 @@
       "crop": "ei rajausta, vain pienennys",
       "ours": "480/800/1200 webp",
       "used_on": "/venues/wilderness-hotel-juutua ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/ukk-park-pink-snow-trees-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_de_Urho_Kekkonen.jpg",
+      "author": "Beasai",
+      "license": "CC BY-SA 4.0",
+      "published": "2013-01-25 12:29:30",
+      "location": "Urho Kekkosen kansallispuisto",
+      "original": "3648x2736",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/wilderness-hotel-muotka ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/salmijarvi-rovaniemi-winter-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Salmij%C3%A4rvi.jpg",
+      "author": "Tejasello",
+      "license": "CC BY-SA 3.0",
+      "published": "2010-03-04",
+      "location": "Rovaniemi",
+      "original": "3264x2448",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/arctic-treehouse ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/pallastunturi-moonlight-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Pallastunturi_from_the_east,_Kittil%C3%A4,_Finland,_2019_January.jpg",
+      "author": "Simo Räsänen",
+      "license": "CC BY-SA 3.0",
+      "published": "2019-01-19",
+      "location": "Pallastunturi",
+      "original": "4500x2180",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/northern-lights-ranch ja sen kortti",
       "fetched": "2026-12-31"
     }
   ],

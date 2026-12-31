@@ -14,7 +14,7 @@ import { getVenueBySlug, venues } from '../data/venues';
 import { PALKKIOLAUSE } from '../data/palkkio';
 import { venueAuki, venueKuva, venueTekijat } from '../lib/venueKuva';
 import { weddingTypes } from '../data/weddingTypes';
-import { locations } from '../data/locations';
+import { kentta, locations } from '../data/locations';
 import { VENUE_BOOKING, venueIsBookable, venueTown } from '../data/venueBooking';
 import { KUVAT } from '../data/kuvat';
 import { venueLodgingLink, AFFILIATE_REL } from '../lib/affiliate';
@@ -266,6 +266,7 @@ export default function VenuePage() {
           <div className="wd-paneeli">
             <p>{loc.intro[dataLang]}</p>
             <p>{loc.seasonNote[dataLang]} {loc.highlight[dataLang]}</p>
+            <dl className="wd-tiedot wd-kentta-rivi"><div><dt>{tr.sections.airport}</dt><dd>{kentta(loc, dataLang)}</dd></div></dl>
           </div>
         </Osio>
       )}
