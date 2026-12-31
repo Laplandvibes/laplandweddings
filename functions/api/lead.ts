@@ -802,14 +802,14 @@ function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; greetin
     [isFi ? 'Autovuokraus' : 'Car rental', 'https://laplandcarrental.com', isFi ? 'Suoraan lentokentältä' : 'Straight from the airport'],
   ];
 
-  const ctaTitle = isFi ? 'Selaa Lapin hääpaikkoja sillä välin' : 'Browse Lapland venues while you wait';
+  const ctaTitle = isFi ? 'Selatkaa hotelleja sillä välin' : 'Browse Lapland venues while you wait';
   // "Verified" implied we had vetted or partnered with these venues; we have no
   // agreement with any of them (Vesa 2026-07-28). Em dash also removed, it is
   // banned in LV copy.
   const ctaP = isFi
-    ? '19 paikkaa, joissa Lapissa vietetään häitä, jokaisella oma sivu, jolta näette tilat, vieraiden määrän ja aukiolon.'
-    : '19 places where weddings are held in Lapland, each with its own page: spaces, number of guests and opening times.';
-  const ctaButton = isFi ? 'Selaa hääpaikkoja' : 'Browse venues';
+    ? '19 hotellia ja paikkaa. Seitsemän järjestää häitä itse, muilta kysymme puolestanne, onnistuvatko häät.'
+    : '19 hotels and places. Seven of them arrange weddings themselves, and we ask the others for you whether a wedding is possible.';
+  const ctaButton = isFi ? 'Katsokaa hotellit' : 'Browse venues';
 
   const ps = isFi
     ? 'Sillä välin voitte ladata maksuttoman <a href="https://laplandweddings.fi/fi/checklist/dvv-foreign-couples/" style="color:#EC4899;font-weight:600">Lapin häiden muistilistan</a>, jonka mukana saatte myös suunnitteluvinkkimme sähköpostiinne.'

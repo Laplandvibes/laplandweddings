@@ -75,7 +75,7 @@ const t_ko = {
   },
   venues: {
     indexTitle: '라플란드 결혼식 장소',
-    indexIntro: '결혼식을 올릴 수 있는 장소 19곳입니다. 정보는 각 장소의 자체 사이트에서 가져왔습니다. 지역, 결혼식 유형, 가격으로 목록을 좁힐 수 있습니다.',
+    indexIntro: '정보는 각 장소의 자체 사이트에서 가져왔습니다. 지역, 결혼식 유형, 가격으로 목록을 좁힐 수 있습니다.',
     filterByLocation: '지역으로 필터',
     filterByType: '유형으로 필터',
     filterByPrice: '가격으로 필터',

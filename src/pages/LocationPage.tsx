@@ -10,7 +10,7 @@ import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
 import KuvienTekijat from '../components/KuvienTekijat';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
 import { kentta, locations, locationImage } from '../data/locations';
-import { getVenueBySlug } from '../data/venues';
+import { getVenueBySlug, venueJarjestys } from '../data/venues';
 import { KUVAT } from '../data/kuvat';
 import { useLang } from '../i18n/LangContext';
 import { useOtsikot } from '../lib/otsikot';
@@ -25,17 +25,18 @@ const P: Record<'venuesInRegion' | 'kaikki', Localized<string>> = {
     'zh-CN': '所有地区', ko: '모든 지역', fr: 'Toutes les régions', it: 'Tutte le regioni', nl: 'Alle regio’s', sv: 'Alla regioner',
   },
   venuesInRegion: {
-    en: 'Wedding venues in this region',
-    fi: 'Hääpaikat tällä alueella',
-    de: 'Hochzeitslocations in dieser Region',
-    ja: 'この地域の結婚式会場',
-    es: 'Lugares para bodas en esta región',
-    'pt-BR': 'Locais para casamento nesta região',
-    'zh-CN': '该地区的婚礼场地',
-    ko: '이 지역의 웨딩 장소',
-    fr: 'Lieux de mariage dans cette région',
-    it: 'Location per matrimoni in questa regione',
-    nl: 'Trouwlocaties in deze regio', sv: 'Bröllopsplatser i den här regionen',
+    fi: 'Hotellit ja paikat tällä alueella',
+    en: 'Hotels and places in this region',
+    de: 'Hotels und Orte in dieser Region',
+    ja: 'この地域のホテルと会場',
+    es: 'Hoteles y lugares en esta región',
+    'pt-BR': 'Hotéis e lugares nesta região',
+    'zh-CN': '该地区的酒店和场地',
+    ko: '이 지역의 호텔과 장소',
+    fr: 'Hôtels et lieux dans cette région',
+    it: 'Hotel e luoghi in questa regione',
+    nl: 'Hotels en locaties in deze regio',
+    sv: 'Hotell och platser i den här regionen',
   },
 };
 
@@ -46,7 +47,8 @@ export default function LocationPage() {
   const loc = locations.find((l) => l.slug === slug);
   if (!loc || !o) return <NotFound />;
 
-  const venues = loc.venueSlugs.map(getVenueBySlug).filter((v): v is NonNullable<ReturnType<typeof getVenueBySlug>> => !!v);
+  const venues = loc.venueSlugs.map(getVenueBySlug).filter((v): v is NonNullable<ReturnType<typeof getVenueBySlug>> => !!v).sort((a, b) => venueJarjestys(a) - venueJarjestys(b));
+  const jarjestavat = venues.filter((v) => v.haat === 'jarjestaa').length;
   const kuva = locationImage(loc);
   // Neljä seuraavaa paikkakuntaa samassa järjestyksessä kuin luettelossa, jotta jokaiselta sivulta pääsee eri paikkoihin.
   const i = locations.indexOf(loc);
@@ -70,7 +72,7 @@ export default function LocationPage() {
       <PageHero title={o.h1} lead={loc.intro[dataLang]} photo={kuva.src} photoAlt={kuva.alt[dataLang]} crumb={loc.name[dataLang]}>
         <dl className="wd-tiedot">
           <div><dt>{tr.sections.airport}</dt><dd>{kentta(loc, dataLang)}</dd></div>
-          {venues.length > 0 && <div><dt>{ui('eyebrowVenues', lang)}</dt><dd>{venues.length}</dd></div>}
+          {jarjestavat > 0 && <div><dt>{ui('eyebrowVenues', lang)}</dt><dd>{jarjestavat}</dd></div>}
         </dl>
         <div className="wd-teko">
           <a href="#quote" className="ev-nappi ev-nappi--teko" data-umami-event="cta_quote_location">{tr.cta.getThreeQuotes}<Nuoli suunta="alas" /></a>

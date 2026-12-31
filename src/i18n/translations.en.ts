@@ -75,7 +75,7 @@ const t_en = {
   },
   venues: {
     indexTitle: 'Wedding venues in Lapland',
-    indexIntro: '19 places where you can hold a wedding. The details come from their own websites. You can filter by place, wedding type or price.',
+    indexIntro: 'The details come from their own websites. You can filter by place, wedding type or price.',
     filterByLocation: 'Filter by region',
     filterByType: 'Filter by wedding type',
     filterByPrice: 'Filter by price tier',

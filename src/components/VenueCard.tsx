@@ -5,18 +5,29 @@ import { pickLocalized, type Localized } from '../data/localized';
 import { cardBlurb } from '../lib/cardBlurb';
 import { venueAuki, venueKuva } from '../lib/venueKuva';
 import type { Venue } from '../data/venues';
+import { HAAT, HAAT_ARVO } from '../data/haatieto';
 import { ui } from '../data/uiStrings';
 import { Nuoli } from './evOsat';
 
 /**
  * Hääpaikan kortti, sama joka sivulla. Koko kortti on yksi linkki hääpaikan omalle sivulle, jossa ovat Google-arvio päiväyksineen ja kysely.
  * Kortissa ei ole merkkejä eikä Pyydä tarjous -nappia (Vesa 19.10.2026): meillä ei ole sopimusta hääpaikkojen kanssa.
- * Perustiedot ovat jokaisessa kortissa samassa kohdassa: paikka, nimi, vieraiden määrä, aukiolo ja mistä kuva on. Kuva on paikkakunnalta,
+ * Perustiedot ovat jokaisessa kortissa samassa kohdassa: paikka, nimi, järjestääkö hotelli häitä, vieraiden määrä, aukiolo ja mistä kuva on. Kuva on paikkakunnalta,
  * ei hotellista. Kuvaus ja hotellin oma kuva näkyvät vain yhteistyökumppanilla (venues.ts, kenttä kumppani).
  */
 const VIEW: Localized<string> = {
-  fi: 'Tutustu hääpaikkaan', en: 'View the venue', de: 'Zur Location', ja: '会場を見る', es: 'Ver el lugar', 'pt-BR': 'Ver o local',
-  'zh-CN': '查看场地', ko: '웨딩 장소 보기', fr: 'Voir le lieu', it: 'Scopri la location', nl: 'Bekijk de locatie', sv: 'Se platsen',
+  fi: 'Katso tiedot',
+  en: 'See details',
+  de: 'Details ansehen',
+  ja: '詳細を見る',
+  es: 'Ver detalles',
+  'pt-BR': 'Ver detalhes',
+  'zh-CN': '查看详情',
+  ko: '자세히 보기',
+  fr: 'Voir les détails',
+  it: 'Vedete i dettagli',
+  nl: 'Bekijk de gegevens',
+  sv: 'Se detaljer',
 };
 export const VIERAITA: Localized<string> = {
   fi: 'Vieraita', en: 'Guests', de: 'Gäste', ja: 'ゲスト', es: 'Invitados', 'pt-BR': 'Convidados', 'zh-CN': '宾客', ko: '하객',
@@ -42,6 +53,7 @@ export default function VenueCard({ venue: v, sid, rivi = false, taso = 'h3' }: 
         <Otsikko>{v.name}</Otsikko>
         {v.kumppani && <p className="ev-kortti-teksti">{cardBlurb(v.description[dataLang], rivi ? 90 : 130)}</p>}
         <dl className="wd-rivit">
+          <div><dt>{pickLocalized(HAAT, lang)}</dt><dd>{pickLocalized(HAAT_ARVO[v.haat], lang)}</dd></div>
           <div><dt>{pickLocalized(VIERAITA, lang)}</dt><dd>{v.capacity.min}–{v.capacity.max}</dd></div>
           <div><dt>{pickLocalized(AUKI, lang)}</dt><dd>{venueAuki(v, lang)}</dd></div>
         </dl>

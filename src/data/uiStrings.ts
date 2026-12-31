@@ -54,7 +54,7 @@ const STRINGS = {
     fr: 'invités', it: 'ospiti', nl: 'gasten', sv: 'gäster',
   },
   venuesLower: {
-    en: 'venues', fi: 'hääpaikkaa', de: 'Locations', ja: '会場',
+    en: 'venues', fi: 'paikkaa', de: 'Locations', ja: '会場',
     es: 'lugares', 'pt-BR': 'locais', 'zh-CN': '个场地', ko: '곳',
     fr: 'lieux', it: 'location', nl: 'locaties', sv: 'platser',
   },
@@ -81,7 +81,7 @@ const STRINGS = {
   // "venues surveyed", written to follow a number: the "Why Lapland" tile on the front page (19 venues) and the
   // front-page hero card (the venues of one wedding type). Moved here unchanged from Home.tsx on 6.12.2026.
   venuesSurveyed: {
-    en: 'venues surveyed', fi: 'hääpaikkaa kartoitettu', de: 'Orte erfasst', ja: '会場を調査',
+    en: 'venues surveyed', fi: 'paikkaa kartoitettu', de: 'Orte erfasst', ja: '会場を調査',
     es: 'lugares registrados', 'pt-BR': 'locais mapeados', 'zh-CN': '家场地已调查', ko: '곳을 조사',
     fr: 'lieux recensés', it: 'location censite', nl: 'locaties bekeken', sv: 'platser kartlagda',
   },

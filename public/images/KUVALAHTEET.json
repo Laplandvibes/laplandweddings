@@ -323,14 +323,6 @@
       "resized": "2026-09-25"
     },
     {
-      "file": "venues/levi-ice-castle.jpg",
-      "kind": "venue-own",
-      "source": "https://www.levi.fi/en/activities/places-to-visit/snow-castles/",
-      "sourceFile": "https://images.ctfassets.net/sqofpczsslzu/3cmo1tZ76PXcXEQqBzvaVt/44750e0ae16124a8f4b5ffe30694bf43/DSC_3721.JPG_linna2018.JPG",
-      "fetched": "2026-09-19",
-      "note": "levi.fi:n oma julkaisukuva jäälinnan sisäkäytävästä (Luvattumaa). Korvasi pelkän maisemakuvan."
-    },
-    {
       "file": "heroes/rovaniemi-jatkankynttila-june-andrew.webp",
       "kind": "stock-commons",
       "source": "https://commons.wikimedia.org/wiki/File:J%C3%A4tk%C3%A4nkynttil%C3%A4_Bridge.jpg",
@@ -395,21 +387,6 @@
       "ours": "2400x1350 (+800/1200 srcset)",
       "note": "Pari takaa lumisella uralla, lumen painamat puut. Vaakakuva, sopii leveään korttiin.",
       "used_on": "/practical-guide hero + /contact OG",
-      "fetched": "2026-09-19"
-    },
-    {
-      "file": "heroes/levi-ice-castle-corridor.webp",
-      "kind": "venue-own",
-      "source": "public/images/venues/levi-ice-castle.jpg (kohteen oma kuva, alkuperä venues_provenance_20260919)",
-      "author": "Levi (levi.fi)",
-      "license": "kohteen oma kuva, käytössä kohteen esittelyyn",
-      "note_20261019": "Levi Ice Castle poistettiin hääpaikkalistasta 19.10.2026 (ei olemassa hääpaikkana). Kuva jäi /venues-heroon, koska Vesa hyväksyi sen 19.9.; käyttöperuste (kohteen esittely) heikkeni, Vesalta kysytty vaihdetaanko.",
-      "original": "2400x1600",
-      "crop": "cover-centre",
-      "ours": "2400x1350 (+800/1200 srcset)",
-      "used_on": "/venues hero + OG",
-      "caption": "Kuvassa Luvattumaan jäälinna Levin lähellä, 2018 (12 kieltä; 19.10.2026 asti virheellisesti \"Levi Ice Castle\", kohde poistettu)",
-      "note": "Vesa 19.9. ilta: Lainion lumikylä oli liian valkoinen heroksi; tumma jäälinnan käytävä kantaa valkoisen tekstin.",
       "fetched": "2026-09-19"
     },
     {
@@ -1073,6 +1050,31 @@
         "sourceFile": "https://www.kassiopeia.fi/hotel-levi-panorama/wp-content/uploads/sites/3/2026/06/panorama_kesa_hero.jpg",
         "fetched": "2026-09-19",
         "note": "Hotellin oma hero-kuva; hotelli siirtyi Lapland Hotels -ketjusta Kassiopeia-brändin alle, vanha URL 404. Korvasi väärän melojakuvan."
+      }
+    ],
+    "levi-ice-castle": [
+      {
+        "file": "venues/levi-ice-castle.jpg",
+        "kind": "venue-own",
+        "source": "https://www.levi.fi/en/activities/places-to-visit/snow-castles/",
+        "sourceFile": "https://images.ctfassets.net/sqofpczsslzu/3cmo1tZ76PXcXEQqBzvaVt/44750e0ae16124a8f4b5ffe30694bf43/DSC_3721.JPG_linna2018.JPG",
+        "fetched": "2026-09-19",
+        "note": "levi.fi:n oma julkaisukuva jäälinnan sisäkäytävästä (Luvattumaa). Korvasi pelkän maisemakuvan."
+      },
+      {
+        "file": "heroes/levi-ice-castle-corridor.webp",
+        "kind": "venue-own",
+        "source": "public/images/venues/levi-ice-castle.jpg (kohteen oma kuva, alkuperä venues_provenance_20260919)",
+        "author": "Levi (levi.fi)",
+        "license": "kohteen oma kuva, käytössä kohteen esittelyyn",
+        "note_20261019": "Levi Ice Castle poistettiin hääpaikkalistasta 19.10.2026 (ei olemassa hääpaikkana). Kuva jäi /venues-heroon, koska Vesa hyväksyi sen 19.9.; käyttöperuste (kohteen esittely) heikkeni, Vesalta kysytty vaihdetaanko.",
+        "original": "2400x1600",
+        "crop": "cover-centre",
+        "ours": "2400x1350 (+800/1200 srcset)",
+        "used_on": "/venues hero + OG",
+        "caption": "Kuvassa Luvattumaan jäälinna Levin lähellä, 2018 (12 kieltä; 19.10.2026 asti virheellisesti \"Levi Ice Castle\", kohde poistettu)",
+        "note": "Vesa 19.9. ilta: Lainion lumikylä oli liian valkoinen heroksi; tumma jäälinnan käytävä kantaa valkoisen tekstin.",
+        "fetched": "2026-09-19"
       }
     ]
   }

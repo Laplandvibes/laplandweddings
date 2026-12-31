@@ -8,7 +8,7 @@ import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
 import KuvienTekijat from '../components/KuvienTekijat';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
 import { weddingTypes } from '../data/weddingTypes';
-import { getVenueBySlug } from '../data/venues';
+import { getVenueBySlug, venueJarjestys } from '../data/venues';
 import { KUVAT } from '../data/kuvat';
 import { useLang } from '../i18n/LangContext';
 import { useOtsikot } from '../lib/otsikot';
@@ -19,7 +19,7 @@ import NotFound from './NotFound';
 const P: Record<'suitableVenues', Localized<string>> = {
   suitableVenues: {
     en: 'Suitable venues',
-    fi: 'Sopivat hääpaikat',
+    fi: 'Sopivat paikat',
     de: 'Passende Locations',
     ja: '適した会場',
     es: 'Lugares adecuados',
@@ -44,7 +44,7 @@ export default function WeddingTypePage() {
   const wt = weddingTypes.find((w) => w.slug === slug);
   if (!wt || !o) return <NotFound />;
 
-  const venues = wt.venueSlugs.map(getVenueBySlug).filter((v): v is NonNullable<ReturnType<typeof getVenueBySlug>> => !!v);
+  const venues = wt.venueSlugs.map(getVenueBySlug).filter((v): v is NonNullable<ReturnType<typeof getVenueBySlug>> => !!v).sort((a, b) => venueJarjestys(a) - venueJarjestys(b));
 
   return (
     <div className="wd-sivu">

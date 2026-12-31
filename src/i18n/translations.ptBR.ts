@@ -75,7 +75,7 @@ const t_ptBR = {
   },
   venues: {
     indexTitle: 'Locais para casamento na Lapônia',
-    indexIntro: '19 lugares onde se pode fazer o casamento. As informações são dos sites dos próprios lugares. Vocês podem filtrar a lista por lugar, tipo de casamento ou preço.',
+    indexIntro: 'As informações são dos sites dos próprios lugares. Vocês podem filtrar a lista por lugar, tipo de casamento ou preço.',
     filterByLocation: 'Filtrar por região',
     filterByType: 'Filtrar por tipo de casamento',
     filterByPrice: 'Filtrar por faixa de preço',

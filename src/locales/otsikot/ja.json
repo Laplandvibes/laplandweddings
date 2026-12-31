@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "フィンランド・ラップランドの結婚式、会場と婚姻手続き",
-  "description": "ラップランドでの結婚式を独立した立場でまとめたガイド。19か所の会場、婚姻手続き、実際の価格、実用的なガイド。",
+  "description": "ラップランドでの結婚式のガイド。19のホテルと会場を紹介し、うち7か所は自ら結婚式を手配しています。婚姻手続きと実際の料金もわかります。",
   "h1": "ラップランドの結婚式",
   "jako": "ラップランドの結婚式"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "ラップランドの結婚式会場｜氷の礼拝堂とガラスイグルー",
-  "description": "Kakslauttanen、Northern Lights Ranch、Arctic SnowHotel、Snow Villageなど。地域を横断する19か所の結婚式会場。",
+  "description": "ラップランドの19のホテルと会場。KakslauttanenやArctic SnowHotelなど7か所は自ら結婚式を手配しています。ほかは私たちが代わりに確認します。",
   "h1": "ラップランドの結婚式会場",
   "jako": "ラップランドの結婚式会場 / 氷の礼拝堂とガラスイグルー"
  },
@@ -126,10 +126,10 @@
   "jako": "ユッラスの結婚式 / フィンランド・ラップランド"
  },
  "/venues/apukka-resort": {
-  "title": "Apukka Resort｜ロヴァニエミの結婚式会場",
-  "description": "ロヴァニエミのオルッカヤルヴィ湖畔にあるリゾート。Aurora Cabin、二階建てのKammi Glass Igloo Suite、レストラン四軒があり、ハスキーたちもリゾートで暮らしています。",
-  "h1": "Apukka Resort、ロヴァニエミの結婚式会場",
-  "jako": "Apukka Resort、ロヴァニエミの結婚式会場"
+  "title": "Apukka Resort｜結婚式はホテルに確認します",
+  "description": "Apukka Resort、ロヴァニエミのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Apukka Resort、ロヴァニエミのホテル",
+  "jako": "Apukka Resort、ロヴァニエミのホテル"
  },
  "/venues/arctic-snowhotel": {
   "title": "Arctic SnowHotel｜ロヴァニエミの結婚式会場",
@@ -138,10 +138,10 @@
   "jako": "Arctic SnowHotel、ロヴァニエミの結婚式会場"
  },
  "/venues/arctic-treehouse": {
-  "title": "Arctic TreeHouse Hotel｜ロヴァニエミの結婚式会場",
-  "description": "ロヴァニエミにあるガラス張りのツリーハウス。SantaParkのすぐ隣、サンタクロース村から2.2kmで、敷地内にレストランRakasがあります。少人数のエロープメントやハネムーンに。",
-  "h1": "Arctic TreeHouse Hotel、ロヴァニエミの結婚式会場",
-  "jako": "Arctic TreeHouse Hotel、ロヴァニエミの結婚式会場"
+  "title": "Arctic TreeHouse Hotel｜結婚式はホテルに確認します",
+  "description": "Arctic TreeHouse Hotel、ロヴァニエミのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Arctic TreeHouse Hotel、ロヴァニエミのホテル",
+  "jako": "Arctic TreeHouse Hotel、ロヴァニエミのホテル"
  },
  "/venues/hotelli-hullu-poro": {
   "title": "Hotelli Hullu Poro｜レヴィの結婚式会場",
@@ -156,16 +156,16 @@
   "jako": "Kakslauttanen、サーリセルカの結婚式会場"
  },
  "/venues/lapland-hotels-luostotunturi": {
-  "title": "Lapland Hotels Luostotunturi｜ラップランドの結婚式会場",
-  "description": "ルオストのログハウス村に建つホテル。ゲレンデまで500メートル、ピュハ-ルオスト国立公園に隣接しています。館内のAmethyst Spaのアメジストは、約5キロ離れたランピヴァーラ鉱山から来ています。",
-  "h1": "Lapland Hotels Luostotunturi、ラップランドの結婚式会場",
-  "jako": "Lapland Hotels Luostotunturi、ラップランドの結婚式会場"
+  "title": "Lapland Hotels Luostotunturi｜結婚式はホテルに確認します",
+  "description": "Lapland Hotels Luostotunturi、ルオストのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Lapland Hotels Luostotunturi、ルオストのホテル",
+  "jako": "Lapland Hotels Luostotunturi、ルオストのホテル"
  },
  "/venues/lapland-hotels-saaga": {
-  "title": "Lapland Hotels Saaga｜ユッラスの結婚式会場",
-  "description": "ユッラスにあるLapland Hotelsのホテル。レストランは三軒（Biegga、Bistro、Tsohka）で、20mプールと岩の洞窟のジャグジーを備えたスパがあります。",
-  "h1": "Lapland Hotels Saaga、ユッラスの結婚式会場",
-  "jako": "Lapland Hotels Saaga、ユッラスの結婚式会場"
+  "title": "Lapland Hotels Saaga｜結婚式はホテルに確認します",
+  "description": "Lapland Hotels Saaga、ユッラスのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Lapland Hotels Saaga、ユッラスのホテル",
+  "jako": "Lapland Hotels Saaga、ユッラスのホテル"
  },
  "/venues/levi-panorama": {
   "title": "Hotel Levi Panorama｜ラップランドの結婚式会場",
@@ -174,10 +174,10 @@
   "jako": "Hotel Levi Panorama、ラップランドの結婚式会場"
  },
  "/venues/levin-iglut": {
-  "title": "Levin Iglut｜レヴィの結婚式会場",
-  "description": "レヴィのウツヴァーラの斜面、標高約340mに建つグラスイグルー。Superior 23m²、Suite 53m²、最大6名のNorthern Lights House。8月下旬から4月上旬まで営業。",
-  "h1": "Levin Iglut、レヴィの結婚式会場",
-  "jako": "Levin Iglut、レヴィの結婚式会場"
+  "title": "Levin Iglut｜結婚式はホテルに確認します",
+  "description": "Levin Iglut、レヴィのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Levin Iglut、レヴィのホテル",
+  "jako": "Levin Iglut、レヴィのホテル"
  },
  "/venues/northern-lights-ranch": {
   "title": "Northern Lights Ranch｜ケンガスの結婚式会場",
@@ -186,28 +186,28 @@
   "jako": "Northern Lights Ranch、ケンガスの結婚式会場"
  },
  "/venues/northern-lights-village-levi": {
-  "title": "Northern Lights Village Levi｜結婚式会場",
-  "description": "Northern Lights Village Saariselkäのレヴィの姉妹施設。ガラス屋根のAurora Cabinがあり、レヴィ中心部まで16km、毎日シャトルが運行しています。",
-  "h1": "Northern Lights Village Levi、結婚式会場",
-  "jako": "Northern Lights Village Levi、結婚式会場"
+  "title": "Northern Lights Village Levi｜結婚式はホテルに確認します",
+  "description": "Northern Lights Village Levi、レヴィのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Northern Lights Village Levi、レヴィのホテル",
+  "jako": "Northern Lights Village Levi、レヴィのホテル"
  },
  "/venues/northern-lights-village-saariselka": {
-  "title": "Northern Lights Village Saariselkä｜結婚式会場",
-  "description": "Aurora Cabin 80室とPolar Sky Suite 20室。すべてガラス天井で、サーリセルカの各種サービスへアクセスしやすい中心立地です。",
-  "h1": "Northern Lights Village Saariselkä、結婚式会場",
-  "jako": "Northern Lights Village Saariselkä、結婚式会場"
+  "title": "Northern Lights Village Saariselkä｜結婚式は確認します",
+  "description": "Northern Lights Village Saariselkä、サーリセルカのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Northern Lights Village Saariselkä、サーリセルカのホテル",
+  "jako": "Northern Lights Village Saariselkä、サーリセルカのホテル"
  },
  "/venues/nova-skyland": {
-  "title": "Nova Skyland Hotel｜ロヴァニエミの結婚式会場",
-  "description": "サンタクロース村から300メートルのところにある、コンパクトでモダンなブティックホテル。村の近くに泊まりたい少人数の結婚式のゲストに向いています。",
-  "h1": "Nova Skyland Hotel、ロヴァニエミの結婚式会場",
-  "jako": "Nova Skyland Hotel、ロヴァニエミの結婚式会場"
+  "title": "Nova Skyland Hotel｜結婚式はホテルに確認します",
+  "description": "Nova Skyland Hotel、ロヴァニエミのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Nova Skyland Hotel、ロヴァニエミのホテル",
+  "jako": "Nova Skyland Hotel、ロヴァニエミのホテル"
  },
  "/venues/santas-hotel-aurora": {
-  "title": "Santa’s Hotel Aurora｜ルオストの結婚式会場",
-  "description": "ピュハ-ルオスト国立公園に隣接する、ルオストの中心部に建つブティックホテル。客室にはそれぞれサウナが備わり、多くの部屋には暖炉もあります。グラスイグルーからは夜空がそのまま見上げられます。",
-  "h1": "Santa’s Hotel Aurora、ルオストの結婚式会場",
-  "jako": "Santa’s Hotel Aurora、ルオストの結婚式会場"
+  "title": "Santa’s Hotel Aurora｜結婚式はホテルに確認します",
+  "description": "Santa’s Hotel Aurora、ルオストのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Santa’s Hotel Aurora、ルオストのホテル",
+  "jako": "Santa’s Hotel Aurora、ルオストのホテル"
  },
  "/venues/snow-village-lainio": {
   "title": "Lapland Hotels SnowVillage｜ライニオの結婚式会場",
@@ -222,22 +222,22 @@
   "jako": "Tundrea Kilpisjärvi、ラップランドの結婚式会場"
  },
  "/venues/wilderness-hotel-inari": {
-  "title": "Wilderness Hotel Inari｜ラップランドの結婚式会場",
-  "description": "イナリ湖のほとり、サーミ文化の中心地にあるWilderness Hotel Inari。湖畔のオーロラキャビンからは、湖をまっすぐ見渡せます。",
-  "h1": "Wilderness Hotel Inari、ラップランドの結婚式会場",
-  "jako": "Wilderness Hotel Inari、ラップランドの結婚式会場"
+  "title": "Wilderness Hotel Inari｜結婚式はホテルに確認します",
+  "description": "Wilderness Hotel Inari、イナリのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Wilderness Hotel Inari、イナリのホテル",
+  "jako": "Wilderness Hotel Inari、イナリのホテル"
  },
  "/venues/wilderness-hotel-juutua": {
-  "title": "Wilderness Hotel Juutua｜イナリの結婚式会場",
-  "description": "イナリ中心部、ユートゥアン川のほとりに立つホテルで、レストランAanaarを備えています。イナリの中心部に泊まりたいカップルに向いています。",
-  "h1": "Wilderness Hotel Juutua、イナリの結婚式会場",
-  "jako": "Wilderness Hotel Juutua、イナリの結婚式会場"
+  "title": "Wilderness Hotel Juutua｜結婚式はホテルに確認します",
+  "description": "Wilderness Hotel Juutua、イナリのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Wilderness Hotel Juutua、イナリのホテル",
+  "jako": "Wilderness Hotel Juutua、イナリのホテル"
  },
  "/venues/wilderness-hotel-muotka": {
-  "title": "Wilderness Hotel Muotka｜ラップランドの結婚式会場",
-  "description": "サーリセルカ近郊、国立公園のすぐそばのウィルダネスホテル。Aurora Cabin（30m²、最大4名）は初夜の宿に向いています。小さな結婚式のための小さな会場です。",
-  "h1": "Wilderness Hotel Muotka、ラップランドの結婚式会場",
-  "jako": "Wilderness Hotel Muotka、ラップランドの結婚式会場"
+  "title": "Wilderness Hotel Muotka｜結婚式はホテルに確認します",
+  "description": "Wilderness Hotel Muotka、サーリセルカのホテル。結婚式ができるかどうか、私たちが代わりに確認します。スペース、ゲスト数、営業期間を見られます。",
+  "h1": "Wilderness Hotel Muotka、サーリセルカのホテル",
+  "jako": "Wilderness Hotel Muotka、サーリセルカのホテル"
  },
  "/wedding-types/elopement": {
   "title": "二人だけの結婚式、ラップランドのエロープメント",

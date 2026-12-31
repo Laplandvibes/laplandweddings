@@ -12,6 +12,7 @@ import Kuva, { RIVI_3 } from '../components/Kuva';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
 import { getVenueBySlug, venues } from '../data/venues';
 import { PALKKIOLAUSE } from '../data/palkkio';
+import { HAAT, HAAT_ARVO, KYSYMME_LAUSE } from '../data/haatieto';
 import { venueAuki, venueKuva, venueTekijat } from '../lib/venueKuva';
 import { weddingTypes } from '../data/weddingTypes';
 import { kentta, locations } from '../data/locations';
@@ -137,6 +138,20 @@ const ARVOSTELUT: Localized<string> = {
 const PAIKKA: Localized<string> = {
   fi: 'Paikka', en: 'Place', de: 'Ort', ja: '場所', es: 'Lugar', 'pt-BR': 'Local', 'zh-CN': '地点', ko: '위치', fr: 'Lieu', it: 'Luogo', nl: 'Plaats', sv: 'Plats',
 };
+const TILAT: Localized<string> = {
+  fi: 'Tilat',
+  en: 'Spaces',
+  de: 'Räume',
+  ja: 'スペース',
+  es: 'Espacios',
+  'pt-BR': 'Espaços',
+  'zh-CN': '场地空间',
+  ko: '공간',
+  fr: 'Espaces',
+  it: 'Spazi',
+  nl: 'Ruimtes',
+  sv: 'Lokaler',
+};
 /** Merkintä hotellille, jolla on sopimus kanssamme (venues.ts, kenttä kumppani). */
 const KUMPPANI: Localized<string> = {
   fi: 'Yhteistyökumppani', en: 'Our partner', de: 'Unser Partner', ja: '提携先', es: 'Colaborador', 'pt-BR': 'Parceiro', 'zh-CN': '合作伙伴', ko: '제휴 업체',
@@ -160,6 +175,7 @@ export default function VenuePage() {
   const nimi = o.h1.split(/[,，、]/)[0].trim();
   const paikka = venueTown(v.slug);
   const kuva = venueKuva(v, lang);
+  const jarjestaa = v.haat === 'jarjestaa';
   const loc = locations.find((l) => l.slug === v.locationSlug);
   const tyypit = weddingTypes.filter((w) => v.weddingTypeSlugs.includes(w.slug));
   const muut = venues.filter((x) => x.locationSlug === v.locationSlug && x.slug !== v.slug).slice(0, 3);
@@ -184,7 +200,7 @@ export default function VenuePage() {
         image={KUVAT[kuva.src]?.src}
         jsonLd={{
           '@context': 'https://schema.org',
-          '@type': 'EventVenue',
+          '@type': jarjestaa ? 'EventVenue' : 'Hotel',
           name: v.name,
           description: o.description,
           url: `https://laplandweddings.fi/venues/${v.slug}`,
@@ -241,11 +257,13 @@ export default function VenuePage() {
                 <h1>{o.h1}</h1>
                 <dl className="wd-tiedot">
                   <div><dt>{pickLocalized(PAIKKA, lang)}</dt><dd>{v.region[dataLang]}</dd></div>
+                  <div><dt>{pickLocalized(HAAT, lang)}</dt><dd>{pickLocalized(HAAT_ARVO[v.haat], lang)}</dd></div>
                   <div><dt>{pickLocalized(VIERAITA, lang)}</dt><dd>{v.capacity.min}–{v.capacity.max}</dd></div>
-                  <div><dt>{vt('weddingSpaces')}</dt><dd><ul>{v.weddingSpaces[dataLang].map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
+                  <div><dt>{jarjestaa ? vt('weddingSpaces') : pickLocalized(TILAT, lang)}</dt><dd><ul>{v.weddingSpaces[dataLang].map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
                   <div><dt>{pickLocalized(AUKI, lang)}</dt><dd>{venueAuki(v, lang)}</dd></div>
-                  <div><dt>{tr.nav.types}</dt><dd><ul>{tyypit.map((w) => <li key={w.slug}><L to={`/wedding-types/${w.slug}`} className="wd-linkki">{w.name[dataLang]}</L></li>)}</ul></dd></div>
+                  {jarjestaa && <div><dt>{tr.nav.types}</dt><dd><ul>{tyypit.map((w) => <li key={w.slug}><L to={`/wedding-types/${w.slug}`} className="wd-linkki">{w.name[dataLang]}</L></li>)}</ul></dd></div>}
                 </dl>
+                {!jarjestaa && <p className="wd-perus-kysymme">{pickLocalized(KYSYMME_LAUSE, lang)}</p>}
                 {v.googlePlaceId && <p className="wd-arviolinkki"><a href={googleReviewsUrl(v.googlePlaceId)} target="_blank" rel="nofollow noopener" className="wd-linkki">{pickLocalized(ARVOSTELUT, lang)}</a></p>}
               </div>
               <div className="wd-perus-toiminta">

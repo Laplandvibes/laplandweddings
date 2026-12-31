@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Matrimonio in Lapponia, location e documenti per sposarsi",
-  "description": "Una guida indipendente per sposarsi in Lapponia. 19 location, le pratiche, prezzi reali e guide pratiche.",
+  "description": "Guida per sposarsi in Lapponia. 19 hotel e luoghi, sette dei quali organizzano matrimoni. I documenti, i prezzi reali e consigli pratici.",
   "h1": "Matrimonio in Lapponia",
   "jako": "Matrimonio in Lapponia / Location e documenti per sposarsi"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Location per matrimoni in Lapponia. Cappelle di ghiaccio",
-  "description": "Kakslauttanen, Northern Lights Ranch, Arctic SnowHotel, Snow Village e molte altre. 19 location di matrimonio nelle regioni della Lapponia.",
+  "description": "19 hotel e luoghi in Lapponia. Kakslauttanen, Arctic SnowHotel e altri cinque organizzano matrimoni. Agli altri chiediamo noi per voi.",
   "h1": "Location per matrimoni in Lapponia",
   "jako": "Location per matrimoni in Lapponia / Cappelle di ghiaccio"
  },
@@ -126,10 +126,10 @@
   "jako": "Matrimonio a Ylläs / Lapponia finlandese"
  },
  "/venues/apukka-resort": {
-  "title": "Apukka Resort. Location per matrimoni a Rovaniemi",
-  "description": "Resort sulle rive del lago Olkkajärvi, a Rovaniemi. Baite Aurora, Kammi Glass Igloo Suite su due piani, quattro ristoranti e husky nel resort.",
-  "h1": "Apukka Resort, location per matrimoni a Rovaniemi",
-  "jako": "Apukka Resort, location per matrimoni a Rovaniemi"
+  "title": "Apukka Resort. Matrimonio? Chiediamo all’hotel",
+  "description": "Apukka Resort, hotel a Rovaniemi. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Apukka Resort, hotel a Rovaniemi",
+  "jako": "Apukka Resort, hotel a Rovaniemi"
  },
  "/venues/arctic-snowhotel": {
   "title": "Arctic SnowHotel. Location per matrimoni a Rovaniemi",
@@ -138,10 +138,10 @@
   "jako": "Arctic SnowHotel, location per matrimoni a Rovaniemi"
  },
  "/venues/arctic-treehouse": {
-  "title": "Arctic TreeHouse Hotel. Location per matrimoni a Rovaniemi",
-  "description": "Cabine sugli alberi con pareti di vetro a Rovaniemi, accanto a SantaPark e a 2,2 km dal Villaggio di Babbo Natale, con il ristorante Rakas.",
-  "h1": "Arctic TreeHouse Hotel, location per matrimoni a Rovaniemi",
-  "jako": "Arctic TreeHouse Hotel, location per matrimoni a Rovaniemi"
+  "title": "Arctic TreeHouse Hotel. Matrimonio? Chiediamo all’hotel",
+  "description": "Arctic TreeHouse Hotel, hotel a Rovaniemi. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Arctic TreeHouse Hotel, hotel a Rovaniemi",
+  "jako": "Arctic TreeHouse Hotel, hotel a Rovaniemi"
  },
  "/venues/hotelli-hullu-poro": {
   "title": "Hotelli Hullu Poro. Location per matrimoni a Levi",
@@ -156,16 +156,16 @@
   "jako": "Kakslauttanen, location per matrimoni a Saariselkä"
  },
  "/venues/lapland-hotels-luostotunturi": {
-  "title": "Lapland Hotels Luostotunturi. Location di nozze in Lapponia",
-  "description": "Hotel nel villaggio di case in legno di Luosto. Amethyst Spa, 500 m dalle piste, accanto al Parco Nazionale Pyhä-Luosto.",
-  "h1": "Lapland Hotels Luostotunturi, location di nozze in Lapponia",
-  "jako": "Lapland Hotels Luostotunturi, location di nozze in Lapponia"
+  "title": "Lapland Hotels Luostotunturi. Matrimonio? Chiediamo",
+  "description": "Lapland Hotels Luostotunturi, hotel a Luosto. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Lapland Hotels Luostotunturi, hotel a Luosto",
+  "jako": "Lapland Hotels Luostotunturi, hotel a Luosto"
  },
  "/venues/lapland-hotels-saaga": {
-  "title": "Lapland Hotels Saaga. Location per matrimoni a Ylläs",
-  "description": "Hotel Lapland Hotels a Ylläs. Tre ristoranti (Biegga, Bistro e Tsohka) e una spa con piscina di 20 m e idromassaggi in una grotta di roccia.",
-  "h1": "Lapland Hotels Saaga, location per matrimoni a Ylläs",
-  "jako": "Lapland Hotels Saaga, location per matrimoni a Ylläs"
+  "title": "Lapland Hotels Saaga. Matrimonio? Chiediamo all’hotel",
+  "description": "Lapland Hotels Saaga, hotel a Ylläs. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Lapland Hotels Saaga, hotel a Ylläs",
+  "jako": "Lapland Hotels Saaga, hotel a Ylläs"
  },
  "/venues/levi-panorama": {
   "title": "Hotel Levi Panorama. Location per matrimoni in Lapponia",
@@ -174,10 +174,10 @@
   "jako": "Hotel Levi Panorama, location per matrimoni in Lapponia"
  },
  "/venues/levin-iglut": {
-  "title": "Levin Iglut. Location per matrimoni a Levi",
-  "description": "Igloo di vetro sul pendio dell’Utsuvaara, a Levi, a circa 340 m. Superior di 23 m², Suite di 53 m², aperti da fine agosto a inizio aprile.",
-  "h1": "Levin Iglut, location per matrimoni a Levi",
-  "jako": "Levin Iglut, location per matrimoni a Levi"
+  "title": "Levin Iglut. Matrimonio? Chiediamo all’hotel",
+  "description": "Levin Iglut, hotel a Levi. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Levin Iglut, hotel a Levi",
+  "jako": "Levin Iglut, hotel a Levi"
  },
  "/venues/northern-lights-ranch": {
   "title": "Northern Lights Ranch. Location per matrimoni a Köngäs",
@@ -186,28 +186,28 @@
   "jako": "Northern Lights Ranch, location per matrimoni a Köngäs"
  },
  "/venues/northern-lights-village-levi": {
-  "title": "Northern Lights Village Levi. Location per matrimoni",
-  "description": "Il gemello a Levi del Northern Lights Village Saariselkä. Baite Aurora con tetto di vetro, a 16 km dal centro di Levi, navetta giornaliera.",
-  "h1": "Northern Lights Village Levi, location per matrimoni",
-  "jako": "Northern Lights Village Levi, location per matrimoni"
+  "title": "Northern Lights Village Levi. Matrimonio? Chiediamo",
+  "description": "Northern Lights Village Levi, hotel a Levi. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Northern Lights Village Levi, hotel a Levi",
+  "jako": "Northern Lights Village Levi, hotel a Levi"
  },
  "/venues/northern-lights-village-saariselka": {
-  "title": "Northern Lights Village Saariselkä. Location per matrimoni",
-  "description": "80 baite Aurora e 20 Polar Sky Suites con tetto di vetro nel centro di Saariselkä.",
-  "h1": "Northern Lights Village Saariselkä, location per matrimoni",
-  "jako": "Northern Lights Village Saariselkä, location per matrimoni"
+  "title": "Northern Lights Village Saariselkä. Matrimonio? Chiediamo",
+  "description": "Northern Lights Village Saariselkä, hotel a Saariselkä. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Northern Lights Village Saariselkä, hotel a Saariselkä",
+  "jako": "Northern Lights Village Saariselkä, hotel a Saariselkä"
  },
  "/venues/nova-skyland": {
-  "title": "Nova Skyland Hotel. Location per matrimoni a Rovaniemi",
-  "description": "Boutique hotel compatto e moderno a 300 metri dal Villaggio di Babbo Natale, per piccoli gruppi di nozze che vogliono alloggiare vicino al villaggio.",
-  "h1": "Nova Skyland Hotel, location per matrimoni a Rovaniemi",
-  "jako": "Nova Skyland Hotel, location per matrimoni a Rovaniemi"
+  "title": "Nova Skyland Hotel. Matrimonio? Chiediamo all’hotel",
+  "description": "Nova Skyland Hotel, hotel a Rovaniemi. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Nova Skyland Hotel, hotel a Rovaniemi",
+  "jako": "Nova Skyland Hotel, hotel a Rovaniemi"
  },
  "/venues/santas-hotel-aurora": {
-  "title": "Santa’s Hotel Aurora. Location per matrimoni a Luosto",
-  "description": "Boutique hotel nel centro di Luosto. Sauna privata in ogni camera, igloo di vetro, accanto al Parco Nazionale Pyhä-Luosto.",
-  "h1": "Santa’s Hotel Aurora, location per matrimoni a Luosto",
-  "jako": "Santa’s Hotel Aurora, location per matrimoni a Luosto"
+  "title": "Santa’s Hotel Aurora. Matrimonio? Chiediamo all’hotel",
+  "description": "Santa’s Hotel Aurora, hotel a Luosto. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Santa’s Hotel Aurora, hotel a Luosto",
+  "jako": "Santa’s Hotel Aurora, hotel a Luosto"
  },
  "/venues/snow-village-lainio": {
   "title": "Lapland Hotels SnowVillage. Location per matrimoni a Lainio",
@@ -222,22 +222,22 @@
   "jako": "Tundrea Kilpisjärvi, location per matrimoni in Lapponia"
  },
  "/venues/wilderness-hotel-inari": {
-  "title": "Wilderness Hotel Inari. Location per matrimoni in Lapponia",
-  "description": "Sulle rive del lago Inari, nel centro della cultura sami. Dalle cabine aurora sulla riva la vista spazia direttamente sul lago.",
-  "h1": "Wilderness Hotel Inari, location per matrimoni in Lapponia",
-  "jako": "Wilderness Hotel Inari, location per matrimoni in Lapponia"
+  "title": "Wilderness Hotel Inari. Matrimonio? Chiediamo all’hotel",
+  "description": "Wilderness Hotel Inari, hotel a Inari. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Wilderness Hotel Inari, hotel a Inari",
+  "jako": "Wilderness Hotel Inari, hotel a Inari"
  },
  "/venues/wilderness-hotel-juutua": {
-  "title": "Wilderness Hotel Juutua. Location per matrimoni a Inari",
-  "description": "Hotel sul fiume Juutua, nel centro di Inari, con il ristorante Aanaar. Per le coppie che vogliono alloggiare nel centro di Inari.",
-  "h1": "Wilderness Hotel Juutua, location per matrimoni a Inari",
-  "jako": "Wilderness Hotel Juutua, location per matrimoni a Inari"
+  "title": "Wilderness Hotel Juutua. Matrimonio? Chiediamo all’hotel",
+  "description": "Wilderness Hotel Juutua, hotel a Inari. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Wilderness Hotel Juutua, hotel a Inari",
+  "jako": "Wilderness Hotel Juutua, hotel a Inari"
  },
  "/venues/wilderness-hotel-muotka": {
-  "title": "Wilderness Hotel Muotka. Location per matrimoni in Lapponia",
-  "description": "Hotel nella natura vicino a Saariselkä, accanto al parco nazionale. Baite Aurora (30 m², fino a 4 persone) per la prima notte di nozze.",
-  "h1": "Wilderness Hotel Muotka, location per matrimoni in Lapponia",
-  "jako": "Wilderness Hotel Muotka, location per matrimoni in Lapponia"
+  "title": "Wilderness Hotel Muotka. Matrimonio? Chiediamo all’hotel",
+  "description": "Wilderness Hotel Muotka, hotel a Saariselkä. Chiediamo noi per voi se un matrimonio è possibile. Vedete gli spazi, il numero di ospiti e l’apertura.",
+  "h1": "Wilderness Hotel Muotka, hotel a Saariselkä",
+  "jako": "Wilderness Hotel Muotka, hotel a Saariselkä"
  },
  "/wedding-types/elopement": {
   "title": "Matrimonio in due in Lapponia, elopement",

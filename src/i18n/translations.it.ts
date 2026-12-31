@@ -75,7 +75,7 @@ const t_it = {
   },
   venues: {
     indexTitle: 'Location per matrimoni in Lapponia',
-    indexIntro: '19 luoghi dove si può celebrare un matrimonio. Le informazioni vengono dai loro siti. Potete filtrare la lista per località, tipo di matrimonio o prezzo.',
+    indexIntro: 'Le informazioni vengono dai loro siti. Potete filtrare la lista per località, tipo di matrimonio o prezzo.',
     filterByLocation: 'Filtri per regione',
     filterByType: 'Filtri per tipo',
     filterByPrice: 'Filtri per prezzo',

@@ -75,7 +75,7 @@ const t_de = {
   },
   venues: {
     indexTitle: 'Hochzeitslocations in Lappland',
-    indexIntro: '19 Locations, in denen man Hochzeit feiern kann. Die Angaben stammen von ihren eigenen Websites. Sie können die Liste nach Ort, Hochzeitsart oder Preis eingrenzen.',
+    indexIntro: 'Die Angaben stammen von ihren eigenen Websites. Sie können die Liste nach Ort, Hochzeitsart oder Preis eingrenzen.',
     filterByLocation: 'Nach Region filtern',
     filterByType: 'Nach Hochzeitsart filtern',
     filterByPrice: 'Nach Preisklasse filtern',

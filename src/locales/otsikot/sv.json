@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Bröllop i Lappland, vigselplatser och papper inför vigseln",
-  "description": "En oberoende guide till att gifta sig i Lappland. 19 vigselplatser, vigselpapperen, verkliga priser och praktiska guider för ditt bröllop i Arktis.",
+  "description": "Guide till att gifta sig i Lappland. 19 hotell och platser, varav sju ordnar bröllop själva. Vigselpapperen, verkliga priser och praktiska råd.",
   "h1": "Bröllop i Lappland",
   "jako": "Bröllop i Lappland / Vigselplatser och papper inför vigseln"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Bröllopsplatser i Lappland. Iskapell, igloor och hotell",
-  "description": "Kakslauttanen, Northern Lights Ranch, Arctic SnowHotel, Snow Village med flera. 19 bröllopsplatser i hela Lappland.",
+  "description": "19 hotell och platser i Lappland. Kakslauttanen, Arctic SnowHotel och fem till ordnar bröllop själva. De andra frågar vi åt er.",
   "h1": "Bröllopsplatser i Lappland",
   "jako": "Bröllopsplatser i Lappland / Iskapell, igloor och hotell"
  },
@@ -126,10 +126,10 @@
   "jako": "Bröllop i Ylläs"
  },
  "/venues/apukka-resort": {
-  "title": "Apukka Resort. Bröllopsplats i Rovaniemi",
-  "description": "Resort vid sjön Olkkajärvi i Rovaniemi. Aurora Cabins, Kammi Glass Igloo Suite i två våningar, fyra restauranger och huskyhundar på plats.",
-  "h1": "Apukka Resort, bröllopsplats i Rovaniemi",
-  "jako": "Apukka Resort, bröllopsplats i Rovaniemi"
+  "title": "Apukka Resort. Vi frågar hotellet om bröllop",
+  "description": "Apukka Resort, hotell i Rovaniemi. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Apukka Resort, hotell i Rovaniemi",
+  "jako": "Apukka Resort, hotell i Rovaniemi"
  },
  "/venues/arctic-snowhotel": {
   "title": "Arctic SnowHotel. Bröllopsplats i Rovaniemi",
@@ -138,10 +138,10 @@
   "jako": "Arctic SnowHotel, bröllopsplats i Rovaniemi"
  },
  "/venues/arctic-treehouse": {
-  "title": "Arctic TreeHouse Hotel. Bröllopsplats i Rovaniemi",
-  "description": "Trädtoppsstugor med glasväggar i Rovaniemi, intill SantaPark och 2,2 km från Jultomtens by, med restaurang Rakas på plats.",
-  "h1": "Arctic TreeHouse Hotel, bröllopsplats i Rovaniemi",
-  "jako": "Arctic TreeHouse Hotel, bröllopsplats i Rovaniemi"
+  "title": "Arctic TreeHouse Hotel. Vi frågar hotellet om bröllop",
+  "description": "Arctic TreeHouse Hotel, hotell i Rovaniemi. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Arctic TreeHouse Hotel, hotell i Rovaniemi",
+  "jako": "Arctic TreeHouse Hotel, hotell i Rovaniemi"
  },
  "/venues/hotelli-hullu-poro": {
   "title": "Hotelli Hullu Poro. Bröllopsplats i Levi",
@@ -156,16 +156,16 @@
   "jako": "Kakslauttanen, bröllopsplats i Saariselkä"
  },
  "/venues/lapland-hotels-luostotunturi": {
-  "title": "Lapland Hotels Luostotunturi. Bröllopsplats i Lappland",
-  "description": "Hotell i Luostos timmerby. Amethyst Spa, 500 m till backarna, intill Pyhä-Luosto nationalpark.",
-  "h1": "Lapland Hotels Luostotunturi, bröllopsplats i Lappland",
-  "jako": "Lapland Hotels Luostotunturi, bröllopsplats i Lappland"
+  "title": "Lapland Hotels Luostotunturi. Vi frågar hotellet om bröllop",
+  "description": "Lapland Hotels Luostotunturi, hotell i Luosto. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Lapland Hotels Luostotunturi, hotell i Luosto",
+  "jako": "Lapland Hotels Luostotunturi, hotell i Luosto"
  },
  "/venues/lapland-hotels-saaga": {
-  "title": "Lapland Hotels Saaga. Bröllopsplats i Ylläs",
-  "description": "Lapland Hotels hotell i Ylläs. Tre restauranger (Biegga, Bistro och Tsohka) och ett spa med 20-meterspool och bubbelpooler i en klippgrotta.",
-  "h1": "Lapland Hotels Saaga, bröllopsplats i Ylläs",
-  "jako": "Lapland Hotels Saaga, bröllopsplats i Ylläs"
+  "title": "Lapland Hotels Saaga. Vi frågar hotellet om bröllop",
+  "description": "Lapland Hotels Saaga, hotell i Ylläs. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Lapland Hotels Saaga, hotell i Ylläs",
+  "jako": "Lapland Hotels Saaga, hotell i Ylläs"
  },
  "/venues/levi-panorama": {
   "title": "Hotel Levi Panorama. Bröllopsplats i Lappland",
@@ -174,10 +174,10 @@
   "jako": "Hotel Levi Panorama, bröllopsplats i Lappland"
  },
  "/venues/levin-iglut": {
-  "title": "Levin Iglut. Bröllopsplats i Levi",
-  "description": "Glasigloor på Utsuvaaras sluttning i Levi, cirka 340 m över havet. Superior 23 m², Suite 53 m², öppet från slutet av augusti till början av april.",
-  "h1": "Levin Iglut, bröllopsplats i Levi",
-  "jako": "Levin Iglut, bröllopsplats i Levi"
+  "title": "Levin Iglut. Vi frågar hotellet om bröllop",
+  "description": "Levin Iglut, hotell i Levi. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Levin Iglut, hotell i Levi",
+  "jako": "Levin Iglut, hotell i Levi"
  },
  "/venues/northern-lights-ranch": {
   "title": "Northern Lights Ranch. Bröllopsplats i Köngäs",
@@ -186,28 +186,28 @@
   "jako": "Northern Lights Ranch, bröllopsplats i Köngäs"
  },
  "/venues/northern-lights-village-levi": {
-  "title": "Northern Lights Village Levi. Bröllopsplats",
-  "description": "Systeranläggning i Levi till Northern Lights Village Saariselkä. Aurora Cabins med glastak, 16 km till centrum, daglig transfer.",
-  "h1": "Northern Lights Village Levi, bröllopsplats",
-  "jako": "Northern Lights Village Levi, bröllopsplats"
+  "title": "Northern Lights Village Levi. Vi frågar hotellet om bröllop",
+  "description": "Northern Lights Village Levi, hotell i Levi. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Northern Lights Village Levi, hotell i Levi",
+  "jako": "Northern Lights Village Levi, hotell i Levi"
  },
  "/venues/northern-lights-village-saariselka": {
-  "title": "Northern Lights Village Saariselkä. Bröllopsplats",
-  "description": "80 Aurora Cabins och 20 Polar Sky Suites med glastak i centrala Saariselkä.",
-  "h1": "Northern Lights Village Saariselkä, bröllopsplats",
-  "jako": "Northern Lights Village Saariselkä, bröllopsplats"
+  "title": "Northern Lights Village Saariselkä. Vi frågar om bröllop",
+  "description": "Northern Lights Village Saariselkä, hotell i Saariselkä. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Northern Lights Village Saariselkä, hotell i Saariselkä",
+  "jako": "Northern Lights Village Saariselkä, hotell i Saariselkä"
  },
  "/venues/nova-skyland": {
-  "title": "Nova Skyland Hotel. Bröllopsplats i Rovaniemi",
-  "description": "Kompakt, modernt boutiquehotell 300 meter från Jultomtens by, för små bröllopssällskap som vill bo nära byn.",
-  "h1": "Nova Skyland Hotel, bröllopsplats i Rovaniemi",
-  "jako": "Nova Skyland Hotel, bröllopsplats i Rovaniemi"
+  "title": "Nova Skyland Hotel. Vi frågar hotellet om bröllop",
+  "description": "Nova Skyland Hotel, hotell i Rovaniemi. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Nova Skyland Hotel, hotell i Rovaniemi",
+  "jako": "Nova Skyland Hotel, hotell i Rovaniemi"
  },
  "/venues/santas-hotel-aurora": {
-  "title": "Santa’s Hotel Aurora. Bröllopsplats i Luosto",
-  "description": "Boutiquehotell i Luostos centrum. Egen bastu i varje rum, glasigloor, intill Pyhä-Luosto nationalpark.",
-  "h1": "Santa’s Hotel Aurora, bröllopsplats i Luosto",
-  "jako": "Santa’s Hotel Aurora, bröllopsplats i Luosto"
+  "title": "Santa’s Hotel Aurora. Vi frågar hotellet om bröllop",
+  "description": "Santa’s Hotel Aurora, hotell i Luosto. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Santa’s Hotel Aurora, hotell i Luosto",
+  "jako": "Santa’s Hotel Aurora, hotell i Luosto"
  },
  "/venues/snow-village-lainio": {
   "title": "Lapland Hotels SnowVillage. Bröllopsplats i Lainio",
@@ -222,22 +222,22 @@
   "jako": "Tundrea Kilpisjärvi, bröllopsplats i Lappland"
  },
  "/venues/wilderness-hotel-inari": {
-  "title": "Wilderness Hotel Inari. Bröllopsplats i Lappland",
-  "description": "Vid Enare träsks strand, i centrum av den samiska kulturen. Från Aurora-stugorna vid stranden ser du rakt ut över sjön.",
-  "h1": "Wilderness Hotel Inari, bröllopsplats i Lappland",
-  "jako": "Wilderness Hotel Inari, bröllopsplats i Lappland"
+  "title": "Wilderness Hotel Inari. Vi frågar hotellet om bröllop",
+  "description": "Wilderness Hotel Inari, hotell i Inari. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Wilderness Hotel Inari, hotell i Inari",
+  "jako": "Wilderness Hotel Inari, hotell i Inari"
  },
  "/venues/wilderness-hotel-juutua": {
-  "title": "Wilderness Hotel Juutua. Bröllopsplats i Enare",
-  "description": "Hotell vid älven Juutua i centrala Enare, med restaurangen Aanaar. För par som vill bo i centrala Enare.",
-  "h1": "Wilderness Hotel Juutua, bröllopsplats i Enare",
-  "jako": "Wilderness Hotel Juutua, bröllopsplats i Enare"
+  "title": "Wilderness Hotel Juutua. Vi frågar hotellet om bröllop",
+  "description": "Wilderness Hotel Juutua, hotell i Inari. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Wilderness Hotel Juutua, hotell i Inari",
+  "jako": "Wilderness Hotel Juutua, hotell i Inari"
  },
  "/venues/wilderness-hotel-muotka": {
-  "title": "Wilderness Hotel Muotka. Bröllopsplats i Lappland",
-  "description": "Vildmarkshotell nära Saariselkä, intill nationalparken. Aurora Cabins (30 m², upp till 4 personer) för bröllopsnatten. Litet, för små bröllop.",
-  "h1": "Wilderness Hotel Muotka, bröllopsplats i Lappland",
-  "jako": "Wilderness Hotel Muotka, bröllopsplats i Lappland"
+  "title": "Wilderness Hotel Muotka. Vi frågar hotellet om bröllop",
+  "description": "Wilderness Hotel Muotka, hotell i Saariselkä. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
+  "h1": "Wilderness Hotel Muotka, hotell i Saariselkä",
+  "jako": "Wilderness Hotel Muotka, hotell i Saariselkä"
  },
  "/wedding-types/elopement": {
   "title": "Gifta sig på tu man hand i Lappland, elopement",

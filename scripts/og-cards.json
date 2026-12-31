@@ -594,19 +594,19 @@
   "ogImage": "/og/venues-levin-iglut.jpg",
   "ogCard": {
    "hero": "/images/k/levi-top-view-winter-1200.webp",
-   "line": "Levin Iglut, wedding venue in Levi",
-   "lineFi": "Levin Iglut, häät ja hääpaikka Levillä",
+   "line": "Levin Iglut, hotel in Levi",
+   "lineFi": "Levin Iglut, hotelli Levillä",
    "lines": {
-    "sv": "Levin Iglut, bröllopsplats i Levi",
-    "de": "Levin Iglut, Hochzeitslocation in Levi",
-    "fr": "Levin Iglut, lieu de mariage à Levi",
-    "it": "Levin Iglut, location per matrimoni a Levi",
-    "nl": "Levin Iglut, trouwlocatie in Levi",
-    "es": "Levin Iglut, lugar para bodas en Levi",
-    "pt-BR": "Levin Iglut, local de casamento em Levi",
-    "ja": "Levin Iglut、レヴィの結婚式会場",
-    "ko": "Levin Iglut, 레비 결혼식 장소",
-    "zh-CN": "Levin Iglut，莱维婚礼场地"
+    "sv": "Levin Iglut, hotell i Levi",
+    "de": "Levin Iglut, Hotel in Levi",
+    "fr": "Levin Iglut, hôtel à Levi",
+    "it": "Levin Iglut, hotel a Levi",
+    "nl": "Levin Iglut, hotel in Levi",
+    "es": "Levin Iglut, hotel en Levi",
+    "pt-BR": "Levin Iglut, hotel em Levi",
+    "ja": "Levin Iglut、レヴィのホテル",
+    "ko": "Levin Iglut, 레비의 호텔",
+    "zh-CN": "Levin Iglut，莱维的酒店"
    }
   }
  },
@@ -615,19 +615,19 @@
   "ogImage": "/og/venues-apukka-resort.jpg",
   "ogCard": {
    "hero": "/images/k/vaaranlampi-rovaniemi-winter-1200.webp",
-   "line": "Apukka Resort, wedding venue in Rovaniemi",
-   "lineFi": "Apukka Resort, häät ja hääpaikka Rovaniemellä",
+   "line": "Apukka Resort, hotel in Rovaniemi",
+   "lineFi": "Apukka Resort, hotelli Rovaniemellä",
    "lines": {
-    "sv": "Apukka Resort, bröllopsplats i Rovaniemi",
-    "de": "Apukka Resort, Hochzeitslocation in Rovaniemi",
-    "fr": "Apukka Resort, lieu de mariage à Rovaniemi",
-    "it": "Apukka Resort, location per matrimoni a Rovaniemi",
-    "nl": "Apukka Resort, trouwlocatie in Rovaniemi",
-    "es": "Apukka Resort, lugar para bodas en Rovaniemi",
-    "pt-BR": "Apukka Resort, local de casamento em Rovaniemi",
-    "ja": "Apukka Resort、ロヴァニエミの結婚式会場",
-    "ko": "Apukka Resort, 로바니에미 결혼식 장소",
-    "zh-CN": "Apukka Resort，罗瓦涅米婚礼场地"
+    "sv": "Apukka Resort, hotell i Rovaniemi",
+    "de": "Apukka Resort, Hotel in Rovaniemi",
+    "fr": "Apukka Resort, hôtel à Rovaniemi",
+    "it": "Apukka Resort, hotel a Rovaniemi",
+    "nl": "Apukka Resort, hotel in Rovaniemi",
+    "es": "Apukka Resort, hotel en Rovaniemi",
+    "pt-BR": "Apukka Resort, hotel em Rovaniemi",
+    "ja": "Apukka Resort、ロヴァニエミのホテル",
+    "ko": "Apukka Resort, 로바니에미의 호텔",
+    "zh-CN": "Apukka Resort，罗瓦涅米的酒店"
    }
   }
  },
@@ -636,19 +636,19 @@
   "ogImage": "/og/venues-arctic-treehouse.jpg",
   "ogCard": {
    "hero": "/images/k/salmijarvi-rovaniemi-winter-1200.webp",
-   "line": "Arctic TreeHouse Hotel, wedding venue in Rovaniemi",
-   "lineFi": "Arctic TreeHouse Hotel, häät ja hääpaikka Rovaniemellä",
+   "line": "Arctic TreeHouse Hotel, hotel in Rovaniemi",
+   "lineFi": "Arctic TreeHouse Hotel, hotelli Rovaniemellä",
    "lines": {
-    "sv": "Arctic TreeHouse Hotel, bröllopsplats i Rovaniemi",
-    "de": "Arctic TreeHouse Hotel, Hochzeitslocation in Rovaniemi",
-    "fr": "Arctic TreeHouse Hotel, lieu de mariage à Rovaniemi",
-    "it": "Arctic TreeHouse Hotel, location per matrimoni a Rovaniemi",
-    "nl": "Arctic TreeHouse Hotel, trouwlocatie in Rovaniemi",
-    "es": "Arctic TreeHouse Hotel, lugar para bodas en Rovaniemi",
-    "pt-BR": "Arctic TreeHouse Hotel, local de casamento em Rovaniemi",
-    "ja": "Arctic TreeHouse Hotel、ロヴァニエミの結婚式会場",
-    "ko": "Arctic TreeHouse Hotel, 로바니에미 결혼식 장소",
-    "zh-CN": "Arctic TreeHouse Hotel，罗瓦涅米婚礼场地"
+    "sv": "Arctic TreeHouse Hotel, hotell i Rovaniemi",
+    "de": "Arctic TreeHouse Hotel, Hotel in Rovaniemi",
+    "fr": "Arctic TreeHouse Hotel, hôtel à Rovaniemi",
+    "it": "Arctic TreeHouse Hotel, hotel a Rovaniemi",
+    "nl": "Arctic TreeHouse Hotel, hotel in Rovaniemi",
+    "es": "Arctic TreeHouse Hotel, hotel en Rovaniemi",
+    "pt-BR": "Arctic TreeHouse Hotel, hotel em Rovaniemi",
+    "ja": "Arctic TreeHouse Hotel、ロヴァニエミのホテル",
+    "ko": "Arctic TreeHouse Hotel, 로바니에미의 호텔",
+    "zh-CN": "Arctic TreeHouse Hotel，罗瓦涅米的酒店"
    }
   }
  },
@@ -657,19 +657,19 @@
   "ogImage": "/og/venues-wilderness-hotel-muotka.jpg",
   "ogCard": {
    "hero": "/images/k/ukk-park-pink-snow-trees-1200.webp",
-   "line": "Wilderness Hotel Muotka, wedding venue in Lapland",
-   "lineFi": "Wilderness Hotel Muotka, häät ja hääpaikka Lapissa",
+   "line": "Wilderness Hotel Muotka, hotel in Saariselkä",
+   "lineFi": "Wilderness Hotel Muotka, hotelli Saariselällä",
    "lines": {
-    "sv": "Wilderness Hotel Muotka, bröllopsplats i Lappland",
-    "de": "Wilderness Hotel Muotka, Hochzeitslocation in Lappland",
-    "fr": "Wilderness Hotel Muotka, lieu de mariage en Laponie",
-    "it": "Wilderness Hotel Muotka, location per matrimoni in Lapponia",
-    "nl": "Wilderness Hotel Muotka, trouwlocatie in Lapland",
-    "es": "Wilderness Hotel Muotka, lugar para bodas en Laponia",
-    "pt-BR": "Wilderness Hotel Muotka, local de casamento na Lapônia",
-    "ja": "Wilderness Hotel Muotka、ラップランドの結婚式会場",
-    "ko": "Wilderness Hotel Muotka, 라플란드 결혼식 장소",
-    "zh-CN": "Wilderness Hotel Muotka，拉普兰婚礼场地"
+    "sv": "Wilderness Hotel Muotka, hotell i Saariselkä",
+    "de": "Wilderness Hotel Muotka, Hotel in Saariselkä",
+    "fr": "Wilderness Hotel Muotka, hôtel à Saariselkä",
+    "it": "Wilderness Hotel Muotka, hotel a Saariselkä",
+    "nl": "Wilderness Hotel Muotka, hotel in Saariselkä",
+    "es": "Wilderness Hotel Muotka, hotel en Saariselkä",
+    "pt-BR": "Wilderness Hotel Muotka, hotel em Saariselkä",
+    "ja": "Wilderness Hotel Muotka、サーリセルカのホテル",
+    "ko": "Wilderness Hotel Muotka, 사리셀카의 호텔",
+    "zh-CN": "Wilderness Hotel Muotka，萨利色尔卡的酒店"
    }
   }
  },
@@ -678,19 +678,19 @@
   "ogImage": "/og/venues-wilderness-hotel-inari.jpg",
   "ogCard": {
    "hero": "/images/k/lake-inari-frozen-ship-1200.webp",
-   "line": "Wilderness Hotel Inari, wedding venue in Lapland",
-   "lineFi": "Wilderness Hotel Inari, häät ja hääpaikka Lapissa",
+   "line": "Wilderness Hotel Inari, hotel in Inari",
+   "lineFi": "Wilderness Hotel Inari, hotelli Inarissa",
    "lines": {
-    "sv": "Wilderness Hotel Inari, bröllopsplats i Lappland",
-    "de": "Wilderness Hotel Inari, Hochzeitslocation in Lappland",
-    "fr": "Wilderness Hotel Inari, lieu de mariage en Laponie",
-    "it": "Wilderness Hotel Inari, location per matrimoni in Lapponia",
-    "nl": "Wilderness Hotel Inari, trouwlocatie in Lapland",
-    "es": "Wilderness Hotel Inari, lugar para bodas en Laponia",
-    "pt-BR": "Wilderness Hotel Inari, local de casamento na Lapônia",
-    "ja": "Wilderness Hotel Inari、ラップランドの結婚式会場",
-    "ko": "Wilderness Hotel Inari, 라플란드 결혼식 장소",
-    "zh-CN": "Wilderness Hotel Inari，拉普兰婚礼场地"
+    "sv": "Wilderness Hotel Inari, hotell i Inari",
+    "de": "Wilderness Hotel Inari, Hotel in Inari",
+    "fr": "Wilderness Hotel Inari, hôtel à Inari",
+    "it": "Wilderness Hotel Inari, hotel a Inari",
+    "nl": "Wilderness Hotel Inari, hotel in Inari",
+    "es": "Wilderness Hotel Inari, hotel en Inari",
+    "pt-BR": "Wilderness Hotel Inari, hotel em Inari",
+    "ja": "Wilderness Hotel Inari、イナリのホテル",
+    "ko": "Wilderness Hotel Inari, 이나리의 호텔",
+    "zh-CN": "Wilderness Hotel Inari，伊纳里的酒店"
    }
   }
  },
@@ -699,19 +699,19 @@
   "ogImage": "/og/venues-wilderness-hotel-juutua.jpg",
   "ogCard": {
    "hero": "/images/k/juutuanvuono-aurora-inari-1200.webp",
-   "line": "Wilderness Hotel Juutua, wedding venue in Inari",
-   "lineFi": "Wilderness Hotel Juutua, häät ja hääpaikka Inarissa",
+   "line": "Wilderness Hotel Juutua, hotel in Inari",
+   "lineFi": "Wilderness Hotel Juutua, hotelli Inarissa",
    "lines": {
-    "sv": "Wilderness Hotel Juutua, bröllopsplats i Enare",
-    "de": "Wilderness Hotel Juutua, Hochzeitslocation in Inari",
-    "fr": "Wilderness Hotel Juutua, lieu de mariage à Inari",
-    "it": "Wilderness Hotel Juutua, location per matrimoni a Inari",
-    "nl": "Wilderness Hotel Juutua, trouwlocatie in Inari",
-    "es": "Wilderness Hotel Juutua, lugar para bodas en Inari",
-    "pt-BR": "Wilderness Hotel Juutua, local de casamento em Inari",
-    "ja": "Wilderness Hotel Juutua、イナリの結婚式会場",
-    "ko": "Wilderness Hotel Juutua, 이나리 결혼식 장소",
-    "zh-CN": "Wilderness Hotel Juutua，伊纳里婚礼场地"
+    "sv": "Wilderness Hotel Juutua, hotell i Inari",
+    "de": "Wilderness Hotel Juutua, Hotel in Inari",
+    "fr": "Wilderness Hotel Juutua, hôtel à Inari",
+    "it": "Wilderness Hotel Juutua, hotel a Inari",
+    "nl": "Wilderness Hotel Juutua, hotel in Inari",
+    "es": "Wilderness Hotel Juutua, hotel en Inari",
+    "pt-BR": "Wilderness Hotel Juutua, hotel em Inari",
+    "ja": "Wilderness Hotel Juutua、イナリのホテル",
+    "ko": "Wilderness Hotel Juutua, 이나리의 호텔",
+    "zh-CN": "Wilderness Hotel Juutua，伊纳里的酒店"
    }
   }
  },
@@ -720,19 +720,19 @@
   "ogImage": "/og/venues-northern-lights-village-saariselka.jpg",
   "ogCard": {
    "hero": "/images/k/kaunispaa-hikers-autumn-1600.webp",
-   "line": "Northern Lights Village Saariselkä, wedding venue",
-   "lineFi": "Northern Lights Village Saariselkä, häät ja hääpaikka",
+   "line": "Northern Lights Village Saariselkä, hotel in Saariselkä",
+   "lineFi": "Northern Lights Village Saariselkä, hotelli Saariselällä",
    "lines": {
-    "sv": "Northern Lights Village Saariselkä, bröllopsplats",
-    "de": "Northern Lights Village Saariselkä, Hochzeitslocation",
-    "fr": "Northern Lights Village Saariselkä, lieu de mariage",
-    "it": "Northern Lights Village Saariselkä, location per matrimoni",
-    "nl": "Northern Lights Village Saariselkä, trouwlocatie",
-    "es": "Northern Lights Village Saariselkä, lugar para bodas",
-    "pt-BR": "Northern Lights Village Saariselkä, local de casamento",
-    "ja": "Northern Lights Village Saariselkä、結婚式会場",
-    "ko": "Northern Lights Village Saariselkä, 결혼식 장소",
-    "zh-CN": "Northern Lights Village Saariselkä，婚礼场地"
+    "sv": "Northern Lights Village Saariselkä, hotell i Saariselkä",
+    "de": "Northern Lights Village Saariselkä, Hotel in Saariselkä",
+    "fr": "Northern Lights Village Saariselkä, hôtel à Saariselkä",
+    "it": "Northern Lights Village Saariselkä, hotel a Saariselkä",
+    "nl": "Northern Lights Village Saariselkä, hotel in Saariselkä",
+    "es": "Northern Lights Village Saariselkä, hotel en Saariselkä",
+    "pt-BR": "Northern Lights Village Saariselkä, hotel em Saariselkä",
+    "ja": "Northern Lights Village Saariselkä、サーリセルカのホテル",
+    "ko": "Northern Lights Village Saariselkä, 사리셀카의 호텔",
+    "zh-CN": "Northern Lights Village Saariselkä，萨利色尔卡的酒店"
    }
   }
  },
@@ -741,19 +741,19 @@
   "ogImage": "/og/venues-northern-lights-village-levi.jpg",
   "ogCard": {
    "hero": "/images/k/kittila-winter-sunrise-1200.webp",
-   "line": "Northern Lights Village Levi, wedding venue",
-   "lineFi": "Northern Lights Village Levi, häät ja hääpaikka",
+   "line": "Northern Lights Village Levi, hotel in Levi",
+   "lineFi": "Northern Lights Village Levi, hotelli Levillä",
    "lines": {
-    "sv": "Northern Lights Village Levi, bröllopsplats",
-    "de": "Northern Lights Village Levi, Hochzeitslocation",
-    "fr": "Northern Lights Village Levi, lieu de mariage",
-    "it": "Northern Lights Village Levi, location per matrimoni",
-    "nl": "Northern Lights Village Levi, trouwlocatie",
-    "es": "Northern Lights Village Levi, lugar para bodas",
-    "pt-BR": "Northern Lights Village Levi, local de casamento",
-    "ja": "Northern Lights Village Levi、結婚式会場",
-    "ko": "Northern Lights Village Levi, 결혼식 장소",
-    "zh-CN": "Northern Lights Village Levi，婚礼场地"
+    "sv": "Northern Lights Village Levi, hotell i Levi",
+    "de": "Northern Lights Village Levi, Hotel in Levi",
+    "fr": "Northern Lights Village Levi, hôtel à Levi",
+    "it": "Northern Lights Village Levi, hotel a Levi",
+    "nl": "Northern Lights Village Levi, hotel in Levi",
+    "es": "Northern Lights Village Levi, hotel en Levi",
+    "pt-BR": "Northern Lights Village Levi, hotel em Levi",
+    "ja": "Northern Lights Village Levi、レヴィのホテル",
+    "ko": "Northern Lights Village Levi, 레비의 호텔",
+    "zh-CN": "Northern Lights Village Levi，莱维的酒店"
    }
   }
  },
@@ -804,19 +804,19 @@
   "ogImage": "/og/venues-lapland-hotels-saaga.jpg",
   "ogCard": {
    "hero": "/images/k/yllasjarvi-ice-yllas-1200.webp",
-   "line": "Lapland Hotels Saaga, wedding venue in Ylläs",
-   "lineFi": "Lapland Hotels Saaga, häät ja hääpaikka Ylläksellä",
+   "line": "Lapland Hotels Saaga, hotel in Ylläs",
+   "lineFi": "Lapland Hotels Saaga, hotelli Ylläksellä",
    "lines": {
-    "sv": "Lapland Hotels Saaga, bröllopsplats i Ylläs",
-    "de": "Lapland Hotels Saaga, Hochzeitslocation in Ylläs",
-    "fr": "Lapland Hotels Saaga, lieu de mariage à Ylläs",
-    "it": "Lapland Hotels Saaga, location per matrimoni a Ylläs",
-    "nl": "Lapland Hotels Saaga, trouwlocatie in Ylläs",
-    "es": "Lapland Hotels Saaga, lugar para bodas en Ylläs",
-    "pt-BR": "Lapland Hotels Saaga, local de casamento em Ylläs",
-    "ja": "Lapland Hotels Saaga、ユッラスの結婚式会場",
-    "ko": "Lapland Hotels Saaga, 윌래스 결혼식 장소",
-    "zh-CN": "Lapland Hotels Saaga，于拉斯婚礼场地"
+    "sv": "Lapland Hotels Saaga, hotell i Ylläs",
+    "de": "Lapland Hotels Saaga, Hotel in Ylläs",
+    "fr": "Lapland Hotels Saaga, hôtel à Ylläs",
+    "it": "Lapland Hotels Saaga, hotel a Ylläs",
+    "nl": "Lapland Hotels Saaga, hotel in Ylläs",
+    "es": "Lapland Hotels Saaga, hotel en Ylläs",
+    "pt-BR": "Lapland Hotels Saaga, hotel em Ylläs",
+    "ja": "Lapland Hotels Saaga、ユッラスのホテル",
+    "ko": "Lapland Hotels Saaga, 윌래스의 호텔",
+    "zh-CN": "Lapland Hotels Saaga，于拉斯的酒店"
    }
   }
  },
@@ -846,19 +846,19 @@
   "ogImage": "/og/venues-santas-hotel-aurora.jpg",
   "ogCard": {
    "hero": "/images/k/ukko-luosto-autumn-1200.webp",
-   "line": "Santa’s Hotel Aurora, wedding venue in Luosto",
-   "lineFi": "Santa’s Hotel Aurora, häät ja hääpaikka Luostolla",
+   "line": "Santa’s Hotel Aurora, hotel in Luosto",
+   "lineFi": "Santa’s Hotel Aurora, hotelli Luostolla",
    "lines": {
-    "sv": "Santa’s Hotel Aurora, bröllopsplats i Luosto",
-    "de": "Santa’s Hotel Aurora, Hochzeitslocation in Luosto",
-    "fr": "Santa’s Hotel Aurora, lieu de mariage à Luosto",
-    "it": "Santa’s Hotel Aurora, location per matrimoni a Luosto",
-    "nl": "Santa’s Hotel Aurora, trouwlocatie in Luosto",
-    "es": "Santa’s Hotel Aurora, lugar para bodas en Luosto",
-    "pt-BR": "Santa’s Hotel Aurora, local de casamento em Luosto",
-    "ja": "Santa’s Hotel Aurora、ルオストの結婚式会場",
-    "ko": "Santa’s Hotel Aurora, 루오스토 결혼식 장소",
-    "zh-CN": "Santa’s Hotel Aurora，卢奥斯托婚礼场地"
+    "sv": "Santa’s Hotel Aurora, hotell i Luosto",
+    "de": "Santa’s Hotel Aurora, Hotel in Luosto",
+    "fr": "Santa’s Hotel Aurora, hôtel à Luosto",
+    "it": "Santa’s Hotel Aurora, hotel a Luosto",
+    "nl": "Santa’s Hotel Aurora, hotel in Luosto",
+    "es": "Santa’s Hotel Aurora, hotel en Luosto",
+    "pt-BR": "Santa’s Hotel Aurora, hotel em Luosto",
+    "ja": "Santa’s Hotel Aurora、ルオストのホテル",
+    "ko": "Santa’s Hotel Aurora, 루오스토의 호텔",
+    "zh-CN": "Santa’s Hotel Aurora，卢奥斯托的酒店"
    }
   }
  },
@@ -867,19 +867,19 @@
   "ogImage": "/og/venues-lapland-hotels-luostotunturi.jpg",
   "ogCard": {
    "hero": "/images/k/kultakero-pyha-luosto-autumn-1200.webp",
-   "line": "Lapland Hotels Luostotunturi, wedding venue in Lapland",
-   "lineFi": "Lapland Hotels Luostotunturi, häät ja hääpaikka Lapissa",
+   "line": "Lapland Hotels Luostotunturi, hotel in Luosto",
+   "lineFi": "Lapland Hotels Luostotunturi, hotelli Luostolla",
    "lines": {
-    "sv": "Lapland Hotels Luostotunturi, bröllopsplats i Lappland",
-    "de": "Lapland Hotels Luostotunturi, Hochzeitslocation in Lappland",
-    "fr": "Lapland Hotels Luostotunturi, lieu de mariage en Laponie",
-    "it": "Lapland Hotels Luostotunturi, location di nozze in Lapponia",
-    "nl": "Lapland Hotels Luostotunturi, trouwlocatie in Lapland",
-    "es": "Lapland Hotels Luostotunturi, lugar para bodas en Laponia",
-    "pt-BR": "Lapland Hotels Luostotunturi, local de casamento na Lapônia",
-    "ja": "Lapland Hotels Luostotunturi、ラップランドの結婚式会場",
-    "ko": "Lapland Hotels Luostotunturi, 라플란드 결혼식 장소",
-    "zh-CN": "Lapland Hotels Luostotunturi，拉普兰婚礼场地"
+    "sv": "Lapland Hotels Luostotunturi, hotell i Luosto",
+    "de": "Lapland Hotels Luostotunturi, Hotel in Luosto",
+    "fr": "Lapland Hotels Luostotunturi, hôtel à Luosto",
+    "it": "Lapland Hotels Luostotunturi, hotel a Luosto",
+    "nl": "Lapland Hotels Luostotunturi, hotel in Luosto",
+    "es": "Lapland Hotels Luostotunturi, hotel en Luosto",
+    "pt-BR": "Lapland Hotels Luostotunturi, hotel em Luosto",
+    "ja": "Lapland Hotels Luostotunturi、ルオストのホテル",
+    "ko": "Lapland Hotels Luostotunturi, 루오스토의 호텔",
+    "zh-CN": "Lapland Hotels Luostotunturi，卢奥斯托的酒店"
    }
   }
  },
@@ -888,19 +888,19 @@
   "ogImage": "/og/venues-nova-skyland.jpg",
   "ogCard": {
    "hero": "/images/k/rovaniemi-bridge-night-1200.webp",
-   "line": "Nova Skyland Hotel, wedding venue in Rovaniemi",
-   "lineFi": "Nova Skyland Hotel, häät ja hääpaikka Rovaniemellä",
+   "line": "Nova Skyland Hotel, hotel in Rovaniemi",
+   "lineFi": "Nova Skyland Hotel, hotelli Rovaniemellä",
    "lines": {
-    "sv": "Nova Skyland Hotel, bröllopsplats i Rovaniemi",
-    "de": "Nova Skyland Hotel, Hochzeitslocation in Rovaniemi",
-    "fr": "Nova Skyland Hotel, lieu de mariage à Rovaniemi",
-    "it": "Nova Skyland Hotel, location per matrimoni a Rovaniemi",
-    "nl": "Nova Skyland Hotel, trouwlocatie in Rovaniemi",
-    "es": "Nova Skyland Hotel, lugar para bodas en Rovaniemi",
-    "pt-BR": "Nova Skyland Hotel, local de casamento em Rovaniemi",
-    "ja": "Nova Skyland Hotel、ロヴァニエミの結婚式会場",
-    "ko": "Nova Skyland Hotel, 로바니에미 결혼식 장소",
-    "zh-CN": "Nova Skyland Hotel，罗瓦涅米婚礼场地"
+    "sv": "Nova Skyland Hotel, hotell i Rovaniemi",
+    "de": "Nova Skyland Hotel, Hotel in Rovaniemi",
+    "fr": "Nova Skyland Hotel, hôtel à Rovaniemi",
+    "it": "Nova Skyland Hotel, hotel a Rovaniemi",
+    "nl": "Nova Skyland Hotel, hotel in Rovaniemi",
+    "es": "Nova Skyland Hotel, hotel en Rovaniemi",
+    "pt-BR": "Nova Skyland Hotel, hotel em Rovaniemi",
+    "ja": "Nova Skyland Hotel、ロヴァニエミのホテル",
+    "ko": "Nova Skyland Hotel, 로바니에미의 호텔",
+    "zh-CN": "Nova Skyland Hotel，罗瓦涅米的酒店"
    }
   }
  },

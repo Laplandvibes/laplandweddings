@@ -75,7 +75,7 @@ const t_nl = {
   },
   venues: {
     indexTitle: 'Trouwlocaties in Lapland',
-    indexIntro: '19 locaties waar u uw bruiloft kunt houden. De gegevens komen van de eigen websites van de locaties. U kunt de lijst filteren op plaats, type bruiloft of prijs.',
+    indexIntro: 'De gegevens komen van de eigen websites van de locaties. U kunt de lijst filteren op plaats, type bruiloft of prijs.',
     filterByLocation: 'Filter op regio',
     filterByType: 'Filter op type',
     filterByPrice: 'Filter op prijs',

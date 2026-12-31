@@ -16,29 +16,16 @@ import { priceTierLabel } from '../data/hintataso';
 import { ylakuva } from '../data/ylakuvat';
 import { venueTekijat } from '../lib/venueKuva';
 import { ui } from '../data/uiStrings';
+import { HAAJOHDANTO, HAAT_ARVO, OMA_ROOLI, perakkain } from '../data/haatieto';
 import { pickLocalized, type Localized } from '../data/localized';
 
 const P = {
-  independence: {
-    fi: 'Näissä paikoissa Lapissa pidetään häitä. Emme edusta niitä emmekä järjestä häitä. Jos teillä on jo paikka mielessä, kertokaa se lomakkeella.',
-    en: 'Weddings are held at these places in Lapland. We do not represent them and we do not organise weddings. If you already have a place in mind, tell us in the form.',
-    de: 'An diesen Orten in Lappland werden Hochzeiten gefeiert. Wir vertreten sie nicht und organisieren keine Hochzeiten. Wenn Sie schon einen Ort im Sinn haben, schreiben Sie ihn ins Formular.',
-    ja: 'ラップランドで結婚式が行われている場所です。私たちは会場の代理ではなく、結婚式の手配も行いません。すでに考えている会場があれば、フォームで教えてください。',
-    es: 'En estos lugares de Laponia se celebran bodas. No los representamos ni organizamos bodas. Si ya tienen un lugar en mente, indíquenlo en el formulario.',
-    'pt-BR': 'Nestes lugares da Lapônia são realizados casamentos. Não os representamos e não organizamos casamentos. Se vocês já têm um lugar em mente, informem no formulário.',
-    'zh-CN': '人们在拉普兰的这些地方举行婚礼。我们不代表它们，也不承办婚礼。如果你们心里已经有场地，请在表单里告诉我们。',
-    ko: '라플란드에서 결혼식이 열리는 장소들입니다. 저희는 이 장소들을 대리하지 않으며 결혼식을 주관하지도 않습니다. 이미 생각해 둔 장소가 있으면 양식에 적어 주세요.',
-    fr: 'Des mariages ont lieu dans ces endroits en Laponie. Nous ne les représentons pas et nous n’organisons pas de mariages. Si vous avez déjà un lieu en tête, indiquez-le dans le formulaire.',
-    it: 'In questi luoghi della Lapponia si celebrano matrimoni. Non li rappresentiamo e non organizziamo matrimoni. Se avete già in mente un luogo, indicatelo nel modulo.',
-    nl: 'Op deze plekken in Lapland worden bruiloften gehouden. We vertegenwoordigen ze niet en organiseren geen bruiloften. Hebt u al een locatie in gedachten, vertel het ons dan in het formulier.',
-    sv: 'På de här platserna i Lappland hålls det bröllop. Vi representerar dem inte och ordnar inte bröllop. Om ni redan har en plats i tankarna, berätta det i formuläret.',
-  },
   tyhjenna: {
     fi: 'Tyhjennä valinnat', en: 'Clear the filters', de: 'Auswahl löschen', ja: '選択を解除', es: 'Borrar la selección', 'pt-BR': 'Limpar a seleção',
     'zh-CN': '清除筛选', ko: '선택 지우기', fr: 'Effacer la sélection', it: 'Cancellate la selezione', nl: 'Keuze wissen', sv: 'Rensa valen',
   },
   yksi: {
-    fi: 'hääpaikka', en: 'venue', de: 'Location', ja: '会場', es: 'lugar', 'pt-BR': 'local', 'zh-CN': '个场地', ko: '곳', fr: 'lieu', it: 'location', nl: 'locatie', sv: 'plats',
+    fi: 'paikka', en: 'venue', de: 'Location', ja: '会場', es: 'lugar', 'pt-BR': 'local', 'zh-CN': '个场地', ko: '곳', fr: 'lieu', it: 'location', nl: 'locatie', sv: 'plats',
   },
 } satisfies Record<string, Localized<string>>;
 
@@ -90,10 +77,11 @@ export default function Venues() {
             position: i + 1,
             url: `https://laplandweddings.fi/venues/${v.slug}`,
             name: v.name,
+            description: pickLocalized(HAAT_ARVO[v.haat], lang),
           })),
         }}
       />
-      <PageHero title={o.h1} lead={tr.venues.indexIntro} photo={hero.src} photoAlt={pickLocalized(hero.alt, lang)} position={hero.position}>
+      <PageHero title={o.h1} lead={perakkain(lang, pickLocalized(HAAJOHDANTO, lang), tr.venues.indexIntro)} photo={hero.src} photoAlt={pickLocalized(hero.alt, lang)} position={hero.position}>
         <div className="wd-teko">
           <L to="/contact" className="ev-nappi ev-nappi--teko">{tr.cta.getThreeQuotes}<Nuoli /></L>
           <L to="/pricing" className="ev-nappi wd-nappi-reuna">{tr.nav.pricing}<Nuoli /></L>
@@ -128,7 +116,7 @@ export default function Venues() {
 
       <Osio>
         <div className="wd-paneeli wd-huomio">
-          <p>{pickLocalized(P.independence, lang)}</p>
+          <p>{pickLocalized(OMA_ROOLI, lang)}</p>
           <L to="/contact" className="ev-nappi">{tr.cta.getThreeQuotes}<Nuoli /></L>
         </div>
       </Osio>

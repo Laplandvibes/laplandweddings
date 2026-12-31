@@ -75,7 +75,7 @@ const t_fr = {
   },
   venues: {
     indexTitle: 'Lieux de mariage en Laponie',
-    indexIntro: '19 lieux où l’on peut célébrer un mariage. Les informations viennent de leurs propres sites. Vous pouvez filtrer la liste par localité, type de mariage ou prix.',
+    indexIntro: 'Les informations viennent de leurs propres sites. Vous pouvez filtrer la liste par localité, type de mariage ou prix.',
     filterByLocation: 'Filtrer par région',
     filterByType: 'Filtrer par type',
     filterByPrice: 'Filtrer par prix',

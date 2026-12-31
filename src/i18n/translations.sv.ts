@@ -75,7 +75,7 @@ const t_sv = {
   },
   venues: {
     indexTitle: 'Bröllopsplatser i Lappland',
-    indexIntro: '19 platser där ni kan hålla bröllop. Uppgifterna kommer från platsernas egna webbplatser. Ni kan filtrera listan efter ort, bröllopstyp eller pris.',
+    indexIntro: 'Uppgifterna kommer från platsernas egna webbplatser. Ni kan filtrera listan efter ort, bröllopstyp eller pris.',
     filterByLocation: 'Filtrera efter region',
     filterByType: 'Filtrera efter bröllopstyp',
     filterByPrice: 'Filtrera efter prisklass',

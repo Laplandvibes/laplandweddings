@@ -75,7 +75,7 @@ const t_es = {
   },
   venues: {
     indexTitle: 'Lugares para bodas en Laponia',
-    indexIntro: '19 lugares donde se puede celebrar una boda. Los datos son de las webs de los propios lugares. Pueden filtrar la lista por lugar, tipo de boda o precio.',
+    indexIntro: 'Los datos son de las webs de los propios lugares. Pueden filtrar la lista por lugar, tipo de boda o precio.',
     filterByLocation: 'Filtrar por región',
     filterByType: 'Filtrar por tipo de boda',
     filterByPrice: 'Filtrar por nivel de precio',

@@ -75,7 +75,7 @@ const t_zhCN = {
   },
   venues: {
     indexTitle: '拉普兰婚礼场地',
-    indexIntro: '19个可以举行婚礼的场地。信息来自各场地的官网。你们可以按地点、婚礼类型或价格筛选。',
+    indexIntro: '信息来自各场地的官网。你们可以按地点、婚礼类型或价格筛选。',
     filterByLocation: '按地区筛选',
     filterByType: '按婚礼类型筛选',
     filterByPrice: '按价格档次筛选',

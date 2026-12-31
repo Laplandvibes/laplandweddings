@@ -21,7 +21,7 @@ export default function Contact() {
           <a href="#quote" className="ev-nappi ev-nappi--teko">{tr.cta.getThreeQuotes}<Nuoli suunta="alas" /></a>
         </div>
       </PageHero>
-      <Osio id="quote" otsikko={tr.contact.formTitle} johdanto={tr.contact.formSub}>
+      <Osio id="quote" otsikko={tr.planners.threeQuotesTitle} johdanto={tr.contact.formSub}>
         <LeadForm />
       </Osio>
       <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: pickLocalized(hero.alt, lang), credit: hero.credit }]} />

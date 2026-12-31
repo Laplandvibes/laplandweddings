@@ -75,7 +75,7 @@ const t_ja = {
   },
   venues: {
     indexTitle: 'ラップランドの結婚式会場',
-    indexIntro: '結婚式ができる19の会場。情報は各会場の公式サイトのものです。場所、結婚式の種類、料金で絞り込めます。',
+    indexIntro: '情報は各会場の公式サイトのものです。場所、結婚式の種類、料金で絞り込めます。',
     filterByLocation: 'エリアで絞り込む',
     filterByType: '結婚式タイプで絞り込む',
     filterByPrice: '価格帯で絞り込む',

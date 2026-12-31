@@ -603,3 +603,4 @@ html:lang(ja) :is(li, p, dd, h2, h3, h4) { overflow-wrap: anywhere; }
 }
 @media (min-width: 1440px) { .wd-perus { padding-inline: 52px; } }
 .wd-kentta-rivi { max-width: 560px; margin-top: 18px; }
+.wd-perus-kysymme { font-size: 17px; line-height: 1.55; color: #0F172A; }

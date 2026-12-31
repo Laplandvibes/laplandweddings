@@ -75,7 +75,7 @@ const t_fi = {
   },
   venues: {
     indexTitle: 'Hääpaikat Lapissa',
-    indexIntro: '19 paikkaa, joissa voi pitää häät. Tiedot ovat paikkojen omilta sivuilta. Voitte rajata listaa paikan, häätyypin tai hinnan mukaan.',
+    indexIntro: 'Tiedot ovat paikkojen omilta sivuilta. Voitte rajata listaa paikan, häätyypin tai hinnan mukaan.',
     filterByLocation: 'Suodata paikkakunnan mukaan',
     filterByType: 'Suodata häätyypin mukaan',
     filterByPrice: 'Suodata hintatason mukaan',
