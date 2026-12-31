@@ -217,7 +217,7 @@ const GATE_ERROR: Localized<string> = {
  * listalle osoite menee vain, jos lukija rastittaa ruudun (Hero 25.12.2026), joten rasti ei ole pakollinen.
  * Jos lähetys epäonnistuu, nimi ja osoite jäävät kenttiin ja ilmoitus näkyy napin yläpuolella.
  */
-export default function ChecklistGate({ johdanto, children }: { /** Listan tärkein ohje, näkyy ennen tilausta. */ johdanto: string; children: ReactNode }) {
+export default function ChecklistGate({ johdanto, sisalto, children }: { /** Listan kohdat ilman ohjeita, jotta lukija näkee, mitä saa. */ sisalto?: ReactNode; /** Listan tärkein ohje, näkyy ennen tilausta. */ johdanto: string; children: ReactNode }) {
   const { lang, tr } = useLang();
   const [unlocked, setUnlocked] = useState(false);
   const [email, setEmail] = useState('');
@@ -294,6 +294,7 @@ export default function ChecklistGate({ johdanto, children }: { /** Listan tärk
           <h2>{t('eyebrow')}</h2>
           <Pallot rivit={[t('bulletA'), t('bulletB'), t('bulletC'), t('bulletD')]} />
           <div className="wd-nosto"><p>{johdanto}</p></div>
+          {sisalto}
           <L to="/practical-guide" className="ev-linkki wd-osan-nappi">{tr.cta.readGuide}<Nuoli /></L>
         </section>
         <form ref={gateRef} onSubmit={submit} noValidate className="wd-paneeli wd-lomake">

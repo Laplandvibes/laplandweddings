@@ -163,7 +163,7 @@ const breakdown: CostRow[] = [
       sv: 'per intyg',
     },
     note: {
-      fi: 'Sähköinen todistus 14 €, paperinen 33 € ja käsin laadittu 85 €. Hinnat ovat voimassa 1.1.2027–31.12.2028.',
+      fi: 'Sähköinen todistus 14 €, paperinen 33 € ja käsin laadittu 85 €. Hinnat ovat voimassa 1.1.2027–⁠31.12.2028.',
       en: 'Electronic certificate €14, paper €33 and prepared by hand €85. These prices apply from 1 January 2027 to 31 December 2028.',
       de: 'Elektronische Urkunde 14 €, auf Papier 33 € und von Hand erstellt 85 €. Die Preise gelten vom 1. Januar 2027 bis 31. Dezember 2028.',
       ja: '電子証明書14ユーロ、紙33ユーロ、手作業で作成する場合85ユーロ。この料金は2027年1月1日から2028年12月31日まで有効です。',

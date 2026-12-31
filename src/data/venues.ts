@@ -134,7 +134,7 @@ const venueRegistry: Venue[] = [
     priceTier: '€€€',
     capacity: { min: 2, max: 50 },
     description: {
-      fi: 'Lumihotelli noin puolen tunnin ajomatkan päässä Rovaniemeltä. Se rakennetaan joka talvi uudelleen ja on auki 15.12.–31.3. Jääkappeliin mahtuu noin 30–50 vierasta. Siellä on myös jääravintola, jääbaari ja lasi-igluja.',
+      fi: 'Lumihotelli noin puolen tunnin ajomatkan päässä Rovaniemeltä. Se rakennetaan joka talvi uudelleen ja on auki 15.12.–⁠31.3. Jääkappeliin mahtuu noin 30–50 vierasta. Siellä on myös jääravintola, jääbaari ja lasi-igluja.',
       en: "A snow hotel about half an hour's drive from Rovaniemi. It is rebuilt every winter and open 15 December to 31 March. The ice chapel holds about 30–50 guests. There is also an ice restaurant, an ice bar and glass igloos.",
       de: 'Ein Schneehotel, etwa eine halbe Autostunde von Rovaniemi entfernt. Es wird jeden Winter neu gebaut und ist vom 15. Dezember bis 31. März geöffnet. Die Eiskapelle fasst etwa 30–50 Gäste. Außerdem gibt es ein Eisrestaurant, eine Eisbar und Glasiglus.',
       ja: 'ロヴァニエミから車で約30分のスノーホテル。毎年冬に新しく建てられ、12月15日〜3月31日に営業します。氷のチャペルには約30〜50名が入れます。氷のレストラン、アイスバー、ガラスイグルーもあります。',
@@ -215,7 +215,7 @@ const venueRegistry: Venue[] = [
     priceTier: '€€€',
     capacity: { min: 2, max: 50 },
     description: {
-      fi: 'Lumikylä, joka rakennetaan joka talvi uudelleen. Auki 25.12.2026–4.4.2027. Jääkappeliin mahtuu noin 50 vierasta ja hirsikappeliin noin 20. Voitte yöpyä lumihuoneessa tai lämpimässä huoneessa.',
+      fi: 'Lumikylä, joka rakennetaan joka talvi uudelleen. Auki 25.12.2026–⁠4.4.2027. Jääkappeliin mahtuu noin 50 vierasta ja hirsikappeliin noin 20. Voitte yöpyä lumihuoneessa tai lämpimässä huoneessa.',
       en: 'A snow village rebuilt every winter. Open 25 December 2026 to 4 April 2027. The ice chapel holds about 50 guests and the log chapel about 20. You can sleep in a snow room or a warm one.',
       de: 'Ein Schneedorf, das jeden Winter neu gebaut wird. Geöffnet vom 25. Dezember 2026 bis 4. April 2027. Die Eiskapelle fasst etwa 50 Gäste, die Blockhauskapelle etwa 20. Sie können in einem Schneezimmer oder in einem warmen Zimmer übernachten.',
       ja: '毎年冬に新しく建てられる雪の村。2026年12月25日〜2027年4月4日に営業します。氷のチャペルには約50名、丸太のチャペルには約20名が入れます。宿泊は、雪の部屋か暖かい部屋を選べます。',
@@ -1188,7 +1188,7 @@ const venueRegistry: Venue[] = [
     priceTier: '€€€',
     capacity: { min: 2, max: 50 },
     description: {
-      fi: 'Hotelli Ylläsjärvellä rinteiden vieressä. Siellä on kolme ravintolaa ja kylpylä, jossa on 20 metrin allas. Palvelut ovat kiinni 2.5.–25.6.2027.',
+      fi: 'Hotelli Ylläsjärvellä rinteiden vieressä. Siellä on kolme ravintolaa ja kylpylä, jossa on 20 metrin allas. Palvelut ovat kiinni 2.5.–⁠25.6.2027.',
       en: 'A hotel in Ylläsjärvi next to the slopes. It has three restaurants and a spa with a 20-metre pool. Services are closed 2 May to 25 June 2027.',
       de: 'Ein Hotel in Ylläsjärvi direkt an den Pisten. Es hat drei Restaurants und ein Spa mit einem 20-Meter-Becken. Vom 2. Mai bis 25. Juni 2027 sind die Einrichtungen geschlossen.',
       ja: 'ユッラスヤルヴィのゲレンデの隣にあるホテル。3軒のレストランと、20メートルのプールがあるスパを備えています。2027年5月2日〜6月25日は、館内のサービスが休みです。',

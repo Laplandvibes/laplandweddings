@@ -15,7 +15,7 @@ export interface Location {
   heroImage: string;
   heroAlt: Localized<string>;
   heroCredit?: ImageCredit;
-  /** Talvikuva 1.10.–30.4. (Vesa 20.9.2026: "lokakuun alusta talvikuvat").
+  /** Talvikuva 1.10.–⁠30.4. (Vesa 20.9.2026: "lokakuun alusta talvikuvat").
       Jos puuttuu, näytetään kesäkuva ympäri vuoden — ei rikkinäistä kuvaa. */
   winter?: { src: string; alt: Localized<string>; credit?: ImageCredit };
   seasonNote: Localized<string>;
@@ -266,7 +266,7 @@ export const locations: Location[] = [
       credit: { name: 'Nicolas Buffler', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Aurore_bor%C3%A9ale_%C3%A0_Saariselk%C3%A4,_Laponie_2019_(33382939708).jpg' },
     },
     seasonNote: {
-      fi: 'Joulukuussa aurinko ei nouse, ja päivällä on muutaman tunnin hämärää. Kesällä aurinko ei laske Inarissa 22.5.–22.7.',
+      fi: 'Joulukuussa aurinko ei nouse, ja päivällä on muutaman tunnin hämärää. Kesällä aurinko ei laske Inarissa 22.5.–⁠22.7.',
       en: 'In December the sun does not rise, and there are a few hours of twilight by day. In summer the sun does not set in Inari from 22 May to 22 July.',
       de: 'Im Dezember geht die Sonne nicht auf, und tagsüber gibt es ein paar Stunden Dämmerung. Im Sommer geht die Sonne in Inari vom 22. Mai bis 22. Juli nicht unter.',
       ja: '12月は太陽が昇らず、日中に数時間だけ薄明るくなります。夏のイナリでは、5月22日〜7月22日に太陽が沈みません。',
@@ -391,7 +391,7 @@ export const locations: Location[] = [
       credit: { name: 'Oleg Krivolapov', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Levi_-_panoramio_(1).jpg' },
     },
     seasonNote: {
-      fi: 'Lainion lumikylä on auki 25.12.2026–4.4.2027. Kesällä vihkiminen pidetään ulkona tai kappelissa.',
+      fi: 'Lainion lumikylä on auki 25.12.2026–⁠4.4.2027. Kesällä vihkiminen pidetään ulkona tai kappelissa.',
       en: 'The snow village in Lainio is open 25 December 2026 to 4 April 2027. In summer the ceremony is held outdoors or in a chapel.',
       de: 'Das Schneedorf in Lainio ist vom 25. Dezember 2026 bis 4. April 2027 geöffnet. Im Sommer findet die Trauung draußen oder in einer Kapelle statt.',
       ja: 'ライニオの雪の村は、2026年12月25日〜2027年4月4日に営業します。夏の挙式は、屋外かチャペルで行います。',

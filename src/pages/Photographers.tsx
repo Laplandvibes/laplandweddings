@@ -55,7 +55,7 @@ const P: Record<
     sv: 'Vad bröllopsfotografering kostar i Lappland',
   },
   costBody: {
-    fi: 'Yksi rovaniemeläinen kuvaaja veloitti 25.12.2026 pelkästä vihkimisestä 500 €, muotokuvista 500–720 € ja koko päivästä 1 960–2 600 €. Matka Rovaniemen ulkopuolelle maksaa erikseen.',
+    fi: 'Yksi rovaniemeläinen kuvaaja veloitti 25.12.2026 pelkästä vihkimisestä 500 €, muotokuvista 500–720 € ja koko päivästä 1 960–2 600 €. Matka Rovaniemen ulkopuolelle maksaa erikseen.',
     en: 'On 25 December 2026 one Rovaniemi photographer charged €500 for the ceremony only, €500–720 for portraits and €1,960–2,600 for a full day. Travel outside Rovaniemi costs extra.',
     de: 'Ein Fotograf aus Rovaniemi berechnete am 25. Dezember 2026 für die Trauung allein 500 €, für Porträts 500–720 € und für den ganzen Tag 1.960–2.600 €. Die Anfahrt zu Orten außerhalb von Rovaniemi kostet extra.',
     ja: 'ロヴァニエミのあるフォトグラファーの料金は、2026年12月25日の時点で、挙式のみ500ユーロ、ポートレート500〜720ユーロ、丸一日1,960〜2,600ユーロでした。ロヴァニエミの外への移動は別料金です。',
@@ -63,10 +63,10 @@ const P: Record<
     'pt-BR': 'Em 25 de dezembro de 2026, um fotógrafo de Rovaniemi cobrava € 500 só pela cerimônia, € 500–720 pelos retratos e € 1.960–2.600 pelo dia inteiro. A viagem para fora de Rovaniemi é paga à parte.',
     'zh-CN': '2026年12月25日，罗瓦涅米一位摄影师只拍仪式收500欧元，拍人像收500–720欧元，拍全天收1,960–2,600欧元。前往罗瓦涅米以外的地方另外收费。',
     ko: '로바니에미의 한 사진작가는 2026년 12월 25일 기준으로 결혼식만 촬영할 때 500유로, 인물 사진에 500~720유로, 하루 종일 촬영에 1,960~2,600유로를 받았습니다. 로바니에미 밖으로 이동하는 비용은 별도입니다.',
-    fr: 'Le 25 décembre 2026, un photographe de Rovaniemi demandait 500 € pour la cérémonie seule, 500–720 € pour les portraits et 1 960–2 600 € pour la journée entière. Le déplacement hors de Rovaniemi est en supplément.',
+    fr: 'Le 25 décembre 2026, un photographe de Rovaniemi demandait 500 € pour la cérémonie seule, 500–720 € pour les portraits et 1 960–2 600 € pour la journée entière. Le déplacement hors de Rovaniemi est en supplément.',
     it: 'Il 25 dicembre 2026 un fotografo di Rovaniemi chiedeva 500 € per la sola cerimonia, 500–720 € per i ritratti e 1.960–2.600 € per l’intera giornata. Il viaggio fuori Rovaniemi si paga a parte.',
     nl: 'Op 25 december 2026 rekende een fotograaf uit Rovaniemi € 500 voor alleen de plechtigheid, € 500–720 voor portretten en € 1.960–2.600 voor een hele dag. Reizen buiten Rovaniemi kost extra.',
-    sv: 'Den 25 december 2026 tog en fotograf i Rovaniemi 500 € för enbart vigseln, 500–720 € för porträtt och 1 960–2 600 € för en hel dag. Resor utanför Rovaniemi kostar extra.',
+    sv: 'Den 25 december 2026 tog en fotograf i Rovaniemi 500 € för enbart vigseln, 500–720 € för porträtt och 1 960–2 600 € för en hel dag. Resor utanför Rovaniemi kostar extra.',
   },
   costLink: {
     en: 'See the price page',

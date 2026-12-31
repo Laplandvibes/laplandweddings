@@ -14,12 +14,11 @@ export function GuestScale({ lang }: { lang: Lang }) {
       <ul className="wd-vieraat">
         {[2, 10, 30].map((n) => <li key={n}><i style={{ height: 14 + n * 2.6 }} />{n}{vali}{p('guestsWord')}</li>)}
       </ul>
-      <figcaption className="wd-pieni">{p('perGuest')}</figcaption>
     </figure>
   );
 }
 
-/** Kallein aika joulukuusta maaliskuuhun, kevät ja syksy edullisempia, kesällä yötön yö. */
+/** Kallein aika joulukuusta maaliskuuhun, kevät ja syksy edullisempia, kesä- ja heinäkuussa yötön yö. Elokuu on ilman väriä, koska se ei kuulu mihinkään näistä. */
 export function PriceSeasonBand({ lang }: { lang: Lang }) {
   const p = (k: keyof typeof DIAG) => pickLocalized(DIAG[k], lang);
   return (
@@ -29,7 +28,7 @@ export function PriceSeasonBand({ lang }: { lang: Lang }) {
         segments={[
           { months: [11, 0, 1, 2], color: '#002F6C', label: p('peak') },
           { months: [3, 4, 8, 9, 10], color: '#B9CEE6', label: p('shoulder') },
-          { months: [5, 6, 7], color: '#DB2777', label: p('summer') },
+          { months: [5, 6], color: '#DB2777', label: p('summer') },
         ]}
       />
     </div>

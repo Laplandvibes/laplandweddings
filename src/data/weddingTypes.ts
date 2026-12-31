@@ -174,7 +174,7 @@ export const weddingTypes: WeddingType[] = [
       sv: 'Gift er i ett kapell av snö och is',
     },
     description: {
-      fi: 'Lumi- ja jääkappelit rakennetaan joka talvi uudelleen. Arctic SnowHotel on auki 15.12.–31.3. ja Lainion lumikylä 25.12.2026–4.4.2027. Northern Lights Ranchin lumikappeli on auki joulukuusta maaliskuuhun. Sisällä on 0–5 astetta pakkasta, joten vieraat pukeutuvat talvivaatteisiin. Lainioon mahtuu noin 50 vierasta ja SnowHoteliin noin 30–50.',
+      fi: 'Lumi- ja jääkappelit rakennetaan joka talvi uudelleen. Arctic SnowHotel on auki 15.12.–⁠31.3. ja Lainion lumikylä 25.12.2026–⁠4.4.2027. Northern Lights Ranchin lumikappeli on auki joulukuusta maaliskuuhun. Sisällä on 0–5 astetta pakkasta, joten vieraat pukeutuvat talvivaatteisiin. Lainioon mahtuu noin 50 vierasta ja SnowHoteliin noin 30–50.',
       en: 'Snow and ice chapels are rebuilt every winter. Arctic SnowHotel is open 15 December to 31 March and the Lainio snow village 25 December 2026 to 4 April 2027. The snow chapel at Northern Lights Ranch is open from December to March. Inside it is 0 to −5 °C, so guests wear winter clothes. Lainio holds about 50 guests and SnowHotel about 30–50.',
       de: 'Schnee- und Eiskapellen werden jeden Winter neu gebaut. Das Arctic SnowHotel ist vom 15. Dezember bis 31. März geöffnet, das Schneedorf in Lainio vom 25. Dezember 2026 bis 4. April 2027. Die Schneekapelle der Northern Lights Ranch ist von Dezember bis März geöffnet. Drinnen sind es 0 bis −5 °C, deshalb tragen die Gäste Winterkleidung. In Lainio ist Platz für etwa 50 Gäste, im SnowHotel für etwa 30–50.',
       ja: '雪と氷のチャペルは、毎年冬に新しく建てられます。Arctic SnowHotelは12月15日〜3月31日、ライニオの雪の村は2026年12月25日〜2027年4月4日に営業します。Northern Lights Ranchの雪のチャペルは、12月から3月まで開いています。中の気温は0〜−5℃なので、ゲストは冬服を着ます。ライニオには約50名、SnowHotelには約30〜50名が入れます。',
@@ -428,7 +428,7 @@ export const weddingTypes: WeddingType[] = [
       sv: 'Gift er en sommarnatt när solen inte går ner',
     },
     description: {
-      fi: 'Kesällä voitte mennä vihille ulkona keskellä yötä. Inarissa aurinko ei laske 22.5.–22.7. ja Rovaniemellä 6.6.–7.7. Sää vaihtelee, joten varatkaa sisätila sateen varalle. Kesällä on väljempää kuin talvella.',
+      fi: 'Kesällä voitte mennä vihille ulkona keskellä yötä. Inarissa aurinko ei laske 22.5.–⁠22.7. ja Rovaniemellä 6.6.–⁠7.7. Sää vaihtelee, joten varatkaa sisätila sateen varalle. Kesällä on väljempää kuin talvella.',
       en: 'In summer you can marry outdoors in the middle of the night. The sun does not set in Inari from 22 May to 22 July or in Rovaniemi from 6 June to 7 July. The weather varies, so book an indoor space in case of rain. Summer is less busy than winter.',
       de: 'Im Sommer können Sie mitten in der Nacht draußen heiraten. In Inari geht die Sonne vom 22. Mai bis 22. Juli nicht unter, in Rovaniemi vom 6. Juni bis 7. Juli. Das Wetter ist wechselhaft, reservieren Sie deshalb einen Innenraum, falls es regnet. Im Sommer ist weniger los als im Winter.',
       ja: '夏は、真夜中に屋外で挙式ができます。イナリでは5月22日〜7月22日、ロヴァニエミでは6月6日〜7月7日に太陽が沈みません。天気は変わりやすいので、雨に備えて屋内の場所も予約してください。夏は冬より空いています。',
@@ -548,7 +548,7 @@ export const weddingTypes: WeddingType[] = [
       sv: 'Ni två, en vigselförrättare och två vittnen',
     },
     description: {
-      fi: 'Voitte mennä naimisiin ilman vieraita. Virallisessa vihkimisessä tarvitaan vihkijä ja kaksi todistajaa. Paperit pitää hoitaa DVV:ssä useita viikkoja ennen. Lapland Romancen paketti Joulupukin pajakylässä 2–6 hengelle maksoi 19.10.2026 alkaen 1 595 €. Kuvaaja, kukat, illallinen ja huone maksavat erikseen.',
+      fi: 'Voitte mennä naimisiin ilman vieraita. Virallisessa vihkimisessä tarvitaan vihkijä ja kaksi todistajaa. Paperit pitää hoitaa DVV:ssä useita viikkoja ennen. Lapland Romancen paketti Joulupukin pajakylässä 2–6 hengelle maksoi 19.10.2026 alkaen 1 595 €. Kuvaaja, kukat, illallinen ja huone maksavat erikseen.',
       en: 'You can marry without guests. An official ceremony needs an officiant and two witnesses. You must arrange the paperwork with the DVV several weeks before. On 19 October 2026 Lapland Romance offered a package at Santa Claus Village for 2–6 people from €1,595. A photographer, flowers, dinner and a room cost extra.',
       de: 'Sie können ohne Gäste heiraten. Zu einer offiziellen Trauung gehören ein Standesbeamter und zwei Trauzeugen. Die Papiere müssen Sie mehrere Wochen vorher bei der DVV regeln. Das Paket von Lapland Romance im Weihnachtsmanndorf für 2–6 Personen kostete am 19. Oktober 2026 ab 1.595 €. Fotograf, Blumen, Abendessen und Zimmer kosten extra.',
       ja: 'ゲストなしで結婚できます。正式な挙式には、司式者と証人2名が必要です。書類の手続きは、数週間前までにDVVで済ませます。サンタクロース村でのLapland Romanceのパッケージ（2〜6名）は、2026年10月19日の時点で1,595ユーロからでした。フォトグラファー、花、ディナー、部屋は別料金です。',
@@ -556,10 +556,10 @@ export const weddingTypes: WeddingType[] = [
       'pt-BR': 'Vocês podem se casar sem convidados. Uma cerimônia oficial precisa de um celebrante e duas testemunhas. Os papéis precisam ser resolvidos no DVV várias semanas antes. O pacote da Lapland Romance na Vila do Papai Noel para 2–6 pessoas custava a partir de € 1.595 em 19 de outubro de 2026. Fotógrafo, flores, jantar e quarto são pagos à parte.',
       'zh-CN': '你们可以不请宾客就结婚。正式仪式需要一位证婚人和两名见证人。文件要提前几周在DVV办好。Lapland Romance在圣诞老人村的2–6人套餐，2026年10月19日的价格为1,595欧元起。摄影师、鲜花、晚餐和房间另外收费。',
       ko: '하객 없이 결혼할 수 있습니다. 공식 결혼식에는 주례와 증인 두 명이 필요합니다. 서류는 몇 주 전에 DVV에서 처리해야 합니다. 산타클로스 마을에서 진행하는 Lapland Romance의 2~6인 패키지는 2026년 10월 19일 기준 1,595유로부터였습니다. 사진작가, 꽃, 저녁 식사, 객실은 별도입니다.',
-      fr: 'Vous pouvez vous marier sans invités. Une cérémonie officielle demande un officiant et deux témoins. Les papiers se règlent auprès du DVV plusieurs semaines à l’avance. Le forfait de Lapland Romance au village du Père Noël, pour 2 à 6 personnes, coûtait à partir de 1 595 € le 19 octobre 2026. Photographe, fleurs, dîner et chambre sont en supplément.',
+      fr: 'Vous pouvez vous marier sans invités. Une cérémonie officielle demande un officiant et deux témoins. Les papiers se règlent auprès du DVV plusieurs semaines à l’avance. Le forfait de Lapland Romance au village du Père Noël, pour 2 à 6 personnes, coûtait à partir de 1 595 € le 19 octobre 2026. Photographe, fleurs, dîner et chambre sont en supplément.',
       it: 'Potete sposarvi senza invitati. Per una cerimonia ufficiale servono un celebrante e due testimoni. I documenti vanno sistemati presso il DVV diverse settimane prima. Il pacchetto di Lapland Romance nel Villaggio di Babbo Natale per 2–6 persone costava da 1.595 € il 19 ottobre 2026. Fotografo, fiori, cena e camera si pagano a parte.',
       nl: 'U kunt zonder gasten trouwen. Voor een officiële plechtigheid zijn een ambtenaar en twee getuigen nodig. De papieren regelt u enkele weken vooraf bij het DVV. Het pakket van Lapland Romance in het dorp van de Kerstman voor 2–6 personen kostte op 19 oktober 2026 vanaf € 1.595. Fotograaf, bloemen, diner en kamer kosten extra.',
-      sv: 'Ni kan gifta er utan gäster. Till en officiell vigsel behövs en vigselförrättare och två vittnen. Papperen måste ordnas hos DVV flera veckor i förväg. Lapland Romances paket i Jultomtens verkstadsby för 2–6 personer kostade från 1 595 € den 19 oktober 2026. Fotograf, blommor, middag och rum kostar extra.',
+      sv: 'Ni kan gifta er utan gäster. Till en officiell vigsel behövs en vigselförrättare och två vittnen. Papperen måste ordnas hos DVV flera veckor i förväg. Lapland Romances paket i Jultomtens verkstadsby för 2–6 personer kostade från 1 595 € den 19 oktober 2026. Fotograf, blommor, middag och rum kostar extra.',
     },
     bestSeason: {
       fi: 'Ympäri vuoden',

@@ -102,7 +102,7 @@ export default function Venues() {
       <Osio>
         <div className="wd-rajaus">
           <Kentta id="rajaa-paikka" nimi={ui('eyebrowRegions', lang)}>
-            <Valinta id="rajaa-paikka" arvo={place} onChange={(a) => rajaa('place', a)} rivit={[['', tr.venues.allLocations], ...locations.map((l) => [l.slug, l.name[dataLang]] as const)]} />
+            <Valinta id="rajaa-paikka" arvo={place} onChange={(a) => rajaa('place', a)} rivit={[['', tr.venues.allLocations], ...locations.filter((l) => venues.some((v) => v.locationSlug === l.slug)).map((l) => [l.slug, l.name[dataLang]] as const)]} />
           </Kentta>
           <Kentta id="rajaa-tyyppi" nimi={ui('eyebrowTypes', lang)}>
             <Valinta id="rajaa-tyyppi" arvo={type} onChange={(a) => rajaa('type', a)} rivit={[['', tr.venues.allTypes], ...weddingTypes.map((w) => [w.slug, w.name[dataLang]] as const)]} />

@@ -5,7 +5,6 @@ import LeadForm from '../components/LeadForm';
 import L from '../components/L';
 import VenueCard, { VIERAITA } from '../components/VenueCard';
 import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
-import GoogleRatingRow from '../components/GoogleRatingRow';
 import KuvienTekijat from '../components/KuvienTekijat';
 import Kuva, { RIVI_3 } from '../components/Kuva';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
@@ -178,7 +177,6 @@ export default function VenuePage() {
           <div><dt>{tr.sections.priceRange}</dt><dd>{priceTierLabel(v.priceTier, lang)}</dd></div>
           {!v.aukiKuvauksessa && <div><dt>{vt('open')}</dt><dd>{v.yearRound ? vt('yearRound') : vt('winterSeason')}</dd></div>}
         </dl>
-        <GoogleRatingRow venue={v} />
         <div className="wd-teko">
           <a href="#quote" className="ev-nappi ev-nappi--teko" data-umami-event="cta_quote_venue">{vt('tailoredProposal')}<Nuoli suunta="alas" /></a>
           {/* Linkki vie juuri tämän hotellin omalle varaussivulle. Jos kumppanilla ei ole hotellia, nappi lupaa vain paikkakunnan majoitukset. */}

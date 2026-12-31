@@ -100,7 +100,7 @@ const STEPS: Step[] = [
       nl: 'Kies wie het huwelijk voltrekt', sv: 'Välj vigselförrättare',
     },
     p: {
-      fi: "DVV vihkii maksutta omassa toimistossaan arkisin klo 9:00–16:15. Muualla ja muulloin vihkiminen maksaa. Virka-ajan ulkopuolella hinta on 250 € ja vihkijän matkat. Kieli voi olla suomi, ruotsi tai englanti. Kirkossa vihitään vain jäseniä.",
+      fi: "DVV vihkii maksutta omassa toimistossaan arkisin klo 9.00–16.15. Muualla ja muulloin vihkiminen maksaa. Virka-ajan ulkopuolella hinta on 250 € ja vihkijän matkat. Kieli voi olla suomi, ruotsi tai englanti. Kirkossa vihitään vain jäseniä.",
       en: "The DVV holds ceremonies free of charge in its own offices on weekdays 9:00–16:15. Elsewhere and at other times there is a fee. Outside office hours it is €250 plus the officiant's travel. The language can be Finnish, Swedish or English. Churches marry only their members.",
       de: "Die DVV traut kostenlos in ihren eigenen Büros, montags bis freitags von 9:00 bis 16:15 Uhr. An anderen Orten und zu anderen Zeiten kostet die Trauung etwas. Außerhalb der Dienstzeit beträgt der Preis 250 € plus Fahrtkosten des Standesbeamten. Die Sprache kann Finnisch, Schwedisch oder Englisch sein. In der Kirche werden nur Mitglieder getraut.",
       ja: 'DVVのオフィスでは、平日9:00〜16:15に無料で挙式ができます。それ以外の場所や時間の挙式は有料です。勤務時間外は、250ユーロと司式者の交通費がかかります。言語はフィンランド語、スウェーデン語、英語のいずれかです。教会で挙式できるのは、教会の会員だけです。',
@@ -634,7 +634,7 @@ const SEASONS: SeasonCard[] = [
       nl: "Juni en juli", sv: "Juni och juli",
     },
     body: {
-      fi: 'Aurinko ei laske Rovaniemellä 6.6.–7.7. eikä Inarissa 22.5.–22.7. Hyttysiä on paljon.',
+      fi: 'Aurinko ei laske Rovaniemellä 6.6.–⁠7.7. eikä Inarissa 22.5.–⁠22.7. Hyttysiä on paljon.',
       en: "The sun does not set in Rovaniemi from 6 June to 7 July or in Inari from 22 May to 22 July. There are many mosquitoes.",
       de: 'Die Sonne geht in Rovaniemi vom 6. Juni bis 7. Juli und in Inari vom 22. Mai bis 22. Juli nicht unter. Es gibt viele Mücken.',
       ja: 'ロヴァニエミでは6月6日〜7月7日、イナリでは5月22日〜7月22日に太陽が沈みません。蚊がたくさん出ます。',

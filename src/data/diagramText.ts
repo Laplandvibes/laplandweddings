@@ -25,7 +25,7 @@ export const DIAG = {
     it: 'Primavera e autunno, più economica', nl: 'Lente en herfst, goedkoper', sv: 'Vår och höst, billigare',
   },
   summer: {
-    fi: 'Yötön yö Inarissa 22.5.–22.7.', en: 'Midnight sun in Inari 22 May – 22 Jul', de: 'Mitternachtssonne in Inari 22.5.–22.7.',
+    fi: 'Yötön yö Inarissa 22.5.–⁠22.7.', en: 'Midnight sun in Inari 22 May – 22 Jul', de: 'Mitternachtssonne in Inari 22.5.–⁠22.7.',
     ja: 'イナリの白夜 5月22日〜7月22日', es: 'Sol de medianoche en Inari 22/5–22/7', 'pt-BR': 'Sol da meia-noite em Inari 22/5–22/7',
     'zh-CN': '伊纳里午夜阳光 5月22日至7月22日', ko: '이나리의 백야 5월 22일~7월 22일', fr: 'Soleil de minuit à Inari, du 22/5 au 22/7',
     it: 'Sole di mezzanotte a Inari, 22/5–22/7', nl: 'Middernachtzon in Inari 22 mei t/m 22 juli', sv: 'Midnattssol i Enare 22 maj till 22 juli',

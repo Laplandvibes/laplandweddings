@@ -112,6 +112,7 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 /* ── Yläosan napit: yksi pinkki ja enintään yksi reunustettu ── */
 .wd-teko { display: grid; gap: 11px; }
 .wd-teko > .ev-nappi { width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 639.98px) { .ev-ots-oikea .ev-nappi { max-width: 100%; white-space: normal; text-align: center; } } /* ranskan pitkä nappi */
 .wd-nappi-reuna { border: 1.5px solid #002F6C; background: #fff; color: #002F6C; box-shadow: none; }
 .wd-nappi-reuna:hover { background: #EAF2FB; }
 @media (min-width: 640px) {
@@ -172,6 +173,11 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
   .wd-kolme > .wd-paneeli { padding: 28px 30px 30px; }
 }
 .wd-osan-nappi { margin-top: 22px; }
+/* Tarkistuslistan kohdat näkyvissä ennen sähköpostia: vaihe ja sen tehtävät */
+.wd-listan-osat { display: grid; gap: 14px 28px; margin-top: 18px; }
+.wd-listan-osat dt { margin-bottom: 4px; font-size: 15.5px; font-weight: 700; color: #002F6C; }
+.wd-listan-osat dd { padding: 7px 0; border-top: 1px solid #DBE6F2; font-size: 16px; line-height: 1.45; color: #0F172A; }
+@media (min-width: 1280px) { .wd-listan-osat { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ── Korttiruudukko ── */
 .ev-kortit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ev-rako); }
@@ -216,6 +222,9 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
   .ev-kortit--3 > .ev-kortti:last-child:nth-child(3n + 2) { grid-column: span 2; }
   .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1):not(:first-child), :nth-child(3n + 2)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1):not(:first-child), :nth-child(3n + 2)) .ev-kortti-kuva { aspect-ratio: auto !important; min-height: 260px; }
+  /* Leveän kortin teksti on kuvan keskellä, ei yläreunassa tyhjän päällä (SAANNOT 85) */
+  .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1), :nth-child(3n + 2)) .ev-kortti-sisus { justify-content: center; }
+  .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1), :nth-child(3n + 2)) .wd-rivit { margin-top: 6px; }
   .ev-kortit--3 > .ev-kortti:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ev-kortit--3 > .ev-kortti:only-child .ev-kortti-kuva { aspect-ratio: auto !important; min-height: 300px; }
 }
@@ -511,8 +520,6 @@ html:lang(ja) :is(summary, b, .ev-nappi, .ev-linkki, h1, h2, h3) { word-break: a
 .wd-vertailu .wd-merkit { margin-top: 18px; }
 .wd-kausinauha { margin-bottom: 20px; }
 .wd-sopii { margin-top: calc(var(--ev-vali) * .8); }
-/* Google-arvio: luku, linkki arvosteluihin ja tarkistuspäivä samalla rivillä */
-.wd-arvio { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; font-size: 15.5px; line-height: 1.4; color: #334155; }
 /* Myyty esittelypaikka */
 .wd-myyty { margin-bottom: 22px; }
 .wd-myyty > p { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14.5px; font-weight: 600; color: #334155; }

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Kuva, { YLAKUVA } from './Kuva';
+import Kuva, { ylakuvanKoot } from './Kuva';
 import PageBreadcrumb from './PageBreadcrumb';
 
 /**
@@ -21,7 +21,7 @@ export default function PageHero({ title, lead, photo, photoAlt, position, crumb
       <div className="ev-sisus">
         <div className="wd-hero-kortti">
           <div className="wd-hero-kuva">
-            <Kuva src={photo} alt={photoAlt} sizes={YLAKUVA} position={position} eager />
+            <Kuva src={photo} alt={photoAlt} sizes={ylakuvanKoot(photo)} position={position} eager />
           </div>
           <div className="wd-levy">
             <div className="wd-murut"><PageBreadcrumb label={crumb} /></div>
