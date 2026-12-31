@@ -16,7 +16,7 @@ export const PAIKKAKUVAT = {
   },
   kaunispaa: {
     ...YLAKUVAT['/pricing'].kesa,
-    paikka: { fi: 'Kaunispää', en: 'Kaunispää', de: 'Kaunispää', ja: 'カウニスパー', es: 'Kaunispää', 'pt-BR': 'Kaunispää', 'zh-CN': '考尼斯佩山', ko: '카우니스패', fr: 'Kaunispää', it: 'Kaunispää', nl: 'Kaunispää', sv: 'Kaunispää' },
+    paikka: { fi: 'Kaunispää', en: 'Kaunispää', de: 'Kaunispää', ja: 'カウニスパー山', es: 'Kaunispää', 'pt-BR': 'Kaunispää', 'zh-CN': '考尼斯佩山', ko: '카우니스패산', fr: 'Kaunispää', it: 'Kaunispää', nl: 'Kaunispää', sv: 'Kaunispää' },
   },
   leviHusky: {
     ...YLAKUVAT['/pricing'].talvi,
@@ -464,7 +464,7 @@ export const PAIKKAKUVAT = {
       en: 'A fell landscape from the slope of Kultakero in Pyhä-Luosto National Park in autumn colours',
       de: 'Fjälllandschaft vom Hang des Kultakero im Nationalpark Pyhä-Luosto in Herbstfarben',
       ja: '紅葉のピュハ＝ルオスト国立公園、クルタケロの斜面からの眺め',
-      es: 'Paisaje de fells desde la ladera de Kultakero en el parque nacional de Pyhä-Luosto en otoño',
+      es: 'Paisaje de montaña desde la ladera de Kultakero en el parque nacional de Pyhä-Luosto en otoño',
       'pt-BR': 'Paisagem de montes vista da encosta de Kultakero no parque nacional de Pyhä-Luosto no outono',
       'zh-CN': '秋色中的皮哈-卢奥斯托国家公园，从库尔塔凯罗山坡望去',
       ko: '단풍철 퓌해루오스토 국립공원의 쿨타케로 비탈에서 본 풍경',
