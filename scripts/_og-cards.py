@@ -17,7 +17,7 @@ for f, polku, kentta in (('locations', 'locations', None), ('weddingTypes', 'wed
         sivut[f'/{polku}/{slug}'] = (talvi, kesa, None)
 sivut['/traditions'] = ('/images/k/rovaniemi-wedding-1930.webp',) * 2 + ('50% 22%',)
 for p, k in (('/privacy', 'road-955-winter-sun'), ('/terms', 'pallastunturi-winter'), ('/cookie-policy', 'airport-terminal-winter')): sivut[p] = (f'/images/{"k" if k.startswith("pallas") else "winter"}/{k}.webp',) * 2 + (None,)
-sivut.pop('/partner-with-us', None); sivut['/photographers'] = (sivut['/photographers'][0],) * 2 + ('50% 70%',)  # kesäkuva on jo yöttömän yön häiden kortissa
+sivut.pop('/partner-with-us', None); sivut['/photographers'] = (sivut['/photographers'][0],) * 2 + ('50% 62%',)  # kesäkuva on jo yöttömän yön häiden kortissa
 rivit = {}
 for r in json.load(open(sys.argv[1], encoding='utf8')):
     # Pitkä toinen rivi jää pois, jotta otsikko on kortissa iso. Vinoviivan kohdalla rivi vaihtuu.

@@ -48,7 +48,7 @@ export default function WeddingTypePage() {
   return (
     <div className="wd-sivu">
       <SEO title={o.title} description={o.description} path={`/wedding-types/${wt.slug}`} image={KUVAT[wt.heroImage]?.src} />
-      <PageHero title={o.h1} lead={wt.description[dataLang]} photo={wt.heroImage} photoAlt={wt.heroAlt[dataLang]} position={KOHTA[wt.slug]} crumb={wt.name[dataLang]}>
+      <PageHero title={o.h1} lead={wt.description[dataLang]} photo={wt.heroImage} photoAlt={wt.heroAlt[dataLang]} position={KOHTA[wt.slug]} caption={wt.heroCaption?.[dataLang]} crumb={wt.name[dataLang]}>
         <dl className="wd-tiedot">
           <div><dt>{pickLocalized(VIERAITA, lang)}</dt><dd>{pickLocalized(wt.capacity, lang)}</dd></div>
           <div><dt>{tr.sections.season}</dt><dd>{wt.bestSeason[dataLang]}</dd></div>

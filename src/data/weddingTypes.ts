@@ -19,6 +19,8 @@ export interface WeddingType {
   /** Mitä kuvassa näkyy (kuvan kuvaus lukijan kielellä). */
   heroAlt: Localized<string>;
   /** Attribution when heroImage is licensed stock (Commons / Pexels); own photos carry none. */
+  /** Lause kuvan alla, kun kuvassa on eri paikka kuin sivu kertoo. */
+  heroCaption?: Localized<string>;
   heroCredit?: ImageCredit;
   icon: string;
 }
@@ -246,18 +248,32 @@ export const weddingTypes: WeddingType[] = [
     venueSlugs: ['snow-village-lainio', 'northern-lights-ranch', 'arctic-snowhotel'],
     heroImage: '/images/stock/type-snow-chapel-kemi-lumilinna.webp',
     heroAlt: {
-      fi: 'Lumesta tehty kappeli, jossa on jäiset penkit ja valaistu alttari',
-      en: 'A chapel made of snow with ice benches and a lit altar',
-      de: 'Eine Kapelle aus Schnee mit Bänken aus Eis und beleuchtetem Altar',
-      ja: '氷のベンチと明るく照らされた祭壇がある雪の礼拝堂',
-      es: 'Capilla hecha de nieve con bancos de hielo y altar iluminado',
-      'pt-BR': 'Capela feita de neve, com bancos de gelo e altar iluminado',
-      'zh-CN': '用雪建成的教堂，有冰长椅和亮着灯的圣坛',
-      ko: '얼음 의자와 불 밝힌 제단이 있는 눈으로 만든 채플',
-      fr: 'Chapelle en neige avec des bancs de glace et un autel éclairé',
-      it: 'Cappella di neve con panche di ghiaccio e altare illuminato',
-      nl: 'Een kapel van sneeuw met banken van ijs en een verlicht altaar',
-      sv: 'Ett kapell av snö med isbänkar och upplyst altare',
+      fi: 'Lumikappeli Kemin entisessä lumilinnassa vuonna 2012, jäiset penkit ja valaistu alttari',
+      en: 'The snow chapel in the former snow castle in Kemi in 2012, with ice benches and a lit altar',
+      de: 'Die Schneekapelle in der früheren Schneeburg in Kemi im Jahr 2012, mit Bänken aus Eis und beleuchtetem Altar',
+      ja: 'かつてケミにあった雪の城の礼拝堂（2012年）、氷のベンチと明るく照らされた祭壇',
+      es: 'La capilla de nieve del antiguo castillo de nieve de Kemi en 2012, con bancos de hielo y altar iluminado',
+      'pt-BR': 'A capela de neve do antigo castelo de neve de Kemi em 2012, com bancos de gelo e altar iluminado',
+      'zh-CN': '2012 年凯米昔日雪堡中的雪教堂，有冰长椅和亮着灯的圣坛',
+      ko: '2012년 케미의 옛 눈성에 있던 눈 채플, 얼음 의자와 불 밝힌 제단',
+      fr: 'La chapelle de neige de l’ancien château de neige de Kemi en 2012, avec des bancs de glace et un autel éclairé',
+      it: 'La cappella di neve dell’ex castello di neve di Kemi nel 2012, con panche di ghiaccio e altare illuminato',
+      nl: 'De sneeuwkapel in het vroegere sneeuwkasteel in Kemi in 2012, met banken van ijs en een verlicht altaar',
+      sv: 'Snökapellet i det tidigare snöslottet i Kemi 2012, med isbänkar och upplyst altare',
+    },
+    heroCaption: {
+      fi: 'Kuvassa Kemin entinen lumilinna vuonna 2012.',
+      en: 'The photo shows the former snow castle in Kemi in 2012.',
+      de: 'Das Bild zeigt die frühere Schneeburg in Kemi im Jahr 2012.',
+      ja: '写真は、かつてケミにあった雪の城です（2012年）。',
+      es: 'La foto muestra el antiguo castillo de nieve de Kemi en 2012.',
+      'pt-BR': 'A foto mostra o antigo castelo de neve de Kemi em 2012.',
+      'zh-CN': '图为凯米昔日的雪堡，摄于 2012 年。',
+      ko: '사진은 2012년 케미의 옛 눈성입니다.',
+      fr: 'La photo montre l’ancien château de neige de Kemi en 2012.',
+      it: 'La foto mostra l’ex castello di neve di Kemi nel 2012.',
+      nl: 'De foto toont het vroegere sneeuwkasteel in Kemi in 2012.',
+      sv: 'Bilden visar det tidigare snöslottet i Kemi 2012.',
     },
     heroCredit: { name: 'CookMeSomeKai', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:LumiLinna_SnowCastle_2012,_church.JPG', caption: {
         en: 'Pictured: the former snow castle in Kemi, 2012',

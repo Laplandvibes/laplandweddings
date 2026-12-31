@@ -3,7 +3,7 @@ import type { Localized } from './localized';
 import { isWinterSeason, isSummerNights } from './season';
 
 /**
- * Pääsivujen yläkuvat yhdessä paikassa. Jokaisella sivulla on oma kuvansa (sääntö 133), ja kuvassa on Lappi tai häät. Talvikuva näkyy
+ * Pääsivujen yläkuvat yhdessä paikassa. Jokaisella sivulla on oma kuvansa (sääntö 133), paitsi kuvaajasivulla talvella, ja kuvassa on Lappi tai häät. Talvikuva näkyy
  * lokakuun alusta huhtikuun loppuun ja kesäkuva toukokuusta syyskuuhun, jos sivulla on kesäkuva. Etusivun kesäkuva on yöttömän yön kuva,
  * ja se näkyy touko-elokuussa. Paikkakuntien, häätyyppien, hääpaikkojen ja perinnesivun kuvat ovat omissa tiedostoissaan.
  * Kuitit: public/images/KUVALAHTEET.json. Tekijä näytetään sivun lopussa (KuvienTekijat), ei kuvan päällä (sääntö 121).
@@ -13,34 +13,21 @@ export interface Ylakuva { src: string; alt: Localized<string>; position?: strin
 const YLAKUVAT = {
   '/': {
     talvi: {
-      src: '/images/k/ice-hall-kemi-snowcastle.webp',
-      credit: { name: 'Art of Backpacking', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:SnowCastle,_Kemi,_Finland.jpg', caption: {
-        fi: 'Kuvassa Kemin entinen lumilinna vuonna 2013',
-        en: 'Pictured: the former snow castle in Kemi, 2013',
-        de: 'Im Bild: die frühere Schneeburg in Kemi, 2013',
-        ja: '写真：ケミのかつての雪の城（2013年）',
-        es: 'En la imagen: el antiguo castillo de nieve de Kemi, 2013',
-        'pt-BR': 'Na foto: o antigo castelo de neve de Kemi, 2013',
-        'zh-CN': '图为凯米昔日的雪堡，2013 年',
-        ko: '사진: 케미의 옛 눈성, 2013년',
-        fr: 'Sur la photo : l’ancien château de neige de Kemi, 2013',
-        it: 'Nella foto: l’ex castello di neve di Kemi, 2013',
-        nl: 'Op de foto: het vroegere sneeuwkasteel in Kemi, 2013',
-        sv: 'På bilden: det tidigare snöslottet i Kemi, 2013',
-      } },
+      src: '/images/k/aurora-saana.webp',
+      credit: { name: 'WikiLucas00', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Saana_fell.jpg' },
       alt: {
-        fi: 'Kemin entisen lumilinnan jääsali sinisessä valossa vuonna 2013',
-        en: 'The ice hall of the former snow castle in Kemi in blue light, 2013',
-        de: 'Der Eissaal der früheren Schneeburg in Kemi in blauem Licht, 2013',
-        ja: '青い光に照らされたケミのかつての雪の城の氷のホール（2013年）',
-        es: 'La sala de hielo del antiguo castillo de nieve de Kemi bajo luz azul, 2013',
-        'pt-BR': 'O salão de gelo do antigo castelo de neve de Kemi sob luz azul, 2013',
-        'zh-CN': '蓝光下凯米昔日雪堡的冰厅，2013 年',
-        ko: '푸른 조명 속 케미 옛 눈성의 얼음 홀, 2013년',
-        fr: 'La salle de glace de l’ancien château de neige de Kemi sous une lumière bleue, 2013',
-        it: 'La sala di ghiaccio dell’ex castello di neve di Kemi in luce blu, 2013',
-        nl: 'De ijszaal van het vroegere sneeuwkasteel in Kemi in blauw licht, 2013',
-        sv: 'Issalen i det tidigare snöslottet i Kemi i blått ljus, 2013',
+        fi: 'Revontulet Saana-tunturin yllä lumisen tunturikankaan takana',
+        en: 'Northern lights above the Saana fell beyond snow-covered tundra',
+        de: 'Polarlichter über dem Saana hinter verschneiter Fjälltundra',
+        ja: '雪のツンドラの向こう、サーナ山の上に広がるオーロラ',
+        es: 'Auroras boreales sobre el fell Saana tras la tundra nevada',
+        'pt-BR': 'Aurora boreal acima do monte Saana, atrás da tundra nevada',
+        'zh-CN': '雪原之上，极光在萨纳山上空舞动',
+        ko: '눈 덮인 툰드라 너머 사나 산 위로 펼쳐진 오로라',
+        fr: 'Aurores boréales au-dessus du fjäll Saana, derrière la toundra enneigée',
+        it: 'Aurora boreale sopra il fjäll Saana, oltre la tundra innevata',
+        nl: 'Noorderlicht boven de Saana-fjäll achter besneeuwde toendra',
+        sv: 'Norrsken över Saanafjället bortom snötäckt fjällhed',
       },
     },
     kesa: {
@@ -144,24 +131,25 @@ const YLAKUVAT = {
       },
     },
   },
+  /* Sama parikuva kuin häätyyppisivulla (päätetty 31.12.2026): sivuston omissa kuvissa ei ole muuta pari- tai hääkuvaa, joka ei olisi jo yläkuvana. */
   '/photographers': {
     talvi: {
-      src: '/images/k/northern-lights-saana.webp',
-      position: '50% 70%',
-      credit: { name: 'WikiLucas00', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Saana_fell.jpg' },
+      src: '/images/k/couple-snowy-path.webp',
+      position: '50% 62%',
+      credit: { name: 'Elina Volkova', license: 'Pexels', url: 'https://www.pexels.com/photo/19478687/' },
       alt: {
-        fi: 'Revontulet Saana-tunturin yllä lumisen tunturikankaan takana',
-        en: 'Northern lights above the Saana fell beyond snow-covered tundra',
-        de: 'Polarlichter über dem Saana hinter verschneiter Fjälltundra',
-        ja: '雪のツンドラの向こう、サーナ山の上に広がるオーロラ',
-        es: 'Auroras boreales sobre el fell Saana tras la tundra nevada',
-        'pt-BR': 'Aurora boreal acima do monte Saana, atrás da tundra nevada',
-        'zh-CN': '雪原之上，极光在萨纳山上空舞动',
-        ko: '눈 덮인 툰드라 너머 사나 산 위로 펼쳐진 오로라',
-        fr: 'Aurores boréales au-dessus du fjäll Saana, derrière la toundra enneigée',
-        it: 'Aurora boreale sopra il fjäll Saana, oltre la tundra innevata',
-        nl: 'Noorderlicht boven de Saana-fjäll achter besneeuwde toendra',
-        sv: 'Norrsken över Saanafjället bortom snötäckt fjällhed',
+        fi: 'Pari kävelee käsi kädessä lumisella polulla lumen painamien puiden välissä',
+        en: 'A couple walking hand in hand along a snowy trail between snow-laden trees',
+        de: 'Ein Paar geht Hand in Hand auf einem verschneiten Pfad zwischen schneebeladenen Bäumen',
+        ja: '雪をかぶった木々の間の雪道を手をつないで歩くカップル',
+        es: 'Una pareja camina de la mano por un sendero nevado entre árboles cargados de nieve',
+        'pt-BR': 'Um casal caminha de mãos dadas por uma trilha de neve entre árvores cobertas de neve',
+        'zh-CN': '一对情侣手牵手走在积雪压枝的树林间的雪径上',
+        ko: '눈 덮인 나무 사이 눈길을 손잡고 걷는 커플',
+        fr: 'Un couple marche main dans la main sur un sentier enneigé entre des arbres chargés de neige',
+        it: 'Una coppia cammina mano nella mano lungo un sentiero innevato tra alberi carichi di neve',
+        nl: 'Een stel loopt hand in hand over een besneeuwd pad tussen met sneeuw beladen bomen',
+        sv: 'Ett par går hand i hand längs en snöig stig mellan snötyngda träd',
       },
     },
     kesa: {

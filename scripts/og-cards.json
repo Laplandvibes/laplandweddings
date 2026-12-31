@@ -3,7 +3,7 @@
   "path": "/",
   "ogImage": "/og/etusivu.jpg",
   "ogCard": {
-   "heroTalvi": "/images/k/ice-hall-kemi-snowcastle-2560.webp",
+   "heroTalvi": "/images/k/aurora-saana-2560.webp",
    "heroKesa": "/images/k/midnight-sun-lake-inari-2560.webp",
    "line": "Lapland weddings",
    "lineFi": "Häät Lapissa",
@@ -92,7 +92,7 @@
   "path": "/photographers",
   "ogImage": "/og/photographers.jpg",
   "ogCard": {
-   "hero": "/images/k/northern-lights-saana-1600.webp",
+   "hero": "/images/k/couple-snowy-path-1600.webp",
    "line": "Wedding photography in Lapland",
    "lineFi": "Hääkuvaus Lapissa\nHinnat, kysymykset ja ajoitus",
    "lines": {
@@ -107,7 +107,7 @@
     "ko": "라플란드 웨딩 촬영\n비용, 질문, 예약 시기",
     "zh-CN": "拉普兰婚礼摄影\n费用、问题与时间"
    },
-   "focus": "50% 70%"
+   "focus": "50% 62%"
   }
  },
  {

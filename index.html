@@ -87,12 +87,13 @@
       (function () {
         if (!/^\/(?:(?:fi|de|ja|es|br|cn|kr|fr|it|nl|sv)\/?)?$/.test(location.pathname)) return;
         var m = new Date().getMonth() + 1;
-        var nimi = m >= 5 && m <= 8 ? 'midnight-sun-lake-inari' : 'ice-hall-kemi-snowcastle';
+        var kesa = m >= 5 && m <= 8;
+        var nimi = kesa ? 'midnight-sun-lake-inari' : 'aurora-saana';
         var l = document.createElement('link');
         l.rel = 'preload'; l.as = 'image'; l.type = 'image/avif';
         l.setAttribute('fetchpriority', 'high');
-        l.imageSizes = '(min-width: 1680px) 126vw, (min-width: 1024px) 134vw, 100vw';
-        l.imageSrcset = [800, 1200, 1600, 2000, 2560].map(function (w) { return '/images/k/' + nimi + '-' + w + '.avif ' + w + 'w'; }).join(', ');
+        l.imageSizes = kesa ? '(min-width: 1680px) 126vw, (min-width: 1024px) 134vw, 100vw' : '160vw';
+        l.imageSrcset = [800, 1200, 1600, 2000, 2560].concat(kesa ? [] : 3840).map(function (w) { return '/images/k/' + nimi + '-' + w + '.avif ' + w + 'w'; }).join(', ');
         document.head.appendChild(l);
       })();
     </script>
