@@ -163,7 +163,7 @@ const t_sv = {
         'Informationen hämtas från planerares och platsers offentliga sidor. Priser och tillgänglighet ändras, bekräfta alltid med leverantören.',
         'LaplandWeddings ansvarar inte för tredje parters agerande eller avtalsuppfyllelse (planerare, platser, fotografer).',
         'Vissa länkar på sajten är affiliatelänkar. Om du bokar via dem kan vi få en provision utan extra kostnad för dig. Det påverkar aldrig priset du betalar eller vilka partner vi rekommenderar.',
-        'Om ni bokar bröllopet via oss betalar hotellet en provision till oss. För er är priset detsamma som direkt från hotellet. Vi skickar era önskemål till ett hotell bara om ni ger tillstånd i formuläret.',
+        'Om ni bokar bröllopet via oss kan hotellet betala en provision till oss. Det går vi med på bara om priset är detsamma för er som direkt från hotellet. Vi skickar era önskemål till ett hotell bara om ni ger tillstånd i formuläret.',
       ],
     },
     privacy: {

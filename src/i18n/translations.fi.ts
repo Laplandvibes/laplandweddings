@@ -163,7 +163,7 @@ const t_fi = {
         'Sivuston tiedot on kerätty hääsuunnittelijoiden ja venuejen julkisilta sivuilta. Hinnat ja saatavuus vaihtelevat, pyydä aina vahvistus toimittajalta.',
         'LaplandWeddings ei ole vastuussa kolmansien osapuolten (suunnittelija, venue, valokuvaaja) toiminnasta tai sopimusten täyttymisestä.',
         'Osa sivuston linkeistä on affiliate-linkkejä. Jos varaat niiden kautta, voimme saada komission ilman lisäkustannusta sinulle. Tämä ei vaikuta maksamaasi hintaan eikä siihen, mitä kumppaneita suosittelemme.',
-        'Jos varaatte häät kauttamme, hotelli maksaa meille palkkion. Teille hinta on sama kuin suoraan hotellilta. Lähetämme toiveenne hotellille vain, jos annatte siihen luvan lomakkeella.',
+        'Jos varaatte häät kauttamme, hotelli voi maksaa meille palkkion. Sovimme siitä vain, jos hinta on teille sama kuin suoraan hotellilta. Lähetämme toiveenne hotellille vain, jos annatte siihen luvan lomakkeella.',
       ],
     },
     privacy: {

@@ -163,7 +163,7 @@ const t_it = {
         'Le informazioni provengono da pagine pubbliche di organizzatori e location. Prezzi e disponibilità variano, quindi verifichi sempre con il fornitore.',
         'LaplandWeddings non è responsabile delle azioni né dell’adempimento contrattuale di terzi (organizzatori, location, fotografi).',
         'Alcuni link presenti su questo sito sono link di affiliazione. Se prenota tramite essi, potremmo ricevere una commissione senza costi aggiuntivi per Lei. Ciò non influisce in alcun modo sul prezzo che paga né sui partner che consigliamo.',
-        'Se prenotate il matrimonio tramite noi, l’hotel ci paga una commissione. Per voi il prezzo è lo stesso che prenotando direttamente in hotel. Inviamo i vostri desideri a un hotel solo se lo autorizzate nel modulo.',
+        'Se prenotate il matrimonio tramite noi, l’hotel può pagarci una commissione. La concordiamo solo se per voi il prezzo resta lo stesso che prenotando direttamente in hotel. Inviamo i vostri desideri a un hotel solo se lo autorizzate nel modulo.',
       ],
     },
     privacy: {

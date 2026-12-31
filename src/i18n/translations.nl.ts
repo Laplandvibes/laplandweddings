@@ -163,7 +163,7 @@ const t_nl = {
         'De informatie is afkomstig van openbare pagina’s van planners en locaties. Prijzen en beschikbaarheid wijzigen, bevestig dit altijd bij de aanbieder.',
         'LaplandWeddings is niet verantwoordelijk voor het handelen of de contractuele prestaties van derden (planners, locaties, fotografen).',
         'Sommige links op deze site zijn affiliate-links. Als u via deze links boekt, ontvangen wij mogelijk een commissie zonder extra kosten voor u. Dit heeft nooit invloed op de prijs die u betaalt of op welke partners wij aanbevelen.',
-        'Als u uw bruiloft via ons boekt, betaalt het hotel ons een commissie. Voor u is de prijs dezelfde als rechtstreeks bij het hotel. We sturen uw wensen alleen naar een hotel als u daar in het formulier toestemming voor geeft.',
+        'Als u uw bruiloft via ons boekt, kan het hotel ons een commissie betalen. Dat spreken we alleen af als de prijs voor u dezelfde is als rechtstreeks bij het hotel. We sturen uw wensen alleen naar een hotel als u daar in het formulier toestemming voor geeft.',
       ],
     },
     privacy: {

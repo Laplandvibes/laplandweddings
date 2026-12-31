@@ -163,7 +163,7 @@ const t_en = {
         'Information is sourced from public planner and venue pages. Prices and availability change, so always confirm with the supplier.',
         'LaplandWeddings is not responsible for the actions or contractual performance of third parties (planners, venues, photographers).',
         'Some links on this site are affiliate links. If you book through them we may earn a commission at no extra cost to you. This never affects the price you pay or which partners we recommend.',
-        'If you book your wedding through us, the hotel pays us a commission. Your price is the same as when you book directly with the hotel. We send your wishes to a hotel only if you give permission in the form.',
+        'If you book your wedding through us, the hotel may pay us a commission. We only agree to that when your price stays the same as booking directly. We send your wishes to a hotel only if you give permission in the form.',
       ],
     },
     privacy: {

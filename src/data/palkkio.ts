@@ -5,18 +5,18 @@ import type { Localized } from './localized';
  * vain täällä. Parin toiveita ei lähetetä hotellille ilman lomakkeen erillistä valintaa.
  */
 export const PALKKIOLAUSE: Localized<string> = {
-  fi: 'Jos varaatte häät kauttamme, hotelli maksaa meille palkkion. Teille hinta on sama kuin suoraan hotellilta.',
-  en: 'If you book your wedding through us, the hotel pays us a commission. Your price is the same as when you book directly with the hotel.',
-  de: 'Wenn Sie Ihre Hochzeit über uns buchen, zahlt uns das Hotel eine Provision. Für Sie ist der Preis derselbe wie direkt beim Hotel.',
-  ja: '私たちを通して結婚式を予約されると、ホテルから私たちに手数料が支払われます。お二人の料金は、ホテルに直接予約する場合と同じです。',
-  es: 'Si reservan la boda a través de nosotros, el hotel nos paga una comisión. Para ustedes el precio es el mismo que directamente en el hotel.',
-  'pt-BR': 'Se vocês reservarem o casamento por nosso intermédio, o hotel nos paga uma comissão. Para vocês, o preço é o mesmo que direto com o hotel.',
-  'zh-CN': '如果你们通过我们预订婚礼，酒店会向我们支付佣金。你们支付的价格与直接向酒店预订相同。',
-  ko: '저희를 통해 결혼식을 예약하시면 호텔이 저희에게 수수료를 지급합니다. 두 분이 내시는 가격은 호텔에 직접 예약할 때와 같습니다.',
-  fr: 'Si vous réservez votre mariage par notre intermédiaire, l’hôtel nous verse une commission. Pour vous, le prix est le même que directement auprès de l’hôtel.',
-  it: 'Se prenotate il matrimonio tramite noi, l’hotel ci paga una commissione. Per voi il prezzo è lo stesso che prenotando direttamente in hotel.',
-  nl: 'Als u uw bruiloft via ons boekt, betaalt het hotel ons een commissie. Voor u is de prijs dezelfde als rechtstreeks bij het hotel.',
-  sv: 'Om ni bokar bröllopet via oss betalar hotellet en provision till oss. För er är priset detsamma som direkt från hotellet.',
+  fi: 'Jos varaatte häät kauttamme, hotelli voi maksaa meille palkkion. Sovimme siitä vain, jos hinta on teille sama kuin suoraan hotellilta.',
+  en: 'If you book your wedding through us, the hotel may pay us a commission. We only agree to that when your price stays the same as booking directly.',
+  de: 'Wenn Sie Ihre Hochzeit über uns buchen, zahlt uns das Hotel möglicherweise eine Provision. Wir vereinbaren das nur, wenn der Preis für Sie derselbe ist wie direkt beim Hotel.',
+  ja: '私たちを通して結婚式を予約されると、ホテルから私たちに手数料が支払われることがあります。お二人の料金がホテルに直接予約する場合と同じときにだけ、この取り決めをします。',
+  es: 'Si reservan la boda a través de nosotros, es posible que el hotel nos pague una comisión. Solo lo acordamos si el precio para ustedes es el mismo que al reservar directamente en el hotel.',
+  'pt-BR': 'Se vocês reservarem o casamento por nosso intermédio, o hotel pode nos pagar uma comissão. Só combinamos isso se o preço para vocês for o mesmo que direto com o hotel.',
+  'zh-CN': '如果你们通过我们预订婚礼，酒店可能会向我们支付佣金。只有当你们支付的价格与直接向酒店预订相同时，我们才会这样约定。',
+  ko: '저희를 통해 결혼식을 예약하시면 호텔이 저희에게 수수료를 지급할 수 있습니다. 두 분이 내시는 가격이 호텔에 직접 예약할 때와 같을 때에만 그렇게 합의합니다.',
+  fr: 'Si vous réservez votre mariage par notre intermédiaire, l’hôtel peut nous verser une commission. Nous ne l’acceptons que si le prix reste pour vous le même que directement auprès de l’hôtel.',
+  it: 'Se prenotate il matrimonio tramite noi, l’hotel può pagarci una commissione. La concordiamo solo se per voi il prezzo resta lo stesso che prenotando direttamente in hotel.',
+  nl: 'Als u uw bruiloft via ons boekt, kan het hotel ons een commissie betalen. Dat spreken we alleen af als de prijs voor u dezelfde is als rechtstreeks bij het hotel.',
+  sv: 'Om ni bokar bröllopet via oss kan hotellet betala en provision till oss. Det går vi med på bara om priset är detsamma för er som direkt från hotellet.',
 };
 
 /** Vapaaehtoinen valinta lomakkeella, ei koskaan valmiiksi rastitettu. */

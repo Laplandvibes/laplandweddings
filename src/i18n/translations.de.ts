@@ -163,7 +163,7 @@ const t_de = {
         'Die Informationen stammen aus öffentlichen Seiten von Planern und Locations. Preise und Verfügbarkeit ändern sich, bitte lassen Sie sich diese stets vom Anbieter bestätigen.',
         'LaplandWeddings haftet nicht für das Handeln oder die vertragliche Leistung Dritter (Planer, Locations, Fotografen).',
         'Einige Links auf dieser Website sind Affiliate-Links. Wenn Sie darüber buchen, erhalten wir möglicherweise eine Provision, ohne Mehrkosten für Sie. Dies hat keinen Einfluss auf den von Ihnen gezahlten Preis oder darauf, welche Partner wir empfehlen.',
-        'Wenn Sie Ihre Hochzeit über uns buchen, zahlt uns das Hotel eine Provision. Für Sie ist der Preis derselbe wie direkt beim Hotel. Ihre Wünsche schicken wir nur dann an ein Hotel, wenn Sie es im Formular erlauben.',
+        'Wenn Sie Ihre Hochzeit über uns buchen, zahlt uns das Hotel möglicherweise eine Provision. Wir vereinbaren das nur, wenn der Preis für Sie derselbe ist wie direkt beim Hotel. Ihre Wünsche schicken wir nur dann an ein Hotel, wenn Sie es im Formular erlauben.',
       ],
     },
     privacy: {
