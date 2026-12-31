@@ -85,7 +85,7 @@ const t_ja = {
     noResults: 'この条件に合う会場は見つかりませんでした。ほかの条件でお試しください。',
   },
   planners: {
-    threeQuotesTitle: 'ご希望をお\u2060聞\u2060か\u2060せ\u2060く\u2060だ\u2060さ\u2060い', // sana ei katkea kahdelle riville
+    threeQuotesTitle: 'ご希望を教えてください',
     threeQuotesP: 'フォームは5分で記入できます。お二人に合う会場と、誰に連絡すればよいかをお伝えします。無料です。',
   },
   practical: {

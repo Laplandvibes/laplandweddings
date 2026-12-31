@@ -382,7 +382,7 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 }
 
 /* ── Lomakkeet: valkoiset kentät selvällä reunalla, sama malli hääkyselyssä, tarkistuslistassa, kumppanilomakkeessa ja rajauksessa ── */
-.wd-lomake { display: grid; gap: 18px; }
+.wd-lomake { display: grid; align-content: start; gap: 18px; }
 .wd-lomake-rivi { display: grid; gap: 18px; }
 @media (min-width: 640px) { .wd-lomake-rivi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; } }
 @media (min-width: 1024px) { .wd-lomake-rivi--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
