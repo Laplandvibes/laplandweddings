@@ -108,6 +108,8 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
   }
   .wd-hero--iso .wd-hero-kuva img { width: 126%; height: 100%; object-position: 0 58%; }
   .wd-hero--talvi .wd-hero-kuva img { width: 160%; object-position: 0 62%; }
+  /* Tumma talvikuva häipyy aiemmin, jotta osion otsikko erottuu. */
+  .wd-hero--talvi .wd-hero-kuva { -webkit-mask-image: linear-gradient(#000 0%, #000 62%, rgb(0 0 0 / .40) 74%, rgb(0 0 0 / .20) 87%, transparent 100%); mask-image: linear-gradient(#000 0%, #000 62%, rgb(0 0 0 / .40) 74%, rgb(0 0 0 / .20) 87%, transparent 100%); }
   .wd-hero--iso .wd-hero-kuva::after {
     background: linear-gradient(90deg, rgb(4 20 48 / .84) 0%, rgb(4 20 48 / .70) 32%, rgb(4 20 48 / .34) 50%, rgb(4 20 48 / .06) 66%, transparent 100%);
     -webkit-mask-image: linear-gradient(#000 56%, transparent 72%); mask-image: linear-gradient(#000 56%, transparent 72%);
@@ -485,7 +487,7 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 html:lang(ko) { word-break: keep-all; }
 html:lang(ja) { line-break: strict; }
 @media (max-width: 639.98px) { html:lang(ja) .wd-levy h1 { font-size: clamp(26px, 7.5vw, 34px); line-height: 1.18; letter-spacing: 0; } }
-html:lang(ja) :is(summary, b, .ev-nappi, .ev-linkki, h1, h2, h3) { word-break: auto-phrase; }
+html:lang(ja) :is(summary, b, .ev-nappi, .ev-linkki, h1, h2, h3):not(:has(> wbr)) { word-break: auto-phrase; } /* fraasirajoilla varustettu otsikko katkeaa vain niistä */
 
 /* Yksittäisen tekstilinkin napautusala vähintään 42 px ilman, että rivi kasvaa (SAANNOT 68). */
 @media (max-width: 1023.98px) {
