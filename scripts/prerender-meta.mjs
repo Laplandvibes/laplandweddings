@@ -312,7 +312,9 @@ function schemat(L, polku, m) {
   if (polku.startsWith('/venues/')) {
     const v = D.venues.find((x) => x.slug === slug);
     ulos.push({
-      '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: v.name, url: v.website || undefined, image: kuvanOsoite(v.image),
+      '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: v.name, url: v.website || undefined,
+      // Paikkakunnan kuva ei ole hotellin kuva, joten kuva kerrotaan vain kumppanista, jolla on lupa omiin kuviinsa.
+      image: v.kumppani ? kuvanOsoite(v.kumppani.image) : undefined,
       description: m.description,
       address: { '@type': 'PostalAddress', addressLocality: v.region[L.lang], addressRegion: 'Lapland', addressCountry: 'FI' },
       mainEntityOfPage: url,

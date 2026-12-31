@@ -578,3 +578,22 @@ fieldset.wd-kentta > legend { margin-bottom: 4px; padding: 0; }
 
 /* Japanin pitkät sanat, ajat ja päivämäärät eivät mene kortin reunan yli (työohje, kohta 5) */
 html:lang(ja) :is(li, p, dd, h2, h3, h4) { overflow-wrap: anywhere; }
+
+/* ── Hääpaikan perustiedot: tiedot vasemmalla, pieni paikkakuntakuva oikealla ja sen alla paikan nimi (Vesa 31.12.2026) ── */
+.wd-perus { display: grid; gap: 22px; margin: 16px 0 calc(var(--ev-vali) / 2); padding: 20px 18px 22px; border: 1px solid var(--ev-reunaviiva); border-radius: 22px; background: #fff; box-shadow: var(--ev-varjo-iso); }
+.wd-perus-tiedot { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.wd-perus h1 { font-family: var(--font-body); font-weight: 760; font-size: clamp(29px, 8vw, 38px); line-height: 1.1; letter-spacing: -.03em; color: var(--ev-muste); text-wrap: balance; hyphens: manual; }
+.wd-perus .wd-arviolinkki { margin-top: 0; }
+.wd-perus dd ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.wd-perus-kuva { margin: 0; }
+.wd-perus-kuva > div { position: relative; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 16px; background: #C9D8E8; }
+.wd-perus-kuva img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wd-perus-kuva figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: #334155; }
+.wd-kumppani { align-self: flex-start; padding: 6px 14px; border: 1.5px solid #002F6C; border-radius: 999px; font-size: 15px; font-weight: 700; line-height: 1.3; color: #002F6C; }
+.wd-kuvassa { font-size: 14.5px; line-height: 1.4; color: #334155; }
+@media (min-width: 640px) { .wd-perus { padding: 28px 30px 30px; border-radius: 24px; } }
+@media (min-width: 1024px) {
+  .wd-perus { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 48px; margin-top: 28px; padding: 38px 44px 42px; border-radius: 28px; }
+  .wd-perus h1 { font-size: clamp(34px, 2.7vw, 44px); }
+}
+@media (min-width: 1440px) { .wd-perus { padding-inline: 52px; } }

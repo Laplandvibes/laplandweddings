@@ -163,6 +163,7 @@ const t_nl = {
         'De informatie is afkomstig van openbare pagina’s van planners en locaties. Prijzen en beschikbaarheid wijzigen, bevestig dit altijd bij de aanbieder.',
         'LaplandWeddings is niet verantwoordelijk voor het handelen of de contractuele prestaties van derden (planners, locaties, fotografen).',
         'Sommige links op deze site zijn affiliate-links. Als u via deze links boekt, ontvangen wij mogelijk een commissie zonder extra kosten voor u. Dit heeft nooit invloed op de prijs die u betaalt of op welke partners wij aanbevelen.',
+        'Als u uw bruiloft via ons boekt, betaalt het hotel ons een commissie. Voor u is de prijs dezelfde als rechtstreeks bij het hotel. We sturen uw wensen alleen naar een hotel als u daar in het formulier toestemming voor geeft.',
       ],
     },
     privacy: {
@@ -182,7 +183,7 @@ const t_nl = {
       turnstileAfter: ' van Cloudflare.',
       controllerLabel: 'Verwerkingsverantwoordelijke',
       paragraphs: [
-        'Wij gebruiken de gegevens uit het contactformulier uitsluitend om uw aanvraag te verwerken en te beantwoorden. Wij geven uw gegevens zonder uw toestemming niet aan anderen door.',
+        'Wij gebruiken de gegevens uit het contactformulier uitsluitend om uw aanvraag te verwerken en te beantwoorden. Wij geven uw gegevens zonder uw toestemming niet aan anderen door. Als u in het formulier de aparte toestemming aanvinkt, sturen wij uw wensen naar maximaal drie hotels en vragen wij een offerte.',
         'Het formulier verzamelt uw naam en die van uw partner, uw e-mailadres en optioneel uw telefoonnummer, uw land en de bruiloftsgegevens die u beschrijft: gewenste datum en flexibiliteit, aantal gasten, regio, gewenste locatie, type ceremonie, overnachtingsvoorkeur, budgetrange en uw vrije bericht.',
         'De rechtsgrond zijn de precontractuele stappen die op uw verzoek worden gezet. Aanvragen worden per e-mail bezorgd via Resend en de site wordt geleverd door Cloudflare; beide treden op als verwerker namens ons. Wij verkopen uw gegevens niet en gebruiken ze niet voor advertenties.',
         'Wij bewaren de gegevens maximaal 24 maanden. U kunt verwijdering van uw gegevens aanvragen door te schrijven naar info@laplandvibes.com.',

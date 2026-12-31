@@ -104,7 +104,7 @@
       "original": "4240x2832",
       "crop": "ei rajausta",
       "ours": "2400x1603 jpg+webp+avif (+800/1200 webp+avif)",
-      "used_on": "häätyyppisivun yläkuva ja jakokuva (31.12.2026)",
+      "used_on": "ei käytössä (31.12.2026)",
       "price_eur": 0,
       "fetched": "2026-09-26",
       "note": "Vaihdettu 26.9.2026: edellinen *Green aurora curtain over Levi…2023 September.jpg* (Räsänen, CC BY-SA 4.0) oli laplandwellnessillä 17.9. ennen weddingsiä (19.9.). Pexels eikä Commons BY-SA, koska talvijakokortti tehdään etusivun herosta (lv_permanent_rules §34.2). Ensimmäinen valinta *Aurora ad Inari - 1.jpg* (CC BY 4.0) hylättiin pikselitarkistuksessa: sama kuva on laplandnaturen card-northern-lights.webp (ero 0,3/255), vaikka nimi ei esiinny naturen koodissa. Kuva katsottu täysikokoisena: aito, ei ihmisiä eikä valoja. Verkoston tarkistus 26.9.2026: nimi kaikilla kirjoitusasuilla 29 sivuston origin/mainista, päächeckoutin työpuista ja muiden istuntojen työpuista = ei muualla; sisarruudut (sama tekijä + sama päivä kuin käytetyllä) tarkistettu; pikseliero 64x36 koko verkoston 3172 kuvaan: lähin 12,3/255 (dining, logo; tumma kuva ⇒ matala keskiero, tarkistettu silmällä)."
@@ -289,7 +289,8 @@
       "crop": "ei rajausta, vain pienennys (CC BY-SA); tehty 25.9.2026 suoraan Commonsin alkuperäisestä, sha1 tarkistettu",
       "ours": "1800x1200 webp+avif",
       "note": "Tähtijäljet jäätyneen Inarijärven yllä, vene jäässä. Tunnelmallinen ja tumma. 3000x2000.",
-      "resized": "2026-09-25"
+      "resized": "2026-09-25",
+      "used_on": "/venues/wilderness-hotel-inari ja sen kortti (k/lake-inari-frozen-ship-*)"
     },
     {
       "file": "stock/exp-savusauna-newtonsyms.webp",
@@ -320,14 +321,6 @@
       "ours": "1800x1200 webp+avif",
       "note": "Avanto ja tikkaat jäätyneellä järvellä, ei ihmisiä. Sijainti Jyväskylä, siis paikaton yksityiskohta, ei Lappi. 25.9.2026: rajaamattoman kuvan vasemmassa reunassa kolme kaukaista pulkkailijaa (aikuinen + 2 lasta), kasvot eivät erotu täydelläkään resoluutiolla; 3:4-kortissa ne jäävät object-coverin ulkopuolelle.",
       "resized": "2026-09-25"
-    },
-    {
-      "file": "venues/levi-panorama.jpg",
-      "kind": "venue-own",
-      "source": "https://www.kassiopeia.fi/hotel-levi-panorama/en/",
-      "sourceFile": "https://www.kassiopeia.fi/hotel-levi-panorama/wp-content/uploads/sites/3/2026/06/panorama_kesa_hero.jpg",
-      "fetched": "2026-09-19",
-      "note": "Hotellin oma hero-kuva; hotelli siirtyi Lapland Hotels -ketjusta Kassiopeia-brändin alle, vanha URL 404. Korvasi väärän melojakuvan."
     },
     {
       "file": "venues/levi-ice-castle.jpg",
@@ -831,6 +824,146 @@
         "/traditions hero"
       ],
       "note": "Henkilökuvat vain ennen 1940 otetuista (Museoviraston ehto: henkilökuvan käyttö markkinoinnissa vaatii kuvatun suostumuksen); 1949 Helsingin häävalssikuva hylättiin siksi."
+    },
+    {
+      "file": "k/saariselka-winter-dusk-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Y1A9749_Saariselk%C3%A4,_Finland_(15186395524).jpg",
+      "author": "Ninara",
+      "license": "CC BY 2.0",
+      "published": "2014-11-13 14:47",
+      "location": "Saariselkä",
+      "original": "5429x3626",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/kakslauttanen ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/rovaniemi-bridge-night-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Rovaniemi_Lumberjack%E2%80%99s_Candle_Bridge.jpg",
+      "author": "themadpenguin",
+      "license": "CC BY 2.0",
+      "published": "2012-12-14 15:16:29",
+      "location": "Rovaniemi",
+      "original": "5184x3456",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/nova-skyland ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/rovaniemi-library-evening-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Rovaniemi_kirjasto.jpg",
+      "author": "Mikkoau",
+      "license": "CC BY-SA 4.0",
+      "published": "2013-11-29 16:21:35",
+      "location": "Rovaniemi",
+      "original": "4000x3000",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/arctic-treehouse ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/ounasjoki-sunset-kittila-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Sikkola_sunset_20070208.jpg",
+      "author": "Alexius Manfelt",
+      "license": "CC BY-SA 3.0",
+      "published": "2007-02-08",
+      "location": "Ounasjoki",
+      "original": "2592x1944",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/northern-lights-ranch ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/levi-top-view-winter-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:View_from_top_of_levi_fell-Lapland.jpg",
+      "author": "Mountainstumble",
+      "license": "CC BY-SA 3.0",
+      "published": "January 2007 (30 Ja",
+      "location": "Levi",
+      "original": "2048x1536",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/levin-iglut ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/kittila-winter-sunrise-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Morning_Symmetry_(148562735).jpeg",
+      "author": "Markus Trienke",
+      "license": "CC BY-SA 3.0",
+      "published": "23 March 2016, 10:2",
+      "location": "Kittilä",
+      "original": "2048x1365",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/northern-lights-village-levi ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/yllas-fell-winter-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Yll%C3%A4s_fjeld_-_panoramio.jpg",
+      "author": "dr.eros",
+      "license": "CC BY 3.0",
+      "published": "Taken on 25 March 2",
+      "location": "Ylläs",
+      "original": "2592x1944",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/snow-village-lainio ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/yllasjarvi-ice-yllas-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Yll%C3%A4stunturi_Yll%C3%A4sj%C3%A4rven_j%C3%A4%C3%A4lt%C3%A4.jpg",
+      "author": "Yllasjarvi",
+      "license": "CC BY-SA 4.0",
+      "published": "2018-10-06",
+      "location": "Yllästunturi Ylläsjärven jäältä",
+      "original": "4272x2848",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/lapland-hotels-saaga ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/ukko-luosto-autumn-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Ukko-Luosto_and_Aarnilampi_in_Sodankyl%C3%A4,_Lapland,_Finland,_2021_September.jpg",
+      "author": "Simo Räsänen",
+      "license": "CC BY-SA 4.0",
+      "published": "2021-09-17 15:04:39",
+      "location": "Ukko-Luosto",
+      "original": "3600x2113",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/santas-hotel-aurora ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/winter-morning-kittila-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Winter_Morning_(26071971196).jpg",
+      "author": "Markus Trienke",
+      "license": "CC BY-SA 2.0",
+      "published": "2016-03-21 06:50",
+      "location": "GPS 67.923333, 24.521388 (Kittilä)",
+      "original": "5438x3625",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200/1600 webp",
+      "used_on": "/wedding-types yläkuva ja jakokuva",
+      "fetched": "2026-12-31"
     }
   ],
   "ai_remaining_20260919": [
@@ -838,5 +971,39 @@
   ],
   "venues_provenance_20260919": "Ks. _reissu-2026-07/_stock-candidates/laplandweddings-venues-20260919/KUVALAHTEET-venues.json: 13/21 täsmäsi kohteen omaan sivuun (korrelaatio ≥0,998), 4 kohde oikea mutta ruutua ei löytynyt (snow-village-lainio, lapland-hotels-saaga, lapland-hotels-luostotunturi, arctic-treehouse), 2 alkuperä tuntematon (hotelli-hullu-poro, santas-hotel-aurora), 2 korvattu (levi-panorama, levi-ice-castle), 1 poistettu (santas-hotel-santamus: kohdetta ei ole olemassa).",
   "_poistettu_20260926": "heroes/lainio-snow-village-estormiz.{webp,avif,jpg} poistettu 26.9.2026: tiedosto oli ollut käyttämättä 19.9. illasta (/venues-hero vaihtui Levi Ice Castleen, Vesa: \"liian valkoinen heroksi\"), mutta se oli yhä julkisesti ladattavissa. Sama Commons-kuva (*Lainio Snow Village Kittilä 20190417 02.jpg*, Estormiz, CC0) on laplandactivitiesin käytössä (activities/culture/snow-village.webp).",
-  "_poistettu_20261206": "stock/type-glass-igloo-kakslauttanen-lim.{webp,avif} poistettu 6.12.2026 illalla samana päivänä kuin lisätty: Flickr 14027037371 (Kelvin Lim, CC BY 2.0, Kakslauttasen lasi-iglu revontulten alla 2014). Kuvassa on kuvaajan oma merkintä \"Copyright (c) 2014 Kelvin Lim\", joka jätettiin kuvaan (CC BY 2.0 4b: tekijänoikeusmerkinnät säilytetään); meidän kuvatekstin kanssa pienessä kortissa oli kaksi merkintää, Vesa: \"kamalan näköinen\", valinta: lasi-iglu pois aloituksesta. Ei rajata merkintää pois ilman kuvaajan lupaa."
+  "_poistettu_20261206": "stock/type-glass-igloo-kakslauttanen-lim.{webp,avif} poistettu 6.12.2026 illalla samana päivänä kuin lisätty: Flickr 14027037371 (Kelvin Lim, CC BY 2.0, Kakslauttasen lasi-iglu revontulten alla 2014). Kuvassa on kuvaajan oma merkintä \"Copyright (c) 2014 Kelvin Lim\", joka jätettiin kuvaan (CC BY 2.0 4b: tekijänoikeusmerkinnät säilytetään); meidän kuvatekstin kanssa pienessä kortissa oli kaksi merkintää, Vesa: \"kamalan näköinen\", valinta: lasi-iglu pois aloituksesta. Ei rajata merkintää pois ilman kuvaajan lupaa.",
+  "_poistettu_20261231": {
+    "syy": "Yhdelläkään hotellilla ei ole sopimusta eikä kirjattua kuvalupaa (Vesa 31.12.2026). Hotellien omat kuvat poistettiin kaikilta 19 hääpaikalta.",
+    "slugit": [
+      "kakslauttanen",
+      "arctic-snowhotel",
+      "snow-village-lainio",
+      "northern-lights-ranch",
+      "levin-iglut",
+      "apukka-resort",
+      "arctic-treehouse",
+      "wilderness-hotel-muotka",
+      "wilderness-hotel-inari",
+      "wilderness-hotel-juutua",
+      "northern-lights-village-saariselka",
+      "northern-lights-village-levi",
+      "hotelli-hullu-poro",
+      "levi-panorama",
+      "lapland-hotels-saaga",
+      "tundrea-kilpisjarvi",
+      "santas-hotel-aurora",
+      "lapland-hotels-luostotunturi",
+      "nova-skyland"
+    ],
+    "levi-panorama": [
+      {
+        "file": "venues/levi-panorama.jpg",
+        "kind": "venue-own",
+        "source": "https://www.kassiopeia.fi/hotel-levi-panorama/en/",
+        "sourceFile": "https://www.kassiopeia.fi/hotel-levi-panorama/wp-content/uploads/sites/3/2026/06/panorama_kesa_hero.jpg",
+        "fetched": "2026-09-19",
+        "note": "Hotellin oma hero-kuva; hotelli siirtyi Lapland Hotels -ketjusta Kassiopeia-brändin alle, vanha URL 404. Korvasi väärän melojakuvan."
+      }
+    ]
+  }
 }

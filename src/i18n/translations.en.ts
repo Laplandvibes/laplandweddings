@@ -163,6 +163,7 @@ const t_en = {
         'Information is sourced from public planner and venue pages. Prices and availability change, so always confirm with the supplier.',
         'LaplandWeddings is not responsible for the actions or contractual performance of third parties (planners, venues, photographers).',
         'Some links on this site are affiliate links. If you book through them we may earn a commission at no extra cost to you. This never affects the price you pay or which partners we recommend.',
+        'If you book your wedding through us, the hotel pays us a commission. Your price is the same as when you book directly with the hotel. We send your wishes to a hotel only if you give permission in the form.',
       ],
     },
     privacy: {
@@ -182,7 +183,7 @@ const t_en = {
       turnstileAfter: '.',
       controllerLabel: 'Controller',
       paragraphs: [
-        'We use the contact form data only to handle and reply to your enquiry. We do not pass your details on to anyone else without your permission.',
+        'We use the contact form data only to handle and reply to your enquiry. We do not pass your details on to anyone else without your permission. If you tick the separate permission in the form, we send your wishes to up to three hotels and ask them for an offer.',
         'The form collects the names of you and your partner, your email address and optional phone number, your country, and the details of the wedding you describe: preferred date and flexibility, guest count, region, venue wish, ceremony type, accommodation preference, budget range and your free-text message.',
         'The legal basis is the steps taken at your request before entering into a contract. Enquiries are delivered by email through Resend and the site is served by Cloudflare; both act as processors on our behalf. We do not sell your data or use it for advertising.',
         'We retain data for up to 24 months. You may request deletion of your data by writing to info@laplandvibes.com.',

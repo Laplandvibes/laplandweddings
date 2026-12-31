@@ -121,6 +121,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const accommodation = get('accommodation');
   const budget = get('budget');
   const message = get('message');
+  // Parin vapaaehtoinen lupa: toiveet saa lähettää enintään kolmelle hotellille. Ilman rastia ei lähetetä kenellekään.
+  const shareOk = get('shareWithHotels') === 'yes';
   const langPref = get('lang') || 'en';
 
   // Collect attachments. CF Pages Functions FormData entries are string | (File-like).
@@ -169,7 +171,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     yourName, partnerName, email, phone, country,
     guests, preferredDate, flexibility,
     weddingType, location, venue, ceremonyType, accommodation, budget,
-    langPref, message,
+    langPref, message, shareOk,
     attachmentCount: attachments.length,
     totalSizeMb: totalSize / 1024 / 1024,
   });
@@ -212,7 +214,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     ? 'Saimme tiedustelusi — LaplandWeddings'
     : 'We received your enquiry — LaplandWeddings';
 
-  const confirmHtml = renderConfirmEmail({ lang: langPref, greeting: langPref === 'fi' ? greetingFi : greetingEn });
+  const confirmHtml = renderConfirmEmail({ lang: langPref, shareOk, greeting: langPref === 'fi' ? greetingFi : greetingEn });
 
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -276,7 +278,7 @@ const TYPE_LABELS: Record<string, [string, string]> = {
   'snow-chapel': ['a snow chapel ceremony', 'lumikappelivihkiminen'],
   'glass-igloo': ['a glass igloo wedding', 'lasi-igluhäät'],
   'midnight-sun': ['a Midnight Sun wedding', 'yöttömän yön häät'],
-  'vow-renewal': ['a vow renewal', 'valojen uusiminen'],
+  'vow-renewal': ['a vow renewal', 'lupausten uusiminen'],
 };
 const REGION_LABELS: Record<string, [string, string]> = {
   'rovaniemi': ['Rovaniemi', 'Rovaniemi'],
@@ -597,7 +599,7 @@ interface LeadEmailData {
   country: string; guests: string; preferredDate: string; flexibility: string;
   weddingType: string; location: string; venue: string;
   ceremonyType: string; accommodation: string; budget: string;
-  langPref: string; message: string;
+  langPref: string; message: string; shareOk: boolean;
   attachmentCount: number; totalSizeMb: number;
 }
 
@@ -713,6 +715,9 @@ function renderLeadNotificationEmail(d: LeadEmailData): string {
             ${detailRow('Preferred date', d.preferredDate ? `${escapeHtml(d.preferredDate)}${flex ? ` · <span style="color:#64748B">${flex}</span>` : ''}` : (flex ? `<span style="color:#64748B">${flex}</span>` : ''))}
             ${detailRow('Budget', `<span style="color:${tierColor};font-weight:700">${escapeHtml(budgetInfo.label)}</span>`)}
             ${detailRow('Accommodation', accom)}
+            ${detailRow('Hotel quotes', d.shareOk
+              ? '<strong>YES</strong>, the couple lets us send their wishes to up to three hotels and ask for an offer'
+              : '<strong>NO</strong>, do not send their details to any hotel')}
             ${detailRow('Language', d.langPref === 'fi' ? 'Finnish 🇫🇮' : 'English 🇬🇧')}
             ${d.attachmentCount > 0 ? detailRow('Attachments', `📎 ${d.attachmentCount} file(s) · ${d.totalSizeMb.toFixed(1)} MB`) : ''}
           </table>
@@ -739,7 +744,7 @@ function renderLeadNotificationEmail(d: LeadEmailData): string {
 </html>`;
 }
 
-function renderConfirmEmail({ lang, greeting }: { lang: string; greeting: string }): string {
+function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; greeting: string; shareOk: boolean }): string {
   const isFi = lang === 'fi';
   const attr = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -757,13 +762,17 @@ function renderConfirmEmail({ lang, greeting }: { lang: string; greeting: string
 
   const valueProps = isFi
     ? [
-        ['Maksuton ja sitoumukseton', 'Ette maksa meille mitään ettekä sitoudu mihinkään.'],
-        ['Vastaamme itse', 'Emme edusta yhtäkään hääpaikkaa, suunnittelijaa tai kuvaajaa. Kerromme, mitkä paikat ja palvelut sopivat toiveisiinne ja mistä tarjouksia kannattaa pyytää.'],
+        ['Maksuton, eikä sido mihinkään', 'Ette maksa meille mitään. Jos varaatte häät kauttamme, hotelli maksaa meille palkkion. Teille hinta on sama kuin suoraan hotellilta.'],
+        ['Vastaamme itse', shareOk
+          ? 'Annoitte luvan, joten voimme lähettää toiveenne enintään kolmelle hotellille ja pyytää tarjouksen. Emme voi luvata, että hotelli vastaa tai että päivä on vapaa.'
+          : 'Kerromme, mitkä paikat sopivat toiveisiinne ja mistä tarjouksia kannattaa pyytää. Emme lähetä tietojanne kenellekään ilman lupaanne.'],
         ['Tiedot lähteineen', 'Sivuston hinnat ja tiedot on luettu yritysten omilta sivuilta, ja lähde on merkitty.'],
       ]
     : [
-        ['Free & no obligation', 'You pay us nothing and commit to nothing.'],
-        ['We reply ourselves', 'We represent no venue, planner or photographer. We tell you which venues and services fit your plans, and where to ask for quotes.'],
+        ['Free and without commitment', 'You pay us nothing. If you book your wedding through us, the hotel pays us a commission. Your price is the same as when you book directly with the hotel.'],
+        ['We reply ourselves', shareOk
+          ? 'You gave us permission, so we can send your wishes to up to three hotels and ask for an offer. We cannot promise that a hotel replies or that your date is free.'
+          : 'We tell you which venues fit your plans and where to ask for quotes. We send your details to no one without your permission.'],
         ['Sourced information', 'Prices and details on the site are read from the businesses’ own pages, with the source shown.'],
       ];
 
@@ -798,8 +807,8 @@ function renderConfirmEmail({ lang, greeting }: { lang: string; greeting: string
   // agreement with any of them (Vesa 2026-07-28). Em dash also removed, it is
   // banned in LV copy.
   const ctaP = isFi
-    ? '19 paikkaa, joissa Lapissa vietetään häitä, jokaisella oma sivu tiloineen, hintatasoineen ja kuvineen.'
-    : '19 places where weddings are held in Lapland, each with its own page: spaces, price level and photos.';
+    ? '19 paikkaa, joissa Lapissa vietetään häitä, jokaisella oma sivu, jolta näette tilat, vieraiden määrän ja aukiolon.'
+    : '19 places where weddings are held in Lapland, each with its own page: spaces, number of guests and opening times.';
   const ctaButton = isFi ? 'Selaa hääpaikkoja' : 'Browse venues';
 
   const ps = isFi
@@ -842,8 +851,8 @@ function renderConfirmEmail({ lang, greeting }: { lang: string; greeting: string
           <h1 style="margin:0 0 12px;font-size:24px;color:#0F172A;font-weight:700;letter-spacing:-0.01em">${greeting} 👋</h1>
           <p style="margin:0;font-size:16px;line-height:1.65;color:#334155">
             ${isFi
-              ? 'Saimme hääkyselynne Lappiin, kiitos. Kysely tuli suoraan meille, ja <strong>vastaamme teille henkilökohtaisesti</strong>. Emme edusta yhtäkään hääpaikkaa tai suunnittelijaa, joten vastauksemme on oma arviomme siitä, mikä teille sopii.'
-              : 'We received your Lapland wedding enquiry, thank you. It came straight to us, and <strong>we will reply to you personally</strong>. We represent no venue or planner, so our reply is our own view of what fits you.'}
+              ? 'Saimme hääkyselynne Lappiin, kiitos. Kysely tuli suoraan meille, ja <strong>vastaamme teille henkilökohtaisesti</strong>. Vastauksemme on oma arviomme siitä, mikä teille sopii.'
+              : 'We received your Lapland wedding enquiry, thank you. It came straight to us, and <strong>we will reply to you personally</strong>. Our reply is our own view of what fits you.'}
           </p>
         </td></tr>
 

@@ -163,6 +163,7 @@ const t_de = {
         'Die Informationen stammen aus öffentlichen Seiten von Planern und Locations. Preise und Verfügbarkeit ändern sich, bitte lassen Sie sich diese stets vom Anbieter bestätigen.',
         'LaplandWeddings haftet nicht für das Handeln oder die vertragliche Leistung Dritter (Planer, Locations, Fotografen).',
         'Einige Links auf dieser Website sind Affiliate-Links. Wenn Sie darüber buchen, erhalten wir möglicherweise eine Provision, ohne Mehrkosten für Sie. Dies hat keinen Einfluss auf den von Ihnen gezahlten Preis oder darauf, welche Partner wir empfehlen.',
+        'Wenn Sie Ihre Hochzeit über uns buchen, zahlt uns das Hotel eine Provision. Für Sie ist der Preis derselbe wie direkt beim Hotel. Ihre Wünsche schicken wir nur dann an ein Hotel, wenn Sie es im Formular erlauben.',
       ],
     },
     privacy: {
@@ -182,7 +183,7 @@ const t_de = {
       turnstileAfter: ' von Cloudflare.',
       controllerLabel: 'Verantwortlicher',
       paragraphs: [
-        'Wir verwenden die Daten aus dem Kontaktformular ausschließlich, um Ihre Anfrage zu bearbeiten und zu beantworten. Ohne Ihre Einwilligung geben wir Ihre Daten nicht an Dritte weiter.',
+        'Wir verwenden die Daten aus dem Kontaktformular ausschließlich, um Ihre Anfrage zu bearbeiten und zu beantworten. Ohne Ihre Einwilligung geben wir Ihre Daten nicht an Dritte weiter. Wenn Sie im Formular die gesonderte Erlaubnis ankreuzen, schicken wir Ihre Wünsche an höchstens drei Hotels und bitten um ein Angebot.',
         'Das Formular erfasst Ihren Namen und den Ihres Partners bzw. Ihrer Partnerin, Ihre E-Mail-Adresse und optional Ihre Telefonnummer, Ihr Land sowie die von Ihnen beschriebenen Hochzeitsdetails: Wunschtermin und Flexibilität, Gästezahl, Region, Wunschlocation, Zeremonieart, Unterkunftswunsch, Budgetrahmen und Ihre Freitextnachricht.',
         'Rechtsgrundlage sind die auf Ihre Anfrage hin erfolgenden vorvertraglichen Maßnahmen. Anfragen werden per E-Mail über Resend zugestellt, die Website wird von Cloudflare ausgeliefert; beide handeln als Auftragsverarbeiter für uns. Wir verkaufen Ihre Daten nicht und nutzen sie nicht für Werbung.',
         'Wir speichern die Daten für höchstens 24 Monate. Sie können die Löschung Ihrer Daten beantragen, indem Sie an info@laplandvibes.com schreiben.',

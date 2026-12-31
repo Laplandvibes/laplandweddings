@@ -3,7 +3,7 @@ import type { NewsletterPopupLetter } from '../shared/NewsletterPopup';
 /**
  * laplandweddings.fi: uutiskirjeikkunan oma kirje (Vesa 19.12.2026). Asettelu, otsikko ja aloitusvirke ovat verkoston yhteiset
  * (shared/NewsletterPopup.tsx), mutta lause, aiheet ja kuvat ovat tämän sivuston omat: tunturihäät, pienet häät ja juhlapaikat.
- * Lause on sama, jonka ikkuna kertoi jo ennen uutta ulkoasua. Kuvat: public/kirje/aihe-1…3.webp, rajattu sivuston omista kuvista type-vow-renewal, type-snow-chapel ja wilderness-hotel-juutua.
+ * Lause on sama, jonka ikkuna kertoi jo ennen uutta ulkoasua. Kuvat: public/kirje/aihe-1…3.webp, rajattu sivuston omista kuvista type-vow-renewal, type-snow-chapel ja yllasjarvi-ice-yllas.
  * 🔴 Ei hälytyksiä, ei lähetystahtia, ei "ensimmäisenä" (9.8.2026 lupauspurku). Aiheiden kielet: Kielilokalisoija 19.12.2026.
  */
 export const POPUP_LETTER: NewsletterPopupLetter = {

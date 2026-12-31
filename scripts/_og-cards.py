@@ -8,13 +8,16 @@ sivut = {}
 for m in re.finditer(r"^  '(/[a-z/-]*)': \{\n(.*?)^  \},", T('src/data/ylakuvat.ts'), re.M | re.S):
     s = re.findall(r"^\s+src: '([^']+)'", m[2], re.M); f = re.search(r"position: '([^']+)'", m[2])
     sivut[m[1]] = (s[0], s[-1], f and f[1])
-for f, polku, kentta in (('locations', 'locations', None), ('weddingTypes', 'wedding-types', 'heroImage'), ('venues', 'venues', 'image')):
+for f, polku, kentta in (('locations', 'locations', None), ('weddingTypes', 'wedding-types', 'heroImage')):
     osat = re.split(r"^    slug: '", T(f'src/data/{f}.ts'), flags=re.M)[1:]
     for o in osat:
         slug = o[:o.index("'")]; k = re.findall(r"'(/images/[^']+)'", o)
         talvi = next((x for x in k if '/winter/' in x), None) if f == 'locations' else re.search(kentta + r": '([^']+)'", o)[1]
         kesa = next((x for x in k if '/winter/' not in x), None) if f == 'locations' else talvi
         sivut[f'/{polku}/{slug}'] = (talvi, kesa, None)
+for c in json.load(open('scripts/og-cards.json', encoding='utf8')):   # hääpaikan kuva on paikkakunnan kuva (data/paikkakuvat.ts), pidetään kortin nykyinen
+    if c['path'].startswith('/venues/'):
+        h = c['ogCard']['hero']; k = next(x for x in kuvat if kuvat[x][1] == h); sivut[c['path']] = (k, k, None)
 sivut['/traditions'] = ('/images/k/rovaniemi-wedding-1930.webp',) * 2 + ('50% 22%',)
 for p, k in (('/privacy', 'road-955-winter-sun'), ('/terms', 'pallastunturi-winter'), ('/cookie-policy', 'airport-terminal-winter')): sivut[p] = (f'/images/{"k" if k.startswith("pallas") else "winter"}/{k}.webp',) * 2 + (None,)
 sivut.pop('/partner-with-us', None); sivut['/photographers'] = (sivut['/photographers'][0],) * 2 + ('50% 62%',)  # kesäkuva on jo yöttömän yön häiden kortissa

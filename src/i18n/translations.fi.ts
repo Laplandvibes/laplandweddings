@@ -163,6 +163,7 @@ const t_fi = {
         'Sivuston tiedot on kerätty hääsuunnittelijoiden ja venuejen julkisilta sivuilta. Hinnat ja saatavuus vaihtelevat, pyydä aina vahvistus toimittajalta.',
         'LaplandWeddings ei ole vastuussa kolmansien osapuolten (suunnittelija, venue, valokuvaaja) toiminnasta tai sopimusten täyttymisestä.',
         'Osa sivuston linkeistä on affiliate-linkkejä. Jos varaat niiden kautta, voimme saada komission ilman lisäkustannusta sinulle. Tämä ei vaikuta maksamaasi hintaan eikä siihen, mitä kumppaneita suosittelemme.',
+        'Jos varaatte häät kauttamme, hotelli maksaa meille palkkion. Teille hinta on sama kuin suoraan hotellilta. Lähetämme toiveenne hotellille vain, jos annatte siihen luvan lomakkeella.',
       ],
     },
     privacy: {
@@ -182,7 +183,7 @@ const t_fi = {
       turnstileAfter: ' -asiakirjassa kerrotaan.',
       controllerLabel: 'Rekisterinpitäjä',
       paragraphs: [
-        'Käytämme yhteydenottolomakkeen tietoja vain tiedustelusi käsittelyyn ja siihen vastaamiseen. Emme luovuta tietojasi muille ilman lupaasi.',
+        'Käytämme yhteydenottolomakkeen tietoja vain tiedustelusi käsittelyyn ja siihen vastaamiseen. Emme luovuta tietojasi muille ilman lupaasi. Jos rastitat lomakkeella erillisen luvan, lähetämme toiveesi enintään kolmelle hotellille ja pyydämme tarjouksen.',
         'Lomakkeella kerätään sinun ja kumppanisi nimi, sähköpostiosoite ja halutessasi puhelinnumero, maa sekä kuvaamasi häiden tiedot: toivepäivä ja sen joustavuus, vieraiden määrä, alue, hääpaikkatoive, seremonian tyyppi, majoitustoive, budjettihaarukka ja vapaa viestisi.',
         'Käsittelyn oikeusperuste on pyynnöstäsi toteutettavat toimet ennen sopimuksen tekemistä. Tiedustelut toimitetaan sähköpostitse Resendin kautta ja sivustoa palvelee Cloudflare; molemmat toimivat käsittelijöinä lukuumme. Emme myy tietojasi emmekä käytä niitä mainontaan.',
         'Säilytämme tietoja enintään 24 kuukautta. Voit pyytää tietojesi poistamista kirjoittamalla osoitteeseen info@laplandvibes.com.',

@@ -4,14 +4,16 @@ import { googleReviewsUrl } from '../data/googleReviews';
 import SEO from '../components/SEO';
 import LeadForm from '../components/LeadForm';
 import L from '../components/L';
-import VenueCard, { VIERAITA } from '../components/VenueCard';
+import VenueCard, { AUKI, VIERAITA } from '../components/VenueCard';
+import PageBreadcrumb from '../components/PageBreadcrumb';
 import FeaturedPartnerSlot from '../components/FeaturedPartnerSlot';
 import KuvienTekijat from '../components/KuvienTekijat';
 import Kuva, { RIVI_3 } from '../components/Kuva';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
 import { getVenueBySlug, venues } from '../data/venues';
+import { PALKKIOLAUSE } from '../data/palkkio';
+import { venueAuki, venueKuva } from '../lib/venueKuva';
 import { weddingTypes } from '../data/weddingTypes';
-import { priceTierLabel } from '../data/hintataso';
 import { VENUE_BOOKING, venueIsBookable, venueTown } from '../data/venueBooking';
 import { KUVAT } from '../data/kuvat';
 import { venueLodgingLink, AFFILIATE_REL } from '../lib/affiliate';
@@ -23,9 +25,6 @@ import NotFound from './NotFound';
 type VKey =
   | 'checkPrices'
   | 'seeStaysIn'
-  | 'open'
-  | 'yearRound'
-  | 'winterSeason'
   | 'tailoredProposal'
   | 'venueOffers'
   | 'weddingSpaces'
@@ -49,21 +48,6 @@ const V: Record<VKey, Localized<string>> = {
     en: 'See places to stay in {town}', fi: 'Katso majoitus {town}', de: 'Unterkünfte in {town} ansehen', ja: '{town}の宿泊先を見る', es: 'Ver alojamiento en {town}',
     'pt-BR': 'Ver hospedagem em {town}', 'zh-CN': '查看{town}的住宿', ko: '{town} 숙소 보기', fr: 'Voir les hébergements à {town}', it: 'Vedete gli alloggi a {town}',
     nl: 'Bekijk verblijf in {town}', sv: 'Se boende i {town}',
-  },
-  open: {
-    en: 'Open', fi: 'Aukiolo', de: 'Geöffnet', ja: '営業',
-    es: 'Apertura', 'pt-BR': 'Funcionamento', 'zh-CN': '开放', ko: '운영',
-    fr: 'Ouverture', it: 'Apertura', nl: 'Geopend', sv: 'Öppet',
-  },
-  yearRound: {
-    en: 'Year-round', fi: 'Ympäri vuoden', de: 'Ganzjährig', ja: '通年',
-    es: 'Todo el año', 'pt-BR': 'O ano todo', 'zh-CN': '全年', ko: '연중',
-    fr: 'Toute l’année', it: 'Tutto l’anno', nl: 'Het hele jaar', sv: 'Året runt',
-  },
-  winterSeason: {
-    en: 'winter season', fi: 'talvikausi', de: 'Wintersaison', ja: '冬季',
-    es: 'temporada de invierno', 'pt-BR': 'temporada de inverno', 'zh-CN': '冬季', ko: '겨울 시즌',
-    fr: 'saison hivernale', it: 'stagione invernale', nl: 'winterseizoen', sv: 'vintersäsong',
   },
   tailoredProposal: {
     en: 'Send an enquiry', fi: 'Lähettäkää kysely',
@@ -90,18 +74,18 @@ const V: Record<VKey, Localized<string>> = {
     nl: 'Trouwruimtes', sv: 'Bröllopslokaler',
   },
   leadIntro: {
-    en: 'We do not represent this venue and cannot book it for you. We answer questions and tell you who to contact.',
-    fi: 'Emme edusta tätä paikkaa emmekä voi varata sitä. Vastaamme kysymyksiin ja kerromme, keneen otatte yhteyttä.',
-    de: 'Wir vertreten diesen Ort nicht und können ihn nicht buchen. Wir beantworten Fragen und sagen Ihnen, an wen Sie sich wenden können.',
-    ja: '私たちはこの会場の代理ではなく、予約もできません。ご質問に答え、誰に連絡すればよいかをお伝えします。',
-    es: 'No representamos a este lugar ni podemos reservarlo. Respondemos a sus preguntas y les decimos con quién ponerse en contacto.',
-    'pt-BR': 'Não representamos este local e não podemos reservá-lo. Respondemos às suas perguntas e dizemos com quem entrar em contato.',
-    'zh-CN': '我们不代表这个场地，也不能预订它。我们会回答问题，并告诉你们该联系谁。',
-    ko: '저희는 이 장소를 대리하지 않으며 예약해 드릴 수 없습니다. 질문에 답변드리고 어디에 연락하면 되는지 알려 드립니다.',
-    fr: 'Nous ne représentons pas ce lieu et ne pouvons pas le réserver. Nous répondons aux questions et vous disons qui contacter.',
-    it: 'Non rappresentiamo questo luogo e non possiamo prenotarlo. Rispondiamo alle domande e vi diciamo chi contattare.',
-    nl: 'We vertegenwoordigen deze locatie niet en kunnen die niet boeken. We beantwoorden vragen en vertellen met wie u contact opneemt.',
-    sv: 'Vi representerar inte den här platsen och kan inte boka den. Vi svarar på frågor och berättar vem ni ska kontakta.',
+    fi: 'Kertokaa toiveenne. Vastaamme kysymyksiin, ja jos annatte luvan, pyydämme hotellilta tarjouksen.',
+    en: 'Tell us your wishes. We answer your questions, and if you give permission, we ask the hotel for an offer.',
+    de: 'Erzählen Sie uns von Ihren Wünschen. Wir beantworten Ihre Fragen, und mit Ihrer Erlaubnis bitten wir das Hotel um ein Angebot.',
+    ja: 'ご希望をお聞かせください。ご質問にお答えし、同意をいただければホテルに見積もりを依頼します。',
+    es: 'Cuéntennos sus deseos. Respondemos a sus preguntas y, si nos dan permiso, pedimos una oferta al hotel.',
+    'pt-BR': 'Contem o que vocês desejam. Respondemos às suas perguntas e, com a permissão de vocês, pedimos uma proposta ao hotel.',
+    'zh-CN': '请告诉我们你们的愿望。我们会回答问题，经你们同意后，我们会请酒店报价。',
+    ko: '원하시는 점을 알려 주세요. 질문에 답변드리고, 허락해 주시면 호텔에 견적을 요청합니다.',
+    fr: 'Dites-nous ce que vous souhaitez. Nous répondons à vos questions et, avec votre accord, nous demandons une offre à l’hôtel.',
+    it: 'Raccontateci i vostri desideri. Rispondiamo alle domande e, con il vostro permesso, chiediamo un’offerta all’hotel.',
+    nl: 'Vertel ons uw wensen. We beantwoorden uw vragen, en met uw toestemming vragen we het hotel om een offerte.',
+    sv: 'Berätta om era önskemål. Vi svarar på frågor, och om ni ger tillstånd ber vi hotellet om en offert.',
   },
   whatMakesSpecial: {
     en: 'What makes {name} special', fi: 'Millainen hääpaikka {name} on',
@@ -149,6 +133,15 @@ const ARVOSTELUT: Localized<string> = {
   nl: 'Lees de beoordelingen op Google', sv: 'Läs omdömena på Google',
 };
 
+const PAIKKA: Localized<string> = {
+  fi: 'Paikka', en: 'Place', de: 'Ort', ja: '場所', es: 'Lugar', 'pt-BR': 'Local', 'zh-CN': '地点', ko: '위치', fr: 'Lieu', it: 'Luogo', nl: 'Plaats', sv: 'Plats',
+};
+/** Merkintä hotellille, jolla on sopimus kanssamme (venues.ts, kenttä kumppani). */
+const KUMPPANI: Localized<string> = {
+  fi: 'Yhteistyökumppani', en: 'Our partner', de: 'Unser Partner', ja: '提携先', es: 'Colaborador', 'pt-BR': 'Parceiro', 'zh-CN': '合作伙伴', ko: '제휴 업체',
+  fr: 'Partenaire', it: 'Partner', nl: 'Partner', sv: 'Samarbetspartner',
+};
+
 export default function VenuePage() {
   const { slug } = useParams<{ slug: string }>();
   const { lang, dataLang, tr } = useLang();
@@ -160,7 +153,20 @@ export default function VenuePage() {
   // Otsikoissa käytetään samaa lyhyttä nimeä kuin sivun pääotsikossa ("Kakslauttanen, häät ja hääpaikka Saariselällä").
   const nimi = o.h1.split(/[,，、]/)[0].trim();
   const paikka = venueTown(v.slug);
+  const kuva = venueKuva(v, lang);
+  const tyypit = weddingTypes.filter((w) => v.weddingTypeSlugs.includes(w.slug));
   const muut = venues.filter((x) => x.locationSlug === v.locationSlug && x.slug !== v.slug).slice(0, 3);
+
+  const napit = (
+    <div className="wd-teko">
+      <a href="#quote" className="ev-nappi ev-nappi--teko" data-umami-event="cta_quote_venue">{vt('tailoredProposal')}<Nuoli suunta="alas" /></a>
+      {/* Linkki vie juuri tämän hotellin omalle varaussivulle. Jos kumppanilla ei ole hotellia, nappi lupaa vain paikkakunnan majoitukset. */}
+      <a href={venueLodgingLink({ slug: v.slug, ...VENUE_BOOKING[v.slug], town: paikka }, lang)} target="_blank" rel={AFFILIATE_REL} className="ev-nappi wd-nappi-reuna">
+        {venueIsBookable(v.slug, lang) ? vt('checkPrices') : vt('seeStaysIn').replace('{town}', lang === 'fi' ? PAIKASSA[paikka] ?? paikka : paikka)}
+        <Nuoli suunta="ulos" />
+      </a>
+    </div>
+  );
 
   return (
     <div className="wd-sivu">
@@ -168,60 +174,83 @@ export default function VenuePage() {
         title={o.title}
         description={o.description}
         path={`/venues/${v.slug}`}
-        image={KUVAT[v.image]?.src}
+        image={KUVAT[kuva.src]?.src}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'EventVenue',
           name: v.name,
-          description: v.description[dataLang],
+          description: o.description,
           url: `https://laplandweddings.fi/venues/${v.slug}`,
           address: { '@type': 'PostalAddress', addressLocality: v.region[dataLang], addressCountry: 'FI' },
           maximumAttendeeCapacity: v.capacity.max,
         }}
       />
-      <PageHero title={o.h1} lead={v.description[dataLang]} photo={v.image} photoAlt={v.imageAlt[dataLang]} crumb={nimi}>
-        <dl className="wd-tiedot">
-          <div><dt>{pickLocalized(VIERAITA, lang)}</dt><dd>{v.capacity.min}–{v.capacity.max}</dd></div>
-          <div><dt>{tr.sections.priceRange}</dt><dd>{priceTierLabel(v.priceTier, lang)}</dd></div>
-          {!v.aukiKuvauksessa && <div><dt>{vt('open')}</dt><dd>{v.yearRound ? vt('yearRound') : vt('winterSeason')}</dd></div>}
-        </dl>
-        <div className="wd-teko">
-          <a href="#quote" className="ev-nappi ev-nappi--teko" data-umami-event="cta_quote_venue">{vt('tailoredProposal')}<Nuoli suunta="alas" /></a>
-          {/* Linkki vie juuri tämän hotellin omalle varaussivulle. Jos kumppanilla ei ole hotellia, nappi lupaa vain paikkakunnan majoitukset. */}
-          <a href={venueLodgingLink({ slug: v.slug, ...VENUE_BOOKING[v.slug], town: paikka }, lang)} target="_blank" rel={AFFILIATE_REL} className="ev-nappi wd-nappi-reuna">
-            {venueIsBookable(v.slug, lang) ? vt('checkPrices') : vt('seeStaysIn').replace('{town}', lang === 'fi' ? PAIKASSA[paikka] ?? paikka : paikka)}
-            <Nuoli suunta="ulos" />
-          </a>
-        </div>
-      </PageHero>
+      {v.kumppani ? (
+        <>
+          <PageHero title={o.h1} lead={v.description[dataLang]} photo={kuva.src} photoAlt={kuva.alt} crumb={nimi}>
+            <p className="wd-kumppani">{pickLocalized(KUMPPANI, lang)}</p>
+            <dl className="wd-tiedot">
+              <div><dt>{pickLocalized(VIERAITA, lang)}</dt><dd>{v.capacity.min}–{v.capacity.max}</dd></div>
+              <div><dt>{pickLocalized(AUKI, lang)}</dt><dd>{venueAuki(v, lang)}</dd></div>
+            </dl>
+            {napit}
+          </PageHero>
 
-      <Osio otsikko={vt('whatMakesSpecial').replace('{name}', nimi)}>
-        <div className="wd-kaksi">
-          <section className="wd-paneeli">
-            <h3>{vt('venueOffers')}</h3>
-            <Pallot rivit={v.features[dataLang]} />
-            {v.googlePlaceId && <p className="wd-arviolinkki"><a href={googleReviewsUrl(v.googlePlaceId)} target="_blank" rel="nofollow noopener" className="wd-linkki">{pickLocalized(ARVOSTELUT, lang)}</a></p>}
-          </section>
-          <section className="wd-paneeli">
-            <h3>{vt('weddingSpaces')}</h3>
-            <Pallot rivit={v.weddingSpaces[dataLang]} />
-          </section>
-        </div>
-      </Osio>
+          <Osio otsikko={vt('whatMakesSpecial').replace('{name}', nimi)}>
+            <div className="wd-kaksi">
+              <section className="wd-paneeli">
+                <h3>{vt('venueOffers')}</h3>
+                <Pallot rivit={v.features[dataLang]} />
+                {v.googlePlaceId && <p className="wd-arviolinkki"><a href={googleReviewsUrl(v.googlePlaceId)} target="_blank" rel="nofollow noopener" className="wd-linkki">{pickLocalized(ARVOSTELUT, lang)}</a></p>}
+              </section>
+              <section className="wd-paneeli">
+                <h3>{vt('weddingSpaces')}</h3>
+                <Pallot rivit={v.weddingSpaces[dataLang]} />
+              </section>
+            </div>
+          </Osio>
 
-      <Osio otsikko={vt('stylesItFits').replace('{name}', nimi)}>
-        <div className="ev-kortit ev-kortit--3 ev-kortit--rivit">
-          {weddingTypes.filter((w) => v.weddingTypeSlugs.includes(w.slug)).map((w) => (
-            <L key={w.slug} to={`/wedding-types/${w.slug}`} className="ev-kortti">
-              <div className="ev-kortti-kuva"><Kuva src={w.heroImage} alt={w.heroAlt[dataLang]} sizes={RIVI_3} /></div>
-              <div className="ev-kortti-sisus">
-                <h3>{w.name[dataLang]}</h3>
-                <p className="ev-kortti-teksti">{w.tagline[dataLang]}</p>
+          <Osio otsikko={vt('stylesItFits').replace('{name}', nimi)}>
+            <div className="ev-kortit ev-kortit--3 ev-kortit--rivit">
+              {tyypit.map((w) => (
+                <L key={w.slug} to={`/wedding-types/${w.slug}`} className="ev-kortti">
+                  <div className="ev-kortti-kuva"><Kuva src={w.heroImage} alt={w.heroAlt[dataLang]} sizes={RIVI_3} /></div>
+                  <div className="ev-kortti-sisus">
+                    <h3>{w.name[dataLang]}</h3>
+                    <p className="ev-kortti-teksti">{w.tagline[dataLang]}</p>
+                  </div>
+                </L>
+              ))}
+            </div>
+          </Osio>
+        </>
+      ) : (
+        /* Hotellilla ei ole sopimusta kanssamme: vain perustiedot ja paikkakunnan kuva, jonka alla lukee, mistä se on. */
+        <section className="wd-hero">
+          <div className="ev-sisus">
+            <div className="wd-perus">
+              <div className="wd-perus-tiedot">
+                <div className="wd-murut"><PageBreadcrumb label={nimi} /></div>
+                <h1>{o.h1}</h1>
+                <dl className="wd-tiedot">
+                  <div><dt>{pickLocalized(PAIKKA, lang)}</dt><dd>{v.region[dataLang]}</dd></div>
+                  <div><dt>{pickLocalized(VIERAITA, lang)}</dt><dd>{v.capacity.min}–{v.capacity.max}</dd></div>
+                  <div><dt>{vt('weddingSpaces')}</dt><dd><ul>{v.weddingSpaces[dataLang].map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
+                  <div><dt>{pickLocalized(AUKI, lang)}</dt><dd>{venueAuki(v, lang)}</dd></div>
+                  <div><dt>{tr.nav.types}</dt><dd><ul>{tyypit.map((w) => <li key={w.slug}><L to={`/wedding-types/${w.slug}`} className="wd-linkki">{w.name[dataLang]}</L></li>)}</ul></dd></div>
+                </dl>
+                {v.googlePlaceId && <p className="wd-arviolinkki"><a href={googleReviewsUrl(v.googlePlaceId)} target="_blank" rel="nofollow noopener" className="wd-linkki">{pickLocalized(ARVOSTELUT, lang)}</a></p>}
+                {napit}
+                <p className="wd-pieni">{pickLocalized(PALKKIOLAUSE, lang)}</p>
               </div>
-            </L>
-          ))}
-        </div>
-      </Osio>
+              <figure className="wd-perus-kuva">
+                <div><Kuva src={kuva.src} alt={kuva.alt} position={kuva.position} sizes="(min-width: 1024px) 480px, 94vw" eager /></div>
+                <figcaption>{kuva.teksti}</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      )}
 
       {muut.length > 0 && (
         <Osio otsikko={vt('compareNearby')} oikea={<L to="/venues" className="ev-nappi ev-nappi--toinen">{tr.cta.seeAllVenues}<Nuoli /></L>}>
@@ -236,7 +265,11 @@ export default function VenuePage() {
         <LeadForm presetVenue={v.name} presetLocation={v.locationSlug} />
       </Osio>
 
-      <KuvienTekijat pohja="#E4EDF8" kumppanit kuvat={weddingTypes.filter((w) => v.weddingTypeSlugs.includes(w.slug)).map((w) => ({ nimi: w.heroAlt[dataLang], credit: w.heroCredit }))} />
+      <KuvienTekijat pohja="#E4EDF8" kumppanit kuvat={[
+        { nimi: kuva.alt, credit: kuva.credit },
+        ...muut.map((x) => venueKuva(x, lang)).map((k) => ({ nimi: k.alt, credit: k.credit })),
+        ...(v.kumppani ? tyypit.map((w) => ({ nimi: w.heroAlt[dataLang], credit: w.heroCredit })) : []),
+      ]} />
     </div>
   );
 }

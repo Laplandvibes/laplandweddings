@@ -163,6 +163,7 @@ const t_ptBR = {
         'As informações são obtidas em páginas públicas de organizadores e locais de celebração. Preços e disponibilidade mudam, confirme sempre com o fornecedor.',
         'A LaplandWeddings não se responsabiliza pelas ações nem pelo cumprimento contratual de terceiros (organizadores, locais, fotógrafos).',
         'Alguns links deste site são links de afiliados. Se você reservar por meio deles, podemos receber uma comissão sem custo adicional para você. Isso nunca afeta o preço que você paga nem os parceiros que recomendamos.',
+        'Se vocês reservarem o casamento por meio de nós, o hotel nos paga uma comissão. Para vocês, o preço é o mesmo que direto com o hotel. Só enviamos seus desejos a um hotel se vocês autorizarem no formulário.',
       ],
     },
     privacy: {
@@ -182,7 +183,7 @@ const t_ptBR = {
       turnstileAfter: ' da Cloudflare.',
       controllerLabel: 'Controlador',
       paragraphs: [
-        'Utilizamos os dados do formulário de contato apenas para processar sua solicitação e respondê-la. Não compartilhamos seus dados com mais ninguém sem o seu consentimento.',
+        'Utilizamos os dados do formulário de contato apenas para processar sua solicitação e respondê-la. Não compartilhamos seus dados com mais ninguém sem o seu consentimento. Se você marcar a autorização separada no formulário, enviamos seus desejos a no máximo três hotéis e pedimos uma proposta.',
         'O formulário coleta seu nome e o de seu parceiro ou parceira, seu e-mail e, opcionalmente, seu telefone, seu país e os detalhes do casamento que você descreve: data preferida e flexibilidade, número de convidados, região, local desejado, tipo de cerimônia, preferência de hospedagem, faixa de orçamento e sua mensagem livre.',
         'A base legal são as diligências pré-contratuais realizadas a seu pedido. As solicitações são entregues por e-mail via Resend e o site é servido pela Cloudflare; ambos atuam como operadores em nosso nome. Não vendemos seus dados nem os utilizamos para publicidade.',
         'Conservamos os dados por no máximo 24 meses. Você pode solicitar a exclusão dos seus dados escrevendo para info@laplandvibes.com.',

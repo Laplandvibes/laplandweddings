@@ -163,6 +163,7 @@ const t_es = {
         'La información procede de páginas públicas de organizadores y lugares de celebración. Los precios y la disponibilidad cambian: confirme siempre con el proveedor.',
         'LaplandWeddings no se responsabiliza de las acciones ni del cumplimiento contractual de terceros (organizadores, lugares de celebración, fotógrafos).',
         'Algunos enlaces de este sitio son enlaces de afiliados. Si reserva a través de ellos, podemos recibir una comisión sin costo adicional para usted. Esto nunca afecta al precio que paga ni a los socios que recomendamos.',
+        'Si reservan la boda a través de nosotros, el hotel nos paga una comisión. Para ustedes el precio es el mismo que directamente en el hotel. Enviamos sus deseos a un hotel solo si lo autorizan en el formulario.',
       ],
     },
     privacy: {
@@ -182,7 +183,7 @@ const t_es = {
       turnstileAfter: ' de Cloudflare.',
       controllerLabel: 'Responsable del tratamiento',
       paragraphs: [
-        'Utilizamos los datos del formulario de contacto únicamente para tramitar su consulta y responderla. No compartimos sus datos con nadie más sin su consentimiento.',
+        'Utilizamos los datos del formulario de contacto únicamente para tramitar su consulta y responderla. No compartimos sus datos con nadie más sin su consentimiento. Si marca la autorización aparte en el formulario, enviamos sus deseos a un máximo de tres hoteles y les pedimos una oferta.',
         'El formulario recoge su nombre y el de su pareja, su dirección de correo electrónico y, opcionalmente, su teléfono, su país y los detalles de la boda que describe: fecha preferida y flexibilidad, número de invitados, región, lugar deseado, tipo de ceremonia, preferencia de alojamiento, franja de presupuesto y su mensaje libre.',
         'La base jurídica son las gestiones precontractuales realizadas a petición suya. Las consultas se entregan por correo electrónico mediante Resend y el sitio se sirve a través de Cloudflare; ambos actúan como encargados del tratamiento por cuenta nuestra. No vendemos sus datos ni los utilizamos con fines publicitarios.',
         'Conservamos los datos durante un máximo de 24 meses. Puede solicitar la eliminación de sus datos escribiendo a info@laplandvibes.com.',
