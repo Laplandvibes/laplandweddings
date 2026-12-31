@@ -289,7 +289,7 @@ export default function ChecklistGate({ johdanto, sisalto, children }: { /** Lis
 
   return (
     <Osio>
-      <div className="wd-kaksi">
+      <div className="wd-kaksi wd-kaksi--ylos">
         <section className="wd-paneeli">
           <h2>{t('eyebrow')}</h2>
           <Pallot rivit={[t('bulletA'), t('bulletB'), t('bulletC'), t('bulletD')]} />
