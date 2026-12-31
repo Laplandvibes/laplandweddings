@@ -3,7 +3,7 @@ import type { Localized } from './localized';
 import { isWinterSeason, isSummerNights } from './season';
 
 /**
- * Pääsivujen yläkuvat yhdessä paikassa. Jokaisella sivulla on oma kuvansa (sääntö 133), paitsi kuvaajasivulla talvella, ja kuvassa on Lappi tai häät. Talvikuva näkyy
+ * Pääsivujen yläkuvat yhdessä paikassa. Jokaisella sivulla on oma kuvansa (sääntö 133), ja kuvassa on Lappi tai häät. Talvikuva näkyy
  * lokakuun alusta huhtikuun loppuun ja kesäkuva toukokuusta syyskuuhun, jos sivulla on kesäkuva. Etusivun kesäkuva on yöttömän yön kuva,
  * ja se näkyy touko-elokuussa. Paikkakuntien, häätyyppien, hääpaikkojen ja perinnesivun kuvat ovat omissa tiedostoissaan.
  * Kuitit: public/images/KUVALAHTEET.json. Tekijä näytetään sivun lopussa (KuvienTekijat), ei kuvan päällä (sääntö 121).
@@ -91,22 +91,22 @@ const YLAKUVAT = {
   },
   '/wedding-types': {
     talvi: {
-      src: '/images/k/couple-snowy-path.webp',
-      position: '50% 62%',
-      credit: { name: 'Elina Volkova', license: 'Pexels', url: 'https://www.pexels.com/photo/19478687/' },
+      src: '/images/k/aurora-fell-davis.webp',
+      position: '50% 100%',
+      credit: { name: 'Mark Davis', license: 'Pexels', url: 'https://www.pexels.com/photo/11544401/' },
       alt: {
-        fi: 'Pari kävelee käsi kädessä lumisella polulla lumen painamien puiden välissä',
-        en: 'A couple walking hand in hand along a snowy trail between snow-laden trees',
-        de: 'Ein Paar geht Hand in Hand auf einem verschneiten Pfad zwischen schneebeladenen Bäumen',
-        ja: '雪をかぶった木々の間の雪道を手をつないで歩くカップル',
-        es: 'Una pareja camina de la mano por un sendero nevado entre árboles cargados de nieve',
-        'pt-BR': 'Um casal caminha de mãos dadas por uma trilha de neve entre árvores cobertas de neve',
-        'zh-CN': '一对情侣手牵手走在积雪压枝的树林间的雪径上',
-        ko: '눈 덮인 나무 사이 눈길을 손잡고 걷는 커플',
-        fr: 'Un couple marche main dans la main sur un sentier enneigé entre des arbres chargés de neige',
-        it: 'Una coppia cammina mano nella mano lungo un sentiero innevato tra alberi carichi di neve',
-        nl: 'Een stel loopt hand in hand over een besneeuwd pad tussen met sneeuw beladen bomen',
-        sv: 'Ett par går hand i hand längs en snöig stig mellan snötyngda träd',
+        fi: 'Revontulet tummien, lumisten tunturien yllä talviyönä',
+        en: 'Northern lights over dark, snowy fells on a winter night',
+        de: 'Polarlichter über dunklen, verschneiten Fjälls in einer Winternacht',
+        ja: '冬の夜、雪に覆われた暗いフェルの上に広がるオーロラ',
+        es: 'Auroras boreales sobre fells oscuros y nevados en una noche de invierno',
+        'pt-BR': 'Aurora boreal sobre montes escuros e nevados numa noite de inverno',
+        'zh-CN': '冬夜里，白雪覆盖的幽暗山丘上空的极光。',
+        ko: '겨울밤, 눈 덮인 어두운 산 위로 펼쳐진 오로라',
+        fr: 'Aurores boréales au-dessus de fjälls sombres et enneigés par une nuit d’hiver',
+        it: 'Aurora boreale sopra fjäll scuri e innevati in una notte d’inverno',
+        nl: 'Noorderlicht boven donkere, besneeuwde fjälls op een winternacht',
+        sv: 'Norrsken över mörka, snötäckta fjäll en vinternatt',
       },
     },
   },
@@ -131,7 +131,6 @@ const YLAKUVAT = {
       },
     },
   },
-  /* Sama parikuva kuin häätyyppisivulla (päätetty 31.12.2026): sivuston omissa kuvissa ei ole muuta pari- tai hääkuvaa, joka ei olisi jo yläkuvana. */
   '/photographers': {
     talvi: {
       src: '/images/k/couple-snowy-path.webp',
