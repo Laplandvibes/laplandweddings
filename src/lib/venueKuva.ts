@@ -1,7 +1,7 @@
 import type { Lang } from '../i18n/translations';
 import type { ImageCredit } from '../components/ImgCredit';
 import { pickLocalized, type Localized } from '../data/localized';
-import { PAIKKAKUVAT } from '../data/paikkakuvat';
+import { PAIKKAKUVAT, type Paikkakuva } from '../data/paikkakuvat';
 import type { Venue } from '../data/venues';
 
 /** Lause kertoo, mistä paikkakunnan kuva on, jotta sitä ei luulla hotelliksi. */
@@ -23,6 +23,6 @@ export const venueAuki = (v: Venue, lang: Lang): string => pickLocalized(v.aukio
 /** Hääpaikan kuva: kumppanilla hotellin oma kuva luvalla, muilla paikkakunnan kuva ja lause, joka kertoo paikan. */
 export function venueKuva(v: Venue, lang: Lang): { src: string; alt: string; position?: string; teksti?: string; credit?: ImageCredit } {
   if (v.kumppani) return { src: v.kumppani.image, alt: pickLocalized(v.kumppani.imageAlt, lang) };
-  const k = PAIKKAKUVAT[v.paikkakuva];
+  const k: Paikkakuva = PAIKKAKUVAT[v.paikkakuva];
   return { src: k.src, alt: pickLocalized(k.alt, lang), position: k.position, credit: k.credit, teksti: pickLocalized(KUVASSA, lang).replace('{p}', pickLocalized(k.paikka, lang)) };
 }

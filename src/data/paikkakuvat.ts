@@ -8,7 +8,7 @@ import { weddingTypes } from './weddingTypes';
  * kuvia ei käytetä. Kuva on lisensoitu ja otettu hotellin seudulla, ja kuvan yhteydessä lukee aina, mistä se on (lib/venueKuva.ts).
  * Jokaisella hääpaikalla on eri kuva, joten sama kuva ei toistu listassa. Kuitit: public/images/KUVALAHTEET.json.
  */
-interface Paikkakuva { src: string; paikka: Localized<string>; alt: Localized<string>; position?: string; credit?: ImageCredit }
+export interface Paikkakuva { src: string; paikka: Localized<string>; alt: Localized<string>; position?: string; credit?: ImageCredit }
 type Kuvatiedot = Pick<Paikkakuva, 'src' | 'alt' | 'credit'>;
 
 const paikkakunta = (slug: string) => locations.find((l) => l.slug === slug)!;
