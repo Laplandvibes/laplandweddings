@@ -14,6 +14,7 @@ import { getVenueBySlug, venues } from '../data/venues';
 import { PALKKIOLAUSE } from '../data/palkkio';
 import { venueAuki, venueKuva, venueTekijat } from '../lib/venueKuva';
 import { weddingTypes } from '../data/weddingTypes';
+import { locations } from '../data/locations';
 import { VENUE_BOOKING, venueIsBookable, venueTown } from '../data/venueBooking';
 import { KUVAT } from '../data/kuvat';
 import { venueLodgingLink, AFFILIATE_REL } from '../lib/affiliate';
@@ -142,6 +143,11 @@ const KUMPPANI: Localized<string> = {
   fr: 'Partenaire', it: 'Partner', nl: 'Partner', sv: 'Samarbetspartner',
 };
 
+const PAIKKAKUNTA: Localized<string> = {
+  fi: 'Tutustu paikkakuntaan', en: 'About the area', de: 'Mehr über die Region', ja: 'この地域を見る', es: 'Ver la zona', 'pt-BR': 'Ver a região', 'zh-CN': '了解该地区', ko: '지역 보기',
+  fr: 'Découvrir la région', it: 'Scoprite la zona', nl: 'Bekijk de regio', sv: 'Läs mer om orten',
+};
+
 export default function VenuePage() {
   const { slug } = useParams<{ slug: string }>();
   const { lang, dataLang, tr } = useLang();
@@ -154,6 +160,7 @@ export default function VenuePage() {
   const nimi = o.h1.split(/[,，、]/)[0].trim();
   const paikka = venueTown(v.slug);
   const kuva = venueKuva(v, lang);
+  const loc = locations.find((l) => l.slug === v.locationSlug);
   const tyypit = weddingTypes.filter((w) => v.weddingTypeSlugs.includes(w.slug));
   const muut = venues.filter((x) => x.locationSlug === v.locationSlug && x.slug !== v.slug).slice(0, 3);
 
@@ -252,6 +259,15 @@ export default function VenuePage() {
             </div>
           </div>
         </section>
+      )}
+
+      {loc && (
+        <Osio otsikko={loc.name[dataLang]} oikea={<L to={`/locations/${loc.slug}`} className="ev-nappi ev-nappi--toinen">{pickLocalized(PAIKKAKUNTA, lang)}<Nuoli /></L>}>
+          <div className="wd-paneeli">
+            <p>{loc.intro[dataLang]}</p>
+            <p>{loc.seasonNote[dataLang]} {loc.highlight[dataLang]}</p>
+          </div>
+        </Osio>
       )}
 
       {muut.length > 0 && (

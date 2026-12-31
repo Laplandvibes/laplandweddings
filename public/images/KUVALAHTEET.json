@@ -964,6 +964,62 @@
       "ours": "480/800/1200/1600 webp",
       "used_on": "/wedding-types yläkuva ja jakokuva",
       "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/vaaranlampi-rovaniemi-winter-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Vaaranlampi_winter.JPG",
+      "author": "Xepheid",
+      "license": "CC BY-SA 3.0",
+      "published": "2012-12-28 14:39:18",
+      "location": "Rovaniemi",
+      "original": "3648x2736",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/apukka-resort ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/kittila-morning-gold-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Morning_Gold_(147555519).jpeg",
+      "author": "Markus Trienke",
+      "license": "CC BY-SA 3.0",
+      "published": "23 March 2016, 10:5",
+      "location": "Kittilä",
+      "original": "2048x1366",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/hotelli-hullu-poro ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/kultakero-pyha-luosto-autumn-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Landscape_from_Kultakero,_Pyh%C3%A4tunturi,_Pelkosenniemi,_Lapland,_Finland,_2021_September_-_2.jpg",
+      "author": "Simo Räsänen",
+      "license": "CC BY-SA 4.0",
+      "published": "2021-09-17 13:23:49",
+      "location": "Pyhä-Luoston kansallispuisto",
+      "original": "4200x2800",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/lapland-hotels-luostotunturi ja sen kortti",
+      "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/juutuanvuono-aurora-inari-*.webp",
+      "kind": "stock-commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Northern_lights_as_striated_and_diffuse_band_above_Juutuanvuono,_Inari,_Lapland,_Finland,_2018_March.jpg",
+      "author": "Simo Räsänen",
+      "license": "CC BY-SA 4.0",
+      "published": "2018-03-25",
+      "location": "Juutuanvuono Inarissa",
+      "original": "2700x1800",
+      "crop": "ei rajausta, vain pienennys",
+      "ours": "480/800/1200 webp",
+      "used_on": "/venues/wilderness-hotel-juutua ja sen kortti",
+      "fetched": "2026-12-31"
     }
   ],
   "ai_remaining_20260919": [

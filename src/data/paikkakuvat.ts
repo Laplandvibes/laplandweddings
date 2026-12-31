@@ -1,32 +1,30 @@
 import type { ImageCredit } from '../components/ImgCredit';
 import type { Localized } from './localized';
-import { locations } from './locations';
-import { weddingTypes } from './weddingTypes';
+import { YLAKUVAT } from './ylakuvat';
 
 /**
  * Paikkakuntien kuvat hääpaikkojen sivuille ja kortteihin (Vesa 31.12.2026). Yhdelläkään hotellilla ei ole sopimusta kanssamme, joten hotellien omia
  * kuvia ei käytetä. Kuva on lisensoitu ja otettu hotellin seudulla, ja kuvan yhteydessä lukee aina, mistä se on (lib/venueKuva.ts).
- * Jokaisella hääpaikalla on eri kuva, joten sama kuva ei toistu listassa. Kuitit: public/images/KUVALAHTEET.json.
+ * Jokaisella hääpaikalla on eri kuva, eikä se ole paikkakunnan tai häätyypin kuva, joten sama kuva ei toistu listassa eikä sivulla. Kuitit: public/images/KUVALAHTEET.json.
  */
 export interface Paikkakuva { src: string; paikka: Localized<string>; alt: Localized<string>; position?: string; credit?: ImageCredit }
-type Kuvatiedot = Pick<Paikkakuva, 'src' | 'alt' | 'credit'>;
-
-const paikkakunta = (slug: string) => locations.find((l) => l.slug === slug)!;
-const kesa = (slug: string): Kuvatiedot => { const l = paikkakunta(slug); return { src: l.heroImage, alt: l.heroAlt, credit: l.heroCredit }; };
-const tyyppi = (slug: string): Kuvatiedot => { const w = weddingTypes.find((x) => x.slug === slug)!; return { src: w.heroImage, alt: w.heroAlt, credit: w.heroCredit }; };
 
 export const PAIKKAKUVAT = {
-  saariselkaRevontulet: {
-    ...paikkakunta('saariselka').winter!,
+  saariselkaKappeli: {
+    ...YLAKUVAT['/practical-guide'].talvi,
     paikka: { fi: 'Saariselkä', en: 'Saariselkä', de: 'Saariselkä', ja: 'サーリセルカ', es: 'Saariselkä', 'pt-BR': 'Saariselkä', 'zh-CN': '萨利色尔卡', ko: '사리셀카', fr: 'Saariselkä', it: 'Saariselkä', nl: 'Saariselkä', sv: 'Saariselkä' },
   },
-  poroUKK: {
-    ...kesa('saariselka'),
-    paikka: { fi: 'Urho Kekkosen kansallispuisto', en: 'Urho Kekkonen National Park', de: 'den Urho-Kekkonen-Nationalpark', ja: 'ウルホ・ケッコネン国立公園', es: 'el parque nacional Urho Kekkonen', 'pt-BR': 'o parque nacional Urho Kekkonen', 'zh-CN': '乌尔霍·凯科宁国家公园', ko: '우르호 케코넨 국립공원', fr: 'le parc national Urho Kekkonen', it: 'il parco nazionale Urho Kekkonen', nl: 'het nationaal park Urho Kekkonen', sv: 'Urho Kekkonens nationalpark' },
+  kaunispaa: {
+    ...YLAKUVAT['/pricing'].kesa,
+    paikka: { fi: 'Kaunispää', en: 'Kaunispää', de: 'Kaunispää', ja: 'カウニスパー', es: 'Kaunispää', 'pt-BR': 'Kaunispää', 'zh-CN': '考尼斯佩山', ko: '카우니스패', fr: 'Kaunispää', it: 'Kaunispää', nl: 'Kaunispää', sv: 'Kaunispää' },
   },
-  inariRevontulet: {
-    ...tyyppi('northern-lights'),
-    paikka: { fi: 'Inari', en: 'Inari', de: 'Inari', ja: 'イナリ', es: 'Inari', 'pt-BR': 'Inari', 'zh-CN': '伊纳里', ko: '이나리', fr: 'Inari', it: 'Inari', nl: 'Inari', sv: 'Inari' },
+  leviHusky: {
+    ...YLAKUVAT['/pricing'].talvi,
+    paikka: { fi: 'Levi', en: 'Levi', de: 'Levi', ja: 'レヴィ', es: 'Levi', 'pt-BR': 'Levi', 'zh-CN': '莱维', ko: '레비', fr: 'Levi', it: 'Levi', nl: 'Levi', sv: 'Levi' },
+  },
+  saana: {
+    ...YLAKUVAT['/'].talvi,
+    paikka: { fi: 'Saana', en: 'Saana', de: 'Saana', ja: 'サーナ山', es: 'Saana', 'pt-BR': 'Saana', 'zh-CN': '萨纳山', ko: '사나산', fr: 'Saana', it: 'Saana', nl: 'Saana', sv: 'Saana' },
   },
   rovaniemiSilta: {
     src: '/images/k/rovaniemi-bridge-april.webp',
@@ -60,26 +58,6 @@ export const PAIKKAKUVAT = {
       sv: 'Bron Jätkänkynttilä över Kemi älv i Rovaniemi i april, med is längs stranden',
     },
     credit: { name: 'Mingyang LIU', license: 'Pexels', url: 'https://www.pexels.com/photo/modern-cable-stayed-bridge-in-winter-landscape-37143145/' },
-  },
-  rovaniemiNapapiiri: {
-    ...paikkakunta('rovaniemi').winter!,
-    paikka: { fi: 'Rovaniemi', en: 'Rovaniemi', de: 'Rovaniemi', ja: 'ロヴァニエミ', es: 'Rovaniemi', 'pt-BR': 'Rovaniemi', 'zh-CN': '罗瓦涅米', ko: '로바니에미', fr: 'Rovaniemi', it: 'Rovaniemi', nl: 'Rovaniemi', sv: 'Rovaniemi' },
-  },
-  leviPoro: {
-    ...paikkakunta('levi').winter!,
-    paikka: { fi: 'Levi', en: 'Levi', de: 'Levi', ja: 'レヴィ', es: 'Levi', 'pt-BR': 'Levi', 'zh-CN': '莱维', ko: '레비', fr: 'Levi', it: 'Levi', nl: 'Levi', sv: 'Levi' },
-  },
-  leviRinteet: {
-    ...kesa('levi'),
-    paikka: { fi: 'Levi', en: 'Levi', de: 'Levi', ja: 'レヴィ', es: 'Levi', 'pt-BR': 'Levi', 'zh-CN': '莱维', ko: '레비', fr: 'Levi', it: 'Levi', nl: 'Levi', sv: 'Levi' },
-  },
-  pyhatunturi: {
-    ...kesa('pyha-luosto'),
-    paikka: { fi: 'Pyhätunturi', en: 'Pyhätunturi', de: 'Pyhätunturi', ja: 'ピュハトゥントゥリ', es: 'Pyhätunturi', 'pt-BR': 'Pyhätunturi', 'zh-CN': '皮哈山', ko: '퓌해툰투리', fr: 'Pyhätunturi', it: 'Pyhätunturi', nl: 'Pyhätunturi', sv: 'Pyhätunturi' },
-  },
-  kilpisjarvi: {
-    ...paikkakunta('kilpisjarvi').winter!,
-    paikka: { fi: 'Kilpisjärvi', en: 'Kilpisjärvi', de: 'Kilpisjärvi', ja: 'キルピスヤルヴィ', es: 'Kilpisjärvi', 'pt-BR': 'Kilpisjärvi', 'zh-CN': '基尔皮斯耶尔维', ko: '킬피스야르비', fr: 'Kilpisjärvi', it: 'Kilpisjärvi', nl: 'Kilpisjärvi', sv: 'Kilpisjärvi' },
   },
   inarijarvi: {
     src: '/images/k/lake-inari-frozen-ship.webp',
@@ -400,6 +378,134 @@ export const PAIKKAKUVAT = {
       sv: 'Fjället Ukko-Luosto, tjärnen Aarnilampi och skog i höstfärger',
     },
     credit: { name: 'Simo Räsänen', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Ukko-Luosto_and_Aarnilampi_in_Sodankyl%C3%A4,_Lapland,_Finland,_2021_September.jpg' },
+  },
+  vaaranlampi: {
+    src: '/images/k/vaaranlampi-rovaniemi-winter.webp',
+    paikka: {
+      fi: 'Rovaniemi',
+      en: 'Rovaniemi',
+      de: 'Rovaniemi',
+      ja: 'ロヴァニエミ',
+      es: 'Rovaniemi',
+      'pt-BR': 'Rovaniemi',
+      'zh-CN': '罗瓦涅米',
+      ko: '로바니에미',
+      fr: 'Rovaniemi',
+      it: 'Rovaniemi',
+      nl: 'Rovaniemi',
+      sv: 'Rovaniemi',
+    },
+    alt: {
+      fi: 'Jäätynyt Vaaranlampi ja lumiset männyt Rovaniemellä',
+      en: 'The frozen pond Vaaranlampi and snowy pines in Rovaniemi',
+      de: 'Der zugefrorene Teich Vaaranlampi und verschneite Kiefern in Rovaniemi',
+      ja: '凍ったヴァーランランピ池と雪の松、ロヴァニエミ',
+      es: 'La laguna helada Vaaranlampi y pinos nevados en Rovaniemi',
+      'pt-BR': 'O lago congelado Vaaranlampi e pinheiros nevados em Rovaniemi',
+      'zh-CN': '罗瓦涅米结冰的瓦兰兰皮湖和积雪的松树',
+      ko: '로바니에미의 얼어붙은 바란람피 연못과 눈 덮인 소나무',
+      fr: 'L’étang gelé Vaaranlampi et des pins enneigés à Rovaniemi',
+      it: 'Il laghetto ghiacciato Vaaranlampi e pini innevati a Rovaniemi',
+      nl: 'Het bevroren meertje Vaaranlampi en besneeuwde dennen in Rovaniemi',
+      sv: 'Den frusna tjärnen Vaaranlampi och snöiga tallar i Rovaniemi',
+    },
+    credit: { name: 'Xepheid', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Vaaranlampi_winter.JPG' },
+  },
+  kittilaAamu: {
+    src: '/images/k/kittila-morning-gold.webp',
+    paikka: {
+      fi: 'Kittilä',
+      en: 'Kittilä',
+      de: 'Kittilä',
+      ja: 'キッティラ',
+      es: 'Kittilä',
+      'pt-BR': 'Kittilä',
+      'zh-CN': '基蒂莱',
+      ko: '키틸래',
+      fr: 'Kittilä',
+      it: 'Kittilä',
+      nl: 'Kittilä',
+      sv: 'Kittilä',
+    },
+    alt: {
+      fi: 'Aamuaurinko lumisen järven takana Kittilässä, edessä kuusia',
+      en: 'The morning sun behind a snowy lake in Kittilä, with spruces in front',
+      de: 'Morgensonne hinter einem verschneiten See in Kittilä, vorn Fichten',
+      ja: 'キッティラ、雪の湖の向こうの朝日と手前のトウヒ',
+      es: 'El sol de la mañana tras un lago nevado en Kittilä, con abetos delante',
+      'pt-BR': 'O sol da manhã atrás de um lago nevado em Kittilä, com abetos à frente',
+      'zh-CN': '基蒂莱，积雪湖面后的晨光，前方是云杉',
+      ko: '키틸래의 눈 덮인 호수 뒤로 비치는 아침 해와 앞쪽의 가문비나무',
+      fr: 'Le soleil du matin derrière un lac enneigé à Kittilä, avec des épicéas au premier plan',
+      it: 'Il sole del mattino dietro un lago innevato a Kittilä, con abeti in primo piano',
+      nl: 'De ochtendzon achter een besneeuwd meer in Kittilä, met sparren op de voorgrond',
+      sv: 'Morgonsolen bakom en snöig sjö i Kittilä, med granar i förgrunden',
+    },
+    credit: { name: 'Markus Trienke', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Morning_Gold_(147555519).jpeg' },
+  },
+  kultakero: {
+    src: '/images/k/kultakero-pyha-luosto-autumn.webp',
+    paikka: {
+      fi: 'Pyhä-Luoston kansallispuisto',
+      en: 'Pyhä-Luosto National Park',
+      de: 'den Nationalpark Pyhä-Luosto',
+      ja: 'ピュハ＝ルオスト国立公園',
+      es: 'el parque nacional de Pyhä-Luosto',
+      'pt-BR': 'o parque nacional de Pyhä-Luosto',
+      'zh-CN': '皮哈-卢奥斯托国家公园',
+      ko: '퓌해루오스토 국립공원',
+      fr: 'le parc national de Pyhä-Luosto',
+      it: 'il parco nazionale di Pyhä-Luosto',
+      nl: 'het nationaal park Pyhä-Luosto',
+      sv: 'Pyhä-Luosto nationalpark',
+    },
+    alt: {
+      fi: 'Tunturimaisema Kultakeron rinteeltä Pyhä-Luoston kansallispuistossa ruskan aikaan',
+      en: 'A fell landscape from the slope of Kultakero in Pyhä-Luosto National Park in autumn colours',
+      de: 'Fjälllandschaft vom Hang des Kultakero im Nationalpark Pyhä-Luosto in Herbstfarben',
+      ja: '紅葉のピュハ＝ルオスト国立公園、クルタケロの斜面からの眺め',
+      es: 'Paisaje de fells desde la ladera de Kultakero en el parque nacional de Pyhä-Luosto en otoño',
+      'pt-BR': 'Paisagem de montes vista da encosta de Kultakero no parque nacional de Pyhä-Luosto no outono',
+      'zh-CN': '秋色中的皮哈-卢奥斯托国家公园，从库尔塔凯罗山坡望去',
+      ko: '단풍철 퓌해루오스토 국립공원의 쿨타케로 비탈에서 본 풍경',
+      fr: 'Paysage de fjälls depuis la pente du Kultakero dans le parc national de Pyhä-Luosto, en automne',
+      it: 'Paesaggio di fjäll dal pendio di Kultakero nel parco nazionale di Pyhä-Luosto in autunno',
+      nl: 'Fjäll-landschap vanaf de helling van Kultakero in het nationaal park Pyhä-Luosto in herfstkleuren',
+      sv: 'Fjällandskap från Kultakeros sluttning i Pyhä-Luosto nationalpark i höstfärger',
+    },
+    credit: { name: 'Simo Räsänen', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Landscape_from_Kultakero,_Pyh%C3%A4tunturi,_Pelkosenniemi,_Lapland,_Finland,_2021_September_-_2.jpg' },
+  },
+  juutuanvuono: {
+    src: '/images/k/juutuanvuono-aurora-inari.webp',
+    paikka: {
+      fi: 'Juutuanvuono Inarissa',
+      en: 'the bay Juutuanvuono in Inari',
+      de: 'die Bucht Juutuanvuono in Inari',
+      ja: 'イナリのユートゥアンヴオノ湾',
+      es: 'la bahía Juutuanvuono, en Inari',
+      'pt-BR': 'a baía Juutuanvuono, em Inari',
+      'zh-CN': '伊纳里的尤图安沃诺湾',
+      ko: '이나리의 유투안부오노만',
+      fr: 'la baie Juutuanvuono à Inari',
+      it: 'la baia Juutuanvuono a Inari',
+      nl: 'de baai Juutuanvuono in Inari',
+      sv: 'viken Juutuanvuono i Inari',
+    },
+    alt: {
+      fi: 'Revontulet Juutuanvuonon yllä Inarissa maaliskuussa',
+      en: 'Northern lights above the bay Juutuanvuono in Inari in March',
+      de: 'Polarlichter über der Bucht Juutuanvuono in Inari im März',
+      ja: '3月、イナリのユートゥアンヴオノ湾の上に広がるオーロラ',
+      es: 'Auroras boreales sobre la bahía Juutuanvuono, en Inari, en marzo',
+      'pt-BR': 'Aurora boreal sobre a baía Juutuanvuono, em Inari, em março',
+      'zh-CN': '三月，伊纳里尤图安沃诺湾上空的极光',
+      ko: '3월, 이나리 유투안부오노만 위의 오로라',
+      fr: 'Aurores boréales au-dessus de la baie Juutuanvuono à Inari en mars',
+      it: 'Aurora boreale sopra la baia Juutuanvuono a Inari in marzo',
+      nl: 'Noorderlicht boven de baai Juutuanvuono in Inari in maart',
+      sv: 'Norrsken över viken Juutuanvuono i Inari i mars',
+    },
+    credit: { name: 'Simo Räsänen', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Northern_lights_as_striated_and_diffuse_band_above_Juutuanvuono,_Inari,_Lapland,_Finland,_2018_March.jpg' },
   },
 } satisfies Record<string, Paikkakuva>;
 

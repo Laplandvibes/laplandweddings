@@ -614,7 +614,7 @@
   "path": "/venues/apukka-resort",
   "ogImage": "/og/venues-apukka-resort.jpg",
   "ogCard": {
-   "hero": "/images/k/rovaniemi-arctic-circle-square-winter-1600.webp",
+   "hero": "/images/k/vaaranlampi-rovaniemi-winter-1200.webp",
    "line": "Apukka Resort, wedding venue in Rovaniemi",
    "lineFi": "Apukka Resort, häät ja hääpaikka Rovaniemellä",
    "lines": {
@@ -656,7 +656,7 @@
   "path": "/venues/wilderness-hotel-muotka",
   "ogImage": "/og/venues-wilderness-hotel-muotka.jpg",
   "ogCard": {
-   "hero": "/images/k/loc-saariselka-ukk-reindeer-lindman-1600.webp",
+   "hero": "/images/k/saariselka-chapel-1600.webp",
    "line": "Wilderness Hotel Muotka, wedding venue in Lapland",
    "lineFi": "Wilderness Hotel Muotka, häät ja hääpaikka Lapissa",
    "lines": {
@@ -698,7 +698,7 @@
   "path": "/venues/wilderness-hotel-juutua",
   "ogImage": "/og/venues-wilderness-hotel-juutua.jpg",
   "ogCard": {
-   "hero": "/images/k/type-northern-lights-inari-rasanen-1600.webp",
+   "hero": "/images/k/juutuanvuono-aurora-inari-1200.webp",
    "line": "Wilderness Hotel Juutua, wedding venue in Inari",
    "lineFi": "Wilderness Hotel Juutua, häät ja hääpaikka Inarissa",
    "lines": {
@@ -719,7 +719,7 @@
   "path": "/venues/northern-lights-village-saariselka",
   "ogImage": "/og/venues-northern-lights-village-saariselka.jpg",
   "ogCard": {
-   "hero": "/images/k/saariselka-aurora-winter-1600.webp",
+   "hero": "/images/k/kaunispaa-hikers-autumn-1600.webp",
    "line": "Northern Lights Village Saariselkä, wedding venue",
    "lineFi": "Northern Lights Village Saariselkä, häät ja hääpaikka",
    "lines": {
@@ -761,7 +761,7 @@
   "path": "/venues/hotelli-hullu-poro",
   "ogImage": "/og/venues-hotelli-hullu-poro.jpg",
   "ogCard": {
-   "hero": "/images/k/levi-summit-reindeer-winter-1600.webp",
+   "hero": "/images/k/kittila-morning-gold-1200.webp",
    "line": "Hotelli Hullu Poro, wedding venue in Levi",
    "lineFi": "Hotelli Hullu Poro, häät ja hääpaikka Levillä",
    "lines": {
@@ -782,7 +782,7 @@
   "path": "/venues/levi-panorama",
   "ogImage": "/og/venues-levi-panorama.jpg",
   "ogCard": {
-   "hero": "/images/k/levi-slopes-summer-1600.webp",
+   "hero": "/images/k/husky-ride-levi-1600.webp",
    "line": "Hotel Levi Panorama, wedding venue in Lapland",
    "lineFi": "Hotel Levi Panorama, häät ja hääpaikka Lapissa",
    "lines": {
@@ -824,7 +824,7 @@
   "path": "/venues/tundrea-kilpisjarvi",
   "ogImage": "/og/venues-tundrea-kilpisjarvi.jpg",
   "ogCard": {
-   "hero": "/images/k/kilpisjarvi-saana-winter-1600.webp",
+   "hero": "/images/k/aurora-saana-2560.webp",
    "line": "Tundrea Kilpisjärvi, wedding venue in Lapland",
    "lineFi": "Tundrea Kilpisjärvi, häät ja hääpaikka Lapissa",
    "lines": {
@@ -866,7 +866,7 @@
   "path": "/venues/lapland-hotels-luostotunturi",
   "ogImage": "/og/venues-lapland-hotels-luostotunturi.jpg",
   "ogCard": {
-   "hero": "/images/k/pyha-chairlift-panorama-summer-1600.webp",
+   "hero": "/images/k/kultakero-pyha-luosto-autumn-1200.webp",
    "line": "Lapland Hotels Luostotunturi, wedding venue in Lapland",
    "lineFi": "Lapland Hotels Luostotunturi, häät ja hääpaikka Lapissa",
    "lines": {

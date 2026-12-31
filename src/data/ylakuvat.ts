@@ -10,7 +10,7 @@ import { isWinterSeason, isSummerNights } from './season';
  */
 export interface Ylakuva { src: string; alt: Localized<string>; position?: string; credit?: ImageCredit }
 
-const YLAKUVAT = {
+export const YLAKUVAT = {
   '/': {
     talvi: {
       src: '/images/k/aurora-saana.webp',
