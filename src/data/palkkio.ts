@@ -12,7 +12,7 @@ export const PALKKIOLAUSE: Localized<string> = {
   es: 'Si reservan la boda a través de nosotros, es posible que el hotel nos pague una comisión. Solo lo acordamos si el precio para ustedes es el mismo que al reservar directamente en el hotel.',
   'pt-BR': 'Se vocês reservarem o casamento por nosso intermédio, o hotel pode nos pagar uma comissão. Só combinamos isso se o preço para vocês for o mesmo que direto com o hotel.',
   'zh-CN': '如果你们通过我们预订婚礼，酒店可能会向我们支付佣金。只有当你们支付的价格与直接向酒店预订相同时，我们才会这样约定。',
-  ko: '저희를 통해 결혼식을 예약하시면 호텔이 저희에게 수수료를 지급할 수 있습니다. 두 분이 내시는 가격이 호텔에 직접 예약할 때와 같을 때에만 그렇게 합의합니다.',
+  ko: '저희를 통해 결혼식을 예약하시면 호텔이 저희에게 수수료를 지급할 수 있습니다. 두 분이 내시는 가격이 호텔에 직접 예약할 때와 같은 경우에만 그렇게 합의합니다.',
   fr: 'Si vous réservez votre mariage par notre intermédiaire, l’hôtel peut nous verser une commission. Nous ne l’acceptons que si le prix reste pour vous le même que directement auprès de l’hôtel.',
   it: 'Se prenotate il matrimonio tramite noi, l’hotel può pagarci una commissione. La concordiamo solo se per voi il prezzo resta lo stesso che prenotando direttamente in hotel.',
   nl: 'Als u uw bruiloft via ons boekt, kan het hotel ons een commissie betalen. Dat spreken we alleen af als de prijs voor u dezelfde is als rechtstreeks bij het hotel.',
