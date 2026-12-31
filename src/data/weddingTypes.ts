@@ -269,7 +269,7 @@ export const weddingTypes: WeddingType[] = [
       es: 'La foto muestra el antiguo castillo de nieve de Kemi en 2012.',
       'pt-BR': 'A foto mostra o antigo castelo de neve de Kemi em 2012.',
       'zh-CN': '图为凯米昔日的雪堡，摄于 2012 年。',
-      ko: '사진은 2012년 케미의 옛 눈성입니다.',
+      ko: '사진은 2012년 케미에 있던 옛 눈의 성입니다.',
       fr: 'La photo montre l’ancien château de neige de Kemi en 2012.',
       it: 'La foto mostra l’ex castello di neve di Kemi nel 2012.',
       nl: 'De foto toont het vroegere sneeuwkasteel in Kemi in 2012.',

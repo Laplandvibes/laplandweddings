@@ -14,6 +14,7 @@ import { locations } from '../data/locations';
 import { weddingTypes } from '../data/weddingTypes';
 import { priceTierLabel } from '../data/hintataso';
 import { ylakuva } from '../data/ylakuvat';
+import { venueTekijat } from '../lib/venueKuva';
 import { ui } from '../data/uiStrings';
 import { pickLocalized, type Localized } from '../data/localized';
 
@@ -131,7 +132,7 @@ export default function Venues() {
           <L to="/contact" className="ev-nappi">{tr.cta.getThreeQuotes}<Nuoli /></L>
         </div>
       </Osio>
-      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: pickLocalized(hero.alt, lang), credit: hero.credit }]} />
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: pickLocalized(hero.alt, lang), credit: hero.credit }, ...venueTekijat(venues, lang)]} />
     </div>
   );
 }

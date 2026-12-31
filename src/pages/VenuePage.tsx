@@ -12,7 +12,7 @@ import Kuva, { RIVI_3 } from '../components/Kuva';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
 import { getVenueBySlug, venues } from '../data/venues';
 import { PALKKIOLAUSE } from '../data/palkkio';
-import { venueAuki, venueKuva } from '../lib/venueKuva';
+import { venueAuki, venueKuva, venueTekijat } from '../lib/venueKuva';
 import { weddingTypes } from '../data/weddingTypes';
 import { VENUE_BOOKING, venueIsBookable, venueTown } from '../data/venueBooking';
 import { KUVAT } from '../data/kuvat';
@@ -80,10 +80,10 @@ const V: Record<VKey, Localized<string>> = {
     ja: 'ご希望をお聞かせください。ご質問にお答えし、同意をいただければホテルに見積もりを依頼します。',
     es: 'Cuéntennos sus deseos. Respondemos a sus preguntas y, si nos dan permiso, pedimos una oferta al hotel.',
     'pt-BR': 'Contem o que vocês desejam. Respondemos às suas perguntas e, com a permissão de vocês, pedimos uma proposta ao hotel.',
-    'zh-CN': '请告诉我们你们的愿望。我们会回答问题，经你们同意后，我们会请酒店报价。',
+    'zh-CN': '请告诉我们你们的需求。我们会回答问题，经你们同意后，我们会请酒店报价。',
     ko: '원하시는 점을 알려 주세요. 질문에 답변드리고, 허락해 주시면 호텔에 견적을 요청합니다.',
-    fr: 'Dites-nous ce que vous souhaitez. Nous répondons à vos questions et, avec votre accord, nous demandons une offre à l’hôtel.',
-    it: 'Raccontateci i vostri desideri. Rispondiamo alle domande e, con il vostro permesso, chiediamo un’offerta all’hotel.',
+    fr: 'Dites-nous ce que vous souhaitez. Nous répondons à vos questions et, avec votre accord, nous demandons un devis à l’hôtel.',
+    it: 'Raccontateci i vostri desideri. Rispondiamo alle domande e, con il vostro permesso, chiediamo un preventivo all’hotel.',
     nl: 'Vertel ons uw wensen. We beantwoorden uw vragen, en met uw toestemming vragen we het hotel om een offerte.',
     sv: 'Berätta om era önskemål. Vi svarar på frågor, och om ni ger tillstånd ber vi hotellet om en offert.',
   },
@@ -240,6 +240,8 @@ export default function VenuePage() {
                   <div><dt>{tr.nav.types}</dt><dd><ul>{tyypit.map((w) => <li key={w.slug}><L to={`/wedding-types/${w.slug}`} className="wd-linkki">{w.name[dataLang]}</L></li>)}</ul></dd></div>
                 </dl>
                 {v.googlePlaceId && <p className="wd-arviolinkki"><a href={googleReviewsUrl(v.googlePlaceId)} target="_blank" rel="nofollow noopener" className="wd-linkki">{pickLocalized(ARVOSTELUT, lang)}</a></p>}
+              </div>
+              <div className="wd-perus-toiminta">
                 {napit}
                 <p className="wd-pieni">{pickLocalized(PALKKIOLAUSE, lang)}</p>
               </div>
@@ -267,7 +269,7 @@ export default function VenuePage() {
 
       <KuvienTekijat pohja="#E4EDF8" kumppanit kuvat={[
         { nimi: kuva.alt, credit: kuva.credit },
-        ...muut.map((x) => venueKuva(x, lang)).map((k) => ({ nimi: k.alt, credit: k.credit })),
+        ...venueTekijat(muut, lang),
         ...(v.kumppani ? tyypit.map((w) => ({ nimi: w.heroAlt[dataLang], credit: w.heroCredit })) : []),
       ]} />
     </div>

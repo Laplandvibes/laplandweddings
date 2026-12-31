@@ -183,7 +183,7 @@ const t_sv = {
       turnstileAfter: '.',
       controllerLabel: 'Personuppgiftsansvarig',
       paragraphs: [
-        'Vi använder uppgifterna från kontaktformuläret enbart för att behandla och besvara din förfrågan. Vi lämnar inte ut dina uppgifter till någon annan utan ditt samtycke. Om du kryssar i det separata tillståndet i formuläret skickar vi dina önskemål till högst tre hotell och ber om en offert.',
+        'Vi använder uppgifterna från kontaktformuläret enbart för att behandla och besvara din förfrågan. Vi lämnar inte ut dina uppgifter till någon annan utan ditt samtycke. Om du kryssar i rutan för det separata tillståndet i formuläret skickar vi dina önskemål till högst tre hotell och ber om en offert.',
         'Formuläret samlar in ditt och din partners namn, din e-postadress och valfritt telefonnummer, ditt land samt de bröllopsuppgifter du beskriver: önskat datum och flexibilitet, antal gäster, region, önskad plats, typ av ceremoni, boendeönskemål, budgetspann och ditt fritextmeddelande.',
         'Den rättsliga grunden är de åtgärder som vidtas på din begäran innan avtal ingås. Förfrågningar levereras via e-post genom Resend och webbplatsen levereras av Cloudflare; båda agerar som personuppgiftsbiträden för vår räkning. Vi säljer inte dina uppgifter och använder dem inte för annonsering.',
         'Vi sparar uppgifterna i högst 24 månader. Du kan begära radering av dina uppgifter genom att skriva till info@laplandvibes.com.',

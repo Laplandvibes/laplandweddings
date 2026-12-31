@@ -12,6 +12,7 @@ import { getVenueBySlug } from '../data/venues';
 import { KUVAT } from '../data/kuvat';
 import { useLang } from '../i18n/LangContext';
 import { useOtsikot } from '../lib/otsikot';
+import { venueTekijat } from '../lib/venueKuva';
 import { pickLocalized, type Localized } from '../data/localized';
 import NotFound from './NotFound';
 
@@ -86,7 +87,7 @@ export default function WeddingTypePage() {
         <LeadForm presetWeddingType={wt.slug} />
       </Osio>
 
-      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: wt.heroAlt[dataLang], credit: wt.heroCredit }]} />
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[{ nimi: wt.heroAlt[dataLang], credit: wt.heroCredit }, ...venueTekijat(venues, lang)]} />
     </div>
   );
 }

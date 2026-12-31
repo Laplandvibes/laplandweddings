@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import SEO from '../components/SEO';
+import { venueTekijat } from '../lib/venueKuva';
 import LeadForm from '../components/LeadForm';
 import L from '../components/L';
 import Kuva, { RIVI_4 } from '../components/Kuva';
@@ -126,7 +127,7 @@ export default function LocationPage() {
         <LeadForm presetLocation={loc.slug} />
       </Osio>
 
-      <KuvienTekijat pohja="#E4EDF8" kuvat={[loc, ...muut].map((l) => ({ nimi: locationImage(l).alt[dataLang], credit: locationImage(l).credit }))} />
+      <KuvienTekijat pohja="#E4EDF8" kuvat={[...[loc, ...muut].map((l) => ({ nimi: locationImage(l).alt[dataLang], credit: locationImage(l).credit })), ...venueTekijat(venues, lang)]} />
     </div>
   );
 }

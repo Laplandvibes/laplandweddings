@@ -20,6 +20,7 @@ import { locations, locationImage } from '../data/locations';
 import { weddingTypes } from '../data/weddingTypes';
 import { venues } from '../data/venues';
 import { ylakuva } from '../data/ylakuvat';
+import { venueTekijat } from '../lib/venueKuva';
 import { isSummerNights } from '../data/season';
 import { HOME_SLUGS, TRADITION_IMAGES } from '../data/traditions';
 import { ui } from '../data/uiStrings';
@@ -333,6 +334,7 @@ export default function Home() {
         kuvat={[
           { nimi: pickLocalized(hero.alt, lang), credit: hero.credit },
           ...weddingTypes.map((w) => ({ nimi: w.heroAlt[dataLang], credit: w.heroCredit })),
+          ...venueTekijat(venues.slice(0, 6), lang),
           ...locations.map((l) => ({ nimi: locationImage(l).alt[dataLang], credit: locationImage(l).credit })),
           ...HOME_SLUGS.map((s) => { const k = TRADITION_IMAGES[s]; return k && { nimi: k.alt[dataLang], credit: k.credit }; }),
           ...matkakuvat().map((k) => ({ nimi: k.alt[lang], credit: k.credit })),

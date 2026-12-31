@@ -20,6 +20,9 @@ const TALVI: Localized<string> = {
 
 export const venueAuki = (v: Venue, lang: Lang): string => pickLocalized(v.aukiolo ?? (v.yearRound ? YMPARI : TALVI), lang);
 
+/** Korttien kuvien tekijät sivun loppuun (KuvienTekijat). Lisenssi vaatii ne joka sivulle, jolla kuva näkyy. */
+export const venueTekijat = (lista: Venue[], lang: Lang) => lista.map((v) => venueKuva(v, lang)).map((k) => ({ nimi: k.alt, credit: k.credit }));
+
 /** Hääpaikan kuva: kumppanilla hotellin oma kuva luvalla, muilla paikkakunnan kuva ja lause, joka kertoo paikan. */
 export function venueKuva(v: Venue, lang: Lang): { src: string; alt: string; position?: string; teksti?: string; credit?: ImageCredit } {
   if (v.kumppani) return { src: v.kumppani.image, alt: pickLocalized(v.kumppani.imageAlt, lang) };

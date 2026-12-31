@@ -183,7 +183,7 @@ const t_fr = {
       turnstileAfter: '.',
       controllerLabel: 'Responsable du traitement',
       paragraphs: [
-        'Nous utilisons les données du formulaire de contact uniquement pour traiter votre demande et y répondre. Nous ne transmettons pas vos données à des tiers sans votre accord. Si vous cochez l’autorisation séparée dans le formulaire, nous envoyons vos souhaits à trois hôtels au maximum et leur demandons une offre.',
+        'Nous utilisons les données du formulaire de contact uniquement pour traiter votre demande et y répondre. Nous ne transmettons pas vos données à des tiers sans votre accord. Si vous cochez l’autorisation séparée dans le formulaire, nous envoyons vos souhaits à trois hôtels au maximum et leur demandons un devis.',
         'Le formulaire recueille vos deux prénoms et noms, votre adresse e-mail et, facultativement, votre téléphone, votre pays ainsi que les éléments du mariage que vous décrivez : date souhaitée et souplesse, nombre d’invités, région, lieu souhaité, type de cérémonie, préférence d’hébergement, fourchette de budget et votre message libre.',
         'La base légale correspond aux mesures précontractuelles prises à votre demande. Les demandes sont acheminées par e-mail via Resend et le site est servi par Cloudflare ; tous deux agissent comme sous-traitants pour notre compte. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.',
         'Nous conservons les données pendant 24 mois au maximum. Vous pouvez demander la suppression de vos données en écrivant à info@laplandvibes.com.',

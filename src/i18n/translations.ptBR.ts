@@ -163,7 +163,7 @@ const t_ptBR = {
         'As informações são obtidas em páginas públicas de organizadores e locais de celebração. Preços e disponibilidade mudam, confirme sempre com o fornecedor.',
         'A LaplandWeddings não se responsabiliza pelas ações nem pelo cumprimento contratual de terceiros (organizadores, locais, fotógrafos).',
         'Alguns links deste site são links de afiliados. Se você reservar por meio deles, podemos receber uma comissão sem custo adicional para você. Isso nunca afeta o preço que você paga nem os parceiros que recomendamos.',
-        'Se vocês reservarem o casamento por meio de nós, o hotel nos paga uma comissão. Para vocês, o preço é o mesmo que direto com o hotel. Só enviamos seus desejos a um hotel se vocês autorizarem no formulário.',
+        'Se vocês reservarem o casamento por nosso intermédio, o hotel nos paga uma comissão. Para vocês, o preço é o mesmo que direto com o hotel. Só enviamos seus desejos a um hotel se vocês autorizarem no formulário.',
       ],
     },
     privacy: {
