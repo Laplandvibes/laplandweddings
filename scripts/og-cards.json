@@ -1,0 +1,998 @@
+[
+ {
+  "path": "/",
+  "ogImage": "/og/etusivu.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/ice-hall-kemi-snowcastle-2560.webp",
+   "heroKesa": "/images/k/midnight-sun-lake-inari-2560.webp",
+   "line": "Lapland weddings",
+   "lineFi": "Häät Lapissa",
+   "lines": {
+    "sv": "Bröllop i Lappland",
+    "de": "Heiraten in Lappland\nHochzeitslocations und Papiere",
+    "fr": "Mariage en Laponie\nLieux, prix et démarches",
+    "it": "Matrimonio in Lapponia",
+    "nl": "Trouwen in Lapland\nLocaties en huwelijkspapieren",
+    "es": "Bodas en Laponia\nLugares y trámites de boda",
+    "pt-BR": "Casamento na Lapônia\nLocais e documentação",
+    "ja": "ラップランドの結婚式",
+    "ko": "라플란드 결혼식\n예식장과 혼인 서류",
+    "zh-CN": "拉普兰婚礼\n婚礼场地与结婚手续"
+   }
+  }
+ },
+ {
+  "path": "/locations",
+  "ogImage": "/og/locations.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/lommoltunturi-winter-sky-2400.webp",
+   "heroKesa": "/images/k/luiro-river-savukoski-1600.webp",
+   "line": "Lapland wedding regions",
+   "lineFi": "Häät Lapin paikkakunnilla\nRovaniemi, Levi ja Ylläs",
+   "lines": {
+    "sv": "Bröllopsregioner i Lappland\nRovaniemi, Levi och Ylläs",
+    "de": "Hochzeitsregionen in Lappland\nRovaniemi, Levi und Ylläs",
+    "fr": "Régions de mariage en Laponie\nRovaniemi, Levi et Ylläs",
+    "it": "Regioni per matrimoni in Lapponia",
+    "nl": "Bruiloftsregio’s in Lapland\nRovaniemi, Levi en Ylläs",
+    "es": "Regiones de boda en Laponia\nRovaniemi, Levi y Ylläs",
+    "pt-BR": "Regiões de casamento na Lapônia\nRovaniemi, Levi e Ylläs",
+    "ja": "ラップランドの結婚式地域\nロヴァニエミ、レヴィほか",
+    "ko": "라플란드 결혼식 지역\n로바니에미·레비·사리셀카",
+    "zh-CN": "拉普兰婚礼地区\n罗瓦涅米、莱维与于拉斯"
+   },
+   "focus": "42% 50%"
+  }
+ },
+ {
+  "path": "/wedding-types",
+  "ogImage": "/og/wedding-types.jpg",
+  "ogCard": {
+   "hero": "/images/k/couple-snowy-path-1600.webp",
+   "line": "Lapland wedding types",
+   "lineFi": "Häätyypit Lapissa",
+   "lines": {
+    "sv": "Bröllopstyper i Lappland",
+    "de": "Hochzeitsarten in Lappland",
+    "fr": "Types de mariage en Laponie",
+    "it": "Tipi di matrimonio in Lapponia",
+    "nl": "Bruiloftstypes in Lapland",
+    "es": "Tipos de boda en Laponia",
+    "pt-BR": "Tipos de casamento na Lapônia",
+    "ja": "ラップランドの結婚式の種類\nオーロラ、雪の礼拝堂ほか",
+    "ko": "라플란드 결혼식 유형\n오로라, 눈 채플, 글래스 이글루",
+    "zh-CN": "拉普兰婚礼类型\n北极光、雪教堂、玻璃冰屋"
+   },
+   "focus": "50% 62%"
+  }
+ },
+ {
+  "path": "/venues",
+  "ogImage": "/og/venues.jpg",
+  "ogCard": {
+   "hero": "/images/k/kakslauttanen-igloo-village-1024.webp",
+   "line": "Wedding venues in Lapland",
+   "lineFi": "Hääpaikat Lapissa",
+   "lines": {
+    "sv": "Bröllopsplatser i Lappland\nIskapell, igloor och hotell",
+    "de": "Hochzeitslocations in Lappland\nEiskapellen, Iglus, Hotels",
+    "fr": "Lieux de mariage en Laponie\nChapelles de glace, igloos",
+    "it": "Location per matrimoni in Lapponia",
+    "nl": "Trouwlocaties in Lapland\nIJskapellen, iglo’s en hotels",
+    "es": "Lugares para bodas en Laponia\nCapillas de hielo y hoteles",
+    "pt-BR": "Locais para casamento na Lapônia\nCapelas de gelo e hotéis",
+    "ja": "ラップランドの結婚式会場\n氷の礼拝堂とガラスイグルー",
+    "ko": "라플란드 결혼식 장소\n얼음 채플과 글래스 이글루",
+    "zh-CN": "拉普兰婚礼场地\n冰教堂、玻璃冰屋与酒店"
+   },
+   "focus": "62% 60%"
+  }
+ },
+ {
+  "path": "/photographers",
+  "ogImage": "/og/photographers.jpg",
+  "ogCard": {
+   "hero": "/images/k/northern-lights-saana-1600.webp",
+   "line": "Wedding photography in Lapland",
+   "lineFi": "Hääkuvaus Lapissa\nHinnat, kysymykset ja ajoitus",
+   "lines": {
+    "sv": "Bröllopsfotograf i Lappland\nKostnad, frågor, tidpunkt",
+    "de": "Hochzeitsfotografie in Lappland\nKosten, Fragen, Zeitplan",
+    "fr": "Photographe de mariage en Laponie",
+    "it": "Fotografo di matrimonio in Lapponia",
+    "nl": "Trouwfotografie in Lapland\nKosten, vragen, timing",
+    "es": "Fotografía de boda en Laponia\nCostes, preguntas y fechas",
+    "pt-BR": "Fotografia de casamento na Lapônia",
+    "ja": "フィンランド・ラップランドでフォトウェディング",
+    "ko": "라플란드 웨딩 촬영\n비용, 질문, 예약 시기",
+    "zh-CN": "拉普兰婚礼摄影\n费用、问题与时间"
+   },
+   "focus": "50% 70%"
+  }
+ },
+ {
+  "path": "/practical-guide",
+  "ogImage": "/og/practical-guide.jpg",
+  "ogCard": {
+   "hero": "/images/k/saariselka-chapel-1600.webp",
+   "line": "Getting married in Lapland",
+   "lineFi": "Avioliiton esteiden tutkinta ja vihkiminen Lapissa",
+   "lines": {
+    "sv": "Gifta sig i Lappland",
+    "de": "Trauung in Lappland",
+    "fr": "Se marier en Laponie\nDémarches, officiant et témoins",
+    "it": "Sposarsi in Lapponia\nPratiche, celebrante e testimoni",
+    "nl": "Papierwerk voor een huwelijk in Lapland",
+    "es": "Casarse en Laponia\nTrámites, oficiante y testigos",
+    "pt-BR": "Casar na Lapônia",
+    "ja": "ラップランドで結婚\n書類、婚姻執行者、実践ガイド",
+    "ko": "라플란드에서 결혼하기\n서류, 주례, 실용 가이드",
+    "zh-CN": "在拉普兰结婚的手续"
+   },
+   "focus": "50% 30%"
+  }
+ },
+ {
+  "path": "/pricing",
+  "ogImage": "/og/pricing.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/husky-ride-levi-1600.webp",
+   "heroKesa": "/images/k/kaunispaa-hikers-autumn-1600.webp",
+   "line": "What a Lapland wedding costs",
+   "lineFi": "Mitä häät Lapissa maksavat\nHinnat lähteineen",
+   "lines": {
+    "sv": "Vad ett bröllop i Lappland kostar",
+    "de": "Was eine Hochzeit in Lappland kostet",
+    "fr": "Ce que coûte un mariage en Laponie",
+    "it": "Quanto costa un matrimonio in Lapponia",
+    "nl": "Wat een bruiloft in Lapland kost\nGepubliceerde prijzen",
+    "es": "Cuánto cuesta una boda en Laponia",
+    "pt-BR": "Quanto custa um casamento na Lapônia",
+    "ja": "ラップランドの結婚式の費用\n事業者の公開価格",
+    "ko": "라플란드 결혼식 비용\n업체들이 공개한 가격",
+    "zh-CN": "在拉普兰办婚礼要花多少钱\n经营者公开价格"
+   },
+   "focus": "50% 62%"
+  }
+ },
+ {
+  "path": "/contact",
+  "ogImage": "/og/contact.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/wilderness-hut-ailakkajarvi-1600.webp",
+   "heroKesa": "/images/k/kemijarvi-lake-terrace-summer-1200.webp",
+   "line": "Send a wedding enquiry",
+   "lineFi": "Lähetä hääkysely",
+   "lines": {
+    "sv": "Skicka en bröllopsförfrågan",
+    "de": "Hochzeitsanfrage senden",
+    "fr": "Envoyer votre demande",
+    "it": "Inviate la vostra richiesta",
+    "nl": "Verstuur uw aanvraag",
+    "es": "Envíen su consulta de boda",
+    "pt-BR": "Enviar solicitação",
+    "ja": "結婚式のお問い合わせ",
+    "ko": "결혼식 문의 보내기",
+    "zh-CN": "发送婚礼咨询"
+   },
+   "focus": "82% 60%"
+  }
+ },
+ {
+  "path": "/checklist/dvv-foreign-couples",
+  "ogImage": "/og/checklist-dvv-foreign-couples.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/rovaniemi-bridge-april-1600.webp",
+   "heroKesa": "/images/k/rovaniemi-bridge-june-1600.webp",
+   "line": "DVV wedding checklist for foreign couples",
+   "lineFi": "DVV-tarkistuslista ulkomaalaisille pareille",
+   "lines": {
+    "sv": "DVV-checklista för utländska par",
+    "de": "DVV-Checkliste für ausländische Paare",
+    "fr": "Liste DVV pour couples étrangers",
+    "it": "Checklist DVV per coppie straniere",
+    "nl": "DVV-checklist voor buitenlandse paren",
+    "es": "Lista DVV para parejas extranjeras",
+    "pt-BR": "Checklist DVV para casais estrangeiros",
+    "ja": "外国人カップル向けDVV結婚式チェックリスト（印刷可PDF）",
+    "ko": "외국인 커플을 위한 DVV 결혼식 체크리스트(인쇄용 PDF)",
+    "zh-CN": "外国新人DVV结婚手续清单（可打印PDF）"
+   },
+   "focus": "52% 60%"
+  }
+ },
+ {
+  "path": "/locations/rovaniemi",
+  "ogImage": "/og/locations-rovaniemi.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/rovaniemi-arctic-circle-square-winter-1600.webp",
+   "heroKesa": "/images/k/rovaniemi-santa-claus-village-summer-1600.webp",
+   "line": "Weddings in Rovaniemi\nFinnish Lapland",
+   "lineFi": "Häät Rovaniemellä\nHääpaikat Suomen Lapissa",
+   "lines": {
+    "sv": "Bröllop i Rovaniemi",
+    "de": "Hochzeit in Rovaniemi\nFinnisch-Lappland",
+    "fr": "Mariage à Rovaniemi\nLaponie finlandaise",
+    "it": "Matrimonio a Rovaniemi\nLapponia finlandese",
+    "nl": "Trouwen in Rovaniemi\nFins Lapland",
+    "es": "Bodas en Rovaniemi\nLaponia finlandesa",
+    "pt-BR": "Casamento em Rovaniemi\nLapônia finlandesa",
+    "ja": "ロヴァニエミの結婚式\nフィンランド・ラップランド",
+    "ko": "로바니에미 결혼식\n핀란드 라플란드",
+    "zh-CN": "罗瓦涅米婚礼\n芬兰拉普兰"
+   }
+  }
+ },
+ {
+  "path": "/locations/saariselka",
+  "ogImage": "/og/locations-saariselka.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/saariselka-aurora-winter-1600.webp",
+   "heroKesa": "/images/k/loc-saariselka-ukk-reindeer-lindman-1600.webp",
+   "line": "Weddings in Saariselkä and Inari\nFinnish Lapland",
+   "lineFi": "Häät Saariselällä ja Inarissa\nHääpaikat Suomen Lapissa",
+   "lines": {
+    "sv": "Bröllop i Saariselkä och Enare",
+    "de": "Hochzeit in Saariselkä und Inari\nFinnisch-Lappland",
+    "fr": "Mariage à Saariselkä et Inari\nLaponie finlandaise",
+    "it": "Matrimonio a Saariselkä e Inari\nLapponia finlandese",
+    "nl": "Trouwen in Saariselkä en Inari\nFins Lapland",
+    "es": "Bodas en Saariselkä y Inari\nLaponia finlandesa",
+    "pt-BR": "Casamento em Saariselkä e Inari\nLapônia finlandesa",
+    "ja": "サーリセルカとイナリの結婚式\nフィンランド・ラップランド",
+    "ko": "사리셀카·이나리 결혼식\n핀란드 라플란드",
+    "zh-CN": "萨利色尔卡与伊纳里婚礼\n芬兰拉普兰"
+   },
+   "focus": "50% 55%"
+  }
+ },
+ {
+  "path": "/locations/levi",
+  "ogImage": "/og/locations-levi.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/levi-summit-reindeer-winter-1600.webp",
+   "heroKesa": "/images/k/levi-slopes-summer-1600.webp",
+   "line": "Weddings in Levi and Kittilä\nFinnish Lapland",
+   "lineFi": "Häät Levillä ja Kittilässä\nHääpaikat Suomen Lapissa",
+   "lines": {
+    "sv": "Bröllop i Levi och Kittilä",
+    "de": "Hochzeit in Levi und Kittilä\nFinnisch-Lappland",
+    "fr": "Mariage à Levi et Kittilä\nLaponie finlandaise",
+    "it": "Matrimonio a Levi e Kittilä\nLapponia finlandese",
+    "nl": "Trouwen in Levi en Kittilä\nFins Lapland",
+    "es": "Bodas en Levi y Kittilä\nLaponia finlandesa",
+    "pt-BR": "Casamento em Levi e Kittilä\nLapônia finlandesa",
+    "ja": "レヴィとキッティラの結婚式\nフィンランド・ラップランド",
+    "ko": "레비·키틸래 결혼식\n핀란드 라플란드",
+    "zh-CN": "莱维与基蒂莱婚礼\n芬兰拉普兰"
+   }
+  }
+ },
+ {
+  "path": "/locations/yllas",
+  "ogImage": "/og/locations-yllas.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/yllas-akaslompolo-village-winter-1600.webp",
+   "heroKesa": "/images/k/yllas-reindeer-akaslompolo-summer-1600.webp",
+   "line": "Weddings in Ylläs\nFinnish Lapland",
+   "lineFi": "Häät Ylläksellä\nHääpaikat Suomen Lapissa",
+   "lines": {
+    "sv": "Bröllop i Ylläs",
+    "de": "Hochzeit in Ylläs\nFinnisch-Lappland",
+    "fr": "Mariage à Ylläs\nLaponie finlandaise",
+    "it": "Matrimonio a Ylläs\nLapponia finlandese",
+    "nl": "Trouwen in Ylläs\nFins Lapland",
+    "es": "Bodas en Ylläs\nLaponia finlandesa",
+    "pt-BR": "Casamento em Ylläs\nLapônia finlandesa",
+    "ja": "ユッラスの結婚式\nフィンランド・ラップランド",
+    "ko": "윌래스 결혼식\n핀란드 라플란드",
+    "zh-CN": "于拉斯婚礼\n芬兰拉普兰"
+   }
+  }
+ },
+ {
+  "path": "/locations/pyha-luosto",
+  "ogImage": "/og/locations-pyha-luosto.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/pyha-chairlift-winter-1600.webp",
+   "heroKesa": "/images/k/pyha-chairlift-panorama-summer-1600.webp",
+   "line": "Weddings in Pyhä and Luosto\nFinnish Lapland",
+   "lineFi": "Häät Pyhällä ja Luostolla\nHääpaikat Suomen Lapissa",
+   "lines": {
+    "sv": "Bröllop i Pyhä och Luosto",
+    "de": "Hochzeit in Pyhä und Luosto\nFinnisch-Lappland",
+    "fr": "Mariage à Pyhä et Luosto\nLaponie finlandaise",
+    "it": "Matrimonio a Pyhä e Luosto\nLapponia finlandese",
+    "nl": "Trouwen in Pyhä en Luosto\nFins Lapland",
+    "es": "Bodas en Pyhä y Luosto\nLaponia finlandesa",
+    "pt-BR": "Casamento em Pyhä e Luosto\nLapônia finlandesa",
+    "ja": "ピュハとルオストの結婚式\nフィンランド・ラップランド",
+    "ko": "퓌해·루오스토 결혼식\n핀란드 라플란드",
+    "zh-CN": "皮哈与卢奥斯托婚礼\n芬兰拉普兰"
+   }
+  }
+ },
+ {
+  "path": "/locations/kilpisjarvi",
+  "ogImage": "/og/locations-kilpisjarvi.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/kilpisjarvi-saana-winter-1600.webp",
+   "heroKesa": "/images/k/loc-kilpisjarvi-salmivaara-rasanen-1600.webp",
+   "line": "Weddings in Kilpisjärvi\nFinnish Lapland",
+   "lineFi": "Häät Kilpisjärvellä\nHääpaikat Suomen Lapissa",
+   "lines": {
+    "sv": "Bröllop i Kilpisjärvi",
+    "de": "Hochzeit in Kilpisjärvi\nFinnisch-Lappland",
+    "fr": "Mariage à Kilpisjärvi\nLaponie finlandaise",
+    "it": "Matrimonio a Kilpisjärvi\nLapponia finlandese",
+    "nl": "Trouwen in Kilpisjärvi\nFins Lapland",
+    "es": "Bodas en Kilpisjärvi\nLaponia finlandesa",
+    "pt-BR": "Casamento em Kilpisjärvi\nLapônia finlandesa",
+    "ja": "キルピスヤルヴィの結婚式\nフィンランド・ラップランド",
+    "ko": "킬피스야르비 결혼식\n핀란드 라플란드",
+    "zh-CN": "基尔皮斯耶尔维婚礼\n芬兰拉普兰"
+   }
+  }
+ },
+ {
+  "path": "/locations/kemijarvi",
+  "ogImage": "/og/locations-kemijarvi.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/kemijarvi-suomu-winter-1600.webp",
+   "heroKesa": "/images/k/kemijarvi-mirror-lake-evening-1600.webp",
+   "line": "Weddings in Kemijärvi\nFinnish Lapland",
+   "lineFi": "Häät Kemijärvellä",
+   "lines": {
+    "sv": "Bröllop i Kemijärvi",
+    "de": "Hochzeit in Kemijärvi\nFinnisch-Lappland",
+    "fr": "Mariage à Kemijärvi\nLaponie finlandaise",
+    "it": "Matrimonio a Kemijärvi\nLapponia finlandese",
+    "nl": "Trouwen in Kemijärvi\nFins Lapland",
+    "es": "Bodas en Kemijärvi\nLaponia finlandesa",
+    "pt-BR": "Casamento em Kemijärvi\nLapônia finlandesa",
+    "ja": "ケミヤルヴィの結婚式\nフィンランド・ラップランド",
+    "ko": "케미야르비 결혼식\n핀란드 라플란드",
+    "zh-CN": "凯米耶尔维婚礼\n芬兰拉普兰"
+   }
+  }
+ },
+ {
+  "path": "/locations/oulu",
+  "ogImage": "/og/locations-oulu.jpg",
+  "ogCard": {
+   "heroTalvi": "/images/k/oulu-market-square-winter-1600.webp",
+   "heroKesa": "/images/k/loc-oulu-hupisaaret-estormiz-1600.webp",
+   "line": "Weddings in Oulu",
+   "lineFi": "Häät Oulussa\nKaupunkihäät matkalla Lappiin",
+   "lines": {
+    "sv": "Bröllop i Uleåborg",
+    "de": "Hochzeit in Oulu",
+    "fr": "Mariage à Oulu",
+    "it": "Matrimonio a Oulu",
+    "nl": "Trouwen in Oulu\nIn de stad, op weg naar Lapland",
+    "es": "Bodas en Oulu",
+    "pt-BR": "Casamento em Oulu\nNa cidade, a caminho da Lapônia",
+    "ja": "オウルの結婚式\nラップランドへ向かう途中の街で",
+    "ko": "오울루 결혼식\n라플란드로 가는 길의 도시",
+    "zh-CN": "奥卢婚礼\n前往拉普兰途中的城市之选"
+   }
+  }
+ },
+ {
+  "path": "/wedding-types/northern-lights",
+  "ogImage": "/og/wedding-types-northern-lights.jpg",
+  "ogCard": {
+   "hero": "/images/k/type-northern-lights-inari-rasanen-1600.webp",
+   "line": "Northern lights wedding in Lapland",
+   "lineFi": "Revontulihäät Lapissa",
+   "lines": {
+    "sv": "Bröllop under norrskenet i Lappland",
+    "de": "Polarlicht-Hochzeit in Lappland",
+    "fr": "Mariage sous les aurores boréales en Laponie",
+    "it": "Matrimonio sotto l’aurora boreale in Lapponia",
+    "nl": "Trouwen onder het noorderlicht in Lapland",
+    "es": "Boda bajo las auroras boreales en Laponia",
+    "pt-BR": "Casamento sob a aurora boreal na Lapônia",
+    "ja": "オーロラの下の結婚式、ラップランド",
+    "ko": "라플란드 오로라 결혼식",
+    "zh-CN": "拉普兰极光婚礼"
+   }
+  }
+ },
+ {
+  "path": "/wedding-types/snow-chapel",
+  "ogImage": "/og/wedding-types-snow-chapel.jpg",
+  "ogCard": {
+   "hero": "/images/k/type-snow-chapel-kemi-lumilinna-1600.webp",
+   "line": "Snow and ice chapel wedding in Lapland",
+   "lineFi": "Häät lumikappelissa ja jääkappelissa Lapissa",
+   "lines": {
+    "sv": "Bröllop i snökapell i Lappland",
+    "de": "Hochzeit im Schnee, Schneekapelle in Lappland",
+    "fr": "Mariage dans une chapelle de neige en Laponie",
+    "it": "Matrimonio nella cappella di neve in Lapponia",
+    "nl": "Trouwen in een sneeuwkapel in Lapland",
+    "es": "Boda en la nieve, capilla de nieve en Laponia",
+    "pt-BR": "Casamento na neve, capela de neve na Lapônia",
+    "ja": "雪の礼拝堂の結婚式、ラップランド",
+    "ko": "라플란드 눈 채플 결혼식",
+    "zh-CN": "拉普兰雪教堂婚礼"
+   }
+  }
+ },
+ {
+  "path": "/wedding-types/glass-igloo",
+  "ogImage": "/og/wedding-types-glass-igloo.jpg",
+  "ogCard": {
+   "hero": "/images/k/northern-lights-through-glass-roof-1600.webp",
+   "line": "Glass igloo wedding in Lapland",
+   "lineFi": "Häät lasi-iglussa Lapissa",
+   "lines": {
+    "sv": "Bröllop i glasigloo i Lappland",
+    "de": "Glasiglu-Hochzeit in Lappland",
+    "fr": "Mariage en igloo de verre en Laponie",
+    "it": "Matrimonio in igloo di vetro in Lapponia",
+    "nl": "Trouwen in een glazen iglo in Lapland",
+    "es": "Boda en un iglú de cristal en Laponia",
+    "pt-BR": "Casamento em iglu de vidro na Lapônia",
+    "ja": "ガラスイグルーの結婚式、ラップランド",
+    "ko": "라플란드 글래스 이글루 결혼식",
+    "zh-CN": "拉普兰玻璃冰屋婚礼"
+   }
+  }
+ },
+ {
+  "path": "/wedding-types/midnight-sun",
+  "ogImage": "/og/wedding-types-midnight-sun.jpg",
+  "ogCard": {
+   "hero": "/images/k/midnight-sun-pier-inari-1600.webp",
+   "line": "Midnight sun wedding in Lapland",
+   "lineFi": "Yöttömän yön häät Lapissa",
+   "lines": {
+    "sv": "Bröllop i midnattssolen i Lappland",
+    "de": "Hochzeit unter der Mitternachtssonne in Lappland",
+    "fr": "Mariage sous le soleil de minuit en Laponie",
+    "it": "Matrimonio sotto il sole di mezzanotte in Lapponia",
+    "nl": "Trouwen onder de middernachtzon in Lapland",
+    "es": "Boda bajo el sol de medianoche en Laponia",
+    "pt-BR": "Casamento sob o sol da meia-noite na Lapônia",
+    "ja": "白夜の結婚式、ラップランド",
+    "ko": "라플란드 백야 결혼식",
+    "zh-CN": "拉普兰午夜阳光婚礼"
+   }
+  }
+ },
+ {
+  "path": "/wedding-types/elopement",
+  "ogImage": "/og/wedding-types-elopement.jpg",
+  "ogCard": {
+   "hero": "/images/k/type-elopement-px10757612-1600.webp",
+   "line": "Elope in Lapland\nFinland. A Wedding for Two",
+   "lineFi": "Häät kahdestaan Lapissa, elopement",
+   "lines": {
+    "sv": "Gifta sig på tu man hand i Lappland, elopement",
+    "de": "Hochzeit zu zweit in Lappland, Elopement",
+    "fr": "Mariage à deux en Laponie, elopement",
+    "it": "Matrimonio in due in Lapponia, elopement",
+    "nl": "Trouwen met z’n tweeën in Lapland, elopement",
+    "es": "Boda a solas en Laponia, elopement",
+    "pt-BR": "Casamento a dois na Lapônia, elopement",
+    "ja": "二人だけの結婚式、ラップランドのエロープメント",
+    "ko": "라플란드 둘만의 결혼식, 엘로프먼트",
+    "zh-CN": "拉普兰二人婚礼，私奔婚礼"
+   },
+   "focus": "50% 8%"
+  }
+ },
+ {
+  "path": "/wedding-types/vow-renewal",
+  "ogImage": "/og/wedding-types-vow-renewal.jpg",
+  "ogCard": {
+   "hero": "/images/k/vow-renewal-couple-valley-1200.webp",
+   "line": "Vow renewal in Lapland",
+   "lineFi": "Lupausten uusiminen Lapissa",
+   "lines": {
+    "sv": "Förnya bröllopslöftena i Lappland",
+    "de": "Eheversprechen erneuern in Lappland",
+    "fr": "Renouvellement des vœux en Laponie",
+    "it": "Rinnovo delle promesse in Lapponia",
+    "nl": "Geloften hernieuwen in Lapland",
+    "es": "Renovación de votos en Laponia",
+    "pt-BR": "Renovação de votos na Lapônia",
+    "ja": "ラップランドで誓いの更新",
+    "ko": "라플란드 리마인드 웨딩, 서약 갱신",
+    "zh-CN": "在拉普兰重申誓言"
+   }
+  }
+ },
+ {
+  "path": "/venues/kakslauttanen",
+  "ogImage": "/og/venues-kakslauttanen.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-kakslauttanen-1600.webp",
+   "line": "Kakslauttanen, wedding venue in Saariselkä",
+   "lineFi": "Kakslauttanen, häät ja hääpaikka Saariselällä",
+   "lines": {
+    "sv": "Kakslauttanen, bröllopsplats i Saariselkä",
+    "de": "Kakslauttanen, Hochzeitslocation in Saariselkä",
+    "fr": "Kakslauttanen, lieu de mariage à Saariselkä",
+    "it": "Kakslauttanen, location per matrimoni a Saariselkä",
+    "nl": "Kakslauttanen, trouwlocatie in Saariselkä",
+    "es": "Kakslauttanen, lugar para bodas en Saariselkä",
+    "pt-BR": "Kakslauttanen, local de casamento em Saariselkä",
+    "ja": "Kakslauttanen、サーリセルカの結婚式会場",
+    "ko": "Kakslauttanen, 사리셀카 결혼식 장소",
+    "zh-CN": "Kakslauttanen，萨利色尔卡婚礼场地"
+   },
+   "focus": "50% 12%"
+  }
+ },
+ {
+  "path": "/venues/arctic-snowhotel",
+  "ogImage": "/og/venues-arctic-snowhotel.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-arctic-snowhotel-1600.webp",
+   "line": "Arctic SnowHotel, wedding venue in Rovaniemi",
+   "lineFi": "Arctic SnowHotel, häät ja hääpaikka Rovaniemellä",
+   "lines": {
+    "sv": "Arctic SnowHotel, bröllopsplats i Rovaniemi",
+    "de": "Arctic SnowHotel, Hochzeitslocation in Rovaniemi",
+    "fr": "Arctic SnowHotel, lieu de mariage à Rovaniemi",
+    "it": "Arctic SnowHotel, location per matrimoni a Rovaniemi",
+    "nl": "Arctic SnowHotel, trouwlocatie in Rovaniemi",
+    "es": "Arctic SnowHotel, lugar para bodas en Rovaniemi",
+    "pt-BR": "Arctic SnowHotel, local de casamento em Rovaniemi",
+    "ja": "Arctic SnowHotel、ロヴァニエミの結婚式会場",
+    "ko": "Arctic SnowHotel, 로바니에미 결혼식 장소",
+    "zh-CN": "Arctic SnowHotel，罗瓦涅米婚礼场地"
+   },
+   "focus": "50% 12%"
+  }
+ },
+ {
+  "path": "/venues/snow-village-lainio",
+  "ogImage": "/og/venues-snow-village-lainio.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-snow-village-lainio-1600.webp",
+   "line": "Lapland Hotels SnowVillage, wedding venue in Lainio",
+   "lineFi": "Lapland Hotels SnowVillage, häät ja hääpaikka Lainiossa",
+   "lines": {
+    "sv": "Lapland Hotels SnowVillage, bröllopsplats i Lainio",
+    "de": "Lapland Hotels SnowVillage, Hochzeitslocation in Lainio",
+    "fr": "Lapland Hotels SnowVillage, lieu de mariage à Lainio",
+    "it": "Lapland Hotels SnowVillage, location per matrimoni a Lainio",
+    "nl": "Lapland Hotels SnowVillage, trouwlocatie in Lainio",
+    "es": "Lapland Hotels SnowVillage, lugar para bodas en Lainio",
+    "pt-BR": "Lapland Hotels SnowVillage, local de casamento em Lainio",
+    "ja": "Lapland Hotels SnowVillage、ライニオの結婚式会場",
+    "ko": "Lapland Hotels SnowVillage, 라이니오 결혼식 장소",
+    "zh-CN": "Lapland Hotels SnowVillage，Lainio婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/northern-lights-ranch",
+  "ogImage": "/og/venues-northern-lights-ranch.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-northern-lights-ranch-1600.webp",
+   "line": "Northern Lights Ranch, wedding venue in Köngäs",
+   "lineFi": "Northern Lights Ranch, häät ja hääpaikka Köngäksessä",
+   "lines": {
+    "sv": "Northern Lights Ranch, bröllopsplats i Köngäs",
+    "de": "Northern Lights Ranch, Hochzeitslocation in Köngäs",
+    "fr": "Northern Lights Ranch, lieu de mariage à Köngäs",
+    "it": "Northern Lights Ranch, location per matrimoni a Köngäs",
+    "nl": "Northern Lights Ranch, trouwlocatie in Köngäs",
+    "es": "Northern Lights Ranch, lugar para bodas en Köngäs",
+    "pt-BR": "Northern Lights Ranch, local de casamento em Köngäs",
+    "ja": "Northern Lights Ranch、ケンガスの結婚式会場",
+    "ko": "Northern Lights Ranch, 쾽개스 결혼식 장소",
+    "zh-CN": "Northern Lights Ranch，Köngäs婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/levin-iglut",
+  "ogImage": "/og/venues-levin-iglut.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-levin-iglut-1200.webp",
+   "line": "Levin Iglut, wedding venue in Levi",
+   "lineFi": "Levin Iglut, häät ja hääpaikka Levillä",
+   "lines": {
+    "sv": "Levin Iglut, bröllopsplats i Levi",
+    "de": "Levin Iglut, Hochzeitslocation in Levi",
+    "fr": "Levin Iglut, lieu de mariage à Levi",
+    "it": "Levin Iglut, location per matrimoni a Levi",
+    "nl": "Levin Iglut, trouwlocatie in Levi",
+    "es": "Levin Iglut, lugar para bodas en Levi",
+    "pt-BR": "Levin Iglut, local de casamento em Levi",
+    "ja": "Levin Iglut、レヴィの結婚式会場",
+    "ko": "Levin Iglut, 레비 결혼식 장소",
+    "zh-CN": "Levin Iglut，莱维婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/apukka-resort",
+  "ogImage": "/og/venues-apukka-resort.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-apukka-resort-1600.webp",
+   "line": "Apukka Resort, wedding venue in Rovaniemi",
+   "lineFi": "Apukka Resort, häät ja hääpaikka Rovaniemellä",
+   "lines": {
+    "sv": "Apukka Resort, bröllopsplats i Rovaniemi",
+    "de": "Apukka Resort, Hochzeitslocation in Rovaniemi",
+    "fr": "Apukka Resort, lieu de mariage à Rovaniemi",
+    "it": "Apukka Resort, location per matrimoni a Rovaniemi",
+    "nl": "Apukka Resort, trouwlocatie in Rovaniemi",
+    "es": "Apukka Resort, lugar para bodas en Rovaniemi",
+    "pt-BR": "Apukka Resort, local de casamento em Rovaniemi",
+    "ja": "Apukka Resort、ロヴァニエミの結婚式会場",
+    "ko": "Apukka Resort, 로바니에미 결혼식 장소",
+    "zh-CN": "Apukka Resort，罗瓦涅米婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/arctic-treehouse",
+  "ogImage": "/og/venues-arctic-treehouse.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-arctic-treehouse-1600.webp",
+   "line": "Arctic TreeHouse Hotel, wedding venue in Rovaniemi",
+   "lineFi": "Arctic TreeHouse Hotel, häät ja hääpaikka Rovaniemellä",
+   "lines": {
+    "sv": "Arctic TreeHouse Hotel, bröllopsplats i Rovaniemi",
+    "de": "Arctic TreeHouse Hotel, Hochzeitslocation in Rovaniemi",
+    "fr": "Arctic TreeHouse Hotel, lieu de mariage à Rovaniemi",
+    "it": "Arctic TreeHouse Hotel, location per matrimoni a Rovaniemi",
+    "nl": "Arctic TreeHouse Hotel, trouwlocatie in Rovaniemi",
+    "es": "Arctic TreeHouse Hotel, lugar para bodas en Rovaniemi",
+    "pt-BR": "Arctic TreeHouse Hotel, local de casamento em Rovaniemi",
+    "ja": "Arctic TreeHouse Hotel、ロヴァニエミの結婚式会場",
+    "ko": "Arctic TreeHouse Hotel, 로바니에미 결혼식 장소",
+    "zh-CN": "Arctic TreeHouse Hotel，罗瓦涅米婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/wilderness-hotel-muotka",
+  "ogImage": "/og/venues-wilderness-hotel-muotka.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-wilderness-hotel-muotka-1600.webp",
+   "line": "Wilderness Hotel Muotka, wedding venue in Lapland",
+   "lineFi": "Wilderness Hotel Muotka, häät ja hääpaikka Lapissa",
+   "lines": {
+    "sv": "Wilderness Hotel Muotka, bröllopsplats i Lappland",
+    "de": "Wilderness Hotel Muotka, Hochzeitslocation in Lappland",
+    "fr": "Wilderness Hotel Muotka, lieu de mariage en Laponie",
+    "it": "Wilderness Hotel Muotka, location per matrimoni in Lapponia",
+    "nl": "Wilderness Hotel Muotka, trouwlocatie in Lapland",
+    "es": "Wilderness Hotel Muotka, lugar para bodas en Laponia",
+    "pt-BR": "Wilderness Hotel Muotka, local de casamento na Lapônia",
+    "ja": "Wilderness Hotel Muotka、ラップランドの結婚式会場",
+    "ko": "Wilderness Hotel Muotka, 라플란드 결혼식 장소",
+    "zh-CN": "Wilderness Hotel Muotka，拉普兰婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/wilderness-hotel-inari",
+  "ogImage": "/og/venues-wilderness-hotel-inari.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-wilderness-hotel-inari-1600.webp",
+   "line": "Wilderness Hotel Inari, wedding venue in Lapland",
+   "lineFi": "Wilderness Hotel Inari, häät ja hääpaikka Lapissa",
+   "lines": {
+    "sv": "Wilderness Hotel Inari, bröllopsplats i Lappland",
+    "de": "Wilderness Hotel Inari, Hochzeitslocation in Lappland",
+    "fr": "Wilderness Hotel Inari, lieu de mariage en Laponie",
+    "it": "Wilderness Hotel Inari, location per matrimoni in Lapponia",
+    "nl": "Wilderness Hotel Inari, trouwlocatie in Lapland",
+    "es": "Wilderness Hotel Inari, lugar para bodas en Laponia",
+    "pt-BR": "Wilderness Hotel Inari, local de casamento na Lapônia",
+    "ja": "Wilderness Hotel Inari、ラップランドの結婚式会場",
+    "ko": "Wilderness Hotel Inari, 라플란드 결혼식 장소",
+    "zh-CN": "Wilderness Hotel Inari，拉普兰婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/wilderness-hotel-juutua",
+  "ogImage": "/og/venues-wilderness-hotel-juutua.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-wilderness-hotel-juutua-1600.webp",
+   "line": "Wilderness Hotel Juutua, wedding venue in Inari",
+   "lineFi": "Wilderness Hotel Juutua, häät ja hääpaikka Inarissa",
+   "lines": {
+    "sv": "Wilderness Hotel Juutua, bröllopsplats i Enare",
+    "de": "Wilderness Hotel Juutua, Hochzeitslocation in Inari",
+    "fr": "Wilderness Hotel Juutua, lieu de mariage à Inari",
+    "it": "Wilderness Hotel Juutua, location per matrimoni a Inari",
+    "nl": "Wilderness Hotel Juutua, trouwlocatie in Inari",
+    "es": "Wilderness Hotel Juutua, lugar para bodas en Inari",
+    "pt-BR": "Wilderness Hotel Juutua, local de casamento em Inari",
+    "ja": "Wilderness Hotel Juutua、イナリの結婚式会場",
+    "ko": "Wilderness Hotel Juutua, 이나리 결혼식 장소",
+    "zh-CN": "Wilderness Hotel Juutua，伊纳里婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/northern-lights-village-saariselka",
+  "ogImage": "/og/venues-northern-lights-village-saariselka.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-northern-lights-village-saariselka-1024.webp",
+   "line": "Northern Lights Village Saariselkä, wedding venue",
+   "lineFi": "Northern Lights Village Saariselkä, häät ja hääpaikka",
+   "lines": {
+    "sv": "Northern Lights Village Saariselkä, bröllopsplats",
+    "de": "Northern Lights Village Saariselkä, Hochzeitslocation",
+    "fr": "Northern Lights Village Saariselkä, lieu de mariage",
+    "it": "Northern Lights Village Saariselkä, location per matrimoni",
+    "nl": "Northern Lights Village Saariselkä, trouwlocatie",
+    "es": "Northern Lights Village Saariselkä, lugar para bodas",
+    "pt-BR": "Northern Lights Village Saariselkä, local de casamento",
+    "ja": "Northern Lights Village Saariselkä、結婚式会場",
+    "ko": "Northern Lights Village Saariselkä, 결혼식 장소",
+    "zh-CN": "Northern Lights Village Saariselkä，婚礼场地"
+   },
+   "focus": "50% 85%"
+  }
+ },
+ {
+  "path": "/venues/northern-lights-village-levi",
+  "ogImage": "/og/venues-northern-lights-village-levi.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-northern-lights-village-levi-1600.webp",
+   "line": "Northern Lights Village Levi, wedding venue",
+   "lineFi": "Northern Lights Village Levi, häät ja hääpaikka",
+   "lines": {
+    "sv": "Northern Lights Village Levi, bröllopsplats",
+    "de": "Northern Lights Village Levi, Hochzeitslocation",
+    "fr": "Northern Lights Village Levi, lieu de mariage",
+    "it": "Northern Lights Village Levi, location per matrimoni",
+    "nl": "Northern Lights Village Levi, trouwlocatie",
+    "es": "Northern Lights Village Levi, lugar para bodas",
+    "pt-BR": "Northern Lights Village Levi, local de casamento",
+    "ja": "Northern Lights Village Levi、結婚式会場",
+    "ko": "Northern Lights Village Levi, 결혼식 장소",
+    "zh-CN": "Northern Lights Village Levi，婚礼场地"
+   },
+   "focus": "50% 92%"
+  }
+ },
+ {
+  "path": "/venues/hotelli-hullu-poro",
+  "ogImage": "/og/venues-hotelli-hullu-poro.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-hotelli-hullu-poro-1024.webp",
+   "line": "Hotelli Hullu Poro, wedding venue in Levi",
+   "lineFi": "Hotelli Hullu Poro, häät ja hääpaikka Levillä",
+   "lines": {
+    "sv": "Hotelli Hullu Poro, bröllopsplats i Levi",
+    "de": "Hotelli Hullu Poro, Hochzeitslocation in Levi",
+    "fr": "Hotelli Hullu Poro, lieu de mariage à Levi",
+    "it": "Hotelli Hullu Poro, location per matrimoni a Levi",
+    "nl": "Hotelli Hullu Poro, trouwlocatie in Levi",
+    "es": "Hotelli Hullu Poro, lugar para bodas en Levi",
+    "pt-BR": "Hotelli Hullu Poro, local de casamento em Levi",
+    "ja": "Hotelli Hullu Poro、レヴィの結婚式会場",
+    "ko": "Hotelli Hullu Poro, 레비 결혼식 장소",
+    "zh-CN": "Hotelli Hullu Poro，莱维婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/levi-panorama",
+  "ogImage": "/og/venues-levi-panorama.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-levi-panorama-1000.webp",
+   "line": "Hotel Levi Panorama, wedding venue in Lapland",
+   "lineFi": "Hotel Levi Panorama, häät ja hääpaikka Lapissa",
+   "lines": {
+    "sv": "Hotel Levi Panorama, bröllopsplats i Lappland",
+    "de": "Hotel Levi Panorama, Hochzeitslocation in Lappland",
+    "fr": "Hotel Levi Panorama, lieu de mariage en Laponie",
+    "it": "Hotel Levi Panorama, location per matrimoni in Lapponia",
+    "nl": "Hotel Levi Panorama, trouwlocatie in Lapland",
+    "es": "Hotel Levi Panorama, lugar para bodas en Laponia",
+    "pt-BR": "Hotel Levi Panorama, local de casamento na Lapônia",
+    "ja": "Hotel Levi Panorama、ラップランドの結婚式会場",
+    "ko": "Hotel Levi Panorama, 라플란드 결혼식 장소",
+    "zh-CN": "Hotel Levi Panorama，拉普兰婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/lapland-hotels-saaga",
+  "ogImage": "/og/venues-lapland-hotels-saaga.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-lapland-hotels-saaga-1600.webp",
+   "line": "Lapland Hotels Saaga, wedding venue in Ylläs",
+   "lineFi": "Lapland Hotels Saaga, häät ja hääpaikka Ylläksellä",
+   "lines": {
+    "sv": "Lapland Hotels Saaga, bröllopsplats i Ylläs",
+    "de": "Lapland Hotels Saaga, Hochzeitslocation in Ylläs",
+    "fr": "Lapland Hotels Saaga, lieu de mariage à Ylläs",
+    "it": "Lapland Hotels Saaga, location per matrimoni a Ylläs",
+    "nl": "Lapland Hotels Saaga, trouwlocatie in Ylläs",
+    "es": "Lapland Hotels Saaga, lugar para bodas en Ylläs",
+    "pt-BR": "Lapland Hotels Saaga, local de casamento em Ylläs",
+    "ja": "Lapland Hotels Saaga、ユッラスの結婚式会場",
+    "ko": "Lapland Hotels Saaga, 윌래스 결혼식 장소",
+    "zh-CN": "Lapland Hotels Saaga，于拉斯婚礼场地"
+   },
+   "focus": "50% 78%"
+  }
+ },
+ {
+  "path": "/venues/tundrea-kilpisjarvi",
+  "ogImage": "/og/venues-tundrea-kilpisjarvi.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-tundrea-kilpisjarvi-1440.webp",
+   "line": "Tundrea Kilpisjärvi, wedding venue in Lapland",
+   "lineFi": "Tundrea Kilpisjärvi, häät ja hääpaikka Lapissa",
+   "lines": {
+    "sv": "Tundrea Kilpisjärvi, bröllopsplats i Lappland",
+    "de": "Tundrea Kilpisjärvi, Hochzeitslocation in Lappland",
+    "fr": "Tundrea Kilpisjärvi, lieu de mariage en Laponie",
+    "it": "Tundrea Kilpisjärvi, location per matrimoni in Lapponia",
+    "nl": "Tundrea Kilpisjärvi, trouwlocatie in Lapland",
+    "es": "Tundrea Kilpisjärvi, lugar para bodas en Laponia",
+    "pt-BR": "Tundrea Kilpisjärvi, local de casamento na Lapônia",
+    "ja": "Tundrea Kilpisjärvi、ラップランドの結婚式会場",
+    "ko": "Tundrea Kilpisjärvi, 라플란드 결혼식 장소",
+    "zh-CN": "Tundrea Kilpisjärvi，拉普兰婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/santas-hotel-aurora",
+  "ogImage": "/og/venues-santas-hotel-aurora.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-santas-hotel-aurora-640.webp",
+   "line": "Santa’s Hotel Aurora, wedding venue in Luosto",
+   "lineFi": "Santa’s Hotel Aurora, häät ja hääpaikka Luostolla",
+   "lines": {
+    "sv": "Santa’s Hotel Aurora, bröllopsplats i Luosto",
+    "de": "Santa’s Hotel Aurora, Hochzeitslocation in Luosto",
+    "fr": "Santa’s Hotel Aurora, lieu de mariage à Luosto",
+    "it": "Santa’s Hotel Aurora, location per matrimoni a Luosto",
+    "nl": "Santa’s Hotel Aurora, trouwlocatie in Luosto",
+    "es": "Santa’s Hotel Aurora, lugar para bodas en Luosto",
+    "pt-BR": "Santa’s Hotel Aurora, local de casamento em Luosto",
+    "ja": "Santa’s Hotel Aurora、ルオストの結婚式会場",
+    "ko": "Santa’s Hotel Aurora, 루오스토 결혼식 장소",
+    "zh-CN": "Santa’s Hotel Aurora，卢奥斯托婚礼场地"
+   },
+   "focus": "50% 70%"
+  }
+ },
+ {
+  "path": "/venues/lapland-hotels-luostotunturi",
+  "ogImage": "/og/venues-lapland-hotels-luostotunturi.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-lapland-hotels-luostotunturi-1600.webp",
+   "line": "Lapland Hotels Luostotunturi, wedding venue in Lapland",
+   "lineFi": "Lapland Hotels Luostotunturi, häät ja hääpaikka Lapissa",
+   "lines": {
+    "sv": "Lapland Hotels Luostotunturi, bröllopsplats i Lappland",
+    "de": "Lapland Hotels Luostotunturi, Hochzeitslocation in Lappland",
+    "fr": "Lapland Hotels Luostotunturi, lieu de mariage en Laponie",
+    "it": "Lapland Hotels Luostotunturi, location di nozze in Lapponia",
+    "nl": "Lapland Hotels Luostotunturi, trouwlocatie in Lapland",
+    "es": "Lapland Hotels Luostotunturi, lugar para bodas en Laponia",
+    "pt-BR": "Lapland Hotels Luostotunturi, local de casamento na Lapônia",
+    "ja": "Lapland Hotels Luostotunturi、ラップランドの結婚式会場",
+    "ko": "Lapland Hotels Luostotunturi, 라플란드 결혼식 장소",
+    "zh-CN": "Lapland Hotels Luostotunturi，拉普兰婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/venues/nova-skyland",
+  "ogImage": "/og/venues-nova-skyland.jpg",
+  "ogCard": {
+   "hero": "/images/k/venue-nova-skyland-1000.webp",
+   "line": "Nova Skyland Hotel, wedding venue in Rovaniemi",
+   "lineFi": "Nova Skyland Hotel, häät ja hääpaikka Rovaniemellä",
+   "lines": {
+    "sv": "Nova Skyland Hotel, bröllopsplats i Rovaniemi",
+    "de": "Nova Skyland Hotel, Hochzeitslocation in Rovaniemi",
+    "fr": "Nova Skyland Hotel, lieu de mariage à Rovaniemi",
+    "it": "Nova Skyland Hotel, location per matrimoni a Rovaniemi",
+    "nl": "Nova Skyland Hotel, trouwlocatie in Rovaniemi",
+    "es": "Nova Skyland Hotel, lugar para bodas en Rovaniemi",
+    "pt-BR": "Nova Skyland Hotel, local de casamento em Rovaniemi",
+    "ja": "Nova Skyland Hotel、ロヴァニエミの結婚式会場",
+    "ko": "Nova Skyland Hotel, 로바니에미 결혼식 장소",
+    "zh-CN": "Nova Skyland Hotel，罗瓦涅米婚礼场地"
+   }
+  }
+ },
+ {
+  "path": "/traditions",
+  "ogImage": "/og/traditions.jpg",
+  "ogCard": {
+   "hero": "/images/k/rovaniemi-wedding-1930-868.webp",
+   "line": "Finnish wedding traditions",
+   "lineFi": "Hääperinteet",
+   "lines": {
+    "sv": "Finska bröllopstraditioner\nBrudbastu, vals och brudkrona",
+    "de": "Finnische Hochzeitsbräuche\nBrautsauna, Walzer und Krone",
+    "fr": "Traditions de mariage finlandaises",
+    "it": "Tradizioni nuziali finlandesi\nSauna, valzer e corona",
+    "nl": "Finse bruiloftstradities\nBruidssauna, wals en bruidskroon",
+    "es": "Tradiciones de boda finlandesas\nSauna, vals y corona",
+    "pt-BR": "Tradições de casamento finlandesas",
+    "ja": "フィンランドの結婚式の伝統\n花嫁サウナ、ワルツ、花嫁の冠",
+    "ko": "핀란드 결혼 전통",
+    "zh-CN": "芬兰婚礼传统\n新娘桑拿、婚礼华尔兹与新娘冠"
+   },
+   "focus": "50% 32%"
+  }
+ },
+ {
+  "path": "/privacy",
+  "ogImage": "/og/privacy.jpg",
+  "ogCard": {
+   "hero": "/images/k/road-955-winter-sun-1200.webp",
+   "line": "Privacy policy",
+   "lineFi": "Tietosuojaseloste",
+   "lines": {
+    "sv": "Integritetspolicy",
+    "de": "Datenschutzerklärung",
+    "fr": "Politique de confidentialité",
+    "it": "Informativa sulla privacy",
+    "nl": "Privacyverklaring",
+    "es": "Política de privacidad",
+    "pt-BR": "Política de privacidade",
+    "ja": "プライバシーポリシー",
+    "ko": "개인정보 처리방침",
+    "zh-CN": "隐私政策"
+   }
+  }
+ },
+ {
+  "path": "/terms",
+  "ogImage": "/og/terms.jpg",
+  "ogCard": {
+   "hero": "/images/k/pallastunturi-winter-2400.webp",
+   "line": "Terms of use",
+   "lineFi": "Käyttöehdot",
+   "lines": {
+    "sv": "Användarvillkor",
+    "de": "Nutzungsbedingungen",
+    "fr": "Conditions d’utilisation",
+    "it": "Condizioni d’uso",
+    "nl": "Gebruiksvoorwaarden",
+    "es": "Términos de uso",
+    "pt-BR": "Termos de uso",
+    "ja": "利用規約",
+    "ko": "이용약관",
+    "zh-CN": "使用条款"
+   }
+  }
+ },
+ {
+  "path": "/cookie-policy",
+  "ogImage": "/og/cookie-policy.jpg",
+  "ogCard": {
+   "hero": "/images/k/airport-terminal-winter-1200.webp",
+   "line": "Cookie policy",
+   "lineFi": "Evästekäytäntö",
+   "lines": {
+    "sv": "Cookiepolicy",
+    "de": "Cookie-Richtlinie",
+    "fr": "Politique relative aux cookies",
+    "it": "Informativa sui cookie",
+    "nl": "Cookiebeleid",
+    "es": "Política de cookies y consentimiento",
+    "pt-BR": "Política de cookies",
+    "ja": "クッキーポリシー",
+    "ko": "쿠키 정책",
+    "zh-CN": "Cookie 政策"
+   }
+  }
+ }
+]
