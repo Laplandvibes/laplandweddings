@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import PageHero from '../components/PageHero';
+import { googleReviewsUrl } from '../data/googleReviews';
 import SEO from '../components/SEO';
 import LeadForm from '../components/LeadForm';
 import L from '../components/L';
@@ -141,6 +142,13 @@ const PAIKASSA: Record<string, string> = {
   Kittilä: 'Kittilässä', Rovaniemi: 'Rovaniemellä', Saariselkä: 'Saariselällä', Levi: 'Levillä', Inari: 'Inarissa', Ylläs: 'Ylläksellä', Kilpisjärvi: 'Kilpisjärvellä', Luosto: 'Luostolla',
 };
 
+/** Arvostelut luetaan Googlesta itsestään. Omalla sivulla luku vanhenisi (Hero 25.12.2026: vanhat tähdet pois). */
+const ARVOSTELUT: Localized<string> = {
+  fi: 'Lue arvostelut Googlessa', en: 'Read the reviews on Google', de: 'Bewertungen auf Google lesen', ja: 'Googleで口コミを読む', es: 'Leer las reseñas en Google',
+  'pt-BR': 'Ler as avaliações no Google', 'zh-CN': '在Google上阅读评价', ko: 'Google에서 리뷰 읽기', fr: 'Lire les avis sur Google', it: 'Leggete le recensioni su Google',
+  nl: 'Lees de beoordelingen op Google', sv: 'Läs omdömena på Google',
+};
+
 export default function VenuePage() {
   const { slug } = useParams<{ slug: string }>();
   const { lang, dataLang, tr } = useLang();
@@ -192,6 +200,7 @@ export default function VenuePage() {
           <section className="wd-paneeli">
             <h3>{vt('venueOffers')}</h3>
             <Pallot rivit={v.features[dataLang]} />
+            {v.googlePlaceId && <p className="wd-arviolinkki"><a href={googleReviewsUrl(v.googlePlaceId)} target="_blank" rel="nofollow noopener" className="wd-linkki">{pickLocalized(ARVOSTELUT, lang)}</a></p>}
           </section>
           <section className="wd-paneeli">
             <h3>{vt('weddingSpaces')}</h3>
