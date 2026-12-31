@@ -30,7 +30,7 @@ export const HAAT_ARVO: Record<'jarjestaa' | 'kysymme', Localized<string>> = {
     fr: 'Organisés par l’hôtel',
     it: 'Li organizza l’hotel',
     nl: 'Het hotel verzorgt ze',
-    sv: 'Hotellet ordnar',
+    sv: 'Ordnas av hotellet',
   },
   kysymme: {
     fi: 'Kysymme hotellilta',
@@ -51,11 +51,11 @@ export const HAAT_ARVO: Record<'jarjestaa' | 'kysymme', Localized<string>> = {
 /** Etusivun ja hääpaikkalistan johdanto. Luvut tarkistetaan rakennuksessa (scripts/prerender-meta.mjs). */
 export const HAAJOHDANTO: Localized<string> = {
   fi: '19 hotellia ja paikkaa. Seitsemän järjestää häitä itse. Muilta kysymme puolestanne, onnistuvatko häät.',
-  en: '19 hotels and places. Seven of them arrange weddings themselves. We ask the others for you whether a wedding is possible.',
+  en: '19 hotels and places. Seven of them arrange weddings themselves. At the others, we ask on your behalf whether a wedding is possible.',
   de: '19 Hotels und Orte. Sieben richten selbst Hochzeiten aus. Bei den anderen fragen wir für Sie nach, ob eine Hochzeit möglich ist.',
   ja: '19のホテルと会場。7か所は自ら結婚式を手配しています。ほかの施設には、結婚式ができるかどうかを私たちが代わりに確認します。',
-  es: '19 hoteles y lugares. Siete organizan bodas ellos mismos. A los demás les preguntamos por ustedes si es posible celebrar una boda.',
-  'pt-BR': '19 hotéis e lugares. Sete organizam casamentos por conta própria. Aos outros, perguntamos por vocês se é possível fazer um casamento.',
+  es: '19 hoteles y lugares. Siete organizan bodas ellos mismos. En los demás, consultamos en su nombre si es posible celebrar una boda.',
+  'pt-BR': '19 hotéis e lugares. Sete organizam casamentos por conta própria. Nos demais, consultamos para vocês se é possível fazer um casamento.',
   'zh-CN': '19家酒店和场地。其中7家自己承办婚礼。其他酒店能否举行婚礼，由我们替你们询问。',
   ko: '호텔과 장소 19곳입니다. 7곳은 직접 결혼식을 진행합니다. 나머지는 결혼식이 가능한지 저희가 대신 문의해 드립니다.',
   fr: '19 hôtels et lieux. Sept organisent eux-mêmes des mariages. Pour les autres, nous demandons à votre place si un mariage est possible.',
@@ -67,14 +67,14 @@ export const HAAJOHDANTO: Localized<string> = {
 /** Hotellisivulla, kun hotelli ei kerro järjestävänsä häitä. */
 export const KYSYMME_LAUSE: Localized<string> = {
   fi: 'Kysymme hotellilta puolestanne, onnistuvatko häät.',
-  en: 'We ask the hotel for you whether a wedding is possible.',
+  en: 'We ask the hotel on your behalf whether a wedding is possible.',
   de: 'Wir fragen für Sie beim Hotel nach, ob eine Hochzeit möglich ist.',
   ja: '結婚式ができるかどうか、私たちが代わりにホテルに確認します。',
-  es: 'Preguntamos al hotel por ustedes si es posible celebrar una boda.',
-  'pt-BR': 'Perguntamos ao hotel por vocês se é possível fazer um casamento.',
+  es: 'Consultamos al hotel en su nombre si es posible celebrar una boda.',
+  'pt-BR': 'Em nome de vocês, consultamos o hotel para saber se é possível fazer um casamento.',
   'zh-CN': '能否举行婚礼，由我们替你们向酒店询问。',
   ko: '결혼식이 가능한지 저희가 대신 호텔에 문의해 드립니다.',
-  fr: 'Nous demandons à l’hôtel à votre place si un mariage est possible.',
+  fr: 'Nous demandons pour vous à l’hôtel si un mariage est possible.',
   it: 'Chiediamo noi all’hotel per voi se un matrimonio è possibile.',
   nl: 'Wij vragen voor u bij het hotel na of een bruiloft mogelijk is.',
   sv: 'Vi frågar hotellet åt er om ett bröllop är möjligt.',

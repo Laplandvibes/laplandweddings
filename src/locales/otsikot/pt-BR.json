@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Locais para casamento na Lapônia. Capelas de gelo e hotéis",
-  "description": "19 hotéis e lugares na Lapônia. Kakslauttanen, Arctic SnowHotel e outros cinco organizam casamentos. Aos demais, perguntamos por vocês.",
+  "description": "19 hotéis e lugares na Lapônia. Kakslauttanen, Arctic SnowHotel e outros cinco organizam casamentos. Nos demais, consultamos para vocês.",
   "h1": "Locais para casamento na Lapônia",
   "jako": "Locais para casamento na Lapônia / Capelas de gelo e hotéis"
  },
@@ -127,7 +127,7 @@
  },
  "/venues/apukka-resort": {
   "title": "Apukka Resort. Perguntamos sobre casamentos",
-  "description": "Apukka Resort, hotel em Rovaniemi. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Apukka Resort, hotel em Rovaniemi. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Apukka Resort, hotel em Rovaniemi",
   "jako": "Apukka Resort, hotel em Rovaniemi"
  },
@@ -139,7 +139,7 @@
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Perguntamos sobre casamentos",
-  "description": "Arctic TreeHouse Hotel, hotel em Rovaniemi. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Arctic TreeHouse Hotel, hotel em Rovaniemi. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Arctic TreeHouse Hotel, hotel em Rovaniemi",
   "jako": "Arctic TreeHouse Hotel, hotel em Rovaniemi"
  },
@@ -157,13 +157,13 @@
  },
  "/venues/lapland-hotels-luostotunturi": {
   "title": "Lapland Hotels Luostotunturi. Perguntamos sobre casamentos",
-  "description": "Lapland Hotels Luostotunturi, hotel em Luosto. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Lapland Hotels Luostotunturi, hotel em Luosto. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Lapland Hotels Luostotunturi, hotel em Luosto",
   "jako": "Lapland Hotels Luostotunturi, hotel em Luosto"
  },
  "/venues/lapland-hotels-saaga": {
   "title": "Lapland Hotels Saaga. Perguntamos sobre casamentos",
-  "description": "Lapland Hotels Saaga, hotel em Ylläs. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Lapland Hotels Saaga, hotel em Ylläs. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Lapland Hotels Saaga, hotel em Ylläs",
   "jako": "Lapland Hotels Saaga, hotel em Ylläs"
  },
@@ -175,7 +175,7 @@
  },
  "/venues/levin-iglut": {
   "title": "Levin Iglut. Perguntamos sobre casamentos",
-  "description": "Levin Iglut, hotel em Levi. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Levin Iglut, hotel em Levi. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Levin Iglut, hotel em Levi",
   "jako": "Levin Iglut, hotel em Levi"
  },
@@ -187,25 +187,25 @@
  },
  "/venues/northern-lights-village-levi": {
   "title": "Northern Lights Village Levi. Perguntamos sobre casamentos",
-  "description": "Northern Lights Village Levi, hotel em Levi. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Northern Lights Village Levi, hotel em Levi. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Northern Lights Village Levi, hotel em Levi",
   "jako": "Northern Lights Village Levi, hotel em Levi"
  },
  "/venues/northern-lights-village-saariselka": {
   "title": "Northern Lights Village Saariselkä. Casamento? Perguntamos",
-  "description": "Northern Lights Village Saariselkä, hotel em Saariselkä. Perguntamos por vocês se é possível fazer um casamento.",
+  "description": "Northern Lights Village Saariselkä, hotel em Saariselkä. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Northern Lights Village Saariselkä, hotel em Saariselkä",
   "jako": "Northern Lights Village Saariselkä, hotel em Saariselkä"
  },
  "/venues/nova-skyland": {
   "title": "Nova Skyland Hotel. Perguntamos sobre casamentos",
-  "description": "Nova Skyland Hotel, hotel em Rovaniemi. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Nova Skyland Hotel, hotel em Rovaniemi. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Nova Skyland Hotel, hotel em Rovaniemi",
   "jako": "Nova Skyland Hotel, hotel em Rovaniemi"
  },
  "/venues/santas-hotel-aurora": {
   "title": "Santa’s Hotel Aurora. Perguntamos sobre casamentos",
-  "description": "Santa’s Hotel Aurora, hotel em Luosto. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Santa’s Hotel Aurora, hotel em Luosto. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Santa’s Hotel Aurora, hotel em Luosto",
   "jako": "Santa’s Hotel Aurora, hotel em Luosto"
  },
@@ -223,19 +223,19 @@
  },
  "/venues/wilderness-hotel-inari": {
   "title": "Wilderness Hotel Inari. Perguntamos sobre casamentos",
-  "description": "Wilderness Hotel Inari, hotel em Inari. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Wilderness Hotel Inari, hotel em Inari. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Wilderness Hotel Inari, hotel em Inari",
   "jako": "Wilderness Hotel Inari, hotel em Inari"
  },
  "/venues/wilderness-hotel-juutua": {
   "title": "Wilderness Hotel Juutua. Perguntamos sobre casamentos",
-  "description": "Wilderness Hotel Juutua, hotel em Inari. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Wilderness Hotel Juutua, hotel em Inari. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Wilderness Hotel Juutua, hotel em Inari",
   "jako": "Wilderness Hotel Juutua, hotel em Inari"
  },
  "/venues/wilderness-hotel-muotka": {
   "title": "Wilderness Hotel Muotka. Perguntamos sobre casamentos",
-  "description": "Wilderness Hotel Muotka, hotel em Saariselkä. Perguntamos por vocês se é possível fazer um casamento. Vejam os espaços, os convidados e o funcionamento.",
+  "description": "Wilderness Hotel Muotka, hotel em Saariselkä. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Wilderness Hotel Muotka, hotel em Saariselkä",
   "jako": "Wilderness Hotel Muotka, hotel em Saariselkä"
  },

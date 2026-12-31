@@ -808,7 +808,7 @@ function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; greetin
   // banned in LV copy.
   const ctaP = isFi
     ? '19 hotellia ja paikkaa. Seitsemän järjestää häitä itse, muilta kysymme puolestanne, onnistuvatko häät.'
-    : '19 hotels and places. Seven of them arrange weddings themselves, and we ask the others for you whether a wedding is possible.';
+    : '19 hotels and places. Seven of them arrange weddings themselves. At the others, we ask on your behalf whether a wedding is possible.';
   const ctaButton = isFi ? 'Katsokaa hotellit' : 'Browse venues';
 
   const ps = isFi

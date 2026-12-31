@@ -25,7 +25,7 @@ const VIEW: Localized<string> = {
   'zh-CN': '查看详情',
   ko: '자세히 보기',
   fr: 'Voir les détails',
-  it: 'Vedete i dettagli',
+  it: 'Scoprite i dettagli',
   nl: 'Bekijk de gegevens',
   sv: 'Se detaljer',
 };

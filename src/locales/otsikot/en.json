@@ -127,7 +127,7 @@
  },
  "/venues/apukka-resort": {
   "title": "Apukka Resort. We Ask the Hotel About Weddings",
-  "description": "Apukka Resort, hotel in Rovaniemi. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Apukka Resort, hotel in Rovaniemi. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Apukka Resort, hotel in Rovaniemi",
   "jako": "Apukka Resort, hotel in Rovaniemi"
  },
@@ -139,7 +139,7 @@
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. We Ask the Hotel About Weddings",
-  "description": "Arctic TreeHouse Hotel, hotel in Rovaniemi. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Arctic TreeHouse Hotel, hotel in Rovaniemi. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Arctic TreeHouse Hotel, hotel in Rovaniemi",
   "jako": "Arctic TreeHouse Hotel, hotel in Rovaniemi"
  },
@@ -157,13 +157,13 @@
  },
  "/venues/lapland-hotels-luostotunturi": {
   "title": "Lapland Hotels Luostotunturi. We Ask About Weddings",
-  "description": "Lapland Hotels Luostotunturi, hotel in Luosto. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Lapland Hotels Luostotunturi, hotel in Luosto. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Lapland Hotels Luostotunturi, hotel in Luosto",
   "jako": "Lapland Hotels Luostotunturi, hotel in Luosto"
  },
  "/venues/lapland-hotels-saaga": {
   "title": "Lapland Hotels Saaga. We Ask the Hotel About Weddings",
-  "description": "Lapland Hotels Saaga, hotel in Ylläs. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Lapland Hotels Saaga, hotel in Ylläs. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Lapland Hotels Saaga, hotel in Ylläs",
   "jako": "Lapland Hotels Saaga, hotel in Ylläs"
  },
@@ -175,7 +175,7 @@
  },
  "/venues/levin-iglut": {
   "title": "Levin Iglut. We Ask the Hotel About Weddings",
-  "description": "Levin Iglut, hotel in Levi. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Levin Iglut, hotel in Levi. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Levin Iglut, hotel in Levi",
   "jako": "Levin Iglut, hotel in Levi"
  },
@@ -187,25 +187,25 @@
  },
  "/venues/northern-lights-village-levi": {
   "title": "Northern Lights Village Levi. We Ask About Weddings",
-  "description": "Northern Lights Village Levi, hotel in Levi. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Northern Lights Village Levi, hotel in Levi. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Northern Lights Village Levi, hotel in Levi",
   "jako": "Northern Lights Village Levi, hotel in Levi"
  },
  "/venues/northern-lights-village-saariselka": {
   "title": "Northern Lights Village Saariselkä. We Ask About Weddings",
-  "description": "Northern Lights Village Saariselkä, hotel in Saariselkä. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Northern Lights Village Saariselkä, hotel in Saariselkä. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Northern Lights Village Saariselkä, hotel in Saariselkä",
   "jako": "Northern Lights Village Saariselkä, hotel in Saariselkä"
  },
  "/venues/nova-skyland": {
   "title": "Nova Skyland Hotel. We Ask the Hotel About Weddings",
-  "description": "Nova Skyland Hotel, hotel in Rovaniemi. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Nova Skyland Hotel, hotel in Rovaniemi. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Nova Skyland Hotel, hotel in Rovaniemi",
   "jako": "Nova Skyland Hotel, hotel in Rovaniemi"
  },
  "/venues/santas-hotel-aurora": {
   "title": "Santa’s Hotel Aurora. We Ask the Hotel About Weddings",
-  "description": "Santa’s Hotel Aurora, hotel in Luosto. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Santa’s Hotel Aurora, hotel in Luosto. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Santa’s Hotel Aurora, hotel in Luosto",
   "jako": "Santa’s Hotel Aurora, hotel in Luosto"
  },
@@ -223,19 +223,19 @@
  },
  "/venues/wilderness-hotel-inari": {
   "title": "Wilderness Hotel Inari. We Ask the Hotel About Weddings",
-  "description": "Wilderness Hotel Inari, hotel in Inari. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Wilderness Hotel Inari, hotel in Inari. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Wilderness Hotel Inari, hotel in Inari",
   "jako": "Wilderness Hotel Inari, hotel in Inari"
  },
  "/venues/wilderness-hotel-juutua": {
   "title": "Wilderness Hotel Juutua. We Ask the Hotel About Weddings",
-  "description": "Wilderness Hotel Juutua, hotel in Inari. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Wilderness Hotel Juutua, hotel in Inari. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Wilderness Hotel Juutua, hotel in Inari",
   "jako": "Wilderness Hotel Juutua, hotel in Inari"
  },
  "/venues/wilderness-hotel-muotka": {
   "title": "Wilderness Hotel Muotka. We Ask the Hotel About Weddings",
-  "description": "Wilderness Hotel Muotka, hotel in Saariselkä. We ask for you whether a wedding is possible. See the spaces, number of guests and opening times.",
+  "description": "Wilderness Hotel Muotka, hotel in Saariselkä. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Wilderness Hotel Muotka, hotel in Saariselkä",
   "jako": "Wilderness Hotel Muotka, hotel in Saariselkä"
  },
