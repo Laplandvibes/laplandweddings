@@ -660,14 +660,14 @@ export function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; 
 
   const valueProps = isFi
     ? [
-        ['Maksuton, eikä sido mihinkään', 'Ette maksa meille mitään. Jos varaatte häät kauttamme, hotelli voi maksaa meille palkkion. Sovimme siitä vain, jos hinta on teille sama kuin suoraan hotellilta.'],
+        ['Maksuton, eikä sido mihinkään', 'Ette maksa meille mitään, eikä kysely velvoita varaamaan.'],
         ['Vastaamme itse', shareOk
           ? 'Annoitte luvan, joten voimme lähettää toiveenne enintään kolmelle hotellille ja pyytää tarjouksen. Emme voi luvata, että hotelli vastaa tai että päivä on vapaa.'
           : 'Kerromme, mitkä paikat sopivat toiveisiinne ja mistä tarjouksia kannattaa pyytää. Emme lähetä tietojanne kenellekään ilman lupaanne.'],
         ['Tiedot lähteineen', 'Sivuston hinnat ja tiedot on luettu yritysten omilta sivuilta, ja lähde on merkitty.'],
       ]
     : [
-        ['Free and without commitment', 'You pay us nothing. If you book your wedding through us, the hotel may pay us a commission. We only agree to that when your price stays the same as booking directly.'],
+        ['Free and without commitment', 'You pay us nothing, and the enquiry does not commit you to booking.'],
         ['We reply ourselves', shareOk
           ? 'You gave us permission, so we can send your wishes to up to three hotels and ask for an offer. We cannot promise that a hotel replies or that your date is free.'
           : 'We tell you which venues fit your plans and where to ask for quotes. We send your details to no one without your permission.'],

@@ -4,7 +4,7 @@ import { weddingTypes } from '../data/weddingTypes';
 import { locations } from '../data/locations';
 import { pickLocalized, type Localized } from '../data/localized';
 import { lomakeTeksti, onSahkoposti } from '../data/lomakeTekstit';
-import { PALKKIOLAUSE, TARJOUSLUPA, VAPAAEHTOINEN } from '../data/palkkio';
+import { TARJOUSLUPA, VAPAAEHTOINEN } from '../data/palkkio';
 import { Kentta, Valinta, kuvaus } from './Kentta';
 import { Nuoli } from './evOsat';
 import L from './L';
@@ -365,7 +365,7 @@ export default function LeadForm({ presetWeddingType, presetLocation, presetVenu
           <input type="checkbox" name="shareWithHotels" value="yes" onFocus={trackStart} aria-describedby="lupa-ohje" />
           <span>{pickLocalized(TARJOUSLUPA, lang)}</span>
         </label>
-        <p id="lupa-ohje" className="wd-kentta-ohje">{pickLocalized(VAPAAEHTOINEN, lang)} {pickLocalized(PALKKIOLAUSE, lang)}</p>
+        <p id="lupa-ohje" className="wd-kentta-ohje">{pickLocalized(VAPAAEHTOINEN, lang)}</p>
       </div>
 
       <div className="wd-kentta">

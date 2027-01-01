@@ -11,7 +11,6 @@ import KuvienTekijat from '../components/KuvienTekijat';
 import Kuva, { RIVI_3 } from '../components/Kuva';
 import { Nuoli, Osio, Pallot } from '../components/evOsat';
 import { getVenueBySlug, venues } from '../data/venues';
-import { PALKKIOLAUSE } from '../data/palkkio';
 import { HAAT, HAAT_ARVO, KYSYMME_LAUSE, perakkain } from '../data/haatieto';
 import { venueAuki, venueKuva, venueTekijat } from '../lib/venueKuva';
 import { weddingTypes } from '../data/weddingTypes';
@@ -268,7 +267,6 @@ export default function VenuePage() {
               </div>
               <div className="wd-perus-toiminta">
                 {napit}
-                <p className="wd-pieni">{pickLocalized(PALKKIOLAUSE, lang)}</p>
               </div>
               <figure className="wd-perus-kuva">
                 <div><Kuva src={kuva.src} alt={kuva.alt} position={kuva.position} sizes="(min-width: 1024px) 480px, 94vw" eager /></div>
