@@ -19,6 +19,8 @@
  *   - Max 40 MB total payload (Resend hard limit)
  */
 
+import { escapeHtml, kirje, laatikko, linkki, nappi, numerot, otsikko, p, tiedot, valiotsikko } from '../_shared/kirje';
+
 interface Env {
   RESEND_API_KEY?: string;
   LEAD_FROM?: string;
@@ -42,15 +44,6 @@ const MAX_FILES = 5;
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;       // 5 MB
 const MAX_VIDEO_SIZE = 25 * 1024 * 1024;      // 25 MB
 const MAX_TOTAL_SIZE = 38 * 1024 * 1024;      // ~38 MB (leave headroom under Resend's 40 MB)
-
-function escapeHtml(s: string): string {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 function arrayBufferToBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
@@ -211,8 +204,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const greetingEn = firstName ? `Hello ${escapeHtml(firstName)}` : 'Thank you';
 
   const confirmSubject = langPref === 'fi'
-    ? 'Saimme tiedustelusi — LaplandWeddings'
-    : 'We received your enquiry — LaplandWeddings';
+    ? 'Hääkyselynne tuli perille'
+    : 'We received your wedding enquiry';
 
   const confirmHtml = renderConfirmEmail({ lang: langPref, shareOk, greeting: langPref === 'fi' ? greetingFi : greetingEn });
 
@@ -329,7 +322,7 @@ export function buildQualificationEmail(f: {
     flexFixed: ['fixed date', 'kiinteä päivä'],
     flexWeek: ['±1 week', '±1 viikko'],
     flexMonth: ['±1 month', '±1 kuukausi'],
-    flexAny: ['flexible — whenever auroras appear', 'joustava — kun revontulet näkyvät'],
+    flexAny: ['flexible, whenever auroras appear', 'joustava, kun revontulet näkyvät'],
   };
   const ceremonyReadable: Record<string, [string, string]> = {
     legal: ['legally binding in Finland', 'virallinen Suomessa'],
@@ -337,7 +330,7 @@ export function buildQualificationEmail(f: {
     unsure: ['still undecided', 'vielä auki'],
   };
   const coupleName = f.partnerName ? `${f.yourName} & ${f.partnerName}` : f.yourName;
-  const whereVal = [regionLabel, f.venue].filter(Boolean).join(' · ');
+  const whereVal = [regionLabel, f.venue].filter(Boolean).join(', ');
   const dateVal = f.preferredDate
     ? `${f.preferredDate}${flexReadable[f.flexibility] ? ` (${flexReadable[f.flexibility][isFi ? 1 : 0]})` : ''}`
     : rd(flexReadable, f.flexibility);
@@ -360,8 +353,8 @@ export function buildQualificationEmail(f: {
   // 1) What should the day include — always (the core qualifier).
   questions.push({
     full: li(
-      'Besides the ceremony itself, what would you like the day to include — a photographer, a dinner, huskies or reindeer, an aurora evening, a sauna?',
-      'Mitä toivoisitte päivän sisältävän vihkimisen lisäksi — valokuvaaja, illallinen, huskyt tai porot, revontuli-ilta, sauna?',
+      'Besides the ceremony itself, what would you like the day to include? For example a photographer, a dinner, huskies or reindeer, an aurora evening or a sauna.',
+      'Mitä toivoisitte päivän sisältävän vihkimisen lisäksi? Esimerkiksi valokuvaaja, illallinen, huskyt tai porot, revontuli-ilta tai sauna.',
     ),
     short: li('The day should include', 'Päivään toivomme'),
   });
@@ -372,8 +365,8 @@ export function buildQualificationEmail(f: {
   if (!hasGuests) {
     questions.push({
       full: li(
-        'How many of you will there be — just the two of you, or with guests (roughly how many)?',
-        'Kuinka monta teitä on — pelkästään te kaksi, vai vieraita mukana (suunnilleen kuinka monta)?',
+        'Will it be just the two of you, or will you have guests? A rough number is enough.',
+        'Tuletteko kahdestaan vai onko mukana vieraita? Suunnilleen riittää.',
       ),
       short: li('Guests (just us / about how many)', 'Vieraita (vain me / suunnilleen montako)'),
     });
@@ -383,26 +376,26 @@ export function buildQualificationEmail(f: {
   if (budgetLabel && accomIncluded) {
     questions.push({
       full: li(
-        `Your budget (${budgetLabel}) — is that for the wedding day itself, or the whole trip including flights and stay for everyone?`,
-        `Budjettinne (${budgetLabel}) — koskeeko se itse hääpäivää, vai koko matkaa lentoineen ja majoituksineen kaikille?`,
+        `Is your budget (${budgetLabel}) for the wedding day itself, or for the whole trip including flights and stay for everyone?`,
+        `Koskeeko budjettinne (${budgetLabel}) itse hääpäivää vai koko matkaa lentoineen ja majoituksineen kaikille?`,
       ),
       short: li('Budget is for (the wedding day / the whole trip)', 'Budjetti koskee (hääpäivää / koko matkaa)'),
     });
   } else if (budgetLabel && accomSeparate) {
     questions.push({
       full: li(
-        `Just to confirm: your budget (${budgetLabel}) is for the wedding itself, with travel and accommodation booked separately?`,
-        `Varmistetaan vielä: budjettinne (${budgetLabel}) koskee itse häitä, ja matkat ja majoitus hoituvat erikseen?`,
+        `Is your budget (${budgetLabel}) for the wedding itself, with travel and accommodation booked separately?`,
+        `Koskeeko budjettinne (${budgetLabel}) itse häitä, ja hoituvatko matkat ja majoitus erikseen?`,
       ),
       short: li('Budget is for the wedding only (yes / no)', 'Budjetti koskee vain häitä (kyllä / ei)'),
     });
   } else {
     questions.push({
       full: li(
-        'Do you have a rough budget range in mind — and should it include flights and accommodation?',
-        'Onko teillä suuntaa antavaa budjettihaarukkaa — ja sisältyisivätkö siihen lennot ja majoitus?',
+        'Do you have a rough budget in mind, and should it include flights and accommodation?',
+        'Minkä suuruinen budjetti teillä on suunnilleen, ja sisältyvätkö siihen lennot ja majoitus?',
       ),
-      short: li('Rough budget (and does it include flights + stay)', 'Budjettihaarukka (ja sisältyvätkö lennot + majoitus)'),
+      short: li('Rough budget, and does it include flights and stay', 'Budjetti, ja sisältyvätkö lennot ja majoitus'),
     });
   }
 
@@ -410,8 +403,8 @@ export function buildQualificationEmail(f: {
   if (!hasRegion) {
     questions.push({
       full: li(
-        'Is there a part of Lapland you are drawn to — Rovaniemi, Levi, Saariselkä, or somewhere quieter?',
-        'Vetääkö jokin Lapin kolkka puoleensa — Rovaniemi, Levi, Saariselkä vai jokin rauhallisempi paikka?',
+        'Is there a part of Lapland you are drawn to? For example Rovaniemi, Levi, Saariselkä or somewhere quieter.',
+        'Mikä osa Lappia kiinnostaa teitä eniten? Esimerkiksi Rovaniemi, Levi, Saariselkä tai jokin rauhallisempi paikka.',
       ),
       short: li('Preferred area', 'Toivottu alue'),
     });
@@ -423,7 +416,7 @@ export function buildQualificationEmail(f: {
       'Would you like a legally binding ceremony in Finland or a symbolic celebration? For a legal ceremony, the official requirements must be checked with Finland’s Digital and Population Data Services Agency.',
       'Haluatteko Suomessa laillisen vihkimisen vai symbolisen juhlahetken? Virallisen vihkimisen vaatimukset tarkistetaan Digi- ja väestötietovirastolta.',
     ),
-    short: li('Ceremony: legal or symbolic', 'Vihkiminen: virallinen vai symbolinen'),
+    short: li('Legal or symbolic ceremony', 'Virallinen vai symbolinen vihkiminen'),
   });
 
   // 6) Date firmness OR their story — whichever adds more.
@@ -433,16 +426,16 @@ export function buildQualificationEmail(f: {
         f.flexibility ? 'How many days would you like to stay in Lapland?' : `How flexible is your date (${f.preferredDate}), and how many days would you like to stay?`,
         f.flexibility ? 'Kuinka monta päivää haluaisitte viipyä Lapissa?' : `Joustaako ajankohtanne (${f.preferredDate}), ja kuinka monta päivää haluaisitte viipyä?`,
       ),
-      short: li('Date firmness + length of stay', 'Ajankohdan varmuus + matkan kesto'),
+      short: li('How flexible our date is, and how many days we stay', 'Ajankohdan jousto ja matkan kesto'),
     });
   }
   if ((f.message || '').trim().length < 80 && questions.length < 5) {
     questions.push({
       full: li(
-        'And tell us a little about you two — how do you picture the day feeling?',
-        'Ja kertokaa hieman itsestänne — miltä unelmienne hääpäivä tuntuisi?',
+        'Tell me a little about you two. How do you picture the day?',
+        'Kertokaa vähän itsestänne. Millaisen hääpäivän haluaisitte?',
       ),
-      short: li('About you two / your vision', 'Teistä kahdesta / visionne'),
+      short: li('About us and the day we want', 'Meistä ja hääpäivästä, jonka haluaisimme'),
     });
   }
 
@@ -450,14 +443,14 @@ export function buildQualificationEmail(f: {
 
   // Pre-filled reply template: one tap opens a compose window with numbered
   // blanks (mailto body). Short labels keep the URL well under client limits.
-  const replySubject = li('Answers — our Lapland wedding', 'Vastaukset — Lapin-häämme');
+  const replySubject = li('Answers about our Lapland wedding', 'Vastaukset häistämme Lapissa');
   const replyTemplate = qs.map((q, i) => `${i + 1}. ${q.short}:\n`).join('\n');
   // The recap rides along at the bottom of the reply so a submitted answer email
   // is self-contained (original enquiry + answers).
   const recapPlain = recap.map(([k, v]) => `${k}: ${v}`).join('\n');
   const recapDivider = li(
-    '— — — your enquiry, for reference (no need to edit) — — —',
-    '— — — tiedustelunne muistiksi (ei tarvitse muokata) — — —',
+    'Your enquiry, for reference (no need to edit)',
+    'Kyselynne muistiksi (ei tarvitse muokata)',
   );
   const mailtoBody =
     replyTemplate + '\n' + li('Anything else on your mind:', 'Muuta mielessä:') + '\n\n' +
@@ -468,16 +461,16 @@ export function buildQualificationEmail(f: {
     `&body=${encodeURIComponent(mailtoBody)}`;
   const answerCta = li('Answer the questions', 'Vastaa kysymyksiin');
   const answerHint = li(
-    'The button opens a reply with the questions pre-filled — or simply hit reply and answer in your own words.',
-    'Nappi avaa viestipohjan, jossa kysymykset ovat valmiina — tai vastaa yksinkertaisesti tähän viestiin omin sanoin.',
+    'The button opens a reply with the questions filled in. You can also just reply in your own words.',
+    'Napista aukeaa vastaus, jossa kysymykset ovat valmiina. Voitte myös vastata tähän viestiin omin sanoin.',
   );
 
   // Planning links — the network sites most useful while they wait.
   const planTitle = li('Helpful while you plan', 'Avuksi suunnitteluun');
   const planLinks: Array<[string, string, string]> = [
-    ['https://laplandstays.com', li('Stays', 'Majoitus'), li('glass igloos, cabins & hotels for you and your guests', 'lasi-iglut, mökit ja hotellit teille ja vieraillenne')],
-    ['https://laplandactivities.fi', li('Activities', 'Aktiviteetit'), li('huskies, reindeer, snowmobiles & aurora tours', 'huskyt, porot, moottorikelkat ja revontuliretket')],
-    ['https://laplandtransport.com', li('Getting there', 'Matkustaminen'), li('flights, transfers & getting around Lapland', 'lennot, siirtymät ja liikkuminen Lapissa')],
+    ['https://laplandstays.com', li('Stays', 'Majoitus'), li('Glass igloos, cabins and hotels for you and your guests', 'Lasi-iglut, mökit ja hotellit teille ja vieraillenne')],
+    ['https://laplandactivities.fi', li('Activities', 'Aktiviteetit'), li('Huskies, reindeer, snowmobiles and aurora tours', 'Huskyt, porot, moottorikelkat ja revontuliretket')],
+    ['https://laplandtransport.com', li('Getting there', 'Matkustaminen'), li('Flights, transfers and getting around Lapland', 'Lennot, siirtymät ja liikkuminen Lapissa')],
   ];
 
   const greeting = f.firstName
@@ -485,27 +478,27 @@ export function buildQualificationEmail(f: {
     : li('Hi,', 'Hei,');
 
   const opener = li(
-    'Thank you for telling us about your wedding plans. Your enquiry has arrived. This is an automatic acknowledgement; Vesa will read your message and reply personally.',
-    'Kiitos, että kerroitte hääsuunnitelmistanne. Viestinne on tullut perille. Tämä on automaattinen kuittaus. Vesa lukee viestinne ja vastaa henkilökohtaisesti.',
+    'Thank you for telling me about your wedding plans. This message is sent automatically, but I read your enquiry myself and reply to you personally.',
+    'Kiitos, että kerroitte hääsuunnitelmistanne. Tämä viesti lähtee automaattisesti, mutta luen kyselynne itse ja vastaan teille henkilökohtaisesti.',
   );
 
   const why = li(
-    'A few details will help Vesa suggest suitable options. You can answer in your own words:',
-    'Muutama lisätieto auttaa Vesaa ehdottamaan sopivia vaihtoehtoja. Voitte vastata omin sanoin:',
+    'A few more details help me suggest options that suit you.',
+    'Muutama lisätieto auttaa minua ehdottamaan teille sopivia vaihtoehtoja.',
   );
   const outro = li(
-    'You can reply directly to this email. Vesa will review your wishes and help you compare venues and services. Prices, availability and bookings are agreed directly with the providers.',
-    'Voitte vastata suoraan tähän viestiin. Vesa käy toiveenne läpi ja auttaa vertailemaan paikkoja ja palveluja. Hinnat, saatavuus ja varaukset sovitaan suoraan palveluntarjoajien kanssa.',
+    'I go through your wishes and help you compare venues and services. Prices, availability and bookings are agreed directly with the providers.',
+    'Käyn toiveenne läpi ja autan vertailemaan paikkoja ja palveluja. Hinnat, saatavuus ja varaukset sovitaan suoraan palveluntarjoajien kanssa.',
   );
   // Expectation management (Vesa 2026-07-10): the service language is English
   // (+ Finnish): say it out loud so no one expects a reply in e.g. German.
   const langNote = li(
-    'We reply in English and Finnish.',
-    'Vastaamme englanniksi ja suomeksi.',
+    'I reply in English and Finnish.',
+    'Vastaan suomeksi ja englanniksi.',
   );
   const subject = li(
-    'Your Lapland wedding — a few quick questions',
-    'Lapin-häänne — muutama nopea kysymys',
+    'A few questions about your Lapland wedding',
+    'Muutama kysymys häistänne Lapissa',
   );
 
   const text =
@@ -517,7 +510,7 @@ ${why}
 
 ${qs.map((q, i) => `${i + 1}. ${q.full}`).join('\n')}
 
-${li('To make answering easy, copy this, fill in the blanks and hit reply:', 'Vastaaminen helpoksi: kopioi tämä, täytä kohdat ja paina vastaa:')}
+${li('You can copy this into your reply and fill it in.', 'Voitte kopioida tämän vastaukseen ja täyttää kohdat.')}
 
 ${replyTemplate}
 ${recapDivider}
@@ -528,68 +521,34 @@ ${outro}
 ${langNote}
 
 ${planTitle}:
-${planLinks.map(([url, name, desc]) => `- ${name} — ${desc}: ${url}`).join('\n')}
+${planLinks.map(([url, name, desc]) => `${name}\n${desc}\n${url}`).join('\n')}
 
 ${li('Warmly,', 'Lämpimin terveisin,')}
 Vesa Pesola
-LaplandWeddings — ${li('part of the LaplandVibes network', 'osa LaplandVibes-verkostoa')}
-info@laplandvibes.com · laplandweddings.fi`;
+LaplandWeddings, ${li('part of the LaplandVibes network', 'osa LaplandVibes-verkostoa')}
+info@laplandvibes.com
+laplandweddings.fi`;
 
   const esc = escapeHtml;
-  const html = `<!doctype html>
-<html lang="${f.lang === 'fi' ? 'fi' : 'en'}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LaplandWeddings</title></head>
-<body style="margin:0;padding:0;background:#F6F8FB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#1F2937;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#F6F8FB;padding:24px 12px">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid #E2E8F0">
-        <tr><td style="background:#0F172A;padding:14px 28px">
-          <img src="https://laplandvibes.com/brand/email/laplandweddings-tummalle.png?v=20261115" width="136" height="14" alt="#LAPLANDWEDDINGS" style="display:inline-block;vertical-align:middle;border:0;outline:none;text-decoration:none;width:136px;height:14px;color:#EC4899;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;">
-        </td></tr>
-        <tr><td style="padding:26px 28px 8px;font-size:15px;line-height:1.65">
-          <p style="margin:0 0 14px">${esc(greeting)}</p>
-          <p style="margin:0 0 14px">${esc(opener)}</p>
-          <p style="margin:0 0 6px">${esc(why)}</p>
-          <ol style="margin:0 0 18px;padding-left:22px">
-            ${qs.map((q) => `<li style="margin:0 0 10px">${esc(q.full)}</li>`).join('\n            ')}
-          </ol>
-          <!-- Ready-made answer sheet: one tap opens a pre-filled reply -->
-          <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 8px"><tr>
-            <td style="border-radius:10px;background:#BE185D">
-              <a href="${mailtoHref}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:10px">${esc(answerCta)} →</a>
-            </td>
-          </tr></table>
-          <p style="margin:0 0 20px;font-size:13px;color:#64748B">${esc(answerHint)}</p>
-
-          <!-- Enquiry recap: rides along so a plain reply is a complete, forward-ready lead -->
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 20px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px">
-            <tr><td style="padding:12px 16px 4px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">${esc(li('Your enquiry so far', 'Tiedustelunne tähän mennessä'))}</td></tr>
-            <tr><td style="padding:0 16px 12px">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                ${recap.map(([k, v]) => `<tr><td style="padding:3px 0;width:96px;font-size:12px;color:#94A3B8;vertical-align:top">${esc(k)}</td><td style="padding:3px 0;font-size:13px;color:#334155;vertical-align:top">${esc(v)}</td></tr>`).join('\n                ')}
-              </table>
-            </td></tr>
-          </table>
-
-          <p style="margin:0 0 10px">${esc(outro)}</p>
-          <p style="margin:0 0 18px;font-size:13px;color:#64748B">${esc(langNote)}</p>
-
-          <!-- Planning links: stays / activities / transport -->
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 22px;background:#F6F8FB;border:1px solid #E2E8F0;border-radius:10px">
-            <tr><td style="padding:14px 18px 6px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#64748B">${esc(planTitle)}</td></tr>
-            ${planLinks.map(([url, name, desc]) => `<tr><td style="padding:4px 18px 10px;font-size:14px"><a href="${url}" style="color:#EC4899;font-weight:700;text-decoration:none">${esc(name)}</a> <span style="color:#475569">— ${esc(desc)}</span></td></tr>`).join('\n            ')}
-          </table>
-
-          <p style="margin:0 0 24px">${esc(li('Warmly,', 'Lämpimin terveisin,'))}<br>
-            <strong>Vesa Pesola</strong><br>
-            <span style="color:#64748B;font-size:13px">LaplandWeddings — ${esc(li('part of the LaplandVibes network', 'osa LaplandVibes-verkostoa'))}<br>
-            info@laplandvibes.com · laplandweddings.fi</span></p>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+  const html = kirje({
+    kieli: isFi ? 'fi' : 'en',
+    nimi: 'LaplandWeddings',
+    esi: esc(why),
+    sisalto:
+      p(esc(greeting)) + p(esc(opener)) + p(esc(why), 16, '#24324A', 18) +
+      numerot(qs.map((q) => esc(q.full))) +
+      // mailto avaa vastauksen, jossa kysymykset ovat valmiina
+      nappi(esc(answerCta), escapeHtml(mailtoHref), 12) +
+      p(esc(answerHint), 15, '#3F5068', 24) +
+      laatikko(valiotsikko(esc(li('What you told me', 'Tämän kerroitte'))) + tiedot(recap.map(([k, v]) => [esc(k), esc(v)]))) +
+      p(esc(outro), 16, '#24324A', 10) + p(esc(langNote), 16, '#24324A', 24) +
+      laatikko(valiotsikko(esc(planTitle)) + planLinks.map(([url, name, desc]) => p(`${linkki(esc(name), url)}<br>${esc(desc)}`, 15, '#24324A', 12)).join('')) +
+      p(`${esc(li('Warmly,', 'Lämpimin terveisin,'))}<br><strong style="color:#0F172A">Vesa Pesola</strong>`),
+    ala: [
+      `LaplandWeddings, ${esc(li('part of the LaplandVibes network', 'osa LaplandVibes-verkostoa'))}`,
+      `${linkki('laplandweddings.fi', isFi ? 'https://laplandweddings.fi/fi/' : 'https://laplandweddings.fi/')} &nbsp; ${linkki('info@laplandvibes.com', 'mailto:info@laplandvibes.com')}`,
+    ],
+  });
 
   return { subject, html, text };
 }
@@ -603,7 +562,7 @@ interface LeadEmailData {
   attachmentCount: number; totalSizeMb: number;
 }
 
-function renderLeadNotificationEmail(d: LeadEmailData): string {
+export function renderLeadNotificationEmail(d: LeadEmailData): string {
   const budgetLabels: Record<string, { label: string; tier: number }> = {
     budget1: { label: 'Under €5 000', tier: 1 },
     budget2: { label: '€5 000 – €15 000', tier: 2 },
@@ -634,9 +593,9 @@ function renderLeadNotificationEmail(d: LeadEmailData): string {
     'kilpisjarvi': 'Kilpisjärvi',
   };
   const ceremonyLabels: Record<string, string> = {
-    legal: 'Legally binding in Finland — needs DVV paperwork',
-    symbolic: 'Symbolic / blessing — no paperwork',
-    unsure: 'Not sure yet — wants advice',
+    legal: 'Legally binding in Finland, needs DVV paperwork',
+    symbolic: 'Symbolic or blessing, no paperwork',
+    unsure: 'Not sure yet, wants advice',
   };
   const accommodationLabels: Record<string, string> = {
     include: 'Include in budget',
@@ -644,10 +603,7 @@ function renderLeadNotificationEmail(d: LeadEmailData): string {
     unsure: 'Not sure',
   };
 
-  const budgetInfo = budgetLabels[d.budget] || { label: d.budget || '—', tier: 0 };
-  const tierColor = budgetInfo.tier >= 4 ? '#EC4899' : budgetInfo.tier >= 3 ? '#EC4899' : '#94A3B8';
-  const tierBadge = budgetInfo.tier >= 4 ? 'PREMIUM' : budgetInfo.tier >= 3 ? 'MID-RANGE' : budgetInfo.tier >= 1 ? 'STANDARD' : '';
-
+  const budgetInfo = budgetLabels[d.budget] || { label: d.budget || 'Not given', tier: 0 };
   const couple = d.partnerName ? `${escapeHtml(d.yourName)} &amp; ${escapeHtml(d.partnerName)}` : escapeHtml(d.yourName);
   const flex = flexLabels[d.flexibility] || '';
   const wt = typeLabels[d.weddingType] || (d.weddingType ? escapeHtml(d.weddingType) : '');
@@ -655,99 +611,41 @@ function renderLeadNotificationEmail(d: LeadEmailData): string {
   const ceremony = ceremonyLabels[d.ceremonyType] || '';
   const accom = accommodationLabels[d.accommodation] || '';
 
-  // Render a row only when there is real content — empty fields are hidden, not shown as "—".
-  const detailRow = (label: string, value: string) => value ? `
-    <tr>
-      <td style="padding:10px 0;width:140px;font-size:11px;letter-spacing:0.18em;color:#94A3B8;text-transform:uppercase;font-weight:600;vertical-align:top">${label}</td>
-      <td style="padding:10px 0;font-size:15px;color:#0F172A;vertical-align:top;line-height:1.5">${value}</td>
-    </tr>` : '';
+  // Tyhjät kentät jätetään pois.
+  const rivit: Array<[string, string]> = ([
+    ['Email', linkki(escapeHtml(d.email), `mailto:${escapeHtml(d.email)}`)],
+    ['Phone', d.phone ? linkki(escapeHtml(d.phone), `tel:${escapeHtml(d.phone)}`) : ''],
+    ['Country', escapeHtml(d.country)],
+    ['Type', wt],
+    ['Ceremony', ceremony],
+    ['Region', loc],
+    ['Venue', escapeHtml(d.venue)],
+    ['Guests', escapeHtml(d.guests)],
+    ['Date', [escapeHtml(d.preferredDate), flex].filter(Boolean).join(', ')],
+    ['Budget', escapeHtml(budgetInfo.label)],
+    ['Stay', accom],
+    ['Hotel quotes', d.shareOk
+      ? 'YES, the couple lets us send their wishes to up to three hotels and ask for an offer'
+      : 'NO, do not send their details to any hotel'],
+    ['Language', d.langPref === 'fi' ? 'Finnish' : 'English'],
+    ['Attachments', d.attachmentCount > 0 ? `${d.attachmentCount} file(s), ${d.totalSizeMb.toFixed(1)} MB` : ''],
+  ] as Array<[string, string]>).filter(([, v]) => v);
 
-  return `<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New lead — LaplandWeddings</title></head>
-<body style="margin:0;padding:0;background:#0F172A;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1F2937">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#0F172A;padding:24px 12px">
-    <tr><td align="center">
-      <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;width:100%;background:#FFFFFF;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.4)">
-
-        <!-- Hero band -->
-        <tr><td style="background:linear-gradient(135deg,#0F172A 0%,#1E293B 50%,#7C2D5E 100%);padding:28px 32px;color:#F8FAFC">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-            <tr>
-              <td style="vertical-align:middle">
-                <p style="margin:0;font-size:11px;letter-spacing:0.3em;color:#EC4899;font-weight:700;text-transform:uppercase">New Lead</p>
-                <p style="margin:6px 0 0;font-size:22px;font-weight:700;letter-spacing:0.04em">
-                  <img src="https://laplandvibes.com/brand/email/laplandweddings-tummalle.png?v=20261115" width="194" height="20" alt="#LAPLANDWEDDINGS" style="display:inline-block;vertical-align:middle;border:0;outline:none;text-decoration:none;width:194px;height:20px;color:#EC4899;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;">
-                </p>
-              </td>
-              ${tierBadge ? `<td align="right" style="vertical-align:middle">
-                <span style="display:inline-block;padding:6px 12px;background:${tierColor};color:#0F172A;font-size:10px;font-weight:800;letter-spacing:0.18em;border-radius:20px">${tierBadge}</span>
-              </td>` : ''}
-            </tr>
-          </table>
-        </td></tr>
-
-        <!-- Couple summary -->
-        <tr><td style="padding:28px 32px 0">
-          <p style="margin:0 0 4px;font-size:12px;letter-spacing:0.2em;color:#EC4899;font-weight:700;text-transform:uppercase">Couple</p>
-          <p style="margin:0 0 4px;font-size:24px;font-weight:700;color:#0F172A;letter-spacing:-0.01em">${couple}</p>
-          <p style="margin:0;font-size:14px;color:#475569">
-            ${d.country ? `📍 ${escapeHtml(d.country)} · ` : ''}
-            <a href="mailto:${escapeHtml(d.email)}" style="color:#0F172A;text-decoration:underline">${escapeHtml(d.email)}</a>
-            ${d.phone ? ` · 📞 <a href="tel:${escapeHtml(d.phone)}" style="color:#0F172A;text-decoration:none">${escapeHtml(d.phone)}</a>` : ''}
-          </p>
-        </td></tr>
-
-        <!-- Quick CTA -->
-        <tr><td style="padding:18px 32px 0">
-          <a href="mailto:${escapeHtml(d.email)}?subject=Re%3A%20Your%20Lapland%20wedding%20enquiry" style="display:inline-block;padding:12px 22px;background:#BE185D;color:#FFFFFF;text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:0.02em;box-shadow:0 4px 14px rgba(236,72,153,0.35)">→ Reply to ${escapeHtml(d.yourName.split(/\s+/)[0] || 'couple')}</a>
-        </td></tr>
-
-        <!-- Wedding details -->
-        <tr><td style="padding:24px 32px 8px">
-          <p style="margin:14px 0 0;font-size:11px;letter-spacing:0.25em;color:#EC4899;font-weight:700;text-transform:uppercase;border-top:1px solid #E2E8F0;padding-top:18px">Wedding details</p>
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-            ${detailRow('Type', wt)}
-            ${detailRow('Ceremony', ceremony)}
-            ${detailRow('Region', loc)}
-            ${d.venue ? detailRow('Venue', `<strong>${escapeHtml(d.venue)}</strong>`) : ''}
-            ${detailRow('Guests', d.guests ? escapeHtml(d.guests) : '')}
-            ${detailRow('Preferred date', d.preferredDate ? `${escapeHtml(d.preferredDate)}${flex ? ` · <span style="color:#64748B">${flex}</span>` : ''}` : (flex ? `<span style="color:#64748B">${flex}</span>` : ''))}
-            ${detailRow('Budget', `<span style="color:${tierColor};font-weight:700">${escapeHtml(budgetInfo.label)}</span>`)}
-            ${detailRow('Accommodation', accom)}
-            ${detailRow('Hotel quotes', d.shareOk
-              ? '<strong>YES</strong>, the couple lets us send their wishes to up to three hotels and ask for an offer'
-              : '<strong>NO</strong>, do not send their details to any hotel')}
-            ${detailRow('Language', d.langPref === 'fi' ? 'Finnish 🇫🇮' : 'English 🇬🇧')}
-            ${d.attachmentCount > 0 ? detailRow('Attachments', `📎 ${d.attachmentCount} file(s) · ${d.totalSizeMb.toFixed(1)} MB`) : ''}
-          </table>
-        </td></tr>
-
-        ${d.message ? `<tr><td style="padding:8px 32px 24px">
-          <p style="margin:14px 0 8px;font-size:11px;letter-spacing:0.25em;color:#EC4899;font-weight:700;text-transform:uppercase;border-top:1px solid #E2E8F0;padding-top:18px">Their message</p>
-          <div style="padding:18px 20px;background:linear-gradient(135deg,#FCE7F3 0%,#FDF2F8 100%);border-left:3px solid #EC4899;border-radius:8px;font-size:15px;color:#1F2937;line-height:1.6;white-space:pre-wrap">${escapeHtml(d.message)}</div>
-        </td></tr>` : ''}
-
-        <!-- Footer -->
-        <tr><td style="background:#0F172A;padding:18px 32px;text-align:center">
-          <p style="margin:0;font-size:11px;color:#64748B;letter-spacing:0.05em">
-            <a href="https://laplandweddings.fi" style="color:#94A3B8;text-decoration:none">laplandweddings.fi</a>
-            &nbsp;·&nbsp; routed via Cloudflare Pages Function
-            &nbsp;·&nbsp; reply-to is set to the couple
-          </p>
-        </td></tr>
-
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+  return kirje({
+    kieli: 'en',
+    nimi: 'New lead',
+    esi: `New wedding enquiry from ${couple}`,
+    sisalto:
+      p('New wedding enquiry', 15, '#BE185D', 4) + otsikko(couple, 26, 18) +
+      laatikko(tiedot(rivit)) +
+      (d.message ? valiotsikko('Their message') + p(escapeHtml(d.message).replace(/\r?\n/g, '<br>'), 16, '#24324A', 22) : '') +
+      nappi(`Reply to ${escapeHtml(d.yourName.split(/\s+/)[0] || 'the couple')}`, `mailto:${escapeHtml(d.email)}?subject=Re%3A%20Your%20Lapland%20wedding%20enquiry`),
+    ala: [`Sent from the form at ${linkki('laplandweddings.fi', 'https://laplandweddings.fi')}. Reply goes straight to the couple.`],
+  });
 }
 
-function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; greeting: string; shareOk: boolean }): string {
+export function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; greeting: string; shareOk: boolean }): string {
   const isFi = lang === 'fi';
-  const attr = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
   // Hero image — own brand asset hosted on our domain (JPG for broadest
   // mail-client support; never hotlink third-party photography).
   const heroImage = 'https://laplandweddings.fi/images/heroes/couple-snow-trail-px19478687.jpg';
@@ -779,21 +677,20 @@ function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; greetin
   const stepsTitle = isFi ? 'Mitä seuraavaksi' : 'What happens next';
   const steps = isFi
     ? [
-        ['1', 'Noin tunnin kuluttua · muutama kysymys', 'Saatte sähköpostin, jossa on muutama tarkentava kysymys. Voitte vastata suoraan siihen viestiin.'],
+        ['1', 'Noin tunnin kuluttua muutama kysymys', 'Saatte sähköpostin, jossa on muutama tarkentava kysymys. Voitte vastata suoraan siihen viestiin.'],
         ['2', 'Vastaamme henkilökohtaisesti', 'Kun tiedämme enemmän, kerromme, mitkä paikat ja palvelut sopivat teille ja keneen kannattaa olla yhteydessä.'],
         ['3', 'Te päätätte', 'Sovitte ja varaatte suoraan hääpaikan ja palveluiden kanssa.'],
       ]
     : [
-        ['1', 'In about an hour · a few questions', 'You get an email with a few follow-up questions. You can simply reply to it.'],
+        ['1', 'In about an hour, a few questions', 'You get an email with a few follow-up questions. You can simply reply to it.'],
         ['2', 'We reply personally', 'Once we know more, we tell you which venues and services fit you, and who to contact.'],
         ['3', 'You decide', 'You agree and book directly with the venue and the services.'],
       ];
 
-  const networkLabel = isFi ? 'Finnish Lapland Network' : 'Finnish Lapland Network';
   const networkTitle = isFi ? 'Vinkkejä myös muuhun matkaanne' : 'Ideas for the rest of your trip';
   const networkP = isFi
-    ? 'LaplandWeddings on osa LaplandVibes-verkostoa: majoitusta, aktiviteetteja, ravintoloita ja autovuokrausta teille ja vieraillenne.'
-    : 'LaplandWeddings is part of the LaplandVibes network: lodging, activities, dining and car rental for you and your guests.';
+    ? 'LaplandWeddings on osa LaplandVibes-verkostoa. Löydätte sieltä majoitusta, aktiviteetteja, ravintoloita ja autovuokrausta teille ja vieraillenne.'
+    : 'LaplandWeddings is part of the LaplandVibes network. You will find lodging, activities, dining and car rental for you and your guests.';
 
   const networkLinks: Array<[string, string, string]> = [
     [isFi ? 'Majoitus' : 'Stays', 'https://laplandstays.com', isFi ? 'Lasi-iglut, hotellit, mökit vieraille' : 'Glass igloos, hotels, cabins for guests'],
@@ -812,150 +709,33 @@ function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; greetin
   const ctaButton = isFi ? 'Katsokaa hotellit' : 'Browse venues';
 
   const ps = isFi
-    ? 'Sillä välin voitte ladata maksuttoman <a href="https://laplandweddings.fi/fi/checklist/dvv-foreign-couples/" style="color:#EC4899;font-weight:600">Lapin häiden muistilistan</a>, jonka mukana saatte myös suunnitteluvinkkimme sähköpostiinne.'
-    : 'In the meantime, grab our free <a href="https://laplandweddings.fi/checklist/dvv-foreign-couples/" style="color:#EC4899;font-weight:600">Lapland wedding checklist</a>, which also signs you up for our occasional planning tips.';
+    ? 'Sillä välin voitte ladata maksuttoman <a href="https://laplandweddings.fi/fi/checklist/dvv-foreign-couples/" style="color:#002F6C;font-weight:600;text-decoration:underline">Lapin häiden muistilistan</a>, jonka mukana saatte myös suunnitteluvinkkimme sähköpostiinne.'
+    : 'In the meantime, grab our free <a href="https://laplandweddings.fi/checklist/dvv-foreign-couples/" style="color:#002F6C;font-weight:600;text-decoration:underline">Lapland wedding checklist</a>, which also signs you up for our occasional planning tips.';
 
   const sig = isFi
-    ? 'Lapeso Oy · LaplandVibes-verkosto'
-    : 'Lapeso Oy · LaplandVibes network';
+    ? 'LaPeso Oy, LaplandVibes-verkosto'
+    : 'LaPeso Oy, LaplandVibes network';
 
-  return `<!doctype html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LaplandWeddings</title>
-<style>table{table-layout:fixed}td,p,a{overflow-wrap:anywhere} @media(max-width:480px){td[width="50%"]{display:block!important;width:auto!important}td{word-wrap:break-word}}</style>
-</head>
-<body style="margin:0;padding:0;background:#0F172A;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#1F2937;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#0F172A;padding:24px 12px">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:16px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.5)">
-
-        <!-- Hero image with overlaid logo + eyebrow -->
-        <tr><td style="position:relative;padding:0">
-          <div style="position:relative;line-height:0">
-            <img src="${heroImage}" alt="${attr(heroAlt)}" width="600" style="display:block;width:100%;height:auto;max-height:360px;object-fit:cover" />
-          </div>
-        </td></tr>
-        <tr><td style="background:linear-gradient(135deg,#0F172A 0%,#1E293B 50%,#7C2D5E 100%);padding:28px 32px 26px;color:#F8FAFC;text-align:center">
-          <p style="margin:0 0 12px;font-size:11px;letter-spacing:0.3em;color:#EC4899;text-transform:uppercase;font-weight:700">${eyebrow}</p>
-          <p style="margin:0;font-size:22px;letter-spacing:0.02em;font-weight:700;line-height:1.2;white-space:nowrap">
-            <img src="https://laplandvibes.com/brand/email/laplandweddings-tummalle.png?v=20261115" width="194" height="20" alt="#LAPLANDWEDDINGS" style="display:inline-block;vertical-align:middle;border:0;outline:none;text-decoration:none;width:194px;height:20px;color:#EC4899;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;">
-          </p>
-          <p style="margin:14px 0 0;font-size:14px;color:#CBD5E1;line-height:1.5">${heroLine}</p>
-        </td></tr>
-
-        <!-- Greeting + intro -->
-        <tr><td style="padding:36px 32px 8px">
-          <h1 style="margin:0 0 12px;font-size:24px;color:#0F172A;font-weight:700;letter-spacing:-0.01em">${greeting} 👋</h1>
-          <p style="margin:0;font-size:16px;line-height:1.65;color:#334155">
-            ${isFi
-              ? 'Saimme hääkyselynne Lappiin, kiitos. Kysely tuli suoraan meille, ja <strong>vastaamme teille henkilökohtaisesti</strong>. Vastauksemme on oma arviomme siitä, mikä teille sopii.'
-              : 'We received your Lapland wedding enquiry, thank you. It came straight to us, and <strong>we will reply to you personally</strong>. Our reply is our own view of what fits you.'}
-          </p>
-        </td></tr>
-
-        <!-- Value props (3 boxes) -->
-        <tr><td style="padding:24px 32px 8px">
-          ${valueProps.map(([title, desc]) => `
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:10px">
-              <tr>
-                <td valign="top" width="28" style="width:28px;padding:4px 0 0">
-                  <div style="width:20px;height:20px;border-radius:50%;background:#10B981;text-align:center;line-height:20px;color:#FFFFFF;font-size:13px;font-weight:700">✓</div>
-                </td>
-                <td valign="top" style="padding-left:12px;padding-bottom:6px">
-                  <p style="margin:0 0 2px;font-size:15px;font-weight:700;color:#0F172A;letter-spacing:-0.005em">${title}</p>
-                  <p style="margin:0;font-size:14px;line-height:1.55;color:#475569">${desc}</p>
-                </td>
-              </tr>
-            </table>
-          `).join('')}
-        </td></tr>
-
-        <!-- Steps -->
-        <tr><td style="padding:24px 32px 8px">
-          <p style="margin:0 0 16px;font-size:11px;letter-spacing:0.25em;color:#EC4899;font-weight:700;text-transform:uppercase">${stepsTitle}</p>
-          ${steps.map(([n, t, p]) => `
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:18px">
-              <tr>
-                <td valign="top" width="44" style="padding:0;width:44px">
-                  <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#EC4899);color:#FFFFFF;font-weight:700;text-align:center;line-height:34px;font-size:15px;box-shadow:0 4px 12px rgba(236,72,153,0.35)">${n}</div>
-                </td>
-                <td valign="top" style="padding-left:16px">
-                  <p style="margin:4px 0 6px;font-size:15px;font-weight:700;color:#0F172A;letter-spacing:-0.005em">${t}</p>
-                  <p style="margin:0;font-size:14px;line-height:1.6;color:#475569">${p}</p>
-                </td>
-              </tr>
-            </table>
-          `).join('')}
-        </td></tr>
-
-        <!-- Mid CTA: browse venues -->
-        <tr><td style="padding:8px 32px 24px">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#0F172A;border-radius:12px">
-            <tr><td style="padding:22px 22px 22px;text-align:center">
-              <p style="margin:0 0 6px;font-size:17px;font-weight:700;color:#F8FAFC;letter-spacing:-0.01em">${ctaTitle}</p>
-              <p style="margin:0 0 16px;font-size:14px;color:#94A3B8;line-height:1.5">${ctaP}</p>
-              <a href="https://laplandweddings.fi/venues/"
-                 style="display:inline-block;padding:12px 26px;background:#BE185D;color:#FFFFFF;font-size:14px;font-weight:700;border-radius:999px;text-decoration:none;letter-spacing:0.02em;box-shadow:0 6px 18px rgba(236,72,153,0.45)">
-                ${ctaButton} →
-              </a>
-            </td></tr>
-          </table>
-        </td></tr>
-
-        <!-- Network band — clean 2x2 grid -->
-        <tr><td style="padding:8px 32px 32px">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:linear-gradient(135deg,#EFF6FF 0%,#FCE7F3 100%);border-radius:12px;border:1px solid rgba(0,47,108,0.10)">
-            <tr><td style="padding:24px 22px 8px">
-              <p style="margin:0 0 4px;font-size:10px;letter-spacing:0.22em;color:#002F6C;font-weight:700;text-transform:uppercase">${networkLabel}</p>
-              <p style="margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A;letter-spacing:-0.01em">${networkTitle}</p>
-              <p style="margin:0 0 16px;font-size:14px;color:#475569;line-height:1.55">${networkP}</p>
-            </td></tr>
-            <tr><td style="padding:0 14px 18px">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                ${networkLinks.reduce<string[][]>((rows, link, i) => {
-                  if (i % 2 === 0) rows.push([]);
-                  rows[rows.length - 1]!.push(link as unknown as string);
-                  return rows;
-                }, []).map(row => `
-                  <tr>
-                    ${row.map(item => {
-                      const [name, url, sub] = item as unknown as [string, string, string];
-                      return `<td valign="top" width="50%" style="padding:6px 8px;width:50%">
-                        <a href="${url}" style="display:block;padding:14px 14px;background:#FFFFFF;border-radius:10px;border:1px solid rgba(0,47,108,0.10);text-decoration:none">
-                          <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#002F6C">${name} →</p>
-                          <p style="margin:0;font-size:12px;color:#64748B;line-height:1.45">${sub}</p>
-                        </a>
-                      </td>`;
-                    }).join('')}
-                  </tr>
-                `).join('')}
-              </table>
-            </td></tr>
-          </table>
-        </td></tr>
-
-        <!-- PS -->
-        <tr><td style="padding:0 32px 28px">
-          <p style="margin:0;font-size:14px;line-height:1.6;color:#475569"><em>${ps}</em></p>
-        </td></tr>
-
-        <!-- Footer -->
-        <tr><td style="background:#0F172A;padding:22px 32px;text-align:center">
-          <p style="margin:0 0 8px;font-size:12px;color:#94A3B8;letter-spacing:0.05em">${sig}</p>
-          <p style="margin:0;font-size:12px;color:#64748B">
-            <a href="https://laplandweddings.fi" style="color:#94A3B8;text-decoration:none">laplandweddings.fi</a>
-            &nbsp;·&nbsp;
-            <a href="mailto:info@laplandvibes.com" style="color:#94A3B8;text-decoration:none">info@laplandvibes.com</a>
-          </p>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+  const koti = isFi ? 'https://laplandweddings.fi/fi/' : 'https://laplandweddings.fi/';
+  return kirje({
+    kieli: isFi ? 'fi' : 'en',
+    nimi: eyebrow,
+    esi: heroLine,
+    kuva: { src: heroImage, alt: heroAlt },
+    sisalto:
+      otsikko(greeting) +
+      p(isFi
+        ? 'Saimme hääkyselynne, kiitos. Kysely tuli suoraan meille, ja <strong>vastaamme teille henkilökohtaisesti</strong>. Vastauksemme on oma arviomme siitä, mikä teille sopii.'
+        : 'We received your Lapland wedding enquiry, thank you. It came straight to us, and <strong>we will reply to you personally</strong>. Our reply is our own view of what fits you.', 16, '#24324A', 24) +
+      valiotsikko(stepsTitle, 12) +
+      numerot(steps.map(([, t, d]) => `<strong style="color:#0F172A">${t}</strong><br>${d}`), 14) +
+      laatikko(valueProps.map(([t, d]) => p(`<strong style="color:#002F6C">${t}</strong><br>${d}`, 15, '#24324A', 12)).join('')) +
+      valiotsikko(ctaTitle, 6) + p(ctaP) + nappi(ctaButton, `${koti}venues/`, 26) +
+      laatikko(valiotsikko(networkTitle, 6) + p(networkP, 15, '#24324A', 14) +
+        networkLinks.map(([n, u, d]) => p(`${linkki(n, u)}<br>${d}`, 15, '#24324A', 12)).join('')) +
+      p(ps),
+    ala: [sig, `${linkki('laplandweddings.fi', koti)} &nbsp; ${linkki('info@laplandvibes.com', 'mailto:info@laplandvibes.com')}`],
+  });
 }
 
 export const onRequestOptions: PagesFunction = async () => {

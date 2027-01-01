@@ -10,6 +10,8 @@
  *   PARTNER_TO      — defaults to "info@laplandvibes.com"
  */
 
+import { escapeHtml, kirje, laatikko, linkki, nappi, otsikko, p, tiedot, valiotsikko } from '../_shared/kirje';
+
 interface Env {
   RESEND_API_KEY?: string;
   LEAD_FROM?: string;
@@ -31,15 +33,6 @@ interface PartnerPayload {
   consent?: boolean;
 }
 
-function escapeHtml(s: string): string {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
 function bad(message: string, status = 400): Response {
   return new Response(JSON.stringify({ ok: false, error: message }), {
     status,
@@ -57,6 +50,34 @@ const SERVICE_LABELS: Record<string, string> = {
   transfers: 'Transfers / logistics',
   decor: 'Décor / florals',
 };
+
+export function partnerHtml(d: {
+  businessName: string; contactName: string; email: string; phone: string; website: string;
+  regions: string; years: string; message: string; lang: string; serviceList: string[];
+}): string {
+  const e = escapeHtml;
+  const rivit = ([
+    ['Contact', e(d.contactName)],
+    ['Email', linkki(e(d.email), `mailto:${e(d.email)}`)],
+    ['Phone', d.phone ? linkki(e(d.phone), `tel:${e(d.phone)}`) : ''],
+    ['Website', d.website ? linkki(e(d.website), /^https?:\/\//.test(d.website) ? e(d.website) : `https://${e(d.website)}`) : ''],
+    ['Regions', e(d.regions)],
+    ['Experience', e(d.years)],
+    ['Services', e(d.serviceList.join(', '))],
+    ['Language', d.lang === 'fi' ? 'Finnish' : 'English'],
+  ] as Array<[string, string]>).filter(([, v]) => v);
+  return kirje({
+    kieli: 'en',
+    nimi: 'Partner application',
+    esi: `New partner application from ${e(d.businessName)}`,
+    sisalto:
+      p('New partner application', 15, '#BE185D', 4) + otsikko(e(d.businessName), 26, 18) +
+      laatikko(tiedot(rivit)) +
+      (d.message ? valiotsikko('Their message') + p(e(d.message).replace(/\r?\n/g, '<br>'), 16, '#24324A', 22) : '') +
+      nappi(`Reply to ${e(d.contactName.split(/\s+/)[0] || 'them')}`, `mailto:${e(d.email)}?subject=Re%3A%20Your%20LaplandWeddings%20partner%20application`),
+    ala: [`Sent from the form at ${linkki('laplandweddings.fi', 'https://laplandweddings.fi')}. Reply goes straight to the applicant.`],
+  });
+}
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.RESEND_API_KEY) {
@@ -98,54 +119,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const to = env.PARTNER_TO || 'info@laplandvibes.com';
   const subject = `Partner application — ${businessName}`;
 
-  const row = (label: string, value: string) => value ? `
-    <tr>
-      <td style="padding:9px 0;width:150px;font-size:11px;letter-spacing:0.14em;color:#8B7E73;text-transform:uppercase;font-weight:600;vertical-align:top;border-top:1px solid #F1ECE3">${label}</td>
-      <td style="padding:9px 0;font-size:15px;color:#1F1612;vertical-align:top;line-height:1.5;border-top:1px solid #F1ECE3">${value}</td>
-    </tr>` : '';
-
-  const websiteCell = website
-    ? `<a href="${/^https?:\/\//.test(website) ? escapeHtml(website) : 'https://' + escapeHtml(website)}" style="color:#EC4899;text-decoration:none">${escapeHtml(website)}</a>`
-    : '';
-
-  const firstName = escapeHtml(contactName.split(/\s+/)[0] || 'them');
-  const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Partner application</title></head>
-<body style="margin:0;padding:0;background:#F4F2EE;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1F1612">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#F4F2EE;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #E6E1D8;border-radius:14px;overflow:hidden">
-        <tr><td style="padding:24px 30px 18px;border-bottom:1px solid #EFEAE1">
-          <p style="margin:0 0 12px;font-size:14px;font-weight:800;letter-spacing:0.04em">
-            <img src="https://laplandvibes.com/brand/email/laplandweddings-vaalealle.png?v=20261115" width="126" height="13" alt="#LAPLANDWEDDINGS" style="display:inline-block;vertical-align:middle;border:0;outline:none;text-decoration:none;width:126px;height:13px;color:#EC4899;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;">
-          </p>
-          <p style="margin:0;font-size:11px;letter-spacing:0.22em;color:#EC4899;font-weight:700;text-transform:uppercase">Partner application</p>
-          <p style="margin:8px 0 3px;font-size:23px;font-weight:800;color:#1F1612;letter-spacing:0.01em">${escapeHtml(businessName)}</p>
-          <p style="margin:0;font-size:14px;color:#5A4F48">${escapeHtml(contactName)} · <a href="mailto:${escapeHtml(email)}" style="color:#EC4899;text-decoration:none">${escapeHtml(email)}</a>${phone ? ` · ${escapeHtml(phone)}` : ''}</p>
-        </td></tr>
-        <tr><td style="padding:18px 30px 4px">
-          <a href="mailto:${escapeHtml(email)}?subject=Re%3A%20Your%20LaplandWeddings%20partner%20application" style="display:inline-block;padding:11px 24px;background:#EC4899;color:#FFFFFF;text-decoration:none;border-radius:999px;font-size:14px;font-weight:700">Reply to ${firstName} →</a>
-        </td></tr>
-        <tr><td style="padding:14px 30px 8px">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-            ${row('Regions served', escapeHtml(regions))}
-            ${row('Years (Lapland weddings)', escapeHtml(years))}
-            ${row('Website / Instagram', websiteCell)}
-            ${row('Services covered', serviceList.length ? escapeHtml(serviceList.join(' · ')) : '')}
-            ${row('Language', lang === 'fi' ? 'Finnish 🇫🇮' : 'English 🇬🇧')}
-          </table>
-        </td></tr>
-        ${message ? `<tr><td style="padding:4px 30px 24px">
-          <p style="margin:12px 0 8px;font-size:11px;letter-spacing:0.22em;color:#EC4899;font-weight:700;text-transform:uppercase;border-top:1px solid #EFEAE1;padding-top:16px">Their message</p>
-          <div style="padding:16px 18px;background:#FBF6F0;border-left:3px solid #EC4899;border-radius:8px;font-size:15px;color:#1F1612;line-height:1.6;white-space:pre-wrap">${escapeHtml(message)}</div>
-        </td></tr>` : ''}
-        <tr><td style="padding:15px 30px;background:#FBF8F3;border-top:1px solid #EFEAE1;text-align:center">
-          <p style="margin:0;font-size:11px;color:#8B7E73">laplandweddings.fi · partner application · reply-to set to the applicant</p>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  const html = partnerHtml({ businessName, contactName, email, phone, website, regions, years, message, lang, serviceList });
 
   const resendRes = await fetch('https://api.resend.com/emails', {
     method: 'POST',
