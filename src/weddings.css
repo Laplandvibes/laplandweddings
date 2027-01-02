@@ -100,7 +100,7 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 /* Sääntö 122: vähintään 1680 px:n näytöllä yläkuva jatkuu ensimmäisen osion otsikon ja tekstin taakse ja häipyy juuri ennen kortteja. */
 @media (min-width: 1680px) {
   .wd-alku { position: relative; overflow: hidden; background: linear-gradient(var(--ev-jaa) 0 1090px, var(--ev-lumi) 100%); }
-  .wd-hero--iso { position: static; min-height: 830px; background: transparent; overflow: visible; }
+  .wd-hero--iso { position: static; min-height: min(830px, 100svh); background: transparent; overflow: visible; }
   .wd-hero--iso .wd-hero-kuva {
     position: absolute; inset: 0 0 auto 0; height: 1090px; z-index: 0;
     -webkit-mask-image: linear-gradient(#000 0%, #000 66%, rgb(0 0 0 / .52) 78%, rgb(0 0 0 / .27) 89%, transparent 100%);
