@@ -1011,6 +1011,20 @@
       "ours": "480/800/1200 webp",
       "used_on": "/venues/northern-lights-ranch ja sen kortti",
       "fetched": "2026-12-31"
+    },
+    {
+      "file": "k/haat-kadet.webp",
+      "kind": "stock-unsplash",
+      "source": "https://unsplash.com/photos/1642715729335-3c71134f7b90",
+      "id": "photo-1642715729335-3c71134f7b90",
+      "author": "Vadim Paripa",
+      "license": "Unsplash License",
+      "fetched": "2027-01-02",
+      "ours": "2400x1800, 800–2400 webp ja avif",
+      "used": [
+        "/ etusivun yläkuva, talvi"
+      ],
+      "note": "Ei kuvattu Lapissa, eikä sitä väitetä. Vesan hyväksymä malli 6 (2.1.2027)."
     }
   ],
   "ai_remaining_20260919": [

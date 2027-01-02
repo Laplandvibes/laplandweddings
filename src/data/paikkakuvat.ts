@@ -1,6 +1,6 @@
 import type { ImageCredit } from '../components/ImgCredit';
 import type { Localized } from './localized';
-import { YLAKUVAT } from './ylakuvat';
+import { SAANA, YLAKUVAT } from './ylakuvat';
 
 /**
  * Paikkakuntien kuvat hääpaikkojen sivuille ja kortteihin (Vesa 31.12.2026). Yhdelläkään hotellilla ei ole sopimusta kanssamme, joten hotellien omia
@@ -20,7 +20,7 @@ export const PAIKKAKUVAT = {
     paikka: { fi: 'Levi', en: 'Levi', de: 'Levi', ja: 'レヴィ', es: 'Levi', 'pt-BR': 'Levi', 'zh-CN': '莱维', ko: '레비', fr: 'Levi', it: 'Levi', nl: 'Levi', sv: 'Levi' },
   },
   saana: {
-    ...YLAKUVAT['/'].talvi,
+    ...SAANA,
     paikka: { fi: 'Saana', en: 'Saana', de: 'Saana', ja: 'サーナ山', es: 'Saana', 'pt-BR': 'Saana', 'zh-CN': '萨纳山', ko: '사나산', fr: 'Saana', it: 'Saana', nl: 'Saana', sv: 'Saana' },
   },
   rovaniemiSilta: {

@@ -56,5 +56,6 @@ export function licenseHref(credit: ImageCredit): string | undefined {
   if (cc) return `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`;
   if (/^CC0\b/.test(credit.license)) return 'https://creativecommons.org/publicdomain/zero/1.0/';
   if (credit.license === 'Pexels') return 'https://www.pexels.com/license/';
+  if (credit.license === 'Unsplash') return 'https://unsplash.com/license';
   return undefined;
 }

@@ -10,24 +10,44 @@ import { isWinterSeason, isSummerNights } from './season';
  */
 export interface Ylakuva { src: string; alt: Localized<string>; position?: string; credit?: ImageCredit }
 
+/** Saana ja revontulet: Kilpisjärven hääpaikan kuva (data/paikkakuvat.ts). Etusivun talvikuva tähän 4.1.2027 asti. */
+export const SAANA: Ylakuva = {
+  src: '/images/k/aurora-saana.webp',
+  credit: { name: 'WikiLucas00', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Saana_fell.jpg' },
+  alt: {
+    fi: 'Revontulet Saana-tunturin yllä lumisen tunturikankaan takana',
+    en: 'Northern lights above the Saana fell beyond snow-covered tundra',
+    de: 'Polarlichter über dem Saana hinter verschneiter Fjälltundra',
+    ja: '雪のツンドラの向こう、サーナ山の上に広がるオーロラ',
+    es: 'Auroras boreales sobre el fell Saana tras la tundra nevada',
+    'pt-BR': 'Aurora boreal acima do monte Saana, atrás da tundra nevada',
+    'zh-CN': '雪原之上，极光在萨纳山上空舞动',
+    ko: '눈 덮인 툰드라 너머 사나 산 위로 펼쳐진 오로라',
+    fr: 'Aurores boréales au-dessus du fjäll Saana, derrière la toundra enneigée',
+    it: 'Aurora boreale sopra il fjäll Saana, oltre la tundra innevata',
+    nl: 'Noorderlicht boven de Saana-fjäll achter besneeuwde toendra',
+    sv: 'Norrsken över Saanafjället bortom snötäckt fjällhed',
+  },
+};
+
 export const YLAKUVAT = {
   '/': {
     talvi: {
-      src: '/images/k/aurora-saana.webp',
-      credit: { name: 'WikiLucas00', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Saana_fell.jpg' },
+      src: '/images/k/haat-kadet.webp',
+      credit: { name: 'Vadim Paripa', license: 'Unsplash', url: 'https://unsplash.com/photos/1642715729335-3c71134f7b90' },
       alt: {
-        fi: 'Revontulet Saana-tunturin yllä lumisen tunturikankaan takana',
-        en: 'Northern lights above the Saana fell beyond snow-covered tundra',
-        de: 'Polarlichter über dem Saana hinter verschneiter Fjälltundra',
-        ja: '雪のツンドラの向こう、サーナ山の上に広がるオーロラ',
-        es: 'Auroras boreales sobre el fell Saana tras la tundra nevada',
-        'pt-BR': 'Aurora boreal acima do monte Saana, atrás da tundra nevada',
-        'zh-CN': '雪原之上，极光在萨纳山上空舞动',
-        ko: '눈 덮인 툰드라 너머 사나 산 위로 펼쳐진 오로라',
-        fr: 'Aurores boréales au-dessus du fjäll Saana, derrière la toundra enneigée',
-        it: 'Aurora boreale sopra il fjäll Saana, oltre la tundra innevata',
-        nl: 'Noorderlicht boven de Saana-fjäll achter besneeuwde toendra',
-        sv: 'Norrsken över Saanafjället bortom snötäckt fjällhed',
+        fi: 'Hääpari käsi kädessä lumen keskellä, pitsihiha ja tumma puku',
+        en: 'A wedding couple holding hands in the snow, a lace sleeve and a dark suit',
+        de: 'Ein Hochzeitspaar Hand in Hand im Schnee, Spitzenärmel und dunkler Anzug',
+        ja: '雪の中で手をつなぐ新郎新婦、レースの袖と濃い色のスーツ',
+        es: 'Una pareja de novios de la mano en la nieve, con manga de encaje y traje oscuro',
+        'pt-BR': 'Um casal de noivos de mãos dadas na neve, manga de renda e terno escuro',
+        'zh-CN': '新人在雪中牵手，蕾丝衣袖与深色西装',
+        ko: '눈 속에서 손을 잡은 신랑 신부, 레이스 소매와 짙은 색 정장',
+        fr: 'Un couple de mariés main dans la main dans la neige, manche en dentelle et costume sombre',
+        it: 'Una coppia di sposi mano nella mano nella neve, manica di pizzo e abito scuro',
+        nl: 'Een bruidspaar hand in hand in de sneeuw, kanten mouw en donker pak',
+        sv: 'Ett brudpar hand i hand i snön, spetsärm och mörk kostym',
       },
     },
     kesa: {

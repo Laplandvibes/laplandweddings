@@ -192,9 +192,9 @@ export default function Home() {
       />
 
       <div className="wd-alku">
-        <section className={`wd-hero wd-hero--iso${isSummerNights() ? '' : ' wd-hero--talvi'}`}>
+        <section className={`wd-hero wd-hero--iso${isSummerNights() ? '' : ' wd-hero--haat'}`}>
           <div className="wd-hero-kuva">
-            <Kuva src={hero.src} alt={pickLocalized(hero.alt, lang)} sizes={isSummerNights() ? '(min-width: 1680px) 126vw, (min-width: 1024px) 134vw, 100vw' : '160vw'} eager />
+            <Kuva src={hero.src} alt={pickLocalized(hero.alt, lang)} sizes={isSummerNights() ? '(min-width: 1680px) 126vw, (min-width: 1024px) 134vw, 100vw' : '(min-width: 1867px) 1480px, (min-width: 1024px) 80vw, 130vw'} eager />
           </div>
           <div className="ev-sisus">
             <div className="wd-levy">

@@ -57,7 +57,6 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 /* Etusivun iso yläosa */
 .wd-hero--iso .wd-hero-kuva { height: clamp(240px, 40svh, 350px); margin-inline: 0; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 .wd-hero--iso .wd-hero-kuva img { object-position: 50% 58%; }
-.wd-hero--talvi .wd-hero-kuva img { object-position: 32% 50%; } /* Saana ja revontulet keskelle */
 .wd-hero--iso .wd-levy { margin-top: -6px; padding-bottom: 20px; }
 .wd-hero--iso .wd-levy h1 { font-size: clamp(36px, 10.4vw, 52px); }
 
@@ -89,7 +88,6 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
   .wd-hero--iso .wd-hero-kuva { position: absolute; inset: 0; height: auto; -webkit-mask-image: linear-gradient(#000 calc(100% - 140px), transparent); mask-image: linear-gradient(#000 calc(100% - 140px), transparent); }
   /* Kuva on leveämpi kuin ruutu, joten sen aihe siirtyy tekstin oikealle puolelle. */
   .wd-hero--iso .wd-hero-kuva img { inset: 0 auto auto 0; width: 134%; max-width: none; object-position: 0 62%; }
-  .wd-hero--talvi .wd-hero-kuva img { width: 160%; } /* tunturi ja revontulet oikealle, otsikko tummalle taivaalle */
   .wd-hero--iso .wd-hero-kuva::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(4 20 48 / .84) 0%, rgb(4 20 48 / .72) 30%, rgb(4 20 48 / .38) 52%, rgb(4 20 48 / .06) 72%, transparent 100%); }
   .wd-hero--iso .wd-levy { min-height: 0; max-width: 690px; padding: 48px 0 116px; color: #fff; }
   .wd-hero--iso .wd-levy h1 { font-size: clamp(58px, 5.4vw, 84px); line-height: 1.02; color: #fff; }
@@ -107,9 +105,6 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
     mask-image: linear-gradient(#000 0%, #000 66%, rgb(0 0 0 / .52) 78%, rgb(0 0 0 / .27) 89%, transparent 100%);
   }
   .wd-hero--iso .wd-hero-kuva img { width: 126%; height: 100%; object-position: 0 58%; }
-  .wd-hero--talvi .wd-hero-kuva img { width: 160%; object-position: 0 62%; }
-  /* Tumma talvikuva häipyy aiemmin, jotta osion otsikko erottuu. */
-  .wd-hero--talvi .wd-hero-kuva { -webkit-mask-image: linear-gradient(#000 0%, #000 62%, rgb(0 0 0 / .40) 74%, rgb(0 0 0 / .20) 87%, transparent 100%); mask-image: linear-gradient(#000 0%, #000 62%, rgb(0 0 0 / .40) 74%, rgb(0 0 0 / .20) 87%, transparent 100%); }
   .wd-hero--iso .wd-hero-kuva::after {
     background: linear-gradient(90deg, rgb(4 20 48 / .84) 0%, rgb(4 20 48 / .70) 32%, rgb(4 20 48 / .34) 50%, rgb(4 20 48 / .06) 66%, transparent 100%);
     -webkit-mask-image: linear-gradient(#000 56%, transparent 72%); mask-image: linear-gradient(#000 56%, transparent 72%);
@@ -145,6 +140,34 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 .wd-tiedot > div:last-child { border-bottom: 0; padding-bottom: 0; }
 .wd-tiedot dt { flex: none; font-size: 15.5px; line-height: 1.35; color: #334155; }
 .wd-tiedot dd { font-size: 16.5px; font-weight: 700; line-height: 1.35; text-align: right; color: #0F172A; text-wrap: balance; }
+
+/* Etusivun talvikuva: hääparin kädet (Vesan hyväksymä malli 2.1.2027). Vaalea pohja ja tumma teksti vasemmalla, kuva oikealla reunat häivytettyinä. */
+.wd-hero--haat .wd-hero-kuva img { object-position: 62% 50%; }
+@media (min-width: 1024px) {
+  .wd-hero.wd-hero--haat { background: linear-gradient(180deg, #EEF2F8 0%, var(--hero-pohja) 100%); }
+  .wd-hero--haat .wd-hero-kuva {
+    inset: 0 max(0px, calc(50% - 900px)) 0 auto; width: min(1120px, 60vw); height: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(#000 calc(100% - 150px), transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(#000 calc(100% - 150px), transparent); mask-composite: intersect;
+  }
+  .wd-hero--haat .wd-hero-kuva img { inset: 0 0 auto auto; width: 132%; height: 100%; object-position: 50% 52%; }
+  .wd-hero--haat .wd-hero-kuva::after { content: none; }
+  .wd-hero--haat .wd-levy { max-width: 47%; color: var(--ev-teksti); }
+  .wd-hero--haat .wd-levy h1 { color: var(--ev-muste); }
+  .wd-hero--haat .wd-levy-johdanto { max-width: 30ch; color: #1E293B; }
+  .wd-hero--haat .wd-nappi-reuna { border-color: #002F6C; background: #fff; color: #002F6C; }
+  .wd-hero--haat .wd-nappi-reuna:hover { border-color: #002F6C; background: #EAF2FB; }
+}
+@media (min-width: 1680px) {
+  .wd-hero.wd-hero--haat { position: relative; background: transparent; }
+  .wd-alku:has(.wd-hero--haat) { background: linear-gradient(#EEF2F8 0, var(--ev-jaa) 830px, var(--ev-lumi) 100%); }
+}
+@media (min-width: 1801px) {
+  .wd-hero--haat .wd-hero-kuva {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 88%, transparent), linear-gradient(#000 calc(100% - 150px), transparent);
+    mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 88%, transparent), linear-gradient(#000 calc(100% - 150px), transparent);
+  }
+}
 
 /* ── Osion otsikko: johdanto heti otsikon alla, nappi samalla rivillä oikealla (SAANNOT 104) ── */
 @media (min-width: 1024px) {
