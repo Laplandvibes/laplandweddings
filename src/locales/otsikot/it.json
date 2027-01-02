@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Matrimonio in Lapponia, location e documenti per sposarsi",
-  "description": "Guida per sposarsi in Lapponia. 19 hotel e luoghi, sette dei quali organizzano matrimoni. I documenti, i prezzi reali e consigli pratici.",
+  "description": "Guida per sposarsi in Lapponia. 18 hotel e luoghi, sei dei quali organizzano matrimoni. I documenti, i prezzi reali e consigli pratici.",
   "h1": "Matrimonio in Lapponia",
   "jako": "Matrimonio in Lapponia / Location e documenti per sposarsi"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Location per matrimoni in Lapponia. Cappelle di ghiaccio",
-  "description": "19 hotel e luoghi in Lapponia. Kakslauttanen, Arctic SnowHotel e altri cinque organizzano matrimoni. Per gli altri chiediamo noi per voi.",
+  "description": "18 hotel e luoghi in Lapponia. Kakslauttanen, Northern Lights Ranch e altri quattro organizzano matrimoni. Per gli altri chiediamo noi per voi.",
   "h1": "Location per matrimoni in Lapponia",
   "jako": "Location per matrimoni in Lapponia / Cappelle di ghiaccio"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, hotel a Rovaniemi. Chiediamo noi per voi se un matrimonio è possibile. Scoprite gli spazi, il numero di ospiti e l’apertura.",
   "h1": "Apukka Resort, hotel a Rovaniemi",
   "jako": "Apukka Resort, hotel a Rovaniemi"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Location per matrimoni a Rovaniemi",
-  "description": "Hotel di neve a 26 km da Rovaniemi, ricostruito ogni inverno. Cappella di ghiaccio per circa 30-50 persone, ristorante e bar di ghiaccio e igloo di vetro.",
-  "h1": "Arctic SnowHotel, location per matrimoni a Rovaniemi",
-  "jako": "Arctic SnowHotel, location per matrimoni a Rovaniemi"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Matrimonio? Chiediamo all’hotel",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Matrimonio nella cappella di neve in Lapponia",
-  "description": "Sposarsi in una cappella scolpita nella neve e nel ghiaccio puri. Lainio, Northern Lights Ranch e Arctic SnowHotel.",
+  "description": "Sposarsi in una cappella scolpita nella neve e nel ghiaccio puri. Il villaggio di neve di Lainio e Northern Lights Ranch, vicino a Levi.",
   "h1": "Matrimonio nella cappella di neve in Lapponia",
   "jako": "Matrimonio nella cappella di neve in Lapponia"
  },

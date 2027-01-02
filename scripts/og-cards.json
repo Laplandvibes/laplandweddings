@@ -527,27 +527,6 @@
   }
  },
  {
-  "path": "/venues/arctic-snowhotel",
-  "ogImage": "/og/venues-arctic-snowhotel.jpg",
-  "ogCard": {
-   "hero": "/images/k/rovaniemi-bridge-april-1600.webp",
-   "line": "Arctic SnowHotel, wedding venue in Rovaniemi",
-   "lineFi": "Arctic SnowHotel, häät ja hääpaikka Rovaniemellä",
-   "lines": {
-    "sv": "Arctic SnowHotel, bröllopsplats i Rovaniemi",
-    "de": "Arctic SnowHotel, Hochzeitslocation in Rovaniemi",
-    "fr": "Arctic SnowHotel, lieu de mariage à Rovaniemi",
-    "it": "Arctic SnowHotel, location per matrimoni a Rovaniemi",
-    "nl": "Arctic SnowHotel, trouwlocatie in Rovaniemi",
-    "es": "Arctic SnowHotel, lugar para bodas en Rovaniemi",
-    "pt-BR": "Arctic SnowHotel, local de casamento em Rovaniemi",
-    "ja": "Arctic SnowHotel、ロヴァニエミの結婚式会場",
-    "ko": "Arctic SnowHotel, 로바니에미 결혼식 장소",
-    "zh-CN": "Arctic SnowHotel，罗瓦涅米婚礼场地"
-   }
-  }
- },
- {
   "path": "/venues/snow-village-lainio",
   "ogImage": "/og/venues-snow-village-lainio.jpg",
   "ogCard": {

@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "라플란드 결혼식, 예식장과 혼인 서류",
-  "description": "라플란드 결혼식 안내서입니다. 호텔과 장소 19곳 가운데 7곳이 직접 결혼식을 진행합니다. 혼인 서류와 실제 가격도 볼 수 있습니다.",
+  "description": "라플란드 결혼식 안내서입니다. 호텔과 장소 18곳 가운데 6곳이 직접 결혼식을 진행합니다. 혼인 서류와 실제 가격도 볼 수 있습니다.",
   "h1": "라플란드 결혼식",
   "jako": "라플란드 결혼식 / 예식장과 혼인 서류"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "라플란드 결혼식 장소, 얼음 채플과 글래스 이글루",
-  "description": "라플란드의 호텔과 장소 19곳. Kakslauttanen, Arctic SnowHotel 등 7곳은 직접 결혼식을 진행합니다. 나머지는 저희가 대신 문의해 드립니다.",
+  "description": "라플란드의 호텔과 장소 18곳. Kakslauttanen, Northern Lights Ranch 등 6곳은 직접 결혼식을 진행합니다. 나머지는 저희가 대신 문의해 드립니다.",
   "h1": "라플란드 결혼식 장소",
   "jako": "라플란드 결혼식 장소 / 얼음 채플과 글래스 이글루"
  },
@@ -109,7 +109,7 @@
  },
  "/locations/rovaniemi": {
   "title": "로바니에미 결혼식, 핀란드 라플란드",
-  "description": "라플란드의 주도이자 국제선으로 가장 쉽게 닿는 도시. 산타클로스 마을 인근에 얼음 예배당부터 글래스 이글루까지 결혼식 장소가 모여 있습니다.",
+  "description": "라플란드의 주도이자 국제선으로 가장 쉽게 닿는 도시. 산타클로스 마을 근처에 결혼식 때 묵을 호텔과 글래스 이글루가 있습니다.",
   "h1": "로바니에미 결혼식",
   "jako": "로바니에미 결혼식 / 핀란드 라플란드"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, 로바니에미의 호텔입니다. 결혼식이 가능한지 저희가 대신 문의해 드립니다. 공간, 하객 수, 운영 기간을 볼 수 있습니다.",
   "h1": "Apukka Resort, 로바니에미의 호텔",
   "jako": "Apukka Resort, 로바니에미의 호텔"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel, 로바니에미 결혼식 장소",
-  "description": "로바니에미에서 26km 떨어진 스노우 호텔로 매 겨울 다시 짓습니다. 약 30~50명 규모의 아이스 채플, 아이스 레스토랑, 아이스 바가 있고 글래스 이글루는 9월~3월에 운영합니다.",
-  "h1": "Arctic SnowHotel, 로바니에미 결혼식 장소",
-  "jako": "Arctic SnowHotel, 로바니에미 결혼식 장소"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel, 결혼식은 저희가 문의합니다",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "라플란드 눈 채플 결혼식",
-  "description": "순수한 눈과 얼음을 깎아 만든 예배당에서 올리는 결혼식. Lainio, Northern Lights Ranch, Arctic SnowHotel.",
+  "description": "순수한 눈과 얼음을 깎아 만든 예배당에서 올리는 결혼식. 레비 근처의 라이니오 눈 마을과 Northern Lights Ranch에서 할 수 있습니다.",
   "h1": "라플란드 눈 채플 결혼식",
   "jako": "라플란드 눈 채플 결혼식"
  },

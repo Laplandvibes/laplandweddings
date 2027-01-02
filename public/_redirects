@@ -30,6 +30,11 @@
 /venues/hotel-aurora-pyha/ /venues/santas-hotel-aurora/ 301
 /:lang/venues/hotel-aurora-pyha /:lang/venues/santas-hotel-aurora 301
 /:lang/venues/hotel-aurora-pyha/ /:lang/venues/santas-hotel-aurora/ 301
+# Hääpaikan sivu poistettu, ohjaus hääpaikkojen listaan (Vesa 2.1.2027, sääntö 151).
+/venues/arctic-snowhotel /venues/ 301
+/venues/arctic-snowhotel/ /venues/ 301
+/:lang/venues/arctic-snowhotel /:lang/venues/ 301
+/:lang/venues/arctic-snowhotel/ /:lang/venues/ 301
 /venues/lapland-hotels-pyha /venues/lapland-hotels-luostotunturi 301
 /venues/lapland-hotels-pyha/ /venues/lapland-hotels-luostotunturi/ 301
 /:lang/venues/lapland-hotels-pyha /:lang/venues/lapland-hotels-luostotunturi 301

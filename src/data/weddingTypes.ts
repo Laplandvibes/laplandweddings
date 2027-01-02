@@ -126,7 +126,7 @@ export const weddingTypes: WeddingType[] = [
       nl: ['Het noorderlicht valt niet te beloven. Plan een avond die ook zonder goed is', 'Het kan −25 °C zijn, dus regel warme kleding voor iedereen', 'Boek een paar nachten, dan is de kans op een heldere lucht groter'],
       sv: ['Norrsken går inte att lova. Planera en kväll som är bra även utan det', 'Det kan vara −25 °C, så boka varma kläder till alla', 'Boka några nätter, så är chansen till klar himmel större'],
     },
-    venueSlugs: ['kakslauttanen', 'northern-lights-ranch', 'apukka-resort', 'arctic-snowhotel', 'northern-lights-village-saariselka'],
+    venueSlugs: ['kakslauttanen', 'northern-lights-ranch', 'apukka-resort', 'northern-lights-village-saariselka'],
     heroImage: '/images/stock/type-northern-lights-inari-rasanen.webp',
     heroAlt: {
       fi: 'Vihreät revontulet Inarin yllä talviyönä',
@@ -176,18 +176,18 @@ export const weddingTypes: WeddingType[] = [
       sv: 'Gift er i ett kapell av snö och is',
     },
     description: {
-      fi: 'Lumi- ja jääkappelit rakennetaan joka talvi uudelleen. Arctic SnowHotel on auki 15.12.–⁠31.3. ja Lainion lumikylä 25.12.2026–⁠4.4.2027. Northern Lights Ranchin lumikappeli on auki joulukuusta maaliskuuhun. Sisällä on 0–5 astetta pakkasta, joten vieraat pukeutuvat talvivaatteisiin. Lainioon mahtuu noin 50 vierasta ja SnowHoteliin noin 30–50.',
-      en: 'Snow and ice chapels are rebuilt every winter. Arctic SnowHotel is open 15 December to 31 March and the Lainio snow village 25 December 2026 to 4 April 2027. The snow chapel at Northern Lights Ranch is open from December to March. Inside it is 0 to −5 °C, so guests wear winter clothes. Lainio holds about 50 guests and SnowHotel about 30–50.',
-      de: 'Schnee- und Eiskapellen werden jeden Winter neu gebaut. Das Arctic SnowHotel ist vom 15. Dezember bis 31. März geöffnet, das Schneedorf in Lainio vom 25. Dezember 2026 bis 4. April 2027. Die Schneekapelle der Northern Lights Ranch ist von Dezember bis März geöffnet. Drinnen sind es 0 bis −5 °C, deshalb tragen die Gäste Winterkleidung. In Lainio ist Platz für etwa 50 Gäste, im SnowHotel für etwa 30–50.',
-      ja: '雪と氷のチャペルは、毎年冬に新しく建てられます。Arctic SnowHotelは12月15日〜3月31日、ライニオの雪の村は2026年12月25日〜2027年4月4日に営業します。Northern Lights Ranchの雪のチャペルは、12月から3月まで開いています。中の気温は0〜−5℃なので、ゲストは冬服を着ます。ライニオには約50名、SnowHotelには約30〜50名が入れます。',
-      es: 'Las capillas de nieve y de hielo se construyen de nuevo cada invierno. Arctic SnowHotel abre del 15 de diciembre al 31 de marzo y la aldea de nieve de Lainio, del 25 de diciembre de 2026 al 4 de abril de 2027. La capilla de nieve de Northern Lights Ranch abre de diciembre a marzo. Dentro la temperatura es de 0 a −5 °C, así que los invitados van con ropa de invierno. En Lainio caben unos 50 invitados y en SnowHotel, unos 30–50.',
-      'pt-BR': 'As capelas de neve e de gelo são construídas de novo a cada inverno. O Arctic SnowHotel fica aberto de 15 de dezembro a 31 de março e a vila de neve de Lainio, de 25 de dezembro de 2026 a 4 de abril de 2027. A capela de neve do Northern Lights Ranch fica aberta de dezembro a março. Lá dentro faz de 0 a −5 °C, então os convidados vestem roupa de inverno. Em Lainio cabem cerca de 50 convidados e no SnowHotel, cerca de 30–50.',
-      'zh-CN': '雪教堂和冰教堂每年冬天重新建造。Arctic SnowHotel的开放时间是12月15日至3月31日，拉伊尼奥雪村是2026年12月25日至2027年4月4日。Northern Lights Ranch的雪教堂12月至3月开放。教堂里的温度是0至−5 °C，所以宾客要穿冬装。拉伊尼奥可容纳约50位宾客，SnowHotel约30–50位。',
-      ko: '눈 채플과 얼음 채플은 겨울마다 새로 짓습니다. Arctic SnowHotel은 12월 15일부터 3월 31일까지, 라이니오 눈 마을은 2026년 12월 25일부터 2027년 4월 4일까지 엽니다. Northern Lights Ranch의 눈 채플은 12월부터 3월까지 엽니다. 안은 0~−5°C라서 하객은 겨울옷을 입습니다. 라이니오에는 하객 약 50명, SnowHotel에는 약 30~50명이 들어갑니다.',
-      fr: 'Les chapelles de neige et de glace sont reconstruites chaque hiver. L’Arctic SnowHotel est ouvert du 15 décembre au 31 mars et le village de neige de Lainio du 25 décembre 2026 au 4 avril 2027. La chapelle de neige du Northern Lights Ranch est ouverte de décembre à mars. À l’intérieur, il fait entre 0 et −5 °C, les invités portent donc des vêtements d’hiver. Lainio accueille environ 50 invités et le SnowHotel environ 30 à 50.',
-      it: 'Le cappelle di neve e di ghiaccio vengono ricostruite ogni inverno. Arctic SnowHotel è aperto dal 15 dicembre al 31 marzo e il villaggio di neve di Lainio dal 25 dicembre 2026 al 4 aprile 2027. La cappella di neve di Northern Lights Ranch è aperta da dicembre a marzo. All’interno ci sono da 0 a −5 °C, quindi gli invitati indossano abiti invernali. Lainio può ospitare circa 50 invitati e SnowHotel circa 30–50.',
-      nl: 'Sneeuw- en ijskapellen worden elke winter opnieuw gebouwd. Arctic SnowHotel is open van 15 december tot en met 31 maart en het sneeuwdorp van Lainio van 25 december 2026 tot en met 4 april 2027. De sneeuwkapel van Northern Lights Ranch is open van december tot en met maart. Binnen is het 0 tot −5 °C, dus de gasten dragen winterkleding. In Lainio passen ongeveer 50 gasten en in SnowHotel ongeveer 30–50.',
-      sv: 'Snö- och iskapellen byggs upp på nytt varje vinter. Arctic SnowHotel är öppet från 15 december till 31 mars och snöbyn i Lainio från 25 december 2026 till 4 april 2027. Snökapellet på Northern Lights Ranch är öppet från december till mars. Inne är det mellan 0 och −5 °C, så gästerna klär sig i vinterkläder. Lainio rymmer ungefär 50 gäster och SnowHotel ungefär 30–50.',
+      fi: 'Lumi- ja jääkappelit rakennetaan joka talvi uudelleen. Lainion lumikylä on auki 25.12.2026–⁠4.4.2027. Northern Lights Ranchin lumikappeli on auki joulukuusta maaliskuuhun. Sisällä on 0–5 astetta pakkasta, joten vieraat pukeutuvat talvivaatteisiin. Lainioon mahtuu noin 50 vierasta.',
+      en: 'Snow and ice chapels are rebuilt every winter. The Lainio snow village is open 25 December 2026 to 4 April 2027. The snow chapel at Northern Lights Ranch is open from December to March. Inside it is 0 to −5 °C, so guests wear winter clothes. Lainio holds about 50 guests.',
+      de: 'Schnee- und Eiskapellen werden jeden Winter neu gebaut. Das Schneedorf in Lainio ist vom 25. Dezember 2026 bis 4. April 2027 geöffnet. Die Schneekapelle der Northern Lights Ranch ist von Dezember bis März geöffnet. Drinnen sind es 0 bis −5 °C, deshalb tragen die Gäste Winterkleidung. In Lainio ist Platz für etwa 50 Gäste.',
+      ja: '雪と氷のチャペルは、毎年冬に新しく建てられます。ライニオの雪の村は2026年12月25日〜2027年4月4日に営業します。Northern Lights Ranchの雪のチャペルは、12月から3月まで開いています。中の気温は0〜−5℃なので、ゲストは冬服を着ます。ライニオには約50名が入れます。',
+      es: 'Las capillas de nieve y de hielo se construyen de nuevo cada invierno. La aldea de nieve de Lainio abre del 25 de diciembre de 2026 al 4 de abril de 2027. La capilla de nieve de Northern Lights Ranch abre de diciembre a marzo. Dentro la temperatura es de 0 a −5 °C, así que los invitados van con ropa de invierno. En Lainio caben unos 50 invitados.',
+      'pt-BR': 'As capelas de neve e de gelo são construídas de novo a cada inverno. A vila de neve de Lainio fica aberta de 25 de dezembro de 2026 a 4 de abril de 2027. A capela de neve do Northern Lights Ranch fica aberta de dezembro a março. Lá dentro faz de 0 a −5 °C, então os convidados vestem roupa de inverno. Em Lainio cabem cerca de 50 convidados.',
+      'zh-CN': '雪教堂和冰教堂每年冬天重新建造。拉伊尼奥雪村的开放时间是2026年12月25日至2027年4月4日。Northern Lights Ranch的雪教堂12月至3月开放。教堂里的温度是0至−5 °C，所以宾客要穿冬装。拉伊尼奥可容纳约50位宾客。',
+      ko: '눈 채플과 얼음 채플은 겨울마다 새로 짓습니다. 라이니오 눈 마을은 2026년 12월 25일부터 2027년 4월 4일까지 엽니다. Northern Lights Ranch의 눈 채플은 12월부터 3월까지 엽니다. 안은 0~−5°C라서 하객은 겨울옷을 입습니다. 라이니오에는 하객 약 50명이 들어갑니다.',
+      fr: 'Les chapelles de neige et de glace sont reconstruites chaque hiver. Le village de neige de Lainio est ouvert du 25 décembre 2026 au 4 avril 2027. La chapelle de neige du Northern Lights Ranch est ouverte de décembre à mars. À l’intérieur, il fait entre 0 et −5 °C, les invités portent donc des vêtements d’hiver. Lainio accueille environ 50 invités.',
+      it: 'Le cappelle di neve e di ghiaccio vengono ricostruite ogni inverno. Il villaggio di neve di Lainio è aperto dal 25 dicembre 2026 al 4 aprile 2027. La cappella di neve di Northern Lights Ranch è aperta da dicembre a marzo. All’interno ci sono da 0 a −5 °C, quindi gli invitati indossano abiti invernali. Lainio può ospitare circa 50 invitati.',
+      nl: 'Sneeuw- en ijskapellen worden elke winter opnieuw gebouwd. Het sneeuwdorp van Lainio is open van 25 december 2026 tot en met 4 april 2027. De sneeuwkapel van Northern Lights Ranch is open van december tot en met maart. Binnen is het 0 tot −5 °C, dus de gasten dragen winterkleding. In Lainio passen ongeveer 50 gasten.',
+      sv: 'Snö- och iskapellen byggs upp på nytt varje vinter. Snöbyn i Lainio är öppen från 25 december 2026 till 4 april 2027. Snökapellet på Northern Lights Ranch är öppet från december till mars. Inne är det mellan 0 och −5 °C, så gästerna klär sig i vinterkläder. Lainio rymmer ungefär 50 gäster.',
     },
     bestSeason: {
       fi: 'Joulukuun lopusta maaliskuuhun',
@@ -245,7 +245,7 @@ export const weddingTypes: WeddingType[] = [
       nl: ['De kapellen zijn alleen in de winter open. Boek ruim van tevoren', 'Draag thermokleding onder het pak en de jurk', 'Het is schemerig in de kapel. Vraag of de fotograaf al eens in een sneeuwkapel heeft gefotografeerd'],
       sv: ['Kapellen är öppna bara på vintern. Boka i god tid', 'Ta på er underställ under kostymen och klänningen', 'Det är dunkelt i kapellet. Fråga om fotografen har fotograferat i ett snökapell förut'],
     },
-    venueSlugs: ['snow-village-lainio', 'northern-lights-ranch', 'arctic-snowhotel'],
+    venueSlugs: ['snow-village-lainio', 'northern-lights-ranch'],
     heroImage: '/images/stock/type-snow-chapel-kemi-lumilinna.webp',
     heroAlt: {
       fi: 'Lumikappeli Kemin entisessä lumilinnassa vuonna 2012, jäiset penkit ja valaistu alttari',
@@ -391,7 +391,7 @@ export const weddingTypes: WeddingType[] = [
       nl: ['Boek de ruimte voor de plechtigheid apart', 'De meeste iglo’s zijn voor twee', 'Doe het licht uit als u naar de lucht kijkt'],
       sv: ['Boka vigsellokalen separat', 'De flesta igloor är för två', 'Släck lamporna när ni tittar på himlen'],
     },
-    venueSlugs: ['kakslauttanen', 'levin-iglut', 'apukka-resort', 'arctic-snowhotel', 'northern-lights-village-saariselka', 'tundrea-kilpisjarvi'],
+    venueSlugs: ['kakslauttanen', 'levin-iglut', 'apukka-resort', 'northern-lights-village-saariselka', 'tundrea-kilpisjarvi'],
     // Was borrowing Kakslauttanen's venue photograph, which made a generic
     // wedding-type card look like a portrait of one specific hotel. Now has its
     // own image (Vesa 2026-07-28).

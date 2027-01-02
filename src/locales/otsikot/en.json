@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Lapland Weddings, Arctic Venues and What They Cost",
-  "description": "A guide to getting married in Lapland. 19 hotels and places, seven of which arrange weddings themselves. Ceremonies, papers and real costs.",
+  "description": "A guide to getting married in Lapland. 18 hotels and places, six of which arrange weddings themselves. Ceremonies, papers and real costs.",
   "h1": "Lapland weddings",
   "jako": "Lapland weddings"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Wedding Venues in Lapland. Ice Chapels, Igloos and Hotels",
-  "description": "19 hotels and places in Lapland. Kakslauttanen, Arctic SnowHotel and five others arrange weddings themselves. We ask the rest for you.",
+  "description": "18 hotels and places in Lapland. Kakslauttanen, Northern Lights Ranch and four others arrange weddings themselves. We ask the rest for you.",
   "h1": "Wedding venues in Lapland",
   "jako": "Wedding venues in Lapland"
  },
@@ -109,7 +109,7 @@
  },
  "/locations/rovaniemi": {
   "title": "Weddings in Rovaniemi, Finnish Lapland",
-  "description": "The capital of Lapland, easiest to reach via international flights. Wedding venues from ice chapel to glass igloos near Santa Claus Village.",
+  "description": "The capital of Lapland, easiest to reach via international flights. Hotels and glass igloos for a wedding near Santa Claus Village.",
   "h1": "Weddings in Rovaniemi",
   "jako": "Weddings in Rovaniemi / Finnish Lapland"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, hotel in Rovaniemi. We ask on your behalf whether a wedding is possible. See the spaces, guest numbers and opening times.",
   "h1": "Apukka Resort, hotel in Rovaniemi",
   "jako": "Apukka Resort, hotel in Rovaniemi"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Wedding Venue in Rovaniemi",
-  "description": "Snow hotel 26 km from Rovaniemi, rebuilt every winter. Ice chapel for about 30–50 guests, ice restaurant, ice bar and glass igloos.",
-  "h1": "Arctic SnowHotel, wedding venue in Rovaniemi",
-  "jako": "Arctic SnowHotel, wedding venue in Rovaniemi"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. We Ask the Hotel About Weddings",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Snow and Ice Chapel Wedding in Lapland",
-  "description": "Marry in a chapel carved from pure snow and ice. Lainio, Northern Lights Ranch and Arctic SnowHotel.",
+  "description": "Marry in a chapel carved from pure snow and ice. Lainio snow village and Northern Lights Ranch near Levi.",
   "h1": "Snow and ice chapel wedding in Lapland",
   "jako": "Snow and ice chapel wedding in Lapland"
  },

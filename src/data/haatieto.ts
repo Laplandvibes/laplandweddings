@@ -50,18 +50,18 @@ export const HAAT_ARVO: Record<'jarjestaa' | 'kysymme', Localized<string>> = {
 
 /** Etusivun ja hääpaikkalistan johdanto. Luvut tarkistetaan rakennuksessa (scripts/prerender-meta.mjs). */
 export const HAAJOHDANTO: Localized<string> = {
-  fi: '19 hotellia ja paikkaa. Seitsemän järjestää häitä itse. Muilta kysymme puolestanne, onnistuvatko häät.',
-  en: '19 hotels and places. Seven of them arrange weddings themselves. At the others, we ask on your behalf whether a wedding is possible.',
-  de: '19 Hotels und Orte. Sieben richten selbst Hochzeiten aus. Bei den anderen fragen wir für Sie nach, ob eine Hochzeit möglich ist.',
-  ja: '19のホテルと会場。7か所は自ら結婚式を手配しています。ほかの施設には、結婚式ができるかどうかを私たちが代わりに確認します。',
-  es: '19 hoteles y lugares. Siete organizan bodas ellos mismos. En los demás, consultamos en su nombre si es posible celebrar una boda.',
-  'pt-BR': '19 hotéis e lugares. Sete organizam casamentos por conta própria. Nos demais, consultamos para vocês se é possível fazer um casamento.',
-  'zh-CN': '19家酒店和场地。其中7家自己承办婚礼。其他酒店能否举行婚礼，由我们替你们询问。',
-  ko: '호텔과 장소 19곳입니다. 7곳은 직접 결혼식을 진행합니다. 나머지는 결혼식이 가능한지 저희가 대신 문의해 드립니다.',
-  fr: '19 hôtels et lieux. Sept organisent eux-mêmes des mariages. Pour les autres, nous demandons à votre place si un mariage est possible.',
-  it: '19 hotel e luoghi. Sette organizzano matrimoni in proprio. Agli altri chiediamo noi per voi se un matrimonio è possibile.',
-  nl: '19 hotels en locaties. Zeven verzorgen zelf bruiloften. Bij de andere vragen wij voor u na of een bruiloft mogelijk is.',
-  sv: '19 hotell och platser. Sju ordnar bröllop själva. De andra frågar vi åt er om ett bröllop är möjligt.',
+  fi: '18 hotellia ja paikkaa. Kuusi järjestää häitä itse. Muilta kysymme puolestanne, onnistuvatko häät.',
+  en: '18 hotels and places. Six of them arrange weddings themselves. At the others, we ask on your behalf whether a wedding is possible.',
+  de: '18 Hotels und Orte. Sechs richten selbst Hochzeiten aus. Bei den anderen fragen wir für Sie nach, ob eine Hochzeit möglich ist.',
+  ja: '18のホテルと会場。6か所は自ら結婚式を手配しています。ほかの施設には、結婚式ができるかどうかを私たちが代わりに確認します。',
+  es: '18 hoteles y lugares. Seis organizan bodas ellos mismos. En los demás, consultamos en su nombre si es posible celebrar una boda.',
+  'pt-BR': '18 hotéis e lugares. Seis organizam casamentos por conta própria. Nos demais, consultamos para vocês se é possível fazer um casamento.',
+  'zh-CN': '18家酒店和场地。其中6家自己承办婚礼。其他酒店能否举行婚礼，由我们替你们询问。',
+  ko: '호텔과 장소 18곳입니다. 6곳은 직접 결혼식을 진행합니다. 나머지는 결혼식이 가능한지 저희가 대신 문의해 드립니다.',
+  fr: '18 hôtels et lieux. Six organisent eux-mêmes des mariages. Pour les autres, nous demandons à votre place si un mariage est possible.',
+  it: '18 hotel e luoghi. Sei organizzano matrimoni in proprio. Agli altri chiediamo noi per voi se un matrimonio è possibile.',
+  nl: '18 hotels en locaties. Zes verzorgen zelf bruiloften. Bij de andere vragen wij voor u na of een bruiloft mogelijk is.',
+  sv: '18 hotell och platser. Sex ordnar bröllop själva. De andra frågar vi åt er om ett bröllop är möjligt.',
 };
 
 /** Hotellisivulla, kun hotelli ei kerro järjestävänsä häitä. */

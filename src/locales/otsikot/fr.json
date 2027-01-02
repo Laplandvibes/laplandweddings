@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Mariage en Laponie, lieux, prix et démarches",
-  "description": "Guide pour se marier en Laponie. 19 hôtels et lieux, dont sept organisent des mariages. Les démarches, les prix réels et des conseils pratiques.",
+  "description": "Guide pour se marier en Laponie. 18 hôtels et lieux, dont six organisent des mariages. Les démarches, les prix réels et des conseils pratiques.",
   "h1": "Mariage en Laponie",
   "jako": "Mariage en Laponie / Lieux, prix et démarches"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Lieux de mariage en Laponie. Chapelles de glace, igloos",
-  "description": "19 hôtels et lieux en Laponie. Kakslauttanen, Arctic SnowHotel et cinq autres organisent des mariages. Pour les autres, nous demandons pour vous.",
+  "description": "18 hôtels et lieux en Laponie. Kakslauttanen, Northern Lights Ranch et quatre autres organisent des mariages. Pour les autres, nous demandons pour vous.",
   "h1": "Lieux de mariage en Laponie",
   "jako": "Lieux de mariage en Laponie / Chapelles de glace, igloos"
  },
@@ -109,7 +109,7 @@
  },
  "/locations/rovaniemi": {
   "title": "Mariage à Rovaniemi, Laponie finlandaise",
-  "description": "La capitale de la Laponie, facile d’accès en vol international. De la chapelle de glace aux igloos de verre, des lieux de mariage près du Village du Père Noël.",
+  "description": "La capitale de la Laponie, facile d’accès en vol international. Des hôtels et des igloos de verre pour un mariage près du village du Père Noël.",
   "h1": "Mariage à Rovaniemi",
   "jako": "Mariage à Rovaniemi / Laponie finlandaise"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, hôtel à Rovaniemi. Nous demandons à votre place si un mariage est possible. Voyez les espaces, le nombre d’invités et l’ouverture.",
   "h1": "Apukka Resort, hôtel à Rovaniemi",
   "jako": "Apukka Resort, hôtel à Rovaniemi"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Lieu de mariage à Rovaniemi",
-  "description": "Hôtel de neige à 26 km de Rovaniemi, reconstruit chaque hiver. Chapelle de glace pour 30 à 50 personnes environ, restaurant et bar de glace, igloos de verre.",
-  "h1": "Arctic SnowHotel, lieu de mariage à Rovaniemi",
-  "jako": "Arctic SnowHotel, lieu de mariage à Rovaniemi"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Mariage ? Nous demandons à l’hôtel",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Mariage dans une chapelle de neige en Laponie",
-  "description": "Mariez-vous dans une chapelle sculptée dans la neige et la glace pures. Lainio, Northern Lights Ranch et Arctic SnowHotel.",
+  "description": "Mariez-vous dans une chapelle sculptée dans la neige et la glace pures. Le village de neige de Lainio et Northern Lights Ranch, près de Levi.",
   "h1": "Mariage dans une chapelle de neige en Laponie",
   "jako": "Mariage dans une chapelle de neige en Laponie"
  },

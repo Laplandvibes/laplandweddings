@@ -323,8 +323,8 @@ function schemat(L, polku, m) {
   return ulos;
 }
 
-// Luvut 19 ja seitsemän ovat teksteissä 12 kielellä (data/haatieto.ts, locales/otsikot). Jos data muuttuu, tekstit pitää korjata samalla.
-if (D.venues.length !== 19 || D.venues.filter((v) => v.haat === 'jarjestaa').length !== 7) throw new Error('Hotellien luku muuttui: korjaa luvut 19 ja seitsemän tiedostoihin data/haatieto.ts, locales/otsikot, public/llms.txt, index.html ja functions/api/lead.ts');
+// Luvut 18 ja kuusi ovat teksteissä 12 kielellä (data/haatieto.ts, locales/otsikot). Jos data muuttuu, tekstit pitää korjata samalla.
+if (D.venues.length !== 18 || D.venues.filter((v) => v.haat === 'jarjestaa').length !== 6) throw new Error('Hotellien luku muuttui: korjaa luvut 18 ja kuusi tiedostoihin data/haatieto.ts, locales/otsikot, public/llms.txt, index.html ja functions/api/lead.ts');
 
 // ── Sivut ────────────────────────────────────────────────────────────────────
 for (const L of LOCALES) {

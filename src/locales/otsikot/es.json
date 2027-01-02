@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Bodas en Laponia, lugares y trámites de boda",
-  "description": "Guía para casarse en Laponia. 19 hoteles y lugares, siete de ellos organizan bodas. Los trámites, precios reales y consejos prácticos.",
+  "description": "Guía para casarse en Laponia. 18 hoteles y lugares, seis de ellos organizan bodas. Los trámites, precios reales y consejos prácticos.",
   "h1": "Bodas en Laponia",
   "jako": "Bodas en Laponia / Lugares y trámites de boda"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Lugares para bodas en Laponia. Capillas de hielo y hoteles",
-  "description": "19 hoteles y lugares en Laponia. Kakslauttanen, Arctic SnowHotel y otros cinco organizan bodas. En los demás consultamos en su nombre.",
+  "description": "18 hoteles y lugares en Laponia. Kakslauttanen, Northern Lights Ranch y otros cuatro organizan bodas. En los demás consultamos en su nombre.",
   "h1": "Lugares para bodas en Laponia",
   "jako": "Lugares para bodas en Laponia / Capillas de hielo y hoteles"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, hotel en Rovaniemi. Consultamos en su nombre si es posible celebrar una boda. Vean los espacios, el aforo y la apertura.",
   "h1": "Apukka Resort, hotel en Rovaniemi",
   "jako": "Apukka Resort, hotel en Rovaniemi"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Lugar para bodas en Rovaniemi",
-  "description": "Hotel de nieve a 26 km de Rovaniemi, reconstruido cada invierno. Capilla de hielo para unas 30-50 personas, restaurante y bar de hielo e iglús de cristal.",
-  "h1": "Arctic SnowHotel, lugar para bodas en Rovaniemi",
-  "jako": "Arctic SnowHotel, lugar para bodas en Rovaniemi"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Preguntamos al hotel por bodas",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Boda en la nieve, capilla de nieve en Laponia",
-  "description": "Casarse en una capilla tallada en nieve y hielo puros. Lainio, Northern Lights Ranch y Arctic SnowHotel.",
+  "description": "Casarse en una capilla tallada en nieve y hielo puros. La aldea de nieve de Lainio y Northern Lights Ranch, cerca de Levi.",
   "h1": "Boda en la nieve, capilla de nieve en Laponia",
   "jako": "Boda en la nieve, capilla de nieve en Laponia"
  },

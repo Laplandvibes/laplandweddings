@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "拉普兰婚礼，婚礼场地与结婚手续",
-  "description": "拉普兰婚礼指南。19家酒店和场地，其中7家自己承办婚礼。还有结婚手续、真实价格和实用建议。",
+  "description": "拉普兰婚礼指南。18家酒店和场地，其中6家自己承办婚礼。还有结婚手续、真实价格和实用建议。",
   "h1": "拉普兰婚礼",
   "jako": "拉普兰婚礼 / 婚礼场地与结婚手续"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "拉普兰婚礼场地，冰教堂、玻璃冰屋与酒店",
-  "description": "拉普兰的19家酒店和场地。Kakslauttanen、Arctic SnowHotel等7家自己承办婚礼，其他酒店由我们替你们询问。",
+  "description": "拉普兰的18家酒店和场地。Kakslauttanen、Northern Lights Ranch等6家自己承办婚礼，其他酒店由我们替你们询问。",
   "h1": "拉普兰婚礼场地",
   "jako": "拉普兰婚礼场地 / 冰教堂、玻璃冰屋与酒店"
  },
@@ -109,7 +109,7 @@
  },
  "/locations/rovaniemi": {
   "title": "罗瓦涅米婚礼，芬兰拉普兰",
-  "description": "拉普兰首府，凭借国际机场成为最便捷的门户。圣诞老人村、Arctic SnowHotel的冰礼拜堂以及Apukka Resort的玻璃冰屋，让罗瓦涅米成为拉普兰最多元的婚礼目的地。",
+  "description": "拉普兰首府，凭借国际机场成为最便捷的门户。圣诞老人村附近有酒店和玻璃冰屋，适合举办婚礼。",
   "h1": "罗瓦涅米婚礼",
   "jako": "罗瓦涅米婚礼 / 芬兰拉普兰"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort，罗瓦涅米的酒店。能否举行婚礼，由我们替你们询问。可查看场地空间、宾客人数和开放时间。",
   "h1": "Apukka Resort，罗瓦涅米的酒店",
   "jako": "Apukka Resort，罗瓦涅米的酒店"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel，罗瓦涅米婚礼场地",
-  "description": "距罗瓦涅米市中心和圣诞老人村均约26公里的雪屋酒店，每年冬季重建。设有可容纳约30–50人的冰礼拜堂、冰餐厅和冰吧，玻璃冰屋于9月至次年3月开放。",
-  "h1": "Arctic SnowHotel，罗瓦涅米婚礼场地",
-  "jako": "Arctic SnowHotel，罗瓦涅米婚礼场地"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel，婚礼由我们向酒店询问",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "拉普兰雪教堂婚礼",
-  "description": "在由纯净冰雪雕成的教堂里结婚。Lainio、Northern Lights Ranch 和 Arctic SnowHotel。冰雪场地仅在冬季开放，请提前确认日期。",
+  "description": "在由纯净冰雪雕成的教堂里结婚。场地是列维附近的拉伊尼奥雪村和Northern Lights Ranch。冰雪场地仅在冬季开放，请提前确认日期。",
   "h1": "拉普兰雪教堂婚礼",
   "jako": "拉普兰雪教堂婚礼"
  },

@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Casamento na Lapônia, locais e documentação",
-  "description": "Guia para casar na Lapônia. 19 hotéis e lugares, sete deles organizam casamentos. A documentação, preços reais e dicas práticas.",
+  "description": "Guia para casar na Lapônia. 18 hotéis e lugares, seis deles organizam casamentos. A documentação, preços reais e dicas práticas.",
   "h1": "Casamento na Lapônia",
   "jako": "Casamento na Lapônia / Locais e documentação"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Locais para casamento na Lapônia. Capelas de gelo e hotéis",
-  "description": "19 hotéis e lugares na Lapônia. Kakslauttanen, Arctic SnowHotel e outros cinco organizam casamentos. Nos demais, consultamos para vocês.",
+  "description": "18 hotéis e lugares na Lapônia. Kakslauttanen, Northern Lights Ranch e outros quatro organizam casamentos. Nos demais, consultamos para vocês.",
   "h1": "Locais para casamento na Lapônia",
   "jako": "Locais para casamento na Lapônia / Capelas de gelo e hotéis"
  },
@@ -109,7 +109,7 @@
  },
  "/locations/rovaniemi": {
   "title": "Casamento em Rovaniemi, Lapônia finlandesa",
-  "description": "A capital da Lapônia, a mais fácil de alcançar com voos internacionais. Locais de casamento da capela de gelo aos iglus de vidro perto da Vila do Papai Noel.",
+  "description": "A capital da Lapônia, a mais fácil de alcançar com voos internacionais. Hotéis e iglus de vidro para um casamento perto da Vila do Papai Noel.",
   "h1": "Casamento em Rovaniemi",
   "jako": "Casamento em Rovaniemi / Lapônia finlandesa"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, hotel em Rovaniemi. Consultamos para vocês se é possível fazer um casamento. Vejam os espaços, a lotação e o funcionamento.",
   "h1": "Apukka Resort, hotel em Rovaniemi",
   "jako": "Apukka Resort, hotel em Rovaniemi"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Local de casamento em Rovaniemi",
-  "description": "Hotel de neve a 26 km de Rovaniemi, reconstruído todo inverno. Capela de gelo para cerca de 30-50 pessoas, restaurante e bar de gelo e iglus de vidro.",
-  "h1": "Arctic SnowHotel, local de casamento em Rovaniemi",
-  "jako": "Arctic SnowHotel, local de casamento em Rovaniemi"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Perguntamos sobre casamentos",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Casamento na neve, capela de neve na Lapônia",
-  "description": "Casem-se em uma capela esculpida em neve e gelo puros. Lainio, Northern Lights Ranch e Arctic SnowHotel.",
+  "description": "Casem-se em uma capela esculpida em neve e gelo puros. A vila de neve de Lainio e o Northern Lights Ranch, perto de Levi.",
   "h1": "Casamento na neve, capela de neve na Lapônia",
   "jako": "Casamento na neve, capela de neve na Lapônia"
  },

@@ -109,8 +109,8 @@ async function loadApiKey() {
  * place names.
  *
  * Note that several venues sit outside the resort their `locationSlug` groups
- * them under (SnowVillage is in Lainio, the Ranch in Köngäs, Arctic SnowHotel
- * in Lehtojärvi, the Wilderness hotels around Inari), which is exactly why this
+ * them under (SnowVillage is in Lainio, the Ranch in Köngäs, the Wilderness
+ * hotels around Inari), which is exactly why this
  * map is per venue and not per `locationSlug`.
  */
 const TARGETS = {
@@ -121,7 +121,6 @@ const TARGETS = {
     // card for the resort, so a village's reviews are not the resort's.
     rejectNames: ['east village', 'west village'],
   },
-  'arctic-snowhotel': { queryCity: 'Rovaniemi, Lapland, Finland', locality: ['rovaniemi', 'lehtojarvi', 'sinetta'] },
   'snow-village-lainio': {
     queryCity: 'Lainio, Kittilä, Lapland, Finland',
     locality: ['lainio', 'kittila', 'yllas', 'yllasjarvi', 'levi', 'sirkka'],

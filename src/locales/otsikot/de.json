@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Heiraten in Lappland, Hochzeitslocations und Papiere",
-  "description": "Leitfaden zum Heiraten in Lappland. 19 Hotels und Orte, sieben richten selbst Hochzeiten aus. Papiere, echte Preise und praktische Tipps.",
+  "description": "Leitfaden zum Heiraten in Lappland. 18 Hotels und Orte, sechs richten selbst Hochzeiten aus. Papiere, echte Preise und praktische Tipps.",
   "h1": "Heiraten in Lappland",
   "jako": "Heiraten in Lappland / Hochzeitslocations und Papiere"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Hochzeitslocations in Lappland. Eiskapellen, Iglus, Hotels",
-  "description": "19 Hotels und Orte in Lappland. Kakslauttanen, Arctic SnowHotel und fünf weitere richten Hochzeiten aus. Bei den anderen fragen wir für Sie nach.",
+  "description": "18 Hotels und Orte in Lappland. Kakslauttanen, Northern Lights Ranch und vier weitere richten Hochzeiten aus. Bei den anderen fragen wir für Sie nach.",
   "h1": "Hochzeitslocations in Lappland",
   "jako": "Hochzeitslocations in Lappland / Eiskapellen, Iglus, Hotels"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, Hotel in Rovaniemi. Wir fragen für Sie, ob eine Hochzeit möglich ist. Räume, Gästezahl und Öffnungszeiten.",
   "h1": "Apukka Resort, Hotel in Rovaniemi",
   "jako": "Apukka Resort, Hotel in Rovaniemi"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Hochzeitslocation in Rovaniemi",
-  "description": "Schneehotel 26 km von Rovaniemi, jeden Winter neu gebaut. Eiskapelle für etwa 30–50 Gäste, Eisrestaurant, Eisbar und Glasiglus.",
-  "h1": "Arctic SnowHotel, Hochzeitslocation in Rovaniemi",
-  "jako": "Arctic SnowHotel, Hochzeitslocation in Rovaniemi"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Wir fragen nach Hochzeiten",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Hochzeit im Schnee, Schneekapelle in Lappland",
-  "description": "Trauung in einer aus reinem Schnee und Eis gemeißelten Kapelle. Lainio, Northern Lights Ranch und Arctic SnowHotel.",
+  "description": "Trauung in einer aus reinem Schnee und Eis gemeißelten Kapelle. Schneedorf Lainio und Northern Lights Ranch bei Levi.",
   "h1": "Hochzeit im Schnee, Schneekapelle in Lappland",
   "jako": "Hochzeit im Schnee, Schneekapelle in Lappland"
  },

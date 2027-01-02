@@ -67,8 +67,6 @@ export interface VenueBooking {
 export const VENUE_BOOKING: Record<string, VenueBooking> = {
   // Sembo: "Kakslauttanen Arctic Resort" · Trip: "Kakslauttanen Arctic Resort - Igloos and Chalets"
   kakslauttanen: { town: 'Saariselkä', semboHotel: '1679682', semboPoly: '360014', tripHotel: '8669535', tripCity: '56309' },
-  // Sembo: "Arctic SnowHotel & Glass Igloos" · Trip: "Arctic SnowHotel & Glass Igloos"
-  'arctic-snowhotel': { town: 'Rovaniemi', semboHotel: 'FI-1040', semboPoly: '360732', tripHotel: '8197351', tripCity: '1794' },
   // Sembo has no listing at all (autosuggest returns Colorado/New Hampshire
   // fuzz for "SnowVillage"/"Lainio"). Trip: "Lapland Hotels SnowVillage".
   'snow-village-lainio': { town: 'Kittilä', tripHotel: '9705330', tripCity: '38182' },

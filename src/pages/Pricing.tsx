@@ -28,7 +28,7 @@ import { pickLocalized, type Localized } from '../data/localized';
  * indistinguishable from a real one and there is no way for a reader to tell.
  *
  * Note what is NOT here: the wedding-planner fee, the venue's own ceremony fee,
- * flowers and catering. Nobody in Lapland publishes those. Arctic SnowHotel,
+ * flowers and catering. Nobody in Lapland publishes those. One hotel,
  * for example, answers "we will be happy to give you a quotation for your
  * wedding" and prints no number at all. Those four are listed separately below
  * as quotation-only, which is itself useful: it tells a couple which parts they
@@ -400,7 +400,7 @@ const breakdown: CostRow[] = [
 /**
  * The parts nobody in Lapland puts a number on. Kept visible on purpose: a
  * couple budgeting from this page needs to know which lines they cannot look up
- * and have to request. Checked 2026-07-29 — Arctic SnowHotel's wedding page,
+ * and have to request. Checked 2026-07-29 — one hotel's wedding page,
  * for instance, states only "We will be happy to give you a quotation for your
  * wedding".
  */

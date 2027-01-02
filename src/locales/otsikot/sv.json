@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Bröllop i Lappland, vigselplatser och papper inför vigseln",
-  "description": "Guide till att gifta sig i Lappland. 19 hotell och platser, varav sju ordnar bröllop själva. Vigselpapperen, verkliga priser och praktiska råd.",
+  "description": "Guide till att gifta sig i Lappland. 18 hotell och platser, varav sex ordnar bröllop själva. Vigselpapperen, verkliga priser och praktiska råd.",
   "h1": "Bröllop i Lappland",
   "jako": "Bröllop i Lappland / Vigselplatser och papper inför vigseln"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Bröllopsplatser i Lappland. Iskapell, igloor och hotell",
-  "description": "19 hotell och platser i Lappland. Kakslauttanen, Arctic SnowHotel och fem till ordnar bröllop själva. Hos de andra frågar vi åt er.",
+  "description": "18 hotell och platser i Lappland. Kakslauttanen, Northern Lights Ranch och fyra till ordnar bröllop själva. Hos de andra frågar vi åt er.",
   "h1": "Bröllopsplatser i Lappland",
   "jako": "Bröllopsplatser i Lappland / Iskapell, igloor och hotell"
  },
@@ -109,7 +109,7 @@
  },
  "/locations/rovaniemi": {
   "title": "Bröllop i Rovaniemi i finska Lappland",
-  "description": "Lapplands huvudstad, enklast att nå med internationella flyg. Bröllopsplatser från iskapell till glasigloor nära Jultomtens by.",
+  "description": "Lapplands huvudstad, enklast att nå med internationella flyg. Hotell och glasigloor för ett bröllop nära Jultomtens verkstadsby.",
   "h1": "Bröllop i Rovaniemi",
   "jako": "Bröllop i Rovaniemi"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, hotell i Rovaniemi. Vi frågar åt er om ett bröllop är möjligt. Se lokalerna, antalet gäster och öppettiderna.",
   "h1": "Apukka Resort, hotell i Rovaniemi",
   "jako": "Apukka Resort, hotell i Rovaniemi"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Bröllopsplats i Rovaniemi",
-  "description": "Snöhotell 26 km från Rovaniemi som byggs upp på nytt varje vinter. Iskapell för cirka 30–50 gäster, isrestaurang, isbar och glasigloor.",
-  "h1": "Arctic SnowHotel, bröllopsplats i Rovaniemi",
-  "jako": "Arctic SnowHotel, bröllopsplats i Rovaniemi"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Vi frågar hotellet om bröllop",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Bröllop i snökapell i Lappland",
-  "description": "Gift er i ett kapell format av ren snö och is. Lainio, Northern Lights Ranch och Arctic SnowHotel.",
+  "description": "Gift er i ett kapell format av ren snö och is. Snöbyn i Lainio och Northern Lights Ranch nära Levi.",
   "h1": "Bröllop i snökapell i Lappland",
   "jako": "Bröllop i snökapell i Lappland"
  },

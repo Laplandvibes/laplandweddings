@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Trouwen in Lapland, locaties en huwelijkspapieren",
-  "description": "Gids voor trouwen in Lapland. 19 hotels en locaties, waarvan zeven zelf bruiloften verzorgen. Het papierwerk, echte prijzen en praktische tips.",
+  "description": "Gids voor trouwen in Lapland. 18 hotels en locaties, waarvan zes zelf bruiloften verzorgen. Het papierwerk, echte prijzen en praktische tips.",
   "h1": "Trouwen in Lapland",
   "jako": "Trouwen in Lapland / Locaties en huwelijkspapieren"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Trouwlocaties in Lapland. IJskapellen, iglo’s en hotels",
-  "description": "19 hotels en locaties in Lapland. Kakslauttanen, Arctic SnowHotel en vijf andere verzorgen bruiloften. Bij de rest vragen wij het voor u na.",
+  "description": "18 hotels en locaties in Lapland. Kakslauttanen, Northern Lights Ranch en vier andere verzorgen bruiloften. Bij de rest vragen wij het voor u na.",
   "h1": "Trouwlocaties in Lapland",
   "jako": "Trouwlocaties in Lapland / IJskapellen, iglo’s en hotels"
  },
@@ -109,7 +109,7 @@
  },
  "/locations/rovaniemi": {
   "title": "Trouwen in Rovaniemi, Fins Lapland",
-  "description": "De hoofdstad van Lapland, het makkelijkst te bereiken met internationale vluchten. Trouwlocaties van ijskapel tot glazen iglo's vlak bij Santa Claus Village.",
+  "description": "De hoofdstad van Lapland, het makkelijkst te bereiken met internationale vluchten. Hotels en glazen iglo’s voor een bruiloft bij het dorp van de Kerstman.",
   "h1": "Trouwen in Rovaniemi",
   "jako": "Trouwen in Rovaniemi / Fins Lapland"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, hotel in Rovaniemi. Wij vragen voor u na of een bruiloft mogelijk is. Bekijk de ruimtes, het aantal gasten en de openingstijden.",
   "h1": "Apukka Resort, hotel in Rovaniemi",
   "jako": "Apukka Resort, hotel in Rovaniemi"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Trouwlocatie in Rovaniemi",
-  "description": "Sneeuwhotel op 26 km van Rovaniemi, elke winter opnieuw gebouwd. IJskapel voor zo’n 30-50 gasten, ijsrestaurant, ijsbar en glasiglo’s.",
-  "h1": "Arctic SnowHotel, trouwlocatie in Rovaniemi",
-  "jako": "Arctic SnowHotel, trouwlocatie in Rovaniemi"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Bruiloft? Wij vragen het hotel",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Trouwen in een sneeuwkapel in Lapland",
-  "description": "Trouwen in een kapel uitgehouwen in sneeuw en ijs. Lainio, Northern Lights Ranch en Arctic SnowHotel.",
+  "description": "Trouwen in een kapel uitgehouwen in sneeuw en ijs. Het sneeuwdorp van Lainio en Northern Lights Ranch bij Levi.",
   "h1": "Trouwen in een sneeuwkapel in Lapland",
   "jako": "Trouwen in een sneeuwkapel in Lapland"
  },

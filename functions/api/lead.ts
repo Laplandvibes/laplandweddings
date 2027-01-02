@@ -704,8 +704,8 @@ export function renderConfirmEmail({ lang, greeting, shareOk }: { lang: string; 
   // agreement with any of them (Vesa 2026-07-28). Em dash also removed, it is
   // banned in LV copy.
   const ctaP = isFi
-    ? '19 hotellia ja paikkaa. Seitsemän järjestää häitä itse, muilta kysymme puolestanne, onnistuvatko häät.'
-    : '19 hotels and places. Seven of them arrange weddings themselves. At the others, we ask on your behalf whether a wedding is possible.';
+    ? '18 hotellia ja paikkaa. Kuusi järjestää häitä itse, muilta kysymme puolestanne, onnistuvatko häät.'
+    : '18 hotels and places. Six of them arrange weddings themselves. At the others, we ask on your behalf whether a wedding is possible.';
   const ctaButton = isFi ? 'Katsokaa hotellit' : 'Browse venues';
 
   const ps = isFi

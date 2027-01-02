@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Häät Lapissa, hääpaikat jääkappelista lasi-igluun",
-  "description": "19 hotellia ja paikkaa Lapissa, seitsemän järjestää häitä itse. Hinnat, varausajat ja se, miten avioliiton esteiden tutkinta hoituu ulkomailta.",
+  "description": "18 hotellia ja paikkaa Lapissa, kuusi järjestää häitä itse. Hinnat, varausajat ja se, miten avioliiton esteiden tutkinta hoituu ulkomailta.",
   "h1": "Häät Lapissa",
   "jako": "Häät Lapissa / Hääpaikat jääkappelista lasi-igluun"
  },
@@ -61,7 +61,7 @@
  },
  "/venues": {
   "title": "Hääpaikat Lapissa. Jääkappelit, lasi-iglut ja hotellit",
-  "description": "19 hotellia ja paikkaa Lapissa. Kakslauttanen, Arctic SnowHotel ja viisi muuta järjestävät häitä itse. Muilta kysymme puolestanne.",
+  "description": "18 hotellia ja paikkaa Lapissa. Kakslauttanen, Northern Lights Ranch ja neljä muuta järjestävät häitä itse. Muilta kysymme puolestanne.",
   "h1": "Hääpaikat Lapissa",
   "jako": "Hääpaikat Lapissa / Jääkappelit, lasi-iglut ja hotellit"
  },
@@ -109,7 +109,7 @@
  },
  "/locations/rovaniemi": {
   "title": "Häät Rovaniemellä. Hääpaikat Suomen Lapissa",
-  "description": "Lapin pääkaupunki, helpoin saavuttaa kansainvälisen lennon kautta. Hääpaikkoja jääkappelista lasi-igluihin Joulupukin pajakylän tuntumassa.",
+  "description": "Lapin pääkaupunki, helpoin saavuttaa kansainvälisen lennon kautta. Hotelleja ja lasi-igluja häävieraille Joulupukin pajakylän lähellä.",
   "h1": "Häät Rovaniemellä",
   "jako": "Häät Rovaniemellä / Hääpaikat Suomen Lapissa"
  },
@@ -130,12 +130,6 @@
   "description": "Apukka Resort, hotelli Rovaniemellä. Kysymme puolestanne, onnistuvatko häät. Katsokaa tilat, vieraiden määrä ja aukiolo.",
   "h1": "Apukka Resort, hotelli Rovaniemellä",
   "jako": "Apukka Resort, hotelli Rovaniemellä"
- },
- "/venues/arctic-snowhotel": {
-  "title": "Arctic SnowHotel. Häät ja hääpaikka Rovaniemellä",
-  "description": "Lumihotelli 26 km Rovaniemeltä, rakennetaan joka talvi uudelleen. Jääkappeli noin 30–50 hengelle, jääravintola, jääbaari ja lasi-iglut.",
-  "h1": "Arctic SnowHotel, häät ja hääpaikka Rovaniemellä",
-  "jako": "Arctic SnowHotel, häät ja hääpaikka Rovaniemellä"
  },
  "/venues/arctic-treehouse": {
   "title": "Arctic TreeHouse Hotel. Kysymme hotellilta häistä",
@@ -265,7 +259,7 @@
  },
  "/wedding-types/snow-chapel": {
   "title": "Häät lumikappelissa ja jääkappelissa Lapissa",
-  "description": "Vihille lumesta tai jäästä veistetyssä kappelissa. Lainio, Northern Lights Ranch ja Arctic SnowHotel.",
+  "description": "Vihille lumesta tai jäästä veistetyssä kappelissa. Lainion lumikylä ja Northern Lights Ranch Levin lähellä.",
   "h1": "Häät lumikappelissa ja jääkappelissa Lapissa",
   "jako": "Häät lumikappelissa ja jääkappelissa Lapissa"
  },
