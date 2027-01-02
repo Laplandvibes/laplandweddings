@@ -178,6 +178,7 @@
 .mo--rivi .mo-logot { grid-area: n; grid-column: 1 / 3; justify-self: end; }
 .mo--rivi .mo-logot img { max-width: 118px; height: calc(var(--mo-logo, 34px) * .9); }
 .mo--rivi .mo-logot img.mo-logo--reuna { --mo-l: calc(var(--mo-logo) * .9); max-width: none; }
+@container mo (max-width: 339.98px) { .mo--rivi .mo-otsikko { font-size: 17px; line-height: 21px; } }
 @container mo (min-width: 760px) {
   .mo--rivi { grid-template-areas: "k t f n l"; grid-template-columns: 176px minmax(0, 1fr) auto auto auto; gap: 20px; padding: 12px 24px 12px 12px; }
   .mo--rivi .mo-kuva { width: 176px; height: 110px; }
