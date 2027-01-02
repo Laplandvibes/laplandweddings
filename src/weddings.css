@@ -162,7 +162,7 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
     mask-image: linear-gradient(90deg, transparent 0, #000 36%), linear-gradient(#000 52%, transparent 98%); mask-composite: intersect;
   }
   /* Kädet otsikon ja nappien korkeudelle: käsien keskikohta on 53 % kuvan korkeudesta. */
-  .wd-hero--haat .wd-hero-kuva img { inset: calc(288px - min(588px, 31.5vw)) 0 auto auto; width: 132%; height: auto; }
+  .wd-hero--haat .wd-hero-kuva img { inset: calc(288px - min(588px, 31.5vw)) -7% auto auto; width: 132%; height: auto; } /* -7 %: hameen helma jää rajauksen ulkopuolelle */
   .wd-hero--haat .wd-hero-kuva::after { content: none; }
   .wd-hero--haat .ev-sisus { position: relative; z-index: 1; }
   .wd-hero--haat .wd-levy { max-width: 47%; margin: 0; padding: 96px 0 84px; color: var(--ev-teksti); }
