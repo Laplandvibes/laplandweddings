@@ -196,10 +196,10 @@
 @media (min-width: 900px) {
   .mo-pari { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Korkeamman kortin viereen kasvaa kuva, ei tyhjä väli. Jos vain toisella on pieni rivi, toiselle jää sen tila, ja napit ovat samalla korkeudella. */
-  .mo-pari .mo--kortti .mo-kuva { flex: 1 0 auto; aspect-ratio: auto; height: 300px; max-height: none; }
+  .mo-pari .mo--kortti .mo-kuva { flex: 1 0 auto; aspect-ratio: auto; height: 236px; max-height: none; }
   .mo-pari .mo--kortti .mo-sis { flex: none; }
   .mo-pari:has(.mo-pieni) .mo--kortti .mo-sis:not(:has(.mo-pieni))::after { content: ""; height: 44px; }
-  .mo-pari .mo--kortti .mo-nappi--kuva::before { aspect-ratio: auto; height: 300px; max-height: none; }
+  .mo-pari .mo--kortti .mo-nappi--kuva::before { aspect-ratio: auto; height: 236px; max-height: none; }
 }
 
 /* Japani, kiina ja korea */
