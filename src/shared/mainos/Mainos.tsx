@@ -107,7 +107,7 @@ export default function Mainos({ koko, lang, taso: Otsikko = 'h2', sizes, heti, 
             </ul>
           )}
           {kohteet && (
-            <ul className="mo-kohteet">
+            <ul className={`mo-kohteet${kohteet.length === 2 ? ' mo-kohteet--2' : ''}`}>
               {kohteet.map((t, i) => (t ? (
                 <li key={t.href}><a {...linkki(t)}><i className={t.rajaa ? 'mo-rajaa' : undefined}><img src={t.kuva.src} alt="" width={t.kuva.w} height={t.kuva.h} loading="lazy" decoding="async" /></i><b translate="no">{t.teksti}</b>{t.arvo && <span>{t.arvo}</span>}</a></li>
               ) : <li key={i} aria-hidden="true" />))}
