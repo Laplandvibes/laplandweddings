@@ -2,6 +2,17 @@
   "_about": "Kuvakuitit laplandweddings.fi (lv_permanent_rules §18 ja §24). Yksi rivi per tiedosto: mistä, kuka, lisenssi, milloin. Omat kuvat = LaplandVibesin heinäkuun 2026 ajomatka, masterit D:\\_puhelin_staging\\kuvat, loki _reissu-2026-07/KUVA-INVENTAARIO.md §6b.",
   "files": [
     {
+      "file": "mainos/nordicnest-ryhma-1480.webp",
+      "kind": "partner",
+      "source": "Nordic Nestin tuotesyöte (Adtraction 1133), tuotteet 510684-01 ja 46929-01. Tuotekuvat samassa mittakaavassa, tausta ja varjot tehty itse",
+      "author": "Nordic Nest",
+      "license": "kumppanin tuotekuva mainoskäyttöön",
+      "original": "3219x3219 ja 2420x2420",
+      "crop": "koottu kuva 1480x925, tuotteita ei rajattu eikä muutettu",
+      "used_on": "etusivun Nordic Nest -mainos",
+      "fetched": "2027-01-02"
+    },
+    {
       "file": "own/rovaniemi-santa-claus-village-summer.webp",
       "kind": "own",
       "master": "20260720_115907.jpg",

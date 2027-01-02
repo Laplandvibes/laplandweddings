@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
-import ProductRail, { type RailLang } from '../shared/ads/ProductRail';
-import nordicnestRail from '../shared/ads/rails/nordicnest';
-import nordicnestPicks from '../shared/ads/data/nordicnestPicks';
+import Mainos from '../shared/mainos/Mainos';
+import { nordicNest, NORDIC_NEST_KIELET } from '../shared/mainos/kumppanit/nordicNest';
 import SEO from '../components/SEO';
 import L from '../components/L';
 import Kuva, { RIVI_3, RIVI_4 } from '../components/Kuva';
@@ -308,11 +307,11 @@ export default function Home() {
         <TraditionsSection />
       </Suspense>
 
-      <section className="ev-osio wd-mainos" style={taustat('lumi', 'lumi')}>
-        <div className="ev-sisus">
-          <ProductRail partner={nordicnestRail} snapshot={nordicnestPicks} lang={lang as RailLang} sid="home_wedding_gifts" variant="light" />
-        </div>
-      </section>
+      {NORDIC_NEST_KIELET.includes(lang) && (
+        <section className="ev-osio wd-mainos" style={taustat('lumi', 'lumi')}>
+          <div className="ev-sisus"><Mainos koko="levea" lang={lang} {...nordicNest('home_wedding_gifts', lang)} /></div>
+        </section>
+      )}
 
       <RelatedSites />
 
