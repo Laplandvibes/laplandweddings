@@ -34,7 +34,7 @@ export const YLAKUVAT = {
   '/': {
     talvi: {
       src: '/images/k/haat-kadet.webp',
-      credit: { name: 'Vadim Paripa', license: 'Unsplash', url: 'https://unsplash.com/photos/1642715729335-3c71134f7b90' },
+      credit: { name: 'Vadim Paripa', license: 'Unsplash', url: 'https://unsplash.com/@vadimparipaphotography' },
       alt: {
         fi: 'Hääpari käsi kädessä lumen keskellä, pitsihiha ja tumma puku',
         en: 'A wedding couple holding hands in the snow, a lace sleeve and a dark suit',

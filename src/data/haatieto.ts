@@ -59,7 +59,7 @@ export const HAAJOHDANTO: Localized<string> = {
   'zh-CN': '18家酒店和场地。其中6家自己承办婚礼。其他酒店能否举行婚礼，由我们替你们询问。',
   ko: '호텔과 장소 18곳입니다. 6곳은 직접 결혼식을 진행합니다. 나머지는 결혼식이 가능한지 저희가 대신 문의해 드립니다.',
   fr: '18 hôtels et lieux. Six organisent eux-mêmes des mariages. Pour les autres, nous demandons à votre place si un mariage est possible.',
-  it: '18 hotel e luoghi. Sei organizzano matrimoni in proprio. Agli altri chiediamo noi per voi se un matrimonio è possibile.',
+  it: '18 hotel e luoghi. Sei organizzano matrimoni in proprio. Per gli altri chiediamo noi per voi se è possibile celebrare un matrimonio.',
   nl: '18 hotels en locaties. Zes verzorgen zelf bruiloften. Bij de andere vragen wij voor u na of een bruiloft mogelijk is.',
   sv: '18 hotell och platser. Sex ordnar bröllop själva. De andra frågar vi åt er om ett bröllop är möjligt.',
 };

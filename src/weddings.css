@@ -142,13 +142,14 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 .wd-tiedot dd { font-size: 16.5px; font-weight: 700; line-height: 1.35; text-align: right; color: #0F172A; text-wrap: balance; }
 
 /* Etusivun talvikuva: hääparin kädet (Vesan hyväksymä malli 2.1.2027). Vaalea pohja ja tumma teksti vasemmalla, kuva oikealla reunat häivytettyinä. */
-.wd-hero--haat .wd-hero-kuva img { object-position: 62% 50%; }
+.wd-hero--haat .wd-hero-kuva img { object-position: 84% 50%; }
+@media (min-width: 640px) and (max-width: 1023.98px) { .wd-hero--haat .wd-hero-kuva img { inset: 0 0 auto auto; width: 126%; max-width: none; object-position: 50% 56%; } }
 @media (min-width: 1024px) {
   .wd-hero.wd-hero--haat { background: linear-gradient(180deg, #EEF2F8 0%, var(--hero-pohja) 100%); }
   .wd-hero--haat .wd-hero-kuva {
     inset: 0 max(0px, calc(50% - 900px)) 0 auto; width: min(1120px, 60vw); height: auto;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(#000 calc(100% - 150px), transparent); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(#000 calc(100% - 150px), transparent); mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(#000 68%, transparent 98%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(#000 68%, transparent 98%); mask-composite: intersect;
   }
   .wd-hero--haat .wd-hero-kuva img { inset: 0 0 auto auto; width: 132%; height: 100%; object-position: 50% 52%; }
   .wd-hero--haat .wd-hero-kuva::after { content: none; }
@@ -158,14 +159,15 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
   .wd-hero--haat .wd-nappi-reuna { border-color: #002F6C; background: #fff; color: #002F6C; }
   .wd-hero--haat .wd-nappi-reuna:hover { border-color: #002F6C; background: #EAF2FB; }
 }
+@media (min-width: 1024px) and (max-width: 1279.98px) { .wd-hero--haat .wd-teko { display: grid; width: max-content; } .wd-hero--haat .wd-teko > .ev-nappi { width: 100%; } }
 @media (min-width: 1680px) {
   .wd-hero.wd-hero--haat { position: relative; background: transparent; }
   .wd-alku:has(.wd-hero--haat) { background: linear-gradient(#EEF2F8 0, var(--ev-jaa) 830px, var(--ev-lumi) 100%); }
 }
 @media (min-width: 1801px) {
   .wd-hero--haat .wd-hero-kuva {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 88%, transparent), linear-gradient(#000 calc(100% - 150px), transparent);
-    mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 88%, transparent), linear-gradient(#000 calc(100% - 150px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 88%, transparent), linear-gradient(#000 68%, transparent 98%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 88%, transparent), linear-gradient(#000 68%, transparent 98%);
   }
 }
 
@@ -264,6 +266,13 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
   .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1), :nth-child(3n + 2)) .ev-kortti-sisus { justify-content: center; }
   .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1), :nth-child(3n + 2)) .wd-rivit { margin-top: 6px; }
   .ev-kortit--3 > .ev-kortti:last-child:is(:nth-child(3n + 1), :nth-child(3n + 2)) .ev-linkki { margin-top: 4px; }
+  /* Vain kaksi korttia: kumpikin on puolet rivistä ja samanlainen (kuva vasemmalla, tiedot oikealla). */
+  .ev-kortit--3:has(> .ev-kortti:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-kortit--3 > .ev-kortti:nth-child(2):last-child { grid-column: auto; }
+  .ev-kortit--3 > .ev-kortti:first-child:has(+ .ev-kortti:last-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-kortit--3 > .ev-kortti:first-child:has(+ .ev-kortti:last-child) .ev-kortti-kuva { aspect-ratio: auto !important; min-height: 260px; }
+  .ev-kortit--3 > .ev-kortti:first-child:has(+ .ev-kortti:last-child) .ev-kortti-sisus { justify-content: center; }
+  .ev-kortit--3 > .ev-kortti:first-child:has(+ .ev-kortti:last-child) .wd-rivit { margin-top: 6px; }
   .ev-kortit--3 > .ev-kortti:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ev-kortit--3 > .ev-kortti:only-child .ev-kortti-kuva { aspect-ratio: auto !important; min-height: 300px; }
 }

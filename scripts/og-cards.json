@@ -9,16 +9,17 @@
    "lineFi": "Häät Lapissa",
    "lines": {
     "sv": "Bröllop i Lappland",
-    "de": "Heiraten in Lappland\nHochzeitslocations und Papiere",
-    "fr": "Mariage en Laponie\nLieux, prix et démarches",
+    "de": "Heiraten in Lappland / Hochzeitslocations und Papiere",
+    "fr": "Mariage en Laponie / Lieux, prix et démarches",
     "it": "Matrimonio in Lapponia",
-    "nl": "Trouwen in Lapland\nLocaties en huwelijkspapieren",
-    "es": "Bodas en Laponia\nLugares y trámites de boda",
-    "pt-BR": "Casamento na Lapônia\nLocais e documentação",
+    "nl": "Trouwen in Lapland / Locaties en huwelijkspapieren",
+    "es": "Bodas en Laponia / Lugares y trámites de boda",
+    "pt-BR": "Casamento na Lapônia / Locais e documentação",
     "ja": "ラップランドの結婚式",
-    "ko": "라플란드 결혼식\n예식장과 혼인 서류",
-    "zh-CN": "拉普兰婚礼\n婚礼场地与结婚手续"
-   }
+    "ko": "라플란드 결혼식 / 예식장과 혼인 서류",
+    "zh-CN": "拉普兰婚礼 / 婚礼场地与结婚手续"
+   },
+   "focus": "50% 48%"
   }
  },
  {
@@ -229,19 +230,19 @@
   "ogCard": {
    "heroTalvi": "/images/k/saariselka-aurora-winter-1600.webp",
    "heroKesa": "/images/k/loc-saariselka-ukk-reindeer-lindman-1600.webp",
-   "line": "Weddings in Saariselkä and Inari\nFinnish Lapland",
-   "lineFi": "Häät Saariselällä ja Inarissa\nHääpaikat Suomen Lapissa",
+   "line": "Weddings in Saariselkä and Inari / Finnish Lapland",
+   "lineFi": "Häät Saariselällä ja Inarissa / Hääpaikat Suomen Lapissa",
    "lines": {
     "sv": "Bröllop i Saariselkä och Enare",
-    "de": "Hochzeit in Saariselkä und Inari\nFinnisch-Lappland",
-    "fr": "Mariage à Saariselkä et Inari\nLaponie finlandaise",
-    "it": "Matrimonio a Saariselkä e Inari\nLapponia finlandese",
-    "nl": "Trouwen in Saariselkä en Inari\nFins Lapland",
-    "es": "Bodas en Saariselkä y Inari\nLaponia finlandesa",
-    "pt-BR": "Casamento em Saariselkä e Inari\nLapônia finlandesa",
-    "ja": "サーリセルカとイナリの結婚式\nフィンランド・ラップランド",
-    "ko": "사리셀카·이나리 결혼식\n핀란드 라플란드",
-    "zh-CN": "萨利色尔卡与伊纳里婚礼\n芬兰拉普兰"
+    "de": "Hochzeit in Saariselkä und Inari / Finnisch-Lappland",
+    "fr": "Mariage à Saariselkä et Inari / Laponie finlandaise",
+    "it": "Matrimonio a Saariselkä e Inari / Lapponia finlandese",
+    "nl": "Trouwen in Saariselkä en Inari / Fins Lapland",
+    "es": "Bodas en Saariselkä e Inari / Laponia finlandesa",
+    "pt-BR": "Casamento em Saariselkä e Inari / Lapônia finlandesa",
+    "ja": "サーリセルカとイナリの結婚式 / フィンランド・ラップランド",
+    "ko": "사리셀카·이나리 결혼식 / 핀란드 라플란드",
+    "zh-CN": "萨利色尔卡与伊纳里婚礼 / 芬兰拉普兰"
    },
    "focus": "50% 55%"
   }
@@ -274,19 +275,19 @@
   "ogCard": {
    "heroTalvi": "/images/k/yllas-akaslompolo-village-winter-1600.webp",
    "heroKesa": "/images/k/yllas-reindeer-akaslompolo-summer-1600.webp",
-   "line": "Weddings in Ylläs\nFinnish Lapland",
-   "lineFi": "Häät Ylläksellä\nHääpaikat Suomen Lapissa",
+   "line": "Weddings in Ylläs / Finnish Lapland",
+   "lineFi": "Häät Ylläksellä / Hääpaikat Suomen Lapissa",
    "lines": {
     "sv": "Bröllop i Ylläs",
-    "de": "Hochzeit in Ylläs\nFinnisch-Lappland",
-    "fr": "Mariage à Ylläs\nLaponie finlandaise",
-    "it": "Matrimonio a Ylläs\nLapponia finlandese",
-    "nl": "Trouwen in Ylläs\nFins Lapland",
-    "es": "Bodas en Ylläs\nLaponia finlandesa",
-    "pt-BR": "Casamento em Ylläs\nLapônia finlandesa",
-    "ja": "ユッラスの結婚式\nフィンランド・ラップランド",
-    "ko": "윌래스 결혼식\n핀란드 라플란드",
-    "zh-CN": "于拉斯婚礼\n芬兰拉普兰"
+    "de": "Hochzeit in Ylläs / Finnisch-Lappland",
+    "fr": "Mariage à Ylläs / Laponie finlandaise",
+    "it": "Matrimonio a Ylläs / Lapponia finlandese",
+    "nl": "Trouwen in Ylläs / Fins Lapland",
+    "es": "Bodas en Ylläs / Laponia finlandesa",
+    "pt-BR": "Casamento em Ylläs / Lapônia finlandesa",
+    "ja": "ユッラスの結婚式 / フィンランド・ラップランド",
+    "ko": "윌래스 결혼식 / 핀란드 라플란드",
+    "zh-CN": "于拉斯婚礼 / 芬兰拉普兰"
    }
   }
  },
@@ -296,19 +297,19 @@
   "ogCard": {
    "heroTalvi": "/images/k/pyha-chairlift-winter-1600.webp",
    "heroKesa": "/images/k/pyha-chairlift-panorama-summer-1600.webp",
-   "line": "Weddings in Pyhä and Luosto\nFinnish Lapland",
-   "lineFi": "Häät Pyhällä ja Luostolla\nHääpaikat Suomen Lapissa",
+   "line": "Weddings in Pyhä and Luosto / Finnish Lapland",
+   "lineFi": "Häät Pyhällä ja Luostolla / Hääpaikat Suomen Lapissa",
    "lines": {
     "sv": "Bröllop i Pyhä och Luosto",
-    "de": "Hochzeit in Pyhä und Luosto\nFinnisch-Lappland",
-    "fr": "Mariage à Pyhä et Luosto\nLaponie finlandaise",
-    "it": "Matrimonio a Pyhä e Luosto\nLapponia finlandese",
-    "nl": "Trouwen in Pyhä en Luosto\nFins Lapland",
-    "es": "Bodas en Pyhä y Luosto\nLaponia finlandesa",
-    "pt-BR": "Casamento em Pyhä e Luosto\nLapônia finlandesa",
-    "ja": "ピュハとルオストの結婚式\nフィンランド・ラップランド",
-    "ko": "퓌해·루오스토 결혼식\n핀란드 라플란드",
-    "zh-CN": "皮哈与卢奥斯托婚礼\n芬兰拉普兰"
+    "de": "Hochzeit in Pyhä und Luosto / Finnisch-Lappland",
+    "fr": "Mariage à Pyhä et Luosto / Laponie finlandaise",
+    "it": "Matrimonio a Pyhä e Luosto / Lapponia finlandese",
+    "nl": "Trouwen in Pyhä en Luosto / Fins Lapland",
+    "es": "Bodas en Pyhä y Luosto / Laponia finlandesa",
+    "pt-BR": "Casamento em Pyhä e Luosto / Lapônia finlandesa",
+    "ja": "ピュハとルオストの結婚式 / フィンランド・ラップランド",
+    "ko": "퓌해·루오스토 결혼식 / 핀란드 라플란드",
+    "zh-CN": "皮哈与卢奥斯托婚礼 / 芬兰拉普兰"
    }
   }
  },
@@ -340,19 +341,19 @@
   "ogCard": {
    "heroTalvi": "/images/k/kemijarvi-suomu-winter-1600.webp",
    "heroKesa": "/images/k/kemijarvi-mirror-lake-evening-1600.webp",
-   "line": "Weddings in Kemijärvi\nFinnish Lapland",
+   "line": "Weddings in Kemijärvi / Finnish Lapland",
    "lineFi": "Häät Kemijärvellä",
    "lines": {
     "sv": "Bröllop i Kemijärvi",
-    "de": "Hochzeit in Kemijärvi\nFinnisch-Lappland",
-    "fr": "Mariage à Kemijärvi\nLaponie finlandaise",
-    "it": "Matrimonio a Kemijärvi\nLapponia finlandese",
-    "nl": "Trouwen in Kemijärvi\nFins Lapland",
-    "es": "Bodas en Kemijärvi\nLaponia finlandesa",
-    "pt-BR": "Casamento em Kemijärvi\nLapônia finlandesa",
-    "ja": "ケミヤルヴィの結婚式\nフィンランド・ラップランド",
-    "ko": "케미야르비 결혼식\n핀란드 라플란드",
-    "zh-CN": "凯米耶尔维婚礼\n芬兰拉普兰"
+    "de": "Hochzeit in Kemijärvi / Finnisch-Lappland",
+    "fr": "Mariage à Kemijärvi / Laponie finlandaise",
+    "it": "Matrimonio a Kemijärvi / Lapponia finlandese",
+    "nl": "Trouwen in Kemijärvi / Fins Lapland",
+    "es": "Bodas en Kemijärvi / Laponia finlandesa",
+    "pt-BR": "Casamento em Kemijärvi / Lapônia finlandesa",
+    "ja": "ケミヤルヴィの結婚式 / フィンランド・ラップランド",
+    "ko": "케미야르비 결혼식 / 핀란드 라플란드",
+    "zh-CN": "凯米耶尔维婚礼 / 芬兰拉普兰"
    }
   }
  },
@@ -363,18 +364,18 @@
    "heroTalvi": "/images/k/oulu-market-square-winter-1600.webp",
    "heroKesa": "/images/k/loc-oulu-hupisaaret-estormiz-1600.webp",
    "line": "Weddings in Oulu",
-   "lineFi": "Häät Oulussa\nKaupunkihäät matkalla Lappiin",
+   "lineFi": "Häät Oulussa / Kaupunkihäät matkalla Lappiin",
    "lines": {
     "sv": "Bröllop i Uleåborg",
     "de": "Hochzeit in Oulu",
     "fr": "Mariage à Oulu",
     "it": "Matrimonio a Oulu",
-    "nl": "Trouwen in Oulu\nIn de stad, op weg naar Lapland",
+    "nl": "Trouwen in Oulu / In de stad, op weg naar Lapland",
     "es": "Bodas en Oulu",
-    "pt-BR": "Casamento em Oulu\nNa cidade, a caminho da Lapônia",
-    "ja": "オウルの結婚式\nラップランドへ向かう途中の街で",
-    "ko": "오울루 결혼식\n라플란드로 가는 길의 도시",
-    "zh-CN": "奥卢婚礼\n前往拉普兰途中的城市之选"
+    "pt-BR": "Casamento em Oulu / Na cidade, a caminho da Lapônia",
+    "ja": "オウルの結婚式 / ラップランドへ向かう途中の街で",
+    "ko": "오울루 결혼식 / 라플란드로 가는 길의 도시",
+    "zh-CN": "奥卢婚礼 / 前往拉普兰途中的城市之选"
    }
   }
  },
