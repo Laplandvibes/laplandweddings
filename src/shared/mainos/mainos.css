@@ -1,0 +1,191 @@
+/* Verkoston yhteinen mainos, kolme kokoa: leveä, kortti ja rivi (shared/mainos/Mainos.tsx). Nimet alkavat mo-.
+ * Mitat tulevat mainoksen omasta leveydestä (container), joten sama osa toimii koko palstassa, kahdessa palstassa ja puhelimella. */
+.mo-kehys { container: mo / inline-size; width: 100%; min-width: 0; }
+.mo-kehys > .mo { height: 100%; }
+.mo, .mo *, .mo *::before { box-sizing: border-box; }
+.mo {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; margin: 0; border-radius: 24px; background: #fff; color: #0F172A;
+  box-shadow: inset 0 0 0 1px #9DB4D2, 0 1px 2px rgb(15 23 42 / .05), 0 20px 40px -20px rgb(0 47 108 / .42);
+  font-family: var(--font-body, "Schibsted Grotesk", system-ui, sans-serif); font-weight: 450; line-height: 1.5; text-align: left; letter-spacing: normal;
+}
+.mo :is(h2, h3, p, dl, dt, dd, ul, li) { margin: 0; padding: 0; border: 0; list-style: none; font-family: inherit; text-transform: none; text-shadow: none; }
+.mo a { text-decoration: none; }
+.mo a:focus-visible { outline: 3px solid #002F6C; outline-offset: 3px; border-radius: 10px; }
+
+/* Kuva on kokonainen ja omassa ruudussaan. Sen päällä on vain merkintä, ja premium-kumppanilla valkoinen kulma. */
+.mo-kuva { position: relative; flex: none; aspect-ratio: 16 / 10; max-height: 340px; width: 100%; overflow: hidden; background: #D5E4F5; }
+.mo-kuva img.mo-foto { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--mo-kohta, 50% 50%); }
+.mo-merkki { position: absolute; z-index: 2; top: 14px; right: 14px; max-width: calc(100% - 28px); padding: 4px 10px; overflow: hidden; border-radius: 8px; background: rgb(255 255 255 / .96); font-size: 13.5px; font-weight: 650; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; color: #1E293B; }
+.mo-kulma { position: absolute; z-index: 2; left: 0; bottom: -1px; display: flex; align-items: center; height: 40px; padding: 3px 18px 0 20px; border-top-right-radius: 20px; background: #fff; }
+.mo-kulma img { display: block; width: auto; height: 15.5px; max-width: none; }
+.mo-kulma b { margin-left: 11px; padding-left: 11px; border-left: 1px solid #9DB4D2; font-size: 14px; font-weight: 680; line-height: 20px; letter-spacing: -.01em; white-space: nowrap; color: #002F6C; }
+.mo-kulma::before, .mo-kulma::after { content: ""; position: absolute; width: 20px; height: 20px; background: radial-gradient(circle at 100% 0, transparent 19.5px, #fff 20px); }
+.mo-kulma::before { left: 0; top: -20px; }
+.mo-kulma::after { right: -20px; bottom: 0; }
+
+.mo-sis { display: flex; flex: 1; flex-direction: column; gap: 12px; min-width: 0; padding: 18px 20px 20px; }
+.mo .mo-otsikko { font-size: 25px; font-weight: 760; line-height: 1.13; letter-spacing: -.03em; text-align: left; text-wrap: balance; color: #0F172A; }
+.mo .mo-lause { font-size: 16px; line-height: 1.5; text-wrap: pretty; color: #1E293B; }
+
+/* Kolme tietoa tai kolme tuotetta. Paikat ovat kiinteät, ja puuttuvan tiedon paikka jää tyhjäksi. */
+.mo-kolme { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: auto !important; border: solid #B9CBE0 !important; border-width: 1px 0 !important; }
+.mo-kolme > * { min-width: 0; padding: 9px 4px 9px 9px; }
+.mo-kolme > * + * { border-left: 1px solid #B9CBE0; }
+.mo-kolme > :first-child { padding-left: 0; }
+.mo-kolme > :last-child { padding-right: 0; }
+.mo-kolme span { display: block; font-size: 13px; font-weight: 500; line-height: 17px; letter-spacing: -.005em; white-space: nowrap; color: #475569; }
+.mo-kolme b { display: block; font-size: 15px; font-weight: 720; line-height: 20px; letter-spacing: -.022em; white-space: nowrap; color: #0F172A; }
+.mo-tuotteet a { display: block; height: 100%; color: inherit; }
+.mo-tuotteet i { display: flex; align-items: center; height: 66px; margin-bottom: 6px; }
+.mo-tuotteet i img { display: block; width: auto; height: auto; max-width: 78px; max-height: 66px; object-fit: contain; }
+.mo-tuotteet a:hover span { color: #002F6C; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Kolme kohdetta, joista jokaisella on oma valokuva (yöpaikat). Puhelimella ne ovat riveinä, jotta nimi pysyy yhdellä rivillä. */
+.mo-kohteet { display: grid; margin-top: auto !important; border: solid #B9CBE0 !important; border-width: 1px 0 !important; }
+.mo-kohteet > li { min-width: 0; min-height: 86px; padding: 10px 0; }
+.mo-kohteet > li + li { border-top: 1px solid #D5E0EC; }
+.mo-kohteet a { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 0 12px; min-height: 66px; color: inherit; }
+.mo-kohteet i { grid-row: 1 / 3; display: block; width: 96px; height: 66px; overflow: hidden; border-radius: 10px; background: #D5E4F5; }
+.mo-kohteet i img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+.mo-kohteet b { align-self: end; overflow: hidden; font-size: 16px; font-weight: 720; line-height: 21px; letter-spacing: -.022em; text-overflow: ellipsis; white-space: nowrap; color: #0F172A; }
+.mo-kohteet b:last-child { align-self: center; grid-row: 1 / 3; }
+.mo-kohteet span { align-self: start; font-size: 14px; line-height: 19px; text-wrap: pretty; color: #334155; }
+.mo-kohteet a:hover b { color: #002F6C; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Yksi pinkki nappi ja kumppanin logo sen vieressä. Koko kuva kuuluu napin osuma-alueeseen, joten linkkejä on yksi. */
+.mo-teko { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; margin-top: 2px; }
+.mo .mo-nappi { display: inline-flex; flex: none; align-items: center; justify-content: center; max-width: 100%; min-height: 48px; padding: 6px 22px; border-radius: 999px; background: #DB2777; font-size: 16px; font-weight: 720; line-height: 1.2; letter-spacing: -.01em; text-align: center; white-space: nowrap; color: #fff; transition: background-color .18s ease-out; }
+.mo .mo-nappi:hover { background: #BE185D; }
+.mo .mo-nappi:focus-visible { border-radius: 999px; }
+.mo-nappi--kuva::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 16 / 10; max-height: 340px; }
+.mo-logot { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; }
+.mo-logot img { display: block; flex: 0 1 auto; width: auto; height: var(--mo-logo, 34px); min-width: 0; max-width: 126px; object-fit: contain; object-position: right center; }
+.mo-logot--kaksi { gap: 10px; }
+.mo-logot--kaksi img { max-width: 74px; }
+.mo-nimi { font-size: 20px; font-weight: 760; letter-spacing: -.03em; white-space: nowrap; color: #0F172A; }
+.mo .mo-pieni { font-size: 13.5px; line-height: 19px; text-wrap: pretty; color: #475569; }
+.mo-pieni a { display: inline-flex; align-items: center; min-height: 32px; font-size: 15.5px; font-weight: 650; color: #002F6C; text-decoration: underline; text-decoration-color: #9DB4D2; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.mo-pieni a:hover { text-decoration-color: #002F6C; }
+.mo-pieni .mo-valinnat { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.mo-pieni .mo-valinnat a { min-height: 44px; }
+
+/* Napin ja logon rivi, kun ne eivät mahdu vierekkäin kapeaan korttiin: nappi koko leveydelle ja logo sen alle. */
+@container mo (max-width: 419.98px) {
+  .mo-teko--pitka { flex-direction: column; align-items: stretch; gap: 12px; }
+  .mo-teko--pitka .mo-logot { justify-content: flex-start; }
+  .mo-teko--pitka .mo-logot img { object-position: left center; }
+}
+@container mo (max-width: 339.98px) {
+  .mo-sis { padding-inline: 16px; }
+  .mo .mo-otsikko { font-size: 23px; }
+  .mo-kolme > * { padding-left: 7px; }
+  .mo-kolme span { font-size: 12.5px; letter-spacing: -.02em; }
+  .mo-kolme b { font-size: 14px; letter-spacing: -.03em; }
+  .mo .mo-nappi { padding-inline: 17px; }
+  .mo-kulma b { font-size: 13px; }
+}
+
+/* Kortti kahden palstan levyisenä */
+@container mo (min-width: 520px) {
+  .mo-sis { padding: 22px 26px 24px; gap: 14px; }
+  .mo .mo-otsikko { font-size: 29px; }
+  .mo .mo-lause { font-size: 17px; }
+  .mo-kolme > * { padding: 10px 8px 10px 15px; }
+  .mo-kolme span { font-size: 14px; line-height: 18px; }
+  .mo-kolme b { font-size: 17px; line-height: 23px; }
+  .mo-kohteet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; padding: 14px 0 12px !important; }
+  .mo-kohteet > li { min-height: 0; padding: 0; }
+  .mo-kohteet > li + li { border-top: 0; }
+  .mo-kohteet a { display: flex; flex-direction: column; align-items: stretch; height: 100%; }
+  .mo-kohteet i { width: 100%; height: auto; aspect-ratio: 16 / 10; margin-bottom: 8px; }
+  .mo-kohteet b, .mo-kohteet b:last-child { align-self: stretch; overflow: visible; font-size: 16px; line-height: 20px; white-space: normal; text-wrap: balance; }
+  .mo-kohteet span { margin-top: 2px; }
+  .mo-logot img { max-width: 160px; }
+  .mo-logot--kaksi img { max-width: 104px; }
+  .mo-nimi { font-size: 24px; }
+  .mo-teko { min-height: 50px; }
+  .mo .mo-nappi { min-height: 50px; padding-inline: 26px; font-size: 17px; }
+}
+@container mo (min-width: 680px) { .mo .mo-otsikko { font-size: 33px; } .mo .mo-lause { font-size: 18px; } .mo-kohteet b, .mo-kohteet b:last-child { font-size: 17px; line-height: 22px; } .mo-kohteet span { font-size: 15px; line-height: 20px; } }
+
+/* Leveä: kuva vasemmalla, tekstit oikealla */
+@container mo (min-width: 840px) {
+  .mo--levea { display: grid; grid-template-columns: 47.5% minmax(0, 1fr); min-height: 380px; }
+  .mo--levea .mo-kuva { aspect-ratio: auto; max-height: none; height: 100%; }
+  .mo--levea .mo-nappi--kuva::before { width: 47.5%; height: 100%; aspect-ratio: auto; max-height: none; }
+  .mo--levea .mo-merkki { top: 18px; right: 18px; padding: 4px 11px; font-size: 14.5px; line-height: 20px; }
+  .mo--levea .mo-kulma { height: 48px; padding: 4px 23px 0 25px; }
+  .mo--levea .mo-kulma img { height: 19px; }
+  .mo--levea .mo-kulma b { font-size: 16.5px; line-height: 22px; }
+  .mo--levea .mo-sis { justify-content: center; gap: 16px; padding: 28px 32px 26px; }
+  .mo--levea .mo-otsikko { font-size: 36px; line-height: 1.11; letter-spacing: -.034em; }
+  .mo--levea .mo-lause { max-width: 560px; font-size: 18px; }
+  .mo--levea .mo-kolme { margin-top: 2px !important; }
+  .mo--levea .mo-kolme > * { padding: 10px 8px 10px 16px; }
+  .mo--levea .mo-kolme > :first-child { padding-left: 0; }
+  .mo--levea .mo-kolme span { font-size: 14.5px; line-height: 19px; }
+  .mo--levea .mo-kolme b { font-size: 18px; line-height: 24px; }
+  .mo--levea .mo-tuotteet a { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; column-gap: 11px; }
+  .mo--levea .mo-tuotteet i { grid-row: 1 / 3; justify-content: center; height: 56px; margin: 0; }
+  .mo--levea .mo-tuotteet i img { max-width: 54px; max-height: 56px; }
+  .mo--levea .mo-tuotteet span { align-self: end; }
+  .mo--levea .mo-tuotteet b { align-self: start; }
+  .mo--levea .mo-tuotteet span:last-child { align-self: center; grid-row: 1 / 3; white-space: normal; }
+  .mo--levea .mo-nappi { min-height: 50px; padding-inline: 28px; font-size: 17px; }
+  .mo--levea .mo-logot img { max-width: 190px; height: calc(var(--mo-logo, 34px) * 1.2); }
+  .mo--levea .mo-nimi { font-size: 26px; }
+}
+@container mo (min-width: 1300px) {
+  .mo--levea { min-height: 420px; }
+  .mo--levea .mo-merkki { top: 20px; right: 20px; font-size: 15px; }
+  .mo--levea .mo-sis { gap: 19px; padding: 32px 40px 30px; }
+  .mo--levea .mo-otsikko { font-size: 42px; line-height: 1.1; }
+  .mo--levea .mo-lause { max-width: 620px; font-size: 20px; }
+  .mo--levea .mo-kolme span { font-size: 15.5px; line-height: 20px; }
+  .mo--levea .mo-kolme b { font-size: 20px; line-height: 26px; }
+  .mo--levea .mo-tuotteet a { grid-template-columns: 60px minmax(0, 1fr); column-gap: 14px; }
+  .mo--levea .mo-tuotteet i { height: 62px; }
+  .mo--levea .mo-tuotteet i img { max-width: 60px; max-height: 62px; }
+  .mo--levea .mo-nappi { min-height: 54px; padding-inline: 32px; font-size: 18px; }
+  .mo--levea .mo-logot img { max-width: 220px; height: calc(var(--mo-logo, 34px) * 1.36); }
+  .mo--levea .mo-nimi { font-size: 30px; }
+  .mo--levea .mo-pieni { font-size: 14.5px; line-height: 20px; }
+  .mo--levea .mo-pieni a { font-size: 17px; }
+}
+
+/* Rivi listoihin ja juttujen väliin */
+.mo--rivi { display: grid; grid-template-areas: "k t" "n l"; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px 14px; padding: 12px 16px 14px 12px; border-radius: 20px; }
+.mo--rivi .mo-kuva { grid-area: k; width: 112px; height: 84px; aspect-ratio: auto; border-radius: 12px; }
+.mo-rivi-teksti { grid-area: t; min-width: 0; }
+.mo-rivi-teksti small { display: block; overflow: hidden; font-size: 13.5px; font-weight: 600; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; color: #475569; }
+.mo--rivi .mo-otsikko { font-size: 18px; line-height: 22px; letter-spacing: -.022em; }
+.mo-rivi-tieto { display: none; }
+.mo-rivi-tieto span { display: block; font-size: 14px; font-weight: 500; line-height: 19px; color: #475569; }
+.mo-rivi-tieto b { display: block; font-size: 18px; font-weight: 720; line-height: 23px; letter-spacing: -.02em; white-space: nowrap; }
+.mo--rivi .mo-teko { display: contents; }
+.mo--rivi .mo-nappi { grid-area: n; grid-column: 1 / 3; justify-self: start; min-height: 46px; }
+.mo--rivi .mo-nappi--kuva::before { width: 124px; height: 96px; aspect-ratio: auto; }
+.mo--rivi .mo-logot { grid-area: n; grid-column: 1 / 3; justify-self: end; }
+.mo--rivi .mo-logot img { max-width: 118px; height: calc(var(--mo-logo, 34px) * .9); }
+@container mo (min-width: 760px) {
+  .mo--rivi { grid-template-areas: "k t f n l"; grid-template-columns: 176px minmax(0, 1fr) auto auto auto; gap: 20px; padding: 12px 24px 12px 12px; }
+  .mo--rivi .mo-kuva { width: 176px; height: 110px; }
+  .mo--rivi .mo-otsikko { font-size: 26px; line-height: 30px; letter-spacing: -.03em; }
+  .mo-rivi-teksti small { margin-bottom: 2px; font-size: 14px; line-height: 19px; }
+  .mo-rivi-tieto { grid-area: f; display: block; padding-left: 20px; border-left: 1px solid #B9CBE0; }
+  .mo--rivi .mo-nappi { grid-area: n; grid-column: auto; min-height: 48px; font-size: 17px; }
+  .mo--rivi .mo-nappi--kuva::before { width: 188px; height: 100%; max-height: none; }
+  .mo--rivi .mo-logot { grid-area: l; grid-column: auto; }
+  .mo--rivi .mo-logot img { max-width: 132px; }
+}
+
+/* Kaksi korttia vierekkäin: samat rivit ovat samalla korkeudella */
+.mo-pari { display: grid; gap: 20px; }
+@media (min-width: 900px) { .mo-pari { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Japani, kiina ja korea */
+.mo:lang(ja), .mo:lang(zh), .mo:lang(ko) { line-break: strict; }
+.mo:lang(ja) :is(.mo-otsikko, .mo-nappi, .mo-kolme b, .mo-kolme span), .mo:lang(zh) :is(.mo-otsikko, .mo-nappi, .mo-kolme b, .mo-kolme span), .mo:lang(ko) :is(.mo-otsikko, .mo-nappi, .mo-kolme b, .mo-kolme span) { letter-spacing: -.01em; }
+.mo:lang(ja) .mo-otsikko { word-break: auto-phrase; }
+.mo:lang(ko) { word-break: keep-all; }
+@media (prefers-reduced-motion: reduce) { .mo .mo-nappi { transition: none; } }

@@ -1011,6 +1011,19 @@
       "ours": "480/800/1200 webp",
       "used_on": "/venues/northern-lights-ranch ja sen kortti",
       "fetched": "2026-12-31"
+    },
+    {
+      "file": "mainos/nordicnest-kynttila-*.webp",
+      "kind": "stock-cc0",
+      "source": "https://pxhere.com/en/photo/889647",
+      "author": "PxHere",
+      "license": "CC0",
+      "location": "ei tiedossa, ei väitetä Lapiksi",
+      "original": "7216x4800",
+      "crop": "rajattu, kirkastettu ja värejä vaimennettu",
+      "ours": "560/900/1480 webp",
+      "used_on": "etusivun Nordic Nest -mainos",
+      "fetched": "2027-01-02"
     }
   ],
   "ai_remaining_20260919": [

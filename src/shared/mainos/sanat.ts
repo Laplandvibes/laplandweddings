@@ -1,0 +1,27 @@
+// Verkoston yhteinen mainos. Kopio: muokkaa alkuperäistä, ei tätä tiedostoa.
+export type Kieli = 'en' | 'fi' | 'sv' | 'de' | 'nl' | 'fr' | 'it' | 'es' | 'pt-BR' | 'ja' | 'ko' | 'zh-CN';
+export type Kielilla<T = string> = Record<Kieli, T>;
+
+export const MAINOS: Kielilla = { en: 'Ad', fi: 'Mainos', sv: 'Annons', de: 'Anzeige', nl: 'Advertentie', fr: 'Publicité', it: 'Pubblicità', es: 'Anuncio', 'pt-BR': 'Anúncio', ja: '広告', ko: '광고', 'zh-CN': '广告' };
+
+export const PREMIUM: Kielilla = { en: 'Premium partner', fi: 'Premium-kumppani', sv: 'Premiumpartner', de: 'Premium-Partner', nl: 'Premiumpartner', fr: 'Partenaire premium', it: 'Partner premium', es: 'Socio premium', 'pt-BR': 'Parceiro premium', ja: 'プレミアムパートナー', ko: '프리미엄 파트너', 'zh-CN': '高级合作伙伴' };
+
+export const LUE_JUTTU: Kielilla = { en: 'Read the article', fi: 'Lue juttu', sv: 'Läs artikeln', de: 'Artikel lesen', nl: 'Lees het artikel', fr: 'Lire l’article', it: 'Leggi l’articolo', es: 'Leer el artículo', 'pt-BR': 'Ler o artigo', ja: '記事を読む', ko: '기사 읽기', 'zh-CN': '阅读文章' };
+export const HUBIN_ALKU: Kielilla = { en: '', fi: 'fi/', sv: 'sv/', de: 'de/', nl: 'nl/', fr: 'fr/', it: 'it/', es: 'es/', 'pt-BR': 'br/', ja: 'ja/', ko: 'kr/', 'zh-CN': 'cn/' };
+
+export const HINTAPAIVA: Kielilla = {
+  en: 'Prices from the shop’s product data on {pvm}.', fi: 'Hinnat kaupan tuotetiedoista {pvm}.', sv: 'Priser från butikens produktdata {pvm}.', de: 'Preise aus den Produktdaten des Shops vom {pvm}.',
+  nl: 'Prijzen uit de productgegevens van de winkel op {pvm}.', fr: 'Prix issus des données produits de la boutique le {pvm}.', it: 'Prezzi dai dati prodotto del negozio del {pvm}.', es: 'Precios de los datos de producto de la tienda del {pvm}.',
+  'pt-BR': 'Preços dos dados de produtos da loja em {pvm}.', ja: '価格は{pvm}時点のショップの商品データによるものです。', ko: '가격은 {pvm} 기준 쇼핑몰 상품 정보입니다.', 'zh-CN': '价格来自商店{pvm}的商品数据。',
+};
+
+export const euroa = (n: number, lang: Kieli): string => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 === 0 ? 0 : 2, minimumFractionDigits: n % 1 === 0 ? 0 : 2 }).format(n);
+
+export const paiva = (iso: string, lang: Kieli): string => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, lang === 'fi' || lang === 'de' ? { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+
+export const HINTA_TUORE_PV = 7;
+export const hintaTuore = (iso: string, nyt: number = Date.now()): boolean => { const t = Date.parse(`${iso}T00:00:00Z`); return Number.isFinite(t) && nyt - t <= HINTA_TUORE_PV * 86_400_000; };
+
+export const kuva = (nimi: string, h: number, alt: string, kohta?: string) => ({ src: `/images/mainos/${nimi}-900.webp`, srcSet: [560, 900, 1480].map((w) => `/images/mainos/${nimi}-${w}.webp ${w}w`).join(', '), w: 1480, h, alt, kohta });
+
+export const kauppalinkki = (avain: string, sid: string, kohde: string): string => `https://go.laplandvibes.com/go/${avain}?sid=${encodeURIComponent(sid)}&dest=${encodeURIComponent(kohde)}`;
