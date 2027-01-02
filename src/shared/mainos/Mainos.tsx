@@ -11,10 +11,10 @@ export interface MainosKuva {
   alt: string;
   kohta?: string;
 }
-export interface MainosLogo { src?: string; nimi: string; w: number; h: number; k: number }
+export interface MainosLogo { src?: string; nimi: string; w: number; h: number; k: number; reuna?: readonly [number, number, number, number] }
 export interface MainosLinkki { teksti: string; href: string; avain?: string; sid?: string; oma?: boolean; juttu?: boolean }
 export type MainosTieto = readonly [string, string] | null;
-export interface MainosTuote extends MainosLinkki { kuva: { src: string; w: number; h: number }; arvo?: string }
+export interface MainosTuote extends MainosLinkki { kuva: { src: string; w: number; h: number }; arvo?: string; rajaa?: boolean }
 
 export interface MainosTiedot {
   nimi: string;
@@ -47,7 +47,7 @@ export interface MainosProps extends MainosTiedot {
 
 const REL = 'sponsored nofollow noopener';
 const SIZES = { levea: '(min-width: 1536px) 700px, (min-width: 1000px) 46vw, 94vw', kortti: '(min-width: 1536px) 726px, (min-width: 900px) 46vw, 94vw', rivi: '176px' } as const;
-const leveys = (t: string): number => [...t].reduce((s, c) => s + (/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(c) ? 16 : 8.6), 44);
+const leveys = (t: string): number => [...t].reduce((s, c) => s + (/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(c) ? 16 : 8), 44);
 
 export default function Mainos({ koko, lang, taso: Otsikko = 'h2', sizes, heti, klikki, className = '', nimi, merkki, kuva, otsikko, lause, tiedot, tuotteet, kohteet, nappi, logot, premium, pieni, pienetLinkit, pienenAlku, kuvaLinkkina, rivinTieto }: MainosProps) {
   const merkinta = merkki ?? `${MAINOS[lang]} ${nimi}`;
@@ -66,11 +66,11 @@ export default function Mainos({ koko, lang, taso: Otsikko = 'h2', sizes, heti, 
   const kuvanOsa = kuvaLinkkina ? <a className="mo-kuva" {...linkki(nappi)} tabIndex={-1} aria-hidden="true">{kuvan}</a> : <div className="mo-kuva">{kuvan}</div>;
   const logonOsa = (
     <span className={`mo-logot${(logot?.length ?? 0) > 1 ? ' mo-logot--kaksi' : ''}`} translate="no">
-      {logot ? logot.map((l) => l.src ? <img key={l.nimi} src={l.src} alt={l.nimi} width={Math.round((l.k * l.w) / l.h)} height={l.k} style={{ '--mo-logo': `${l.k}px` } as CSSProperties} loading="lazy" decoding="async" /> : <b key={l.nimi} className="mo-nimi">{l.nimi}</b>) : merkki ? null : <b className="mo-nimi">{nimi}</b>}
+      {logot ? logot.map((l) => l.src ? <img key={l.nimi} src={l.src} alt={l.nimi} width={Math.round((l.k * l.w) / l.h)} height={l.k} className={l.reuna ? 'mo-logo--reuna' : undefined} style={{ '--mo-logo': `${l.k}px`, ...(l.reuna ? Object.fromEntries(l.reuna.map((x, i) => [`--mo-r${i}`, x / l.h])) : {}) } as CSSProperties} loading="lazy" decoding="async" /> : <b key={l.nimi} className="mo-nimi">{l.nimi}</b>) : merkki ? null : <b className="mo-nimi">{nimi}</b>}
     </span>
   );
-  const logonLeveys = logot ? logot.reduce((s, l) => s + (l.src ? Math.min((l.k * l.w) / l.h, logot.length > 1 ? 74 : 126) : l.nimi.length * 11) + 10, 0) : merkki ? 0 : nimi.length * 11;
-  const pitka = koko !== 'rivi' && leveys(nappi.teksti) + logonLeveys + 14 > 308;
+  const logonLeveys = logot ? logot.reduce((s, l) => s + (l.src ? Math.min((l.k * (l.w - (l.reuna ? l.reuna[1] + l.reuna[3] : 0))) / l.h, logot.length > 1 ? 74 : 126) : l.nimi.length * 11) + 10, -10) : merkki ? 0 : nimi.length * 11;
+  const pitka = koko !== 'rivi' && leveys(nappi.teksti) + logonLeveys + 14 > 320;
   const teko = (
     <div className={`mo-teko${pitka ? ' mo-teko--pitka' : ''}`}>
       <a className={`mo-nappi${kuvaLinkkina ? '' : ' mo-nappi--kuva'}`} {...linkki(nappi)}>{nappi.teksti}</a>
@@ -109,16 +109,16 @@ export default function Mainos({ koko, lang, taso: Otsikko = 'h2', sizes, heti, 
           {kohteet && (
             <ul className="mo-kohteet">
               {kohteet.map((t, i) => (t ? (
-                <li key={t.href}><a {...linkki(t)}><i><img src={t.kuva.src} alt="" width={t.kuva.w} height={t.kuva.h} loading="lazy" decoding="async" /></i><b translate="no">{t.teksti}</b>{t.arvo && <span>{t.arvo}</span>}</a></li>
+                <li key={t.href}><a {...linkki(t)}><i className={t.rajaa ? 'mo-rajaa' : undefined}><img src={t.kuva.src} alt="" width={t.kuva.w} height={t.kuva.h} loading="lazy" decoding="async" /></i><b translate="no">{t.teksti}</b>{t.arvo && <span>{t.arvo}</span>}</a></li>
               ) : <li key={i} aria-hidden="true" />))}
             </ul>
           )}
           {teko}
           {(pieni || pienetLinkit?.length) && (
-            <div className="mo-pieni">
-              {pieni && <p className="mo-pieni">{pieni}</p>}
-              {pienetLinkit?.length ? <p className="mo-pieni mo-valinnat">{pienenAlku && <span>{pienenAlku}</span>}{pienetLinkit.map((l) => <a key={l.href} {...linkki(l)}>{l.teksti}</a>)}</p> : null}
-            </div>
+            <p className={`mo-pieni${pienenAlku ? ' mo-pieni--valinnat' : ''}`}>
+              {(pieni ?? pienenAlku) && <span>{pieni ?? pienenAlku}</span>}
+              {pienetLinkit?.map((l) => <a key={l.href} {...linkki(l)}>{l.teksti}</a>)}
+            </p>
           )}
         </div>
       </aside>

@@ -32,7 +32,7 @@ export function nordicNest(sid: string, lang: Kieli, nyt?: number): MainosTiedot
   const t = TEKSTI[lang], tuore = hintaTuore(LUETTU, nyt);
   return {
     nimi: 'Nordic Nest',
-    kuva: kuva('nordicnest-kynttila', 987, t.alt, '50% 60%'),
+    kuva: kuva('nordicnest-kynttila', 987, t.alt, '50% 30%'),
     otsikko: t.otsikko, lause: t.lause,
     tuotteet: TUOTTEET.map((x, i) => ({ teksti: t.tuotteet[i], href: kauppalinkki(AVAIN, `${sid}_${x.sku}`, x.url), avain: AVAIN, sid: `${sid}_${x.sku}`, arvo: tuore ? euroa(x.hinta, lang) : undefined, kuva: { src: `/images/partners/nordicnest/${x.sku}.webp`, w: 640, h: 640 } })),
     nappi: { teksti: t.nappi, href: kauppalinkki(AVAIN, `${sid}_all`, 'https://www.nordicnest.fi/'), avain: AVAIN, sid: `${sid}_all` },
