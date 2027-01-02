@@ -141,7 +141,7 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 .wd-tiedot dt { flex: none; font-size: 15.5px; line-height: 1.35; color: #334155; }
 .wd-tiedot dd { font-size: 16.5px; font-weight: 700; line-height: 1.35; text-align: right; color: #0F172A; text-wrap: balance; }
 
-/* Etusivun tiivis yläosa (Vesa 2.1.2027): talvella hääparin kädet (--haat), touko–elokuussa keskiyön aurinko (--kesa). Korkeus tulee sisällöstä, ei kuvasta: otsikko heti yläpalkin alla ja häätyypit
+/* Etusivun tiivis yläosa (Vesa 2.1.2027): talvella hääparin kädet (--haat), touko–elokuussa morsiamen kimppu (--kesa). Korkeus tulee sisällöstä, ei kuvasta: otsikko heti yläpalkin alla ja häätyypit
    ensimmäisessä ruudussa. Kuva ja ensimmäinen osio ovat samalla jatkuvalla pohjalla (kuvan lumen väri), ja lumi häipyy osion otsikon taakse. */
 .wd-alku:has(.wd-hero--tiivis) { position: relative; overflow: hidden; background: linear-gradient(#E9EFF6 0, #E6EDF7 620px, var(--ev-lumi) 100%); }
 .wd-alku:has(.wd-hero--tiivis) > .wd-eka-osio { position: relative; z-index: 1; padding-top: 0; background: transparent !important; }
@@ -184,25 +184,22 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
   }
 }
 
-/* Keskiyön aurinko: aurinko tekstin oikealla puolella, tumma vesi häipyy ennen osion otsikkoa. */
-.wd-hero--kesa .wd-hero-kuva { height: calc(56vw + 60px); -webkit-mask-image: linear-gradient(#000 56%, transparent 86%); mask-image: linear-gradient(#000 56%, transparent 86%); }
-.wd-hero--kesa .wd-levy { margin-top: -34px; }
-.wd-hero--kesa .wd-hero-kuva img { inset: 0 auto auto -30%; width: 136%; max-width: none; height: auto; }
+/* Kesän hääkimppu: koko kimppu ja kädet näkyvät aina, joten kuvaa ei rajata. Vaaleat reunat häipyvät pohjaan. */
+.wd-hero--kesa .wd-hero-kuva { height: 72vw; -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+.wd-hero--kesa .wd-hero-kuva img { inset: 0 auto auto -8%; width: 108%; max-width: none; height: auto; }
+.wd-hero--kesa .wd-levy { margin-top: 12px; }
 @media (min-width: 640px) {
-  .wd-hero--kesa .wd-hero-kuva { height: 370px; }
-  .wd-hero--kesa .wd-levy { margin-top: -40px; }
-  .wd-hero--kesa .wd-hero-kuva img { inset: calc(190px - 33.6vw) 0 auto auto; width: 126%; }
+  .wd-hero--kesa .wd-hero-kuva { width: 600px; height: 400px; margin-inline: auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 88%, transparent), linear-gradient(#000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 88%, transparent), linear-gradient(#000 93%, transparent); mask-composite: intersect; }
+  .wd-hero--kesa .wd-hero-kuva img { inset: 0; width: 100%; }
+  .wd-hero--kesa .wd-levy { margin-top: 12px; }
 }
 @media (min-width: 1024px) {
-  .wd-hero--kesa .wd-hero-kuva {
-    height: min(560px, 42vw);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(#000 44%, transparent 80%); mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(#000 44%, transparent 80%);
-  }
+  .wd-hero--kesa .wd-hero-kuva { inset: 64px 0 auto auto; width: min(675px, 52.5vw); height: min(450px, 35vw); margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20%), linear-gradient(#000 93%, transparent); mask-image: linear-gradient(90deg, transparent 0, #000 20%), linear-gradient(#000 93%, transparent); }
+  .wd-hero--kesa .wd-hero-kuva img { inset: 0; width: 100%; }
   .wd-hero--kesa .wd-levy { margin-top: 0; }
-  .wd-hero--kesa .wd-hero-kuva img { inset: min(0px, calc(240px - min(334px, 17.9vw))) 0 auto auto; width: 112%; }
 }
-@media (min-width: 1801px) {
-  .wd-hero--kesa .wd-hero-kuva { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%, #000 80%, transparent), linear-gradient(#000 44%, transparent 80%); mask-image: linear-gradient(90deg, transparent 0, #000 40%, #000 80%, transparent), linear-gradient(#000 44%, transparent 80%); }
+@media (min-width: 1440px) {
+  .wd-hero--kesa .wd-hero-kuva { right: max(24px, calc(50% - 760px)); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20%, #000 86%, transparent), linear-gradient(#000 93%, transparent); mask-image: linear-gradient(90deg, transparent 0, #000 20%, #000 86%, transparent), linear-gradient(#000 93%, transparent); }
 }
 
 /* ── Osion otsikko: johdanto heti otsikon alla, nappi samalla rivillä oikealla (SAANNOT 104) ── */

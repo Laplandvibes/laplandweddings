@@ -4,8 +4,8 @@ import { isWinterSeason, isSummerNights } from './season';
 
 /**
  * Pääsivujen yläkuvat yhdessä paikassa. Jokaisella sivulla on oma kuvansa (sääntö 133), ja kuvassa on Lappi tai häät. Talvikuva näkyy
- * lokakuun alusta huhtikuun loppuun ja kesäkuva toukokuusta syyskuuhun, jos sivulla on kesäkuva. Etusivun kesäkuva on yöttömän yön kuva,
- * ja se näkyy touko-elokuussa. Paikkakuntien, häätyyppien, hääpaikkojen ja perinnesivun kuvat ovat omissa tiedostoissaan.
+ * lokakuun alusta huhtikuun loppuun ja kesäkuva toukokuusta syyskuuhun, jos sivulla on kesäkuva. Etusivun kesäkuva on morsiamen kimppu,
+ * ja se näkyy touko-elokuussa (sääntö 149: hääsivulla näkyvät häät). Paikkakuntien, häätyyppien, hääpaikkojen ja perinnesivun kuvat ovat omissa tiedostoissaan.
  * Kuitit: public/images/KUVALAHTEET.json. Tekijä näytetään sivun lopussa (KuvienTekijat), ei kuvan päällä (sääntö 121).
  */
 export interface Ylakuva { src: string; alt: Localized<string>; position?: string; credit?: ImageCredit }
@@ -51,21 +51,21 @@ export const YLAKUVAT = {
       },
     },
     kesa: {
-      src: '/images/k/midnight-sun-lake-inari.webp',
-      credit: { name: 'Tevfik Teker', license: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Midnight_Sun_in_Inari_-_panoramio_(5).jpg' },
+      src: '/images/k/haat-kimppu.webp',
+      credit: { name: 'Inna Lesyk', license: 'Unsplash', url: 'https://unsplash.com/photos/U4sdfvlWmwI' },
       alt: {
-        fi: 'Keskiyön aurinko Inarijärven yllä juhannuksen aikaan',
-        en: 'The midnight sun over Lake Inari around midsummer',
-        de: 'Die Mitternachtssonne über dem Inarisee um die Mittsommerzeit',
-        ja: '夏至の頃、イナリ湖の上に輝く真夜中の太陽',
-        es: 'El sol de medianoche sobre el lago Inari en pleno verano',
-        'pt-BR': 'O sol da meia-noite sobre o lago Inari no auge do verão',
-        'zh-CN': '仲夏时节，伊纳里湖上空的午夜阳光。',
-        ko: '한여름 이나리 호수 위의 백야의 태양',
-        fr: 'Le soleil de minuit sur le lac Inari autour du solstice d’été',
-        it: 'Il sole di mezzanotte sul lago Inari intorno al solstizio d’estate',
-        nl: 'De middernachtzon boven het Inarimeer rond midzomer',
-        sv: 'Midnattssolen över Enare träsk kring midsommar',
+        fi: 'Morsian pitelee kesäistä hääkimppua, jossa on valkoisia ja sinisiä kukkia',
+        en: 'A bride holding a summer wedding bouquet of white and blue flowers',
+        de: 'Eine Braut hält einen sommerlichen Brautstrauß mit weißen und blauen Blumen',
+        ja: '白と青の花の夏らしいブーケを持つ花嫁',
+        es: 'Una novia sostiene un ramo de verano con flores blancas y azules',
+        'pt-BR': 'Uma noiva segura um buquê de verão com flores brancas e azuis',
+        'zh-CN': '新娘手捧白色和蓝色花朵的夏日捧花',
+        ko: '흰색과 파란색 꽃으로 만든 여름 부케를 든 신부',
+        fr: 'Une mariée tient un bouquet d’été aux fleurs blanches et bleues',
+        it: 'Una sposa tiene un bouquet estivo di fiori bianchi e blu',
+        nl: 'Een bruid houdt een zomers bruidsboeket met witte en blauwe bloemen vast',
+        sv: 'En brud håller en sommarbukett med vita och blå blommor',
       },
     },
   },

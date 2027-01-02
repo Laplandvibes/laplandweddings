@@ -169,6 +169,10 @@ export default function Home() {
   const { lang, dataLang, tr } = useLang();
   const o = useOtsikot('/');
   const hero = ylakuva('/');
+  // Touko–elokuussa ensin kesän häätyypit, koska yläosan tekstikin kertoo kesästä (Hero 2.1.2027).
+  const KESA_ENSIN = ['midnight-sun', 'elopement', 'vow-renewal'];
+  const sija = (slug: string) => (KESA_ENSIN.indexOf(slug) + 1) || KESA_ENSIN.length + 1;
+  const tyypit = isSummerNights() ? [...weddingTypes].sort((a, b) => sija(a.slug) - sija(b.slug)) : weddingTypes;
   const kappeli = ylakuva('/practical-guide');
   const p = (k: keyof typeof T) => pickLocalized(T[k], lang);
   const tyhja = lang === 'ja' || lang === 'zh-CN' || lang === 'ko' ? '' : ' ';
@@ -194,7 +198,7 @@ export default function Home() {
       <div className="wd-alku">
         <section className={`wd-hero wd-hero--iso${isSummerNights() ? ' wd-hero--tiivis wd-hero--kesa' : ' wd-hero--tiivis wd-hero--haat'}`}>
           <div className="wd-hero-kuva">
-            <Kuva src={hero.src} alt={pickLocalized(hero.alt, lang)} sizes={isSummerNights() ? '(min-width: 1867px) 1255px, (min-width: 1024px) 68vw, 136vw' : '(min-width: 1867px) 1480px, (min-width: 1024px) 80vw, 136vw'} eager />
+            <Kuva src={hero.src} alt={pickLocalized(hero.alt, lang)} sizes={isSummerNights() ? '(min-width: 1286px) 675px, (min-width: 1024px) 53vw, (min-width: 640px) 600px, 108vw' : '(min-width: 1867px) 1480px, (min-width: 1024px) 80vw, 136vw'} eager />
           </div>
           <div className="ev-sisus">
             <div className="wd-levy">
@@ -215,7 +219,7 @@ export default function Home() {
           oikea={<L to="/wedding-types" className="ev-nappi ev-nappi--toinen">{p('tyypitLinkki')}<Nuoli /></L>}
         >
           <div className="ev-kortit ev-kortit--3 ev-kortit--rivit">
-            {weddingTypes.map((wt) => (
+            {tyypit.map((wt) => (
               <L key={wt.slug} to={`/wedding-types/${wt.slug}`} className="ev-kortti">
                 <div className="ev-kortti-kuva"><Kuva src={wt.heroImage} alt={wt.heroAlt[dataLang]} sizes={RIVI_3} /></div>
                 <div className="ev-kortti-sisus">

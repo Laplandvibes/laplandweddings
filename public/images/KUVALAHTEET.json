@@ -1025,6 +1025,21 @@
         "/ etusivun yläkuva, talvi"
       ],
       "note": "Ei kuvattu Lapissa, eikä sitä väitetä. Vesan hyväksymä malli 6 (2.1.2027)."
+    },
+    {
+      "file": "k/haat-kimppu.webp",
+      "kind": "stock-unsplash",
+      "source": "https://unsplash.com/photos/U4sdfvlWmwI",
+      "id": "unsplash:U4sdfvlWmwI",
+      "author": "Inna Lesyk",
+      "license": "Unsplash License",
+      "fetched": "2027-01-02",
+      "original": "5184x3456",
+      "ours": "800–2000 webp ja avif",
+      "used": [
+        "/ etusivun yläkuva, touko–elokuu"
+      ],
+      "note": "Kuvauspaikka ei tiedossa, sitä ei väitetä Lapiksi. Hero valitsi 2.1.2027."
     }
   ],
   "ai_remaining_20260919": [

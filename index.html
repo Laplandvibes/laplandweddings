@@ -88,12 +88,12 @@
         if (!/^\/(?:(?:fi|de|ja|es|br|cn|kr|fr|it|nl|sv)\/?)?$/.test(location.pathname)) return;
         var m = new Date().getMonth() + 1;
         var kesa = m >= 5 && m <= 8;
-        var nimi = kesa ? 'midnight-sun-lake-inari' : 'haat-kadet';
+        var nimi = kesa ? 'haat-kimppu' : 'haat-kadet';
         var l = document.createElement('link');
         l.rel = 'preload'; l.as = 'image'; l.type = 'image/avif';
         l.setAttribute('fetchpriority', 'high');
-        l.imageSizes = kesa ? '(min-width: 1867px) 1255px, (min-width: 1024px) 68vw, 136vw' : '(min-width: 1867px) 1480px, (min-width: 1024px) 80vw, 136vw';
-        l.imageSrcset = [800, 1200, 1600, 2000, kesa ? 2560 : 2400].map(function (w) { return '/images/k/' + nimi + '-' + w + '.avif ' + w + 'w'; }).join(', ');
+        l.imageSizes = kesa ? '(min-width: 1286px) 675px, (min-width: 1024px) 53vw, (min-width: 640px) 600px, 108vw' : '(min-width: 1867px) 1480px, (min-width: 1024px) 80vw, 136vw';
+        l.imageSrcset = [800, 1200, 1600, 2000].concat(kesa ? [] : 2400).map(function (w) { return '/images/k/' + nimi + '-' + w + '.avif ' + w + 'w'; }).join(', ');
         document.head.appendChild(l);
       })();
     </script>
