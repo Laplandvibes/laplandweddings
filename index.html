@@ -92,7 +92,7 @@
         var l = document.createElement('link');
         l.rel = 'preload'; l.as = 'image'; l.type = 'image/avif';
         l.setAttribute('fetchpriority', 'high');
-        l.imageSizes = kesa ? '(min-width: 1680px) 126vw, (min-width: 1024px) 134vw, 100vw' : '(min-width: 1867px) 1480px, (min-width: 1024px) 80vw, 136vw';
+        l.imageSizes = kesa ? '(min-width: 1867px) 1255px, (min-width: 1024px) 68vw, 136vw' : '(min-width: 1867px) 1480px, (min-width: 1024px) 80vw, 136vw';
         l.imageSrcset = [800, 1200, 1600, 2000, kesa ? 2560 : 2400].map(function (w) { return '/images/k/' + nimi + '-' + w + '.avif ' + w + 'w'; }).join(', ');
         document.head.appendChild(l);
       })();

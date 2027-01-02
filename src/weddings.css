@@ -141,42 +141,65 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 .wd-tiedot dt { flex: none; font-size: 15.5px; line-height: 1.35; color: #334155; }
 .wd-tiedot dd { font-size: 16.5px; font-weight: 700; line-height: 1.35; text-align: right; color: #0F172A; text-wrap: balance; }
 
-/* Etusivun talvikuva: hääparin kädet (Vesan malli 2.1.2027). Korkeus tulee sisällöstä, ei kuvasta: otsikko heti yläpalkin alla ja häätyypit
+/* Etusivun tiivis yläosa (Vesa 2.1.2027): talvella hääparin kädet (--haat), touko–elokuussa keskiyön aurinko (--kesa). Korkeus tulee sisällöstä, ei kuvasta: otsikko heti yläpalkin alla ja häätyypit
    ensimmäisessä ruudussa. Kuva ja ensimmäinen osio ovat samalla jatkuvalla pohjalla (kuvan lumen väri), ja lumi häipyy osion otsikon taakse. */
-.wd-alku:has(.wd-hero--haat) { position: relative; overflow: hidden; background: linear-gradient(#E9EFF6 0, #E6EDF7 620px, var(--ev-lumi) 100%); }
-.wd-alku:has(.wd-hero--haat) > .wd-eka-osio { position: relative; z-index: 1; padding-top: 0; background: transparent !important; }
-.wd-hero.wd-hero--haat { position: relative; min-height: 0; background: transparent; overflow: visible; }
+.wd-alku:has(.wd-hero--tiivis) { position: relative; overflow: hidden; background: linear-gradient(#E9EFF6 0, #E6EDF7 620px, var(--ev-lumi) 100%); }
+.wd-alku:has(.wd-hero--tiivis) > .wd-eka-osio { position: relative; z-index: 1; padding-top: 0; background: transparent !important; }
+.wd-hero.wd-hero--tiivis { position: relative; min-height: 0; background: transparent; overflow: visible; }
 .wd-hero--haat .wd-hero-kuva { height: calc(68.5vw + 60px); -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
 .wd-hero--haat .wd-hero-kuva img { inset: -24px auto auto -18%; width: 136%; max-width: none; height: auto; }
-.wd-hero--haat .wd-levy { margin-top: -60px; padding-bottom: 52px; }
+.wd-hero--tiivis .wd-levy { margin-top: -60px; padding-bottom: 52px; }
 @media (min-width: 640px) {
   .wd-hero--haat .wd-hero-kuva { height: 370px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
   .wd-hero--haat .wd-hero-kuva img { inset: calc(300px - 63.5vw) 0 auto auto; width: 126%; }
-  .wd-hero--haat .wd-levy { margin-top: -44px; padding-bottom: 64px; }
+  .wd-hero--tiivis .wd-levy { margin-top: -44px; padding-bottom: 64px; }
 }
 @media (min-width: 1024px) {
-  .wd-hero--haat { display: block; }
-  .wd-hero--haat .wd-hero-kuva {
+  .wd-hero--tiivis { display: block; }
+  .wd-hero--tiivis .wd-hero-kuva {
     inset: 0 max(0px, calc(50% - 900px)) auto auto; width: min(1120px, 60vw); height: min(640px, 56vw); z-index: 0;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36%), linear-gradient(#000 52%, transparent 98%); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(90deg, transparent 0, #000 36%), linear-gradient(#000 52%, transparent 98%); mask-composite: intersect;
   }
   /* Kädet otsikon ja nappien korkeudelle: käsien keskikohta on 53 % kuvan korkeudesta. */
   .wd-hero--haat .wd-hero-kuva img { inset: calc(288px - min(588px, 31.5vw)) -7% auto auto; width: 132%; height: auto; } /* -7 %: hameen helma jää rajauksen ulkopuolelle */
-  .wd-hero--haat .wd-hero-kuva::after { content: none; }
-  .wd-hero--haat .ev-sisus { position: relative; z-index: 1; }
-  .wd-hero--haat .wd-levy { max-width: 47%; margin: 0; padding: 96px 0 84px; color: var(--ev-teksti); }
-  .wd-hero--haat .wd-levy h1 { color: var(--ev-muste); }
-  .wd-hero--haat .wd-levy-johdanto { max-width: 30ch; color: #1E293B; }
-  .wd-hero--haat .wd-nappi-reuna { border-color: #002F6C; background: #fff; color: #002F6C; }
-  .wd-hero--haat .wd-nappi-reuna:hover { border-color: #002F6C; background: #EAF2FB; }
+  .wd-hero--tiivis .wd-hero-kuva::after { content: none; }
+  .wd-hero--tiivis .ev-sisus { position: relative; z-index: 1; }
+  .wd-hero--tiivis .wd-levy { max-width: 47%; margin: 0; padding: 96px 0 84px; color: var(--ev-teksti); }
+  .wd-hero--tiivis .wd-levy h1 { color: var(--ev-muste); }
+  .wd-hero--tiivis .wd-levy-johdanto { max-width: 30ch; color: #1E293B; }
+  .wd-hero--tiivis .wd-nappi-reuna { border-color: #002F6C; background: #fff; color: #002F6C; }
+  .wd-hero--tiivis .wd-nappi-reuna:hover { border-color: #002F6C; background: #EAF2FB; }
 }
-@media (min-width: 1024px) and (max-width: 1279.98px) { .wd-hero--haat .wd-teko { display: grid; width: max-content; } .wd-hero--haat .wd-teko > .ev-nappi { width: 100%; } }
+/* Kapea tietokone: napit vierekkäin, jotta häätyypit näkyvät ensimmäisessä ruudussa (1024 x 768). */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .wd-hero--tiivis .wd-levy { padding: 72px 0 68px; }
+  .wd-hero--tiivis .wd-teko { flex-wrap: nowrap; width: max-content; gap: 12px; }
+  .wd-hero--tiivis .wd-teko > .ev-nappi { min-width: 0; min-height: 52px; padding-inline: 22px; font-size: 16px; white-space: nowrap; }
+}
 @media (min-width: 1801px) {
-  .wd-hero--haat .wd-hero-kuva {
+  .wd-hero--tiivis .wd-hero-kuva {
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36%, #000 82%, transparent), linear-gradient(#000 52%, transparent 98%);
     mask-image: linear-gradient(90deg, transparent 0, #000 36%, #000 82%, transparent), linear-gradient(#000 52%, transparent 98%);
   }
+}
+
+/* Keskiyön aurinko: aurinko tekstin oikealla puolella, tumma vesi häipyy ennen osion otsikkoa. */
+.wd-hero--kesa .wd-hero-kuva { height: calc(56vw + 60px); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.wd-hero--kesa .wd-hero-kuva img { inset: 0 auto auto -30%; width: 136%; max-width: none; height: auto; }
+@media (min-width: 640px) {
+  .wd-hero--kesa .wd-hero-kuva { height: 370px; }
+  .wd-hero--kesa .wd-hero-kuva img { inset: calc(190px - 33.6vw) 0 auto auto; width: 126%; }
+}
+@media (min-width: 1024px) {
+  .wd-hero--kesa .wd-hero-kuva {
+    height: min(560px, 42vw);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(#000 56%, transparent 96%); mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(#000 56%, transparent 96%);
+  }
+  .wd-hero--kesa .wd-hero-kuva img { inset: min(0px, calc(240px - min(334px, 17.9vw))) 0 auto auto; width: 112%; }
+}
+@media (min-width: 1801px) {
+  .wd-hero--kesa .wd-hero-kuva { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%, #000 80%, transparent), linear-gradient(#000 56%, transparent 96%); mask-image: linear-gradient(90deg, transparent 0, #000 40%, #000 80%, transparent), linear-gradient(#000 56%, transparent 96%); }
 }
 
 /* ── Osion otsikko: johdanto heti otsikon alla, nappi samalla rivillä oikealla (SAANNOT 104) ── */
