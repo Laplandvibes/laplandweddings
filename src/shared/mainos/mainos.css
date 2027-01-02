@@ -5,9 +5,10 @@
 .mo, .mo *, .mo *::before { box-sizing: border-box; }
 .mo {
   position: relative; display: flex; flex-direction: column; overflow: hidden; margin: 0; border-radius: 24px; background: #fff; color: #0F172A;
-  box-shadow: inset 0 0 0 1px #9DB4D2, 0 1px 2px rgb(15 23 42 / .05), 0 20px 40px -20px rgb(0 47 108 / .42);
+  box-shadow: 0 1px 2px rgb(15 23 42 / .05), 0 20px 40px -20px rgb(0 47 108 / .42);
   font-family: var(--font-body, "Schibsted Grotesk", system-ui, sans-serif); font-weight: 450; line-height: 1.5; text-align: left; letter-spacing: normal;
 }
+.mo::after { content: ""; position: absolute; z-index: 3; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #9DB4D2; pointer-events: none; }
 .mo :is(h2, h3, p, dl, dt, dd, ul, li) { margin: 0; padding: 0; border: 0; list-style: none; font-family: inherit; text-transform: none; text-shadow: none; }
 .mo a { text-decoration: none; }
 .mo a:focus-visible { outline: 3px solid #002F6C; outline-offset: 3px; border-radius: 10px; }
@@ -59,7 +60,7 @@
 .mo .mo-nappi:hover { background: #BE185D; }
 .mo .mo-nappi:focus-visible { border-radius: 999px; }
 .mo-nappi--kuva::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 16 / 10; max-height: 340px; }
-.mo-logot { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; }
+.mo-logot { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; overflow: hidden; }
 .mo-logot img { display: block; flex: 0 1 auto; width: auto; height: var(--mo-logo, 34px); min-width: 0; max-width: 126px; object-fit: contain; object-position: right center; }
 .mo-logot img.mo-logo--reuna { --mo-l: var(--mo-logo); flex: none; max-width: none; margin: calc(var(--mo-l) * -1 * var(--mo-r0)) calc(var(--mo-l) * -1 * var(--mo-r1)) calc(var(--mo-l) * -1 * var(--mo-r2)) calc(var(--mo-l) * -1 * var(--mo-r3)); }
 .mo-logot--kaksi { gap: 10px; }
@@ -75,6 +76,8 @@
 @container mo (max-width: 419.98px) {
   .mo .mo-pieni--valinnat { justify-content: space-between; }
   .mo-pieni--valinnat > span { flex-basis: 100%; }
+  .mo-kolme b { font-size: 14.5px; }
+  .mo:lang(ja) .mo-otsikko { font-size: 22px; }
   .mo-teko--pitka { flex-direction: column; align-items: stretch; gap: 12px; }
   .mo-teko--pitka .mo-logot { justify-content: flex-start; }
   .mo-teko--pitka .mo-logot img { object-position: left center; }
