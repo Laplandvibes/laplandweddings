@@ -10,9 +10,9 @@ export const LUE_JUTTU: Kielilla = { en: 'Read the article', fi: 'Lue juttu', sv
 export const HUBIN_ALKU: Kielilla = { en: '', fi: 'fi/', sv: 'sv/', de: 'de/', nl: 'nl/', fr: 'fr/', it: 'it/', es: 'es/', 'pt-BR': 'br/', ja: 'ja/', ko: 'kr/', 'zh-CN': 'cn/' };
 
 export const HINTAPAIVA: Kielilla = {
-  en: 'Prices from the shop’s product data on {pvm}.', fi: 'Hinnat kaupan tuotetiedoista {pvm}.', sv: 'Priser från butikens produktdata {pvm}.', de: 'Preise aus den Produktdaten des Shops vom {pvm}.',
-  nl: 'Prijzen uit de productgegevens van de winkel op {pvm}.', fr: 'Prix issus des données produits de la boutique le {pvm}.', it: 'Prezzi dai dati prodotto del negozio del {pvm}.', es: 'Precios de los datos de producto de la tienda del {pvm}.',
-  'pt-BR': 'Preços dos dados de produtos da loja em {pvm}.', ja: '価格は{pvm}時点のショップの商品データによるものです。', ko: '가격은 {pvm} 기준 쇼핑몰 상품 정보입니다.', 'zh-CN': '价格来自商店{pvm}的商品数据。',
+  en: 'Prices from the shop’s product data on {pvm}.', fi: 'Hinnat kaupan tuotetiedoista {pvm}.', sv: 'Priser enligt butikens produktdata den {pvm}.', de: 'Preise aus den Produktdaten des Shops vom {pvm}.',
+  nl: 'Prijzen uit de productgegevens van de winkel op {pvm}.', fr: 'Prix relevés le {pvm} dans les données produits de la boutique.', it: 'Prezzi dai dati prodotto del negozio ({pvm}).', es: 'Precios consultados el {pvm} en los datos de producto de la tienda.',
+  'pt-BR': 'Preços consultados em {pvm} nos dados de produtos da loja.', ja: '価格は{pvm}時点のショップの商品データによるものです。', ko: '가격은 {pvm} 기준 쇼핑몰 상품 정보입니다.', 'zh-CN': '价格来自商店{pvm}的商品数据。',
 };
 
 export const euroa = (n: number, lang: Kieli): string => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 === 0 ? 0 : 2, minimumFractionDigits: n % 1 === 0 ? 0 : 2 }).format(n);

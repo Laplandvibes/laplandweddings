@@ -19,12 +19,12 @@ const TEKSTI: Kielilla<Teksti> = {
   sv: { otsikko: 'En bröllopsgåva som kommer till användning', lause: 'Iittala, Marimekko och Kosta Boda i samma butik.', tuotteet: ['Ljusstake', 'Vas', 'Bordslampa'], nappi: 'Se sortimentet', alt: 'Ett ljus och vinglas på ett dukat bord' },
   de: { otsikko: 'Ein Hochzeitsgeschenk, das benutzt wird', lause: 'Iittala, Marimekko und Kosta Boda in einem Shop.', tuotteet: ['Kerzenhalter', 'Vase', 'Tischleuchte'], nappi: 'Sortiment ansehen', alt: 'Eine Kerze und Weingläser auf einem gedeckten Tisch' },
   nl: { otsikko: 'Een huwelijkscadeau dat echt gebruikt wordt', lause: 'Iittala, Marimekko en Kosta Boda in één winkel.', tuotteet: ['Kandelaar', 'Vaas', 'Tafellamp'], nappi: 'Bekijk het aanbod', alt: 'Een kaars en wijnglazen op een gedekte tafel' },
-  fr: { otsikko: 'Un cadeau de mariage qui servira vraiment', lause: 'Iittala, Marimekko et Kosta Boda dans une même boutique.', tuotteet: ['Bougeoir', 'Vase', 'Lampe'], nappi: 'Voir la sélection', alt: 'Une bougie et des verres à vin sur une table dressée' },
-  it: { otsikko: 'Un regalo di nozze che si usa davvero', lause: 'Iittala, Marimekko e Kosta Boda in un unico negozio.', tuotteet: ['Portacandele', 'Vaso', 'Lampada'], nappi: 'Veda l’assortimento', alt: 'Una candela e calici su una tavola apparecchiata' },
-  es: { otsikko: 'Un regalo de boda que se usa de verdad', lause: 'Iittala, Marimekko y Kosta Boda en una misma tienda.', tuotteet: ['Candelabro', 'Jarrón', 'Lámpara'], nappi: 'Ver la selección', alt: 'Una vela y copas de vino en una mesa puesta' },
+  fr: { otsikko: 'Un cadeau de mariage qui servira vraiment', lause: 'Iittala, Marimekko et Kosta Boda dans une même boutique.', tuotteet: ['Bougeoir', 'Vase', 'Lampe de table'], nappi: 'Voir la sélection', alt: 'Une bougie et des verres à vin sur une table dressée' },
+  it: { otsikko: 'Un regalo di nozze che si usa davvero', lause: 'Iittala, Marimekko e Kosta Boda in un unico negozio.', tuotteet: ['Portacandele', 'Vaso', 'Lampada'], nappi: 'Scopra l’assortimento', alt: 'Una candela e calici su una tavola apparecchiata' },
+  es: { otsikko: 'Un regalo de boda que se usa de verdad', lause: 'Iittala, Marimekko y Kosta Boda en una misma tienda.', tuotteet: ['Portavelas', 'Jarrón', 'Lámpara'], nappi: 'Ver la selección', alt: 'Una vela y copas de vino en una mesa puesta' },
   'pt-BR': { otsikko: 'Um presente de casamento para usar sempre', lause: 'Iittala, Marimekko e Kosta Boda em uma só loja.', tuotteet: ['Castiçal', 'Vaso', 'Luminária'], nappi: 'Ver a seleção', alt: 'Uma vela e taças de vinho em uma mesa posta' },
-  ja: { otsikko: 'ずっと使ってもらえる結婚祝い', lause: 'Iittala、Marimekko、Kosta Bodaが一つの店で揃います。', tuotteet: ['キャンドル台', '花瓶', '卓上ランプ'], nappi: '商品を見る', alt: '食卓のキャンドルとワイングラス' },
-  ko: { otsikko: '오래 쓰게 될 결혼 선물', lause: 'Iittala, Marimekko, Kosta Boda를 한 매장에서 만나보세요.', tuotteet: ['촛대', '꽃병', '탁상 램프'], nappi: '상품 보기', alt: '차려진 식탁 위의 촛불과 와인잔' },
+  ja: { otsikko: 'ずっと使ってもらえる結婚祝い', lause: 'Iittala、Marimekko、Kosta Bodaが一つの店で揃います。', tuotteet: ['キャンドルホルダー', '花瓶', 'テーブルランプ'], nappi: '商品を見る', alt: '食卓のキャンドルとワイングラス' },
+  ko: { otsikko: '오래 쓰게 될 결혼 선물', lause: 'Iittala, Marimekko, Kosta Boda를 한 매장에서 만나보세요.', tuotteet: ['촛대', '꽃병', '테이블 램프'], nappi: '상품 보기', alt: '차려진 식탁 위의 촛불과 와인잔' },
   'zh-CN': { otsikko: '真正用得上的结婚礼物', lause: 'Iittala、Marimekko 和 Kosta Boda，一家店都有。', tuotteet: ['烛台', '花瓶', '台灯'], nappi: '查看商品', alt: '餐桌上的蜡烛和酒杯' },
 };
 
