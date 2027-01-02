@@ -67,6 +67,7 @@
 .mo-logot--kaksi img { max-width: 74px; }
 .mo-nimi { font-size: 20px; font-weight: 760; letter-spacing: -.03em; white-space: nowrap; color: #0F172A; }
 .mo .mo-pieni { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; font-size: 13.5px; line-height: 19px; color: #475569; }
+.mo-pieni > span { text-wrap: balance; }
 .mo-pieni a { display: inline-flex; align-items: center; min-height: 32px; font-size: 15.5px; font-weight: 650; color: #002F6C; text-decoration: underline; text-decoration-color: #9DB4D2; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .mo-pieni a:hover { text-decoration-color: #002F6C; }
 .mo .mo-pieni--valinnat { gap: 0 16px; }
