@@ -185,21 +185,24 @@ main.lv-light:has(> .wd-ehdot) { background: var(--ev-lumi); }
 }
 
 /* Keskiyön aurinko: aurinko tekstin oikealla puolella, tumma vesi häipyy ennen osion otsikkoa. */
-.wd-hero--kesa .wd-hero-kuva { height: calc(56vw + 60px); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.wd-hero--kesa .wd-hero-kuva { height: calc(56vw + 60px); -webkit-mask-image: linear-gradient(#000 56%, transparent 86%); mask-image: linear-gradient(#000 56%, transparent 86%); }
+.wd-hero--kesa .wd-levy { margin-top: -34px; }
 .wd-hero--kesa .wd-hero-kuva img { inset: 0 auto auto -30%; width: 136%; max-width: none; height: auto; }
 @media (min-width: 640px) {
   .wd-hero--kesa .wd-hero-kuva { height: 370px; }
+  .wd-hero--kesa .wd-levy { margin-top: -40px; }
   .wd-hero--kesa .wd-hero-kuva img { inset: calc(190px - 33.6vw) 0 auto auto; width: 126%; }
 }
 @media (min-width: 1024px) {
   .wd-hero--kesa .wd-hero-kuva {
     height: min(560px, 42vw);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(#000 56%, transparent 96%); mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(#000 56%, transparent 96%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(#000 44%, transparent 80%); mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(#000 44%, transparent 80%);
   }
+  .wd-hero--kesa .wd-levy { margin-top: 0; }
   .wd-hero--kesa .wd-hero-kuva img { inset: min(0px, calc(240px - min(334px, 17.9vw))) 0 auto auto; width: 112%; }
 }
 @media (min-width: 1801px) {
-  .wd-hero--kesa .wd-hero-kuva { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%, #000 80%, transparent), linear-gradient(#000 56%, transparent 96%); mask-image: linear-gradient(90deg, transparent 0, #000 40%, #000 80%, transparent), linear-gradient(#000 56%, transparent 96%); }
+  .wd-hero--kesa .wd-hero-kuva { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%, #000 80%, transparent), linear-gradient(#000 44%, transparent 80%); mask-image: linear-gradient(90deg, transparent 0, #000 40%, #000 80%, transparent), linear-gradient(#000 44%, transparent 80%); }
 }
 
 /* ── Osion otsikko: johdanto heti otsikon alla, nappi samalla rivillä oikealla (SAANNOT 104) ── */
